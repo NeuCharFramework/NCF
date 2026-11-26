@@ -146,7 +146,7 @@
   <data name="AdminChat.Memory.Failed" xml:space="preserve"><value>Memory 操作失败，请重新加载后重试。</value></data>
   <data name="AdminChat.Memory.UpdateWarning" xml:space="preserve"><value>本轮 Memory 未更新，已有记忆保留。请检查 PromptRange 或重新打开 Memory 设置。</value></data>
   <data name="Admin.Title" xml:space="preserve">
-    <value>NCF 管理后台</value>
+    <value>System Admin Panel</value>
   </data>
   <data name="Admin.Nav.Home" xml:space="preserve">
     <value>首页</value>
@@ -160,6 +160,8 @@
   <data name="Admin.Tabs.Untitled" xml:space="preserve">
     <value>未命名页面</value>
   </data>
+  <data name="Admin.Tabs.BackToSource" xml:space="preserve"><value>返回来源：</value></data>
+  <data name="Admin.Tabs.CurrentPage" xml:space="preserve"><value>当前页面</value></data>
   <data name="Admin.Tabs.ScrollLeft" xml:space="preserve">
     <value>向左查看标签</value>
   </data>
@@ -310,7 +312,7 @@
   <data name="Xncf.Install.ModuleNotFound" xml:space="preserve"><value>文档模块不存在，无法完成安装！</value></data>
   <data name="Xncf.Install.Success" xml:space="preserve"><value>安装成功！</value></data>
   <data name="Xncf.Install.Failed" xml:space="preserve"><value>安装失败：{0}</value></data>
-  <data name="Admin.Register.MenuName" xml:space="preserve"><value>NCF 系统管理员后台</value></data>
+  <data name="Admin.Register.MenuName" xml:space="preserve"><value>System Admin Panel</value></data>
   <data name="Admin.Register.Description" xml:space="preserve"><value>这是管理员后台模块，用于 NCF 系统后台的自我管理，请勿删除此模块。如果你实在忍不住，请务必做好数据备份。</value></data>
   <data name="Admin.Area.MenuManagement" xml:space="preserve"><value>菜单管理</value></data>
   <data name="Admin.Area.TraceLog" xml:space="preserve"><value>SenparcTrace 日志</value></data>
@@ -448,6 +450,10 @@
   <data name="AdminChat.Done" xml:space="preserve"><value>完成</value></data>
   <data name="AdminChat.MenuHierarchy" xml:space="preserve"><value>菜单层级</value></data>
   <data name="AdminChat.NoPreview" xml:space="preserve"><value>当前模块无可预览详情</value></data>
+  <data name="AdminChat.ReferenceWorkflowEnabled" xml:space="preserve"><value>已启用 Workflow</value></data>
+  <data name="AdminChat.WorkflowParameters" xml:space="preserve"><value>Workflow 参数</value></data>
+  <data name="AdminChat.WorkflowNoParameters" xml:space="preserve"><value>此 Workflow 无需输入参数</value></data>
+  <data name="AdminChat.OptionalParameter" xml:space="preserve"><value>可选参数</value></data>
   <data name="AdminChat.SelectedCount" xml:space="preserve"><value>已选 {0} 条</value></data>
   <data name="AdminChat.Copy" xml:space="preserve"><value>复制</value></data>
   <data name="AdminChat.ClearSelection" xml:space="preserve"><value>清空选择</value></data>
@@ -701,6 +707,35 @@
   <data name="Trace.Content" xml:space="preserve"><value>内容</value></data>
   <data name="Trace.ReturnResult" xml:space="preserve"><value>返回结果</value></data>
   <data name="Trace.PostData" xml:space="preserve"><value>Post 数据</value></data>
+  <data name="Trace.TotalRecords" xml:space="preserve"><value>记录总数</value></data>
+  <data name="Trace.FileSize" xml:space="preserve"><value>文件大小</value></data>
+  <data name="Trace.LastUpdated" xml:space="preserve"><value>最后更新</value></data>
+  <data name="Trace.Preview" xml:space="preserve"><value>预览</value></data>
+  <data name="Trace.Details" xml:space="preserve"><value>详情</value></data>
+  <data name="Trace.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Trace.Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Trace.Loading" xml:space="preserve"><value>正在加载日志</value></data>
+  <data name="Trace.LoadFailed" xml:space="preserve"><value>日志加载失败，请稍后重试</value></data>
+  <data name="Trace.NoData" xml:space="preserve"><value>没有匹配的日志</value></data>
+  <data name="Trace.RedactedNotice" xml:space="preserve"><value>为保护敏感信息，日志中的令牌、密码、Cookie、授权信息等内容已脱敏。</value></data>
+  <data name="Trace.Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Trace.Copied" xml:space="preserve"><value>已复制</value></data>
+  <data name="Trace.CopyFailed" xml:space="preserve"><value>复制失败，请检查浏览器权限</value></data>
+  <data name="Trace.ExceptionStackTrace" xml:space="preserve"><value>异常堆栈</value></data>
+  <data name="Trace.TypeNormal" xml:space="preserve"><value>普通</value></data>
+  <data name="Trace.TypeAPI" xml:space="preserve"><value>API</value></data>
+  <data name="Trace.TypePostRequest" xml:space="preserve"><value>POST 请求</value></data>
+  <data name="Trace.TypeGetRequest" xml:space="preserve"><value>GET 请求</value></data>
+  <data name="Trace.TypeException" xml:space="preserve"><value>异常</value></data>
+  <data name="AdminChat.Command.AnalyzeSystemLogs" xml:space="preserve"><value>分析系统日志</value></data>
+  <data name="AdminChat.Command.AnalyzeSystemLogsHint" xml:space="preserve"><value>指定 --date=yyyyMMdd，并输入分析问题</value></data>
+  <data name="AdminChat.Command.HelpSummary" xml:space="preserve"><value>/mode simple|plan|execute · /maxiterations 1-64 · /harness &lt;能力&gt; on|off · /maxtoken 256-8000</value></data>
+  <data name="Trace.AI.OverviewName" xml:space="preserve"><value>获取系统日志概览</value></data>
+  <data name="Trace.AI.OverviewDescription" xml:space="preserve"><value>按日期返回脱敏后的日志总量、类型、异常聚合和时间范围；适合作为分析的第一步。</value></data>
+  <data name="Trace.AI.SearchName" xml:space="preserve"><value>搜索系统日志</value></data>
+  <data name="Trace.AI.SearchDescription" xml:space="preserve"><value>按日期、关键字、类型、异常状态和线程检索脱敏日志摘要，每次最多返回 30 条。</value></data>
+  <data name="Trace.AI.EvidenceName" xml:space="preserve"><value>读取系统日志证据</value></data>
+  <data name="Trace.AI.EvidenceDescription" xml:space="preserve"><value>按日期和行号读取单条脱敏证据；内容最多 8000 字符，用于支持分析结论。</value></data>
   <data name="AdminChat.AddReferenceModule" xml:space="preserve"><value>添加引用模块</value></data>
   <data name="AdminChat.SearchModulePlaceholder" xml:space="preserve"><value>搜索模块名称 / 描述 / UID</value></data>
   <data name="AdminChat.SelectFiltered" xml:space="preserve"><value>当前筛选结果全选</value></data>
@@ -710,157 +745,157 @@
   <data name="AdminChat.NoMenuOrFunctions" xml:space="preserve"><value>当前模块无可用菜单和 Functions</value></data>
   <data name="AdminChat.NoMatchingModules" xml:space="preserve"><value>没有匹配的模块</value></data>
   <data name="AdminChat.ConfirmAdd" xml:space="preserve"><value>确认添加</value></data>
-  <data name="Frontend.001" xml:space="preserve"><value>扩展模块||扩展模块</value></data>
-  <data name="Frontend.002" xml:space="preserve"><value>首页||首页</value></data>
-  <data name="Frontend.003" xml:space="preserve"><value>数据库操作示例||数据库操作示例</value></data>
-  <data name="Frontend.004" xml:space="preserve"><value>新增||新增</value></data>
-  <data name="Frontend.005" xml:space="preserve"><value>添加||添加</value></data>
-  <data name="Frontend.006" xml:space="preserve"><value>编辑||编辑</value></data>
-  <data name="Frontend.007" xml:space="preserve"><value>删除||删除</value></data>
-  <data name="Frontend.008" xml:space="preserve"><value>取消||取消</value></data>
-  <data name="Frontend.009" xml:space="preserve"><value>确定||确定</value></data>
-  <data name="Frontend.010" xml:space="preserve"><value>确认||确认</value></data>
-  <data name="Frontend.011" xml:space="preserve"><value>保存||保存</value></data>
-  <data name="Frontend.012" xml:space="preserve"><value>关闭||关闭</value></data>
-  <data name="Frontend.013" xml:space="preserve"><value>返回||返回</value></data>
-  <data name="Frontend.014" xml:space="preserve"><value>搜索||搜索</value></data>
-  <data name="Frontend.015" xml:space="preserve"><value>查询||查询</value></data>
-  <data name="Frontend.016" xml:space="preserve"><value>重置||重置</value></data>
-  <data name="Frontend.017" xml:space="preserve"><value>刷新||刷新</value></data>
-  <data name="Frontend.018" xml:space="preserve"><value>操作||操作</value></data>
-  <data name="Frontend.019" xml:space="preserve"><value>名称||名称</value></data>
-  <data name="Frontend.020" xml:space="preserve"><value>类型||类型</value></data>
-  <data name="Frontend.021" xml:space="preserve"><value>状态||状态</value></data>
-  <data name="Frontend.022" xml:space="preserve"><value>备注||备注</value></data>
-  <data name="Frontend.023" xml:space="preserve"><value>说明||说明</value></data>
-  <data name="Frontend.024" xml:space="preserve"><value>详情||详情</value></data>
-  <data name="Frontend.025" xml:space="preserve"><value>配置||配置</value></data>
-  <data name="Frontend.026" xml:space="preserve"><value>管理||管理</value></data>
-  <data name="Frontend.027" xml:space="preserve"><value>列表||列表</value></data>
-  <data name="Frontend.028" xml:space="preserve"><value>上传||上传</value></data>
-  <data name="Frontend.029" xml:space="preserve"><value>下载||下载</value></data>
-  <data name="Frontend.030" xml:space="preserve"><value>导入||导入</value></data>
-  <data name="Frontend.031" xml:space="preserve"><value>导出||导出</value></data>
-  <data name="Frontend.032" xml:space="preserve"><value>启用||启用</value></data>
-  <data name="Frontend.033" xml:space="preserve"><value>停用||停用</value></data>
-  <data name="Frontend.034" xml:space="preserve"><value>全部||全部</value></data>
-  <data name="Frontend.035" xml:space="preserve"><value>暂无数据||暂无数据</value></data>
-  <data name="Frontend.036" xml:space="preserve"><value>暂无内容||暂无内容</value></data>
-  <data name="Frontend.037" xml:space="preserve"><value>请选择||请选择</value></data>
-  <data name="Frontend.038" xml:space="preserve"><value>请填写||请填写</value></data>
-  <data name="Frontend.039" xml:space="preserve"><value>请输入||请输入</value></data>
-  <data name="Frontend.040" xml:space="preserve"><value>添加时间||添加时间</value></data>
-  <data name="Frontend.041" xml:space="preserve"><value>开始时间||开始时间</value></data>
-  <data name="Frontend.042" xml:space="preserve"><value>结束时间||结束时间</value></data>
-  <data name="Frontend.043" xml:space="preserve"><value>创建时间||创建时间</value></data>
-  <data name="Frontend.044" xml:space="preserve"><value>更新时间||更新时间</value></data>
-  <data name="Frontend.045" xml:space="preserve"><value>文件名||文件名</value></data>
-  <data name="Frontend.046" xml:space="preserve"><value>文件大小||文件大小</value></data>
-  <data name="Frontend.047" xml:space="preserve"><value>上传时间||上传时间</value></data>
-  <data name="Frontend.048" xml:space="preserve"><value>批量删除||批量删除</value></data>
-  <data name="Frontend.049" xml:space="preserve"><value>新增文件||新增文件</value></data>
-  <data name="Frontend.050" xml:space="preserve"><value>选择文件||选择文件</value></data>
-  <data name="Frontend.051" xml:space="preserve"><value>上一页||上一页</value></data>
-  <data name="Frontend.052" xml:space="preserve"><value>下一页||下一页</value></data>
-  <data name="Frontend.053" xml:space="preserve"><value>成功||成功</value></data>
-  <data name="Frontend.054" xml:space="preserve"><value>失败||失败</value></data>
-  <data name="Frontend.055" xml:space="preserve"><value>操作成功||操作成功</value></data>
-  <data name="Frontend.056" xml:space="preserve"><value>操作失败||操作失败</value></data>
-  <data name="Frontend.057" xml:space="preserve"><value>加载失败||加载失败</value></data>
-  <data name="Frontend.058" xml:space="preserve"><value>添加成功||添加成功</value></data>
-  <data name="Frontend.059" xml:space="preserve"><value>添加失败||添加失败</value></data>
-  <data name="Frontend.060" xml:space="preserve"><value>编辑成功||编辑成功</value></data>
-  <data name="Frontend.061" xml:space="preserve"><value>编辑失败||编辑失败</value></data>
-  <data name="Frontend.062" xml:space="preserve"><value>删除成功||删除成功</value></data>
-  <data name="Frontend.063" xml:space="preserve"><value>删除失败||删除失败</value></data>
-  <data name="Frontend.064" xml:space="preserve"><value>上传成功||上传成功</value></data>
-  <data name="Frontend.065" xml:space="preserve"><value>上传失败||上传失败</value></data>
-  <data name="Frontend.066" xml:space="preserve"><value>复制成功||复制成功</value></data>
-  <data name="Frontend.067" xml:space="preserve"><value>复制失败||复制失败</value></data>
-  <data name="Frontend.068" xml:space="preserve"><value>提示||提示</value></data>
-  <data name="Frontend.069" xml:space="preserve"><value>警告||警告</value></data>
-  <data name="Frontend.070" xml:space="preserve"><value>错误||错误</value></data>
-  <data name="Frontend.071" xml:space="preserve"><value>是||是</value></data>
-  <data name="Frontend.072" xml:space="preserve"><value>否||否</value></data>
-  <data name="Frontend.073" xml:space="preserve"><value>开启||开启</value></data>
-  <data name="Frontend.074" xml:space="preserve"><value>未知||未知</value></data>
-  <data name="Frontend.075" xml:space="preserve"><value>未设置||未设置</value></data>
-  <data name="Frontend.076" xml:space="preserve"><value>暂无记录||暂无记录</value></data>
-  <data name="Frontend.077" xml:space="preserve"><value>请输入关键字||请输入关键字</value></data>
-  <data name="Frontend.078" xml:space="preserve"><value>选择类型||选择类型</value></data>
-  <data name="Frontend.079" xml:space="preserve"><value>选择状态||选择状态</value></data>
-  <data name="Frontend.080" xml:space="preserve"><value>创建||创建</value></data>
-  <data name="Frontend.081" xml:space="preserve"><value>提交||提交</value></data>
-  <data name="Frontend.082" xml:space="preserve"><value>查看||查看</value></data>
-  <data name="Frontend.083" xml:space="preserve"><value>设为默认||设为默认</value></data>
-  <data name="Frontend.084" xml:space="preserve"><value>测试||测试</value></data>
-  <data name="Frontend.085" xml:space="preserve"><value>连接成功||连接成功</value></data>
-  <data name="Frontend.086" xml:space="preserve"><value>连接失败||连接失败</value></data>
-  <data name="Frontend.087" xml:space="preserve">
-    <value>密码为必填项！||密码为必填项！</value>
+  <data name="Frontend.Admin.ExtensionModules" xml:space="preserve"><value>扩展模块</value></data>
+  <data name="Frontend.Admin.Home" xml:space="preserve"><value>首页</value></data>
+  <data name="Frontend.Admin.DatabaseSample" xml:space="preserve"><value>数据库操作示例</value></data>
+  <data name="Frontend.Admin.Add" xml:space="preserve"><value>新增</value></data>
+  <data name="Frontend.Admin.AddAlternate" xml:space="preserve"><value>添加</value></data>
+  <data name="Frontend.Admin.Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Frontend.Admin.Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Frontend.Admin.Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Frontend.Admin.Confirm" xml:space="preserve"><value>确定</value></data>
+  <data name="Frontend.Admin.ConfirmAlternate" xml:space="preserve"><value>确认</value></data>
+  <data name="Frontend.Admin.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Frontend.Admin.Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Frontend.Admin.Back" xml:space="preserve"><value>返回</value></data>
+  <data name="Frontend.Admin.Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Frontend.Admin.SearchAlternate" xml:space="preserve"><value>查询</value></data>
+  <data name="Frontend.Admin.Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="Frontend.Admin.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Frontend.Admin.Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Frontend.Admin.Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Frontend.Admin.Kind" xml:space="preserve"><value>类型</value></data>
+  <data name="Frontend.Admin.Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Frontend.Admin.Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Frontend.Admin.Description" xml:space="preserve"><value>说明</value></data>
+  <data name="Frontend.Admin.Details" xml:space="preserve"><value>详情</value></data>
+  <data name="Frontend.Admin.Configure" xml:space="preserve"><value>配置</value></data>
+  <data name="Frontend.Admin.Manage" xml:space="preserve"><value>管理</value></data>
+  <data name="Frontend.Admin.List" xml:space="preserve"><value>列表</value></data>
+  <data name="Frontend.Admin.Upload" xml:space="preserve"><value>上传</value></data>
+  <data name="Frontend.Admin.Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Frontend.Admin.Import" xml:space="preserve"><value>导入</value></data>
+  <data name="Frontend.Admin.Export" xml:space="preserve"><value>导出</value></data>
+  <data name="Frontend.Admin.Enabled" xml:space="preserve"><value>启用</value></data>
+  <data name="Frontend.Admin.Disabled" xml:space="preserve"><value>停用</value></data>
+  <data name="Frontend.Admin.All" xml:space="preserve"><value>全部</value></data>
+  <data name="Frontend.Admin.NoData" xml:space="preserve"><value>暂无数据</value></data>
+  <data name="Frontend.Admin.NoContent" xml:space="preserve"><value>暂无内容</value></data>
+  <data name="Frontend.Admin.Select" xml:space="preserve"><value>请选择</value></data>
+  <data name="Frontend.Admin.PleaseFillIn" xml:space="preserve"><value>请填写</value></data>
+  <data name="Frontend.Admin.PleaseEnter" xml:space="preserve"><value>请输入</value></data>
+  <data name="Frontend.Admin.AddedTime" xml:space="preserve"><value>添加时间</value></data>
+  <data name="Frontend.Admin.Started" xml:space="preserve"><value>开始时间</value></data>
+  <data name="Frontend.Admin.Finished" xml:space="preserve"><value>结束时间</value></data>
+  <data name="Frontend.Admin.Created" xml:space="preserve"><value>创建时间</value></data>
+  <data name="Frontend.Admin.UpdatedAt" xml:space="preserve"><value>更新时间</value></data>
+  <data name="Frontend.Admin.FileName" xml:space="preserve"><value>文件名</value></data>
+  <data name="Frontend.Admin.FileSize" xml:space="preserve"><value>文件大小</value></data>
+  <data name="Frontend.Admin.UploadTime" xml:space="preserve"><value>上传时间</value></data>
+  <data name="Frontend.Admin.DeleteSelected" xml:space="preserve"><value>批量删除</value></data>
+  <data name="Frontend.Admin.AddFile" xml:space="preserve"><value>新增文件</value></data>
+  <data name="Frontend.Admin.SelectFile" xml:space="preserve"><value>选择文件</value></data>
+  <data name="Frontend.Admin.Previous" xml:space="preserve"><value>上一页</value></data>
+  <data name="Frontend.Admin.Next" xml:space="preserve"><value>下一页</value></data>
+  <data name="Frontend.Admin.Success" xml:space="preserve"><value>成功</value></data>
+  <data name="Frontend.Admin.Failed" xml:space="preserve"><value>失败</value></data>
+  <data name="Frontend.Admin.SuccessAlternate" xml:space="preserve"><value>操作成功</value></data>
+  <data name="Frontend.Admin.OperationFailed" xml:space="preserve"><value>操作失败</value></data>
+  <data name="Frontend.Admin.FailedToLoad" xml:space="preserve"><value>加载失败</value></data>
+  <data name="Frontend.Admin.ModulesAddedSuccessfully" xml:space="preserve"><value>添加成功</value></data>
+  <data name="Frontend.Admin.AddFailed" xml:space="preserve"><value>添加失败</value></data>
+  <data name="Frontend.Admin.UpdatedSuccessfully" xml:space="preserve"><value>编辑成功</value></data>
+  <data name="Frontend.Admin.UpdateFailed" xml:space="preserve"><value>编辑失败</value></data>
+  <data name="Frontend.Admin.DeletedSuccessfully" xml:space="preserve"><value>删除成功</value></data>
+  <data name="Frontend.Admin.DeleteFailed" xml:space="preserve"><value>删除失败</value></data>
+  <data name="Frontend.Admin.UploadedSuccessfully" xml:space="preserve"><value>上传成功</value></data>
+  <data name="Frontend.Admin.UploadFailed" xml:space="preserve"><value>上传失败</value></data>
+  <data name="Frontend.Admin.CopiedSuccessfully" xml:space="preserve"><value>复制成功</value></data>
+  <data name="Frontend.Admin.CopyFailed" xml:space="preserve"><value>复制失败</value></data>
+  <data name="Frontend.Admin.Notice" xml:space="preserve"><value>提示</value></data>
+  <data name="Frontend.Admin.Warning" xml:space="preserve"><value>警告</value></data>
+  <data name="Frontend.Admin.Error" xml:space="preserve"><value>错误</value></data>
+  <data name="Frontend.Admin.Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Frontend.Admin.No" xml:space="preserve"><value>否</value></data>
+  <data name="Frontend.Admin.EnabledAlternate" xml:space="preserve"><value>开启</value></data>
+  <data name="Frontend.Admin.Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Frontend.Admin.NotSet" xml:space="preserve"><value>未设置</value></data>
+  <data name="Frontend.Admin.NoRecords" xml:space="preserve"><value>暂无记录</value></data>
+  <data name="Frontend.Admin.EnterAKeyword" xml:space="preserve"><value>请输入关键字</value></data>
+  <data name="Frontend.Admin.SelectAType" xml:space="preserve"><value>选择类型</value></data>
+  <data name="Frontend.Admin.SelectStatus" xml:space="preserve"><value>选择状态</value></data>
+  <data name="Frontend.Admin.Create" xml:space="preserve"><value>创建</value></data>
+  <data name="Frontend.Admin.Submit" xml:space="preserve"><value>提交</value></data>
+  <data name="Frontend.Admin.View" xml:space="preserve"><value>查看</value></data>
+  <data name="Frontend.Admin.SetAsDefault" xml:space="preserve"><value>设为默认</value></data>
+  <data name="Frontend.Admin.Test" xml:space="preserve"><value>测试</value></data>
+  <data name="Frontend.Admin.ConnectedSuccessfully" xml:space="preserve"><value>连接成功</value></data>
+  <data name="Frontend.Admin.ConnectionFailed" xml:space="preserve"><value>连接失败</value></data>
+  <data name="Frontend.Admin.PasswordIsRequired" xml:space="preserve">
+    <value>密码为必填项！</value>
   </data>
-  <data name="Frontend.088" xml:space="preserve">
-    <value>{0} 重复||{0} 重复</value>
+  <data name="Frontend.Admin.ValueIsDuplicated" xml:space="preserve">
+    <value>{0} 重复</value>
   </data>
-  <data name="Frontend.089" xml:space="preserve">
-    <value>管理员不能删除自己！||管理员不能删除自己！</value>
+  <data name="Frontend.Admin.AdministratorsCannotDeleteThemselves" xml:space="preserve">
+    <value>管理员不能删除自己！</value>
   </data>
-  <data name="Frontend.090" xml:space="preserve">
-    <value>管理员不存在！||管理员不存在！</value>
+  <data name="Frontend.Admin.AdministratorDoesNotExist" xml:space="preserve">
+    <value>管理员不存在！</value>
   </data>
-  <data name="Frontend.091" xml:space="preserve">
-    <value>删除成功！||删除成功！</value>
+  <data name="Frontend.Admin.DeletedSuccessfullyEmphasis" xml:space="preserve">
+    <value>删除成功！</value>
   </data>
-  <data name="Frontend.092" xml:space="preserve">
-    <value>微信日志文件不存在：||微信日志文件不存在：</value>
+  <data name="Frontend.Admin.WeChatLogFileDoesNotExist" xml:space="preserve">
+    <value>微信日志文件不存在：</value>
   </data>
-  <data name="Frontend.093" xml:space="preserve">
-    <value>{0} 必须大于 16 位！||{0} 必须大于 16 位！</value>
+  <data name="Frontend.Admin.ValueMustBeLongerThan16Characters" xml:space="preserve">
+    <value>{0} 必须大于 16 位！</value>
   </data>
-  <data name="Frontend.094" xml:space="preserve">
-    <value>当前会话没有关联任何 XNCF 模块。||当前会话没有关联任何 XNCF 模块。</value>
+  <data name="Frontend.Admin.TheCurrentSessionIsNotLinkedToAnyXNCFModule" xml:space="preserve">
+    <value>当前会话没有关联任何 XNCF 模块。</value>
   </data>
-  <data name="Frontend.095" xml:space="preserve">
-    <value>未找到匹配的模块：&quot;{0}&quot;。请先调用 GetSessionModuleList 确认当前会话中的模块列表。||未找到匹配的模块：&quot;{0}&quot;。请先调用 GetSessionModuleList 确认当前会话中的模块列表。</value>
+  <data name="Frontend.Admin.NoMatchingModuleWasFoundValueCallGetSessionModuleListFirstToConfirmThe" xml:space="preserve">
+    <value>未找到匹配的模块：&quot;{0}&quot;。请先调用 GetSessionModuleList 确认当前会话中的模块列表。</value>
   </data>
-  <data name="Frontend.096" xml:space="preserve">
-    <value>未找到模块：&quot;{0}&quot;。请先调用 GetSessionModuleList 确认可用模块。||未找到模块：&quot;{0}&quot;。请先调用 GetSessionModuleList 确认可用模块。</value>
+  <data name="Frontend.Admin.ModuleNotFoundValueCallGetSessionModuleListFirstToConfirmTheAvailableModules" xml:space="preserve">
+    <value>未找到模块：&quot;{0}&quot;。请先调用 GetSessionModuleList 确认可用模块。</value>
   </data>
-  <data name="Frontend.097" xml:space="preserve">
-    <value>模块 {0} 的运行时注册未找到，无法读取数据库信息。||模块 {0} 的运行时注册未找到，无法读取数据库信息。</value>
+  <data name="Frontend.Admin.RuntimeRegistrationForModuleValueWasNotFoundSoDatabaseInformationCannot" xml:space="preserve">
+    <value>模块 {0} 的运行时注册未找到，无法读取数据库信息。</value>
   </data>
-  <data name="Frontend.098" xml:space="preserve">
-    <value>系统中没有已注册的模块。||系统中没有已注册的模块。</value>
+  <data name="Frontend.Admin.NoModuleIsRegisteredInTheSystem" xml:space="preserve">
+    <value>系统中没有已注册的模块。</value>
   </data>
-  <data name="Frontend.099" xml:space="preserve">
-    <value>未读取到 SenparcAiSetting，请检查 appsettings.json 配置。||未读取到 SenparcAiSetting，请检查 appsettings.json 配置。</value>
+  <data name="Frontend.Admin.SenparcAiSettingWasNotLoadedCheckTheAppsettingsJsonConfiguration" xml:space="preserve">
+    <value>未读取到 SenparcAiSetting，请检查 appsettings.json 配置。</value>
   </data>
-  <data name="Frontend.100" xml:space="preserve">
-    <value>SenparcAiSetting.AiPlatform 仍为 UnSet，请先在 appsettings.json 中设置可用平台。||SenparcAiSetting.AiPlatform 仍为 UnSet，请先在 appsettings.json 中设置可用平台。</value>
+  <data name="Frontend.Admin.SenparcAiSettingAiPlatformIsStillUnSetSetAnAvailablePlatformInAppsettingsJson" xml:space="preserve">
+    <value>SenparcAiSetting.AiPlatform 仍为 UnSet，请先在 appsettings.json 中设置可用平台。</value>
   </data>
-  <data name="Frontend.101" xml:space="preserve">
-    <value>当前系统未安装或未启用 AIKernel 模块，无法切换到指定 AI 模型。||当前系统未安装或未启用 AIKernel 模块，无法切换到指定 AI 模型。</value>
+  <data name="Frontend.Admin.TheAIKernelModuleIsNotInstalledOrNotEnabledSoTheSystem" xml:space="preserve">
+    <value>当前系统未安装或未启用 AIKernel 模块，无法切换到指定 AI 模型。</value>
   </data>
-  <data name="Frontend.102" xml:space="preserve">
-    <value>未能解析 AIModelService，无法加载指定 AI 模型。||未能解析 AIModelService，无法加载指定 AI 模型。</value>
+  <data name="Frontend.Admin.AIModelServiceCouldNotBeResolvedSoTheSpecifiedAIModelCannotBe" xml:space="preserve">
+    <value>未能解析 AIModelService，无法加载指定 AI 模型。</value>
   </data>
-  <data name="Frontend.103" xml:space="preserve">
-    <value>当前选择的 AI 模型不存在：{0}||当前选择的 AI 模型不存在：{0}</value>
+  <data name="Frontend.Admin.TheSelectedAIModelDoesNotExistValue" xml:space="preserve">
+    <value>当前选择的 AI 模型不存在：{0}</value>
   </data>
-  <data name="Frontend.104" xml:space="preserve">
-    <value>当前选择的 AI 模型不是 Chat 类型：{0}||当前选择的 AI 模型不是 Chat 类型：{0}</value>
+  <data name="Frontend.Admin.TheSelectedAIModelIsNotAChatTypeValue" xml:space="preserve">
+    <value>当前选择的 AI 模型不是 Chat 类型：{0}</value>
   </data>
-  <data name="Frontend.105" xml:space="preserve">
-    <value>当前用户未登录，无法续期。||当前用户未登录，无法续期。</value>
+  <data name="Frontend.Admin.TheCurrentUserIsNotSignedInSoRenewalIsNotPossible" xml:space="preserve">
+    <value>当前用户未登录，无法续期。</value>
   </data>
-  <data name="Frontend.106" xml:space="preserve">
-    <value>用户信息不存在！||用户信息不存在！</value>
+  <data name="Frontend.Admin.UserInformationDoesNotExist" xml:space="preserve">
+    <value>用户信息不存在！</value>
   </data>
-  <data name="Frontend.107" xml:space="preserve">
-    <value>用户名不存在或密码不正确：{0}！||用户名不存在或密码不正确：{0}！</value>
+  <data name="Frontend.Admin.TheUsernameDoesNotExistOrThePasswordIsIncorrectValue" xml:space="preserve">
+    <value>用户名不存在或密码不正确：{0}！</value>
   </data>
-  <data name="Frontend.108" xml:space="preserve">
-    <value>用户名不存在或密码不正确！||用户名不存在或密码不正确！</value>
+  <data name="Frontend.Admin.TheUsernameDoesNotExistOrThePasswordIsIncorrect" xml:space="preserve">
+    <value>用户名不存在或密码不正确！</value>
   </data>
   <data name="Admin.Home.AgentsOverview" xml:space="preserve"><value>Agents 运行概览</value></data>
   <data name="Admin.Home.AgentsOverviewLive" xml:space="preserve"><value>实时</value></data>
@@ -907,6 +942,28 @@
   <data name="DocHelp.LoadFailed" xml:space="preserve"><value>文档加载失败或等待超时，请重试或在新窗口打开。</value></data>
   <data name="DocHelp.Retry" xml:space="preserve"><value>重试</value></data>
   <data name="DocHelp.InvalidTopic" xml:space="preserve"><value>帮助文档索引配置无效，请联系管理员。</value></data>
+  <data name="AdminChat.Settings.Title" xml:space="preserve"><value>对话设置</value></data>
+  <data name="AdminChat.Settings.ModeLabel" xml:space="preserve"><value>执行模式</value></data>
+  <data name="AdminChat.Settings.ModeTitle" xml:space="preserve"><value>选择执行模式</value></data>
+  <data name="AdminChat.Settings.ModeCaption" xml:space="preserve"><value>当前会话下一轮请求使用的策略。</value></data>
+  <data name="AdminChat.Settings.LauncherModeCaption" xml:space="preserve"><value>模式只影响下一轮请求；Plan / Execute 使用 MAF Harness。</value></data>
+  <data name="AdminChat.Settings.HarnessAdvanced" xml:space="preserve"><value>Harness 高级设置</value></data>
+  <data name="AdminChat.Settings.MaxIterations" xml:space="preserve"><value>最大迭代</value></data>
+  <data name="AdminChat.Settings.MaxOutputTokens" xml:space="preserve"><value>最大输出 Token</value></data>
+  <data name="AdminChat.Settings.CapabilityNotice" xml:space="preserve"><value>FileMemory 仅通过 /harness file-memory on|off 设置；Agent Skills 和 Hosted Web Search 默认关闭。开启这些能力会改变隐私、工具和外部访问边界。</value></data>
+  <data name="AdminChat.Settings.Close" xml:space="preserve"><value>关闭对话设置</value></data>
+  <data name="AdminChat.Settings.Stop" xml:space="preserve"><value>终止</value></data>
+  <data name="AdminChat.Mode.Simple" xml:space="preserve"><value>普通对话</value></data>
+  <data name="AdminChat.Mode.SimpleDescription" xml:space="preserve"><value>单轮回答，不启动 MAF 长任务循环。</value></data>
+  <data name="AdminChat.Mode.Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="AdminChat.Mode.PlanDescription" xml:space="preserve"><value>先规划任务，再按需调用工具并等待审批。</value></data>
+  <data name="AdminChat.Mode.Execute" xml:space="preserve"><value>Execute</value></data>
+  <data name="AdminChat.Mode.ExecuteDescription" xml:space="preserve"><value>直接进入 MAF 执行模式，适合已经明确的任务。</value></data>
+  <data name="AdminChat.Command.Mode" xml:space="preserve"><value>切换执行模式</value></data>
+  <data name="AdminChat.Command.Help" xml:space="preserve"><value>查看可用命令</value></data>
+  <data name="AdminChat.Command.MaxToken" xml:space="preserve"><value>设置输出上限</value></data>
+  <data name="AdminChat.Command.MaxIterations" xml:space="preserve"><value>设置 Harness 最大迭代</value></data>
+  <data name="AdminChat.Command.Harness" xml:space="preserve"><value>设置 Harness 能力</value></data>
 
   <data name="SystemMenu.AdministratorManagement" xml:space="preserve"><value>管理员管理</value></data>
   <data name="SystemMenu.RoleManagement" xml:space="preserve"><value>角色管理</value></data>
@@ -914,4 +971,699 @@
   <data name="SystemMenu.TenantInfo" xml:space="preserve"><value>多租户信息</value></data>
   <data name="SystemMenu.ExtensionModules" xml:space="preserve"><value>扩展模块</value></data>
   <data name="SystemMenu.ModuleManagement" xml:space="preserve"><value>模块管理</value></data>
+  <data name="Xncf.ModuleFunctionCatalog" xml:space="preserve"><value>模块 Function 清单与执行入口</value></data>
+  <data name="Xncf.ModuleFunctionAccessControl" xml:space="preserve"><value>在 NeuCharPivot iframe 标签页中管理访问控制</value></data>
+  <data name="Xncf.Capabilities" xml:space="preserve"><value>能力透视</value></data>
+  <data name="Xncf.ModuleCapabilities" xml:space="preserve"><value>模块能力</value></data>
+  <data name="Xncf.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Xncf.NoAdditionalInterfaces" xml:space="preserve"><value>未声明额外接口</value></data>
+  <data name="Xncf.RuntimeDataCapabilities" xml:space="preserve"><value>运行与数据能力</value></data>
+  <data name="Xncf.RegisteredThreads" xml:space="preserve"><value>注册线程</value></data>
+  <data name="Xncf.DedicatedDatabase" xml:space="preserve"><value>独立数据库</value></data>
+  <data name="Xncf.DatabasePrefix" xml:space="preserve"><value>数据库前缀</value></data>
+  <data name="Xncf.DatabaseContext" xml:space="preserve"><value>数据库上下文</value></data>
+  <data name="Xncf.DataTables" xml:space="preserve"><value>数据表透视</value></data>
+  <data name="Xncf.DataTablesAndMigrations" xml:space="preserve"><value>数据表与迁移</value></data>
+  <data name="Xncf.DatabaseReauthenticationRequired" xml:space="preserve"><value>此区域包含数据库结构和数据统计。请再次输入当前管理员密码后继续。</value></data>
+  <data name="Xncf.CurrentAdministratorPassword" xml:space="preserve"><value>当前管理员密码</value></data>
+  <data name="Xncf.VerifyAndView" xml:space="preserve"><value>验证并查看</value></data>
+  <data name="Xncf.EntityCount" xml:space="preserve"><value>实体数</value></data>
+  <data name="Xncf.TablePrefix" xml:space="preserve"><value>表前缀</value></data>
+  <data name="Xncf.AppliedMigrations" xml:space="preserve"><value>已应用迁移</value></data>
+  <data name="Xncf.PendingMigrations" xml:space="preserve"><value>待执行迁移</value></data>
+  <data name="Xncf.Table" xml:space="preserve"><value>表</value></data>
+  <data name="Xncf.Entity" xml:space="preserve"><value>实体</value></data>
+  <data name="Xncf.CurrentRowCount" xml:space="preserve"><value>当前数据总条数</value></data>
+  <data name="Xncf.Columns" xml:space="preserve"><value>字段</value></data>
+  <data name="Xncf.MigrationHistory" xml:space="preserve"><value>迁移记录</value></data>
+  <data name="Xncf.LoadCapabilitiesFailed" xml:space="preserve"><value>加载模块能力失败。</value></data>
+  <data name="Xncf.EnterCurrentAdministratorPassword" xml:space="preserve"><value>请输入当前管理员密码。</value></data>
+  <data name="Xncf.PasswordVerificationFailed" xml:space="preserve"><value>密码验证失败。</value></data>
+  <data name="Xncf.LoadDataTablesFailed" xml:space="preserve"><value>加载数据表信息失败。</value></data>
+  <data name="Xncf.NeuCharPivotAccessControl" xml:space="preserve"><value>NeuCharPivot - 访问控制</value></data>
+  <data name="Xncf.ModuleNotLoaded" xml:space="preserve"><value>模块未加载。</value></data>
+  <data name="Xncf.PasswordRequired" xml:space="preserve"><value>请输入密码。</value></data>
+  <data name="Xncf.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="Xncf.Key" xml:space="preserve"><value>Key</value></data>
+  <data name="Xncf.NeuCharPivot" xml:space="preserve"><value>NeuCharPivot</value></data>
+  <data name="Admin.Pagination.Goto" xml:space="preserve"><value>前往</value></data>
+  <data name="Admin.Pagination.PageSize" xml:space="preserve"><value>条/页</value></data>
+  <data name="Admin.Pagination.Total" xml:space="preserve"><value>共 {total} 条</value></data>
+  <data name="Admin.Pagination.Page" xml:space="preserve"><value>页</value></data>
+
+  <data name="AdminChat.UserStats" xml:space="preserve"><value>用量统计</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsTitle" xml:space="preserve"><value>用户用量统计（AdminChat）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsTip" xml:space="preserve"><value>仅统计各账号的会话与消息数量，不展示任何会话或消息内容。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.User" xml:space="preserve"><value>账号</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.Total" xml:space="preserve"><value>会话总数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.Active" xml:space="preserve"><value>活跃</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.Archived" xml:space="preserve"><value>已归档</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.Deleted" xml:space="preserve"><value>已删除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.Messages" xml:space="preserve"><value>消息数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsCol.LastActive" xml:space="preserve"><value>最后活跃</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.UserStatsLoadFailed" xml:space="preserve"><value>加载用户用量统计失败</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="AdminChat.SuperAdminOnly" xml:space="preserve"><value>仅超级管理员可以查看各账号的用量统计</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Tenant.AdminUserCount" xml:space="preserve"><value>管理员数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Tenant.DeleteCurrentTenantNotAllowed" xml:space="preserve"><value>不能删除当前正在使用的租户！</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Tenant.DeleteLastTenantNotAllowed" xml:space="preserve"><value>系统必须至少保留一个启用的租户，不能删除最后一个租户！</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Tenant.DeleteHasAdminUsers" xml:space="preserve"><value>租户 {0} 下仍有 {1} 个管理员账号，请先转移或删除相关账号后再删除租户！</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Tenant.DeleteNotFound" xml:space="preserve"><value>租户不存在！</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Title" xml:space="preserve"><value>PromptRange · 选择提示词</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Range" xml:space="preserve"><value>全部靶场</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Tactic" xml:space="preserve"><value>全部靶道</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Keyword" xml:space="preserve"><value>搜索名称、正文、靶场或版本号</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Search" xml:space="preserve"><value>搜索</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Retry" xml:space="preserve"><value>重新加载</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Empty" xml:space="preserve"><value>没有匹配的提示词，请调整筛选条件。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Draft" xml:space="preserve"><value>草稿</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Preview" xml:space="preserve"><value>提示词正文预览</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.SelectHint" xml:space="preserve"><value>选择左侧提示词，预览完整正文。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.InsertHint" xml:space="preserve"><value>插入到光标处（替换选中文字），不会自动发送或执行。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Cancel" xml:space="preserve"><value>取消</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Insert" xml:space="preserve"><value>插入提示词</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.LoadFailed" xml:space="preserve"><value>提示词加载失败，请重试。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.AccessDenied" xml:space="preserve"><value>登录已失效或没有访问提示词的权限，请重新登录或联系管理员。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Unavailable" xml:space="preserve"><value>PromptRange 选择器不可用，请确认模块已安装、启用并更新。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.TargetChanged" xml:space="preserve"><value>输入框已更改或不可编辑，请关闭后重新选择提示词。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.TooLong" xml:space="preserve"><value>插入后的内容超过输入框长度限制，请先缩短内容。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Sort" xml:space="preserve"><value>排序</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.SortScore" xml:space="preserve"><value>评分（当前分数从高到低）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.SortPromptCode" xml:space="preserve"><value>PromptCode（升序）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.AverageScore" xml:space="preserve"><value>平均分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.MaxScore" xml:space="preserve"><value>最高分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.Unrated" xml:space="preserve"><value>未评分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptSelector.CurrentScore" xml:space="preserve"><value>当前评分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Score" xml:space="preserve"><value>打分（0~10）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.View" xml:space="preserve"><value>快速查看提示词</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Locate" xml:space="preserve"><value>定位引用文本</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Remove" xml:space="preserve"><value>取消引用标注（保留正文）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Unrated" xml:space="preserve"><value>未评分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Unavailable" xml:space="preserve"><value>PromptRange 不可用或请求失败，请重试。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.InvalidReference" xml:space="preserve"><value>提示词引用已失效，请重新插入。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.InvalidScore" xml:space="preserve"><value>请输入 0~10 的分数，最多一位小数。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.LastScoreWins" xml:space="preserve"><value>最后一次成功评分生效。手动评分与 AI 评分均可覆盖当前分数，所有引用处共享。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.AIConfirm" xml:space="preserve"><value>根据此轮输入、回复及该 PromptCode 的 benchmark 调用 AI 打分，可能产生模型费用；成功后将覆盖当前评分。继续？</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.AIScore" xml:space="preserve"><value>AI 自动打分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.AIUnavailable" xml:space="preserve"><value>AI 打分需要已配置 benchmark 且存在对应的完整回复。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Cancel" xml:space="preserve"><value>取消</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Save" xml:space="preserve"><value>保存手动评分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.TooMany" xml:space="preserve"><value>每条消息最多标注 32 段提示词，请先移除不需要的引用。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.RangeScores" xml:space="preserve"><value>Range 评分总览</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.ScoringTarget" xml:space="preserve"><value>本次评分对象</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.LocateTarget" xml:space="preserve"><value>定位评分对象</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.DraftHint" xml:space="preserve"><value>拖动仅预览分数和绿色柱子的高度；点击“保存手动评分”后才生效。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.ChartHint" xml:space="preserve"><value>绿色柱为本次评分对象，蓝框为正在查看的版本。点击柱子只查看，不改变评分对象；可横向滚动浏览全部版本。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.PreviewOnly" xml:space="preserve"><value>只读查看 · 不影响本次打分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.CurrentScore" xml:space="preserve"><value>当前已保存分数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.HumanScore" xml:space="preserve"><value>手动评分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.RobotScore" xml:space="preserve"><value>AI 评分</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="PromptReference.Retry" xml:space="preserve"><value>重试</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GETNoBodyDataIsPassedThroughURLPlaceholders" xml:space="preserve"><value>GET（不发送请求体，数据经地址占位符传递）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuBellWebHookSettings" xml:space="preserve"><value>NeuBell WebHook 设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.POSTDefaultWithAJSONBody" xml:space="preserve"><value>POST（默认，携带 JSON 请求体）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PUTWithARequestBody" xml:space="preserve"><value>PUT（携带请求体）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ProviderFilter" xml:space="preserve"><value>Provider 过滤</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WebHookURL" xml:space="preserve"><value>WebHook 地址</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WebHookSettings" xml:space="preserve"><value>WebHook 设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WebHookRequestPayload" xml:space="preserve"><value>WebHook 请求报文</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ForExampleOperationsDutyBot" xml:space="preserve"><value>例如：运维值班机器人</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ThisRecordsRequestDataAndResultsForParameterTriggeredNeuBellNotificationsSettings" xml:space="preserve"><value>创建 NeuBell 时按参数触发的通知、设置页“测试”与后台监测的变更通知，均在此记录请求数据与结果。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ActionValue" xml:space="preserve"><value>动作值 ·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Placeholders" xml:space="preserve"><value>占位符</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CompleteDefaultJSONPayload" xml:space="preserve"><value>完整默认 JSON 报文</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Configured" xml:space="preserve"><value>已配置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Payload" xml:space="preserve"><value>报文</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchNameURLOrProvider" xml:space="preserve"><value>搜索名称、地址或 Provider</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Count" xml:space="preserve"><value>数量 ·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AddWebHook" xml:space="preserve"><value>新增 WebHook</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NotifyOnAdded" xml:space="preserve"><value>新增时通知</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Method" xml:space="preserve"><value>方式</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Time" xml:space="preserve"><value>时间</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoRequestLogsYet" xml:space="preserve"><value>暂无请求日志。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TitlesAddedRemovedInThisEventJoinedWith" xml:space="preserve"><value>本次新增/移除标题（以“、”连接）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ItemID" xml:space="preserve"><value>条目 Id ·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ItemUpdatedAt" xml:space="preserve"><value>条目更新时间</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ItemTitle" xml:space="preserve"><value>条目标题 ·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ItemLinkAbsoluteWhenASiteRootIsConfigured" xml:space="preserve"><value>条目链接（配置站点根地址时为绝对链接）·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Template" xml:space="preserve"><value>模板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ClearKeep50" xml:space="preserve"><value>清空（保留 50 条）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ChooseAddWebHookInTheUpperRightToConfigureAnExternalWebAPI" xml:space="preserve"><value>点击右上角“新增 WebHook”，配置一个外部 WebAPI 通知端点。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LeaveEmptyToUseTheDefaultJSONPayloadValuesStartingWithOr" xml:space="preserve"><value>留空使用系统默认 JSON 报文；以 { 或 [ 开头按 JSON 处理。例如：{</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LeaveEmptyForAllProviders" xml:space="preserve"><value>留空表示全部 Provider</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TenantIdentifierEmptyWithoutATenant" xml:space="preserve"><value>租户标识（无租户时为空）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Removed" xml:space="preserve"><value>移除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NotifyOnRemoved" xml:space="preserve"><value>移除时通知</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Signature" xml:space="preserve"><value>签名</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SigningSecret" xml:space="preserve"><value>签名密钥</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Result" xml:space="preserve"><value>结果</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Duration" xml:space="preserve"><value>耗时</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RequestBodyTemplate" xml:space="preserve"><value>请求体模板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RequestMethod" xml:space="preserve"><value>请求方式</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RequestLogs" xml:space="preserve"><value>请求日志</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoWebHooksYet" xml:space="preserve"><value>还没有 WebHook</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NotificationTimeISO8601" xml:space="preserve"><value>通知时间（ISO 8601）·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ConfiguredRequestsIncludeXNeuBellSignatureHMACSHA256" xml:space="preserve"><value>配置后请求携带 X-NeuBell-Signature（HMAC-SHA256）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SameFormatAsWorkflowTextTemplates" xml:space="preserve"><value>（与 Workflow 文本模板同格式，</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuCharPivotPanel" xml:space="preserve"><value>NeuCharPivot 面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ProvitBlockListDragToReorder" xml:space="preserve"><value>Provit Block 列表（可拖动排序）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AdminHomeAdminHome" xml:space="preserve"><value>admin-home（后台首页）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OneLineDescription" xml:space="preserve"><value>一句话说明</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ThemeColor" xml:space="preserve"><value>主题色</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ForExampleAdminHomeOperationsPanel" xml:space="preserve"><value>例如：后台首页运维面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ColumnCount" xml:space="preserve"><value>列数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CreatePanel" xml:space="preserve"><value>创建面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Send" xml:space="preserve"><value>发送</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BlockTitle" xml:space="preserve"><value>块标题</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BindAPanelProvitPanelToAPageSuchAsAdminHome" xml:space="preserve"><value>将面板（Provit Panel）绑定到特定页面（如后台首页 admin-home），组合来自任意 XNCF 模块的 Provit Block，并支持 AI Chat 创建或修改。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DisabledAlternate" xml:space="preserve"><value>已停用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ReferencesPrefilledFromMissingBlocksOnTheHomePage" xml:space="preserve"><value>已根据首页缺失块预填引用信息</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchPanelNameOrPageIdentifier" xml:space="preserve"><value>搜索面板名称、页面标识</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoBlocksYetClickAddBlockToChooseFromPivotFunctionsIn" xml:space="preserve"><value>暂无块，点击“添加块”从任意 XNCF 模块的 Pivot Function 中选择。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleUID" xml:space="preserve"><value>模块 UID：</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Orange" xml:space="preserve"><value>橙</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AddProvitBlock" xml:space="preserve"><value>添加 Provit Block</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AddBlock" xml:space="preserve"><value>添加块</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Gray" xml:space="preserve"><value>灰</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ClickCreatePanelInTheUpperRightToBindThePanelTo" xml:space="preserve"><value>点击右上角“创建面板”，将面板绑定到页面（如 admin-home 绑定后台首页）。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DescribeYourNeedToAIInOneSentenceForExampleAddHost" xml:space="preserve"><value>用一句话告诉 AI 你的需求，例如：加入主机监控和待办任务两块，改成三列</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Purple" xml:space="preserve"><value>紫</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Green" xml:space="preserve"><value>绿</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Blue" xml:space="preserve"><value>蓝</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoPanelsYet" xml:space="preserve"><value>还没有面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectFunction" xml:space="preserve"><value>选择 Function</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ChooseAPivotFunctionFromAnyXNCFModuleAsABlockFor" xml:space="preserve"><value>选择任意 XNCF 模块的 Pivot Function 作为本面板的块。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectModule" xml:space="preserve"><value>选择模块</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Panel" xml:space="preserve"><value>面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PanelName" xml:space="preserve"><value>面板名称</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PageIdentifier" xml:space="preserve"><value>页面标识</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionStatus" xml:space="preserve"><value>Function 状态</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionAll" xml:space="preserve"><value>Function：全部</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionAvailable" xml:space="preserve"><value>Function：可用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionRemoved" xml:space="preserve"><value>Function：已移除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskStatus" xml:space="preserve"><value>LoopTask 状态</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskLastFailed" xml:space="preserve"><value>LoopTask：上次失败</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskCountdown" xml:space="preserve"><value>LoopTask：倒计时</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskAll" xml:space="preserve"><value>LoopTask：全部</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskDisabled" xml:space="preserve"><value>LoopTask：已停用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskPending" xml:space="preserve"><value>LoopTask：待执行</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskRunning" xml:space="preserve"><value>LoopTask：执行中</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoopTaskNotConfigured" xml:space="preserve"><value>LoopTask：未设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuCharPivotModuleNavigation" xml:space="preserve"><value>NeuCharPivot 模块导航</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuCharPivotAggregate" xml:space="preserve"><value>NeuCharPivot 聚合</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PivotExecution" xml:space="preserve"><value>Pivot 执行</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkflowLinks" xml:space="preserve"><value>Workflow 关联</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkflowTrigger" xml:space="preserve"><value>Workflow 触发</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkflowAll" xml:space="preserve"><value>Workflow：全部</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkflowLinked" xml:space="preserve"><value>Workflow：已关联</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkflowUnlinked" xml:space="preserve"><value>Workflow：未关联</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LastFailed" xml:space="preserve"><value>上次失败</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AvailableTotal" xml:space="preserve"><value>可用 / 总数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EnabledConfigured" xml:space="preserve"><value>启用 / 已配置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RemovedInCurrentVersion" xml:space="preserve"><value>当前版本已移除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SuccessFailed" xml:space="preserve"><value>成功 / 失败</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Run" xml:space="preserve"><value>执行</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RunningCountdown" xml:space="preserve"><value>执行中 / 倒计时</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ExecutionStatus" xml:space="preserve"><value>执行状态</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchModulesFunctionsOrWorkflows" xml:space="preserve"><value>搜索模块、Function 或 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Module" xml:space="preserve"><value>模块</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleNavigation" xml:space="preserve"><value>模块导航</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleClosed" xml:space="preserve"><value>模块已关闭</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleStatus" xml:space="preserve"><value>模块状态</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleStatusUnavailable" xml:space="preserve"><value>模块状态：不可用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleStatusAll" xml:space="preserve"><value>模块状态：全部</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleStatusAvailable" xml:space="preserve"><value>模块状态：可用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoMatchingNeuCharPivot" xml:space="preserve"><value>没有匹配的 NeuCharPivot</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Aggregate" xml:space="preserve"><value>聚合</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ThisModuleIsNotInstalledOrEnabledFunctionsRetainTheirConfigurationBut" xml:space="preserve"><value>该模块当前未安装或未开启，Function 仅保留配置，不允许执行。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AdjustTheFiltersOrOpenSettingsExecuteNeuCharPivotInAnyModuleTo" xml:space="preserve"><value>请调整筛选条件，或先进入任意模块的“设置/执行 → NeuCharPivot”生成操作面板。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ResetFilters" xml:space="preserve"><value>重置筛选</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ReviewModulePanelsParameterizedFunctionsLoopTaskCountdownsAndWorkflowsTriggeredAfterCompletion" xml:space="preserve"><value>集中查看模块面板、参数化 Function、LoopTask 倒计时和完成后触发的 Workflow。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GlobalFunctionProvitAccessControl" xml:space="preserve"><value>Function 全局 Provit 访问控制</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionNoLongerExistsPolicyRetainedAsRedundant" xml:space="preserve"><value>Function 已不存在，策略冗余保留</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ApplyTheRestrictedPolicyToFunctionsInRestrictedModeOnlyBoundUsers" xml:space="preserve"><value>个 Function 应用“受限”策略。受限模式下，仅绑定的用户 / 角色 / 权限码（任一命中）可访问全局 Provit，请至少绑定一项。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ConfigureDatabaseAccessPoliciesForFunctionsInAnyXNCFModuleByBinding" xml:space="preserve"><value>为任意 XNCF 模块的 Function 设置数据库访问策略，绑定用户 / 角色 / 权限码。数据库策略存在时覆盖代码属性（AllowGlobalPivot / GlobalPivotRoleCodes / GlobalPivotPermissionCodes）；模块被清除后策略冗余保留，模块重装后自动继续生效，仅手动清除才会删除。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CodeBaseline" xml:space="preserve"><value>代码基线</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CodeBaselineFunctionRenderAttribute" xml:space="preserve"><value>代码基线（FunctionRenderAttribute）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AnySignedInAdministrator" xml:space="preserve"><value>任意登录管理员</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SavePolicy" xml:space="preserve"><value>保存策略</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AllowedPermissionCodes" xml:space="preserve"><value>允许权限码</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AllowedUsers" xml:space="preserve"><value>允许用户</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AllowedRoles" xml:space="preserve"><value>允许角色</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Restricted" xml:space="preserve"><value>受限</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ApplyToSelected" xml:space="preserve"><value>将对选中的</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoDatabasePolicyIsConfiguredTheCodeBaselineIsCurrentlyApplied" xml:space="preserve"><value>尚未设置数据库策略，当前按代码基线执行。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ExistingBindings" xml:space="preserve"><value>已有绑定</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Apply" xml:space="preserve"><value>应用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Open" xml:space="preserve"><value>开放</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CurrentDatabasePolicy" xml:space="preserve"><value>当前数据库策略</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BulkRestricted" xml:space="preserve"><value>批量受限</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BulkRestrictedSettings" xml:space="preserve"><value>批量受限设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BulkOpen" xml:space="preserve"><value>批量开放</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BulkRestoreInheritance" xml:space="preserve"><value>批量恢复继承</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BulkClear" xml:space="preserve"><value>批量清除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BulkDisable" xml:space="preserve"><value>批量禁用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchModuleFunction" xml:space="preserve"><value>搜索模块 / Function</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DatabasePolicy" xml:space="preserve"><value>数据库策略</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NotSetCodeBaseline" xml:space="preserve"><value>未设置（按代码基线）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleUnavailable" xml:space="preserve"><value>模块不可用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleCleared" xml:space="preserve"><value>模块已清除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleClearedTheCodeBaselineCannotBeReadSoTheDatabaseRecord" xml:space="preserve"><value>模块已清除，无法读取代码基线；策略以数据库记录为准。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Mode" xml:space="preserve"><value>模式</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Clear" xml:space="preserve"><value>清除</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EffectivePolicy" xml:space="preserve"><value>生效策略</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TargetInformation" xml:space="preserve"><value>目标信息</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DisabledSupplemental" xml:space="preserve"><value>禁用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RetainedAsRedundantAfterSavingTakesEffectAutomaticallyAfterModuleReinstall" xml:space="preserve"><value>策略保存后冗余保留，模块重装后自动生效</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PolicyMode" xml:space="preserve"><value>策略模式</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.InheritCode" xml:space="preserve"><value>继承代码</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RecordTheReasonForThisPolicyChangeForLaterAuditing" xml:space="preserve"><value>记录本次策略调整的原因，便于后续审计</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Settings" xml:space="preserve"><value>设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ConfigureGlobalProvitAccessPolicy" xml:space="preserve"><value>设置全局 Provit 访问策略</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AccessControl" xml:space="preserve"><value>访问控制</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EnterPermissionResourceCodes" xml:space="preserve"><value>输入权限资源码</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EnterPermissionResourceCodesForExampleSandboxExecuteAnyMatchGrantsAccess" xml:space="preserve"><value>输入权限资源码（如 sandbox.execute，任一命中即放行）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectAdminUsers" xml:space="preserve"><value>选择后台管理员用户</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectAdminUsersAnyMatchGrantsAccess" xml:space="preserve"><value>选择后台管理员用户（任一命中即放行）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectOrEnterRoleCodes" xml:space="preserve"><value>选择或输入角色码</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectOrEnterRoleCodesAnyMatchGrantsAccess" xml:space="preserve"><value>选择或输入角色码（任一命中即放行）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.None" xml:space="preserve"><value>（无）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ChatEditing" xml:space="preserve"><value>Chat 修改</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ChatAgentCurrentXNCFModule" xml:space="preserve"><value>ChatAgent · 当前 XNCF 模块</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ChatAgentSummarizesAllFunctionsIntoADeclarativeQuickActionPanelItDoes" xml:space="preserve"><value>ChatAgent 会汇总全部 Function，生成一个声明式快捷操作面板。不会执行 AI 生成的脚本或任意内部方法。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuBellNotification" xml:space="preserve"><value>NeuBell 通知</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionCallingIsDisabledDuringNeuCharPivotGenerationFullAdminChatStillLoadsOnly" xml:space="preserve"><value>NeuCharPivot 生成过程已关闭 Function Calling；完整 AdminChat 仍只加载会话显式关联模块公开注册的 FunctionRender。Pivot/Workflow 执行会再次进行服务端白名单和模块状态校验。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NotLinked" xml:space="preserve"><value>不关联</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ForExamplePutFrequentActionsInTheFirstGroupAndExposeOnly" xml:space="preserve"><value>例如：把高频操作放在第一组，并只暴露必要参数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SendAndUpdatePivot" xml:space="preserve"><value>发送并更新 Pivot</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AllRequiredParametersAreCheckedAgainBeforeEnablingNothingRunsWhenThe" xml:space="preserve"><value>启用前会再次校验所有必填参数；模块关闭或 Function 被移除时不会执行。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TriggerWorkflowAfterCompletion" xml:space="preserve"><value>完成后触发 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CurrentReference" xml:space="preserve"><value>当前引用：</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OpenFullAdminChat" xml:space="preserve"><value>打开完整 AdminChat</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TheModuleIsNotInstalledOrEnabledAllPivotFunctionsAndScheduled" xml:space="preserve"><value>模块当前未安装或未开启，所有 Pivot Function 和定时任务均已在底层禁用。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GenerateNeuCharPivotForThisModule" xml:space="preserve"><value>生成此模块的 NeuCharPivot</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GenerateInterface" xml:space="preserve"><value>生成界面</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AutomaticExecution" xml:space="preserve"><value>自动执行</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectAICompute" xml:space="preserve"><value>选择 AI 算力</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.IntervalSeconds" xml:space="preserve"><value>间隔（秒）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkflowCapabilityIsNotEnabledTheListRemainsVisibleButMobileCommands" xml:space="preserve"><value>Workflow 能力当前未开启。列表仍可查看，手机端执行命令不会生效。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PersonalWeChatBot" xml:space="preserve"><value>个人微信 Bot</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PersonalWeChatIntegration" xml:space="preserve"><value>个人微信集成</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PersonalWeChatIntegrationIsDisabledMobileCommandsWillNotEnterAdmin" xml:space="preserve"><value>个人微信集成当前已停用，手机端命令不会进入 Admin。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CreateBindingConfiguration" xml:space="preserve"><value>创建绑定配置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AvailableWorkflows" xml:space="preserve"><value>可用 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CommandPrefixModelPageDataCommandPrefixModelPageDataRequireCommandPrefixRequiredOptional" xml:space="preserve"><value>命令前缀 @Model.PageData.CommandPrefix@(Model.PageData.RequireCommandPrefix ? " · 必填" : " · 可选")</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CompleteBindingInWeChat" xml:space="preserve"><value>在微信里完成绑定</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Copy" xml:space="preserve"><value>复制</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CurrentAdminUserID" xml:space="preserve"><value>当前 Admin 用户 Id</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoWorkflowIsAvailableForTheCurrentAdministrator" xml:space="preserve"><value>当前管理员没有可用 Workflow。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CurrentCapabilities" xml:space="preserve"><value>当前能力</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.MobileCommands" xml:space="preserve"><value>手机命令</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OpenPersonalWeChatBot" xml:space="preserve"><value>打开个人微信 Bot</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BindTheCurrentAdministratorToAWeChatAccountToQueryAndRun" xml:space="preserve"><value>把当前管理员和微信账号绑定后，可以在手机上查询并执行 Workflow。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SendTheBindingCodeToTheOtherPerson" xml:space="preserve"><value>把绑定码发给对方</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.QueryByTheCurrentAdministratorIDModelPageDataWorkflowUserIdSendingGetWorkflow" xml:space="preserve"><value>按当前管理员 Id @Model.PageData.WorkflowUserId 查询。手机发送「获取 Workflow 列表」会得到同一份结果。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchIDOrName" xml:space="preserve"><value>搜索编号或名称</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DatabaseBindingConfiguration" xml:space="preserve"><value>数据库绑定配置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EnabledSupplemental" xml:space="preserve"><value>条启用</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TheSystemStoresOnlyAnIrreversibleHashAfterCreationOrModificationSucceeds" xml:space="preserve"><value>系统只保留不可逆哈希。创建或修改成功后，立刻把本次明文绑定码发给对应的微信用户。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AskTheOtherPersonToSendBindWeChatAccountAfterBindingSend" xml:space="preserve"><value>让对方发送「绑定微信账号」命令。绑定完成后，发送「获取 Workflow 列表」，即可看到本页同一份列表。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoEnabledBindingConfigurationExistsCreateABindingForTheWeChatAccount" xml:space="preserve"><value>还没有启用中的绑定配置。先到个人微信 Bot 为微信账号创建绑定，手机端才能识别管理员。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.IntegrationStatus" xml:space="preserve"><value>集成状态</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FirstBinding" xml:space="preserve"><value>首次绑定</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PivotBlockIsNotInitialized" xml:space="preserve"><value>Pivot Block 尚未初始化</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OpenModuleNeuCharPivotSettings" xml:space="preserve"><value>打开模块 NeuCharPivot 设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OpenPanelSettingsAndPrefillTheCode" xml:space="preserve"><value>打开面板设置并预填代码</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TheFunctionReferencedByThisBlockWasNotFoundInTheDatabase" xml:space="preserve"><value>数据库中没有找到该块引用的 Function。先初始化或恢复 Function 后，再回到面板设置重新选择即可。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ManagePanels" xml:space="preserve"><value>管理面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Text" xml:space="preserve"><value>日本語</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SimplifiedChinese" xml:space="preserve"><value>简体中文</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SuzhouSenparcNetworkTechnologyCoLtd" xml:space="preserve"><value>苏州盛派网络科技有限公司</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FunctionCallingParameters" xml:space="preserve"><value>Function Calling 参数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.XNCFModule" xml:space="preserve"><value>XNCF 模块</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AcceptsRegularInputParametersOnly" xml:space="preserve"><value>仅接收常规 input 参数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OpenAlternate" xml:space="preserve"><value>打开</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchWorkflowNameDescriptionParameters" xml:space="preserve"><value>搜索 Workflow 名称 / 描述 / 参数</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoEnabledWorkflowIsAvailable" xml:space="preserve"><value>没有可用的已启用 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ClearSelection" xml:space="preserve"><value>清空选择</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AIQuickChat" xml:space="preserve"><value>AI 快捷对话</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AdminChatQuickChat" xml:space="preserve"><value>Admin Chat 快捷对话</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuBellReminder" xml:space="preserve"><value>NeuBell 提醒</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ShowsOnlyBrowserLogsCapturedAfterThisPageLoadedServerStdoutIs" xml:space="preserve"><value>仅显示当前页面加载后捕获的浏览器日志，不包含服务器 stdout。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CloseAll" xml:space="preserve"><value>关闭全部</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SwitchToTheFullPage" xml:space="preserve"><value>切换到正式页面</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoModuleCurrentlyProvidesNeuBellInformation" xml:space="preserve"><value>当前没有模块提供纽铃信息。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoLogs" xml:space="preserve"><value>暂无日志</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ServerTime" xml:space="preserve"><value>服务器时间</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BrowserConsole" xml:space="preserve"><value>浏览器 Console</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Consume" xml:space="preserve"><value>消费</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ConsumeAll" xml:space="preserve"><value>消费全部</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ClearAlternate" xml:space="preserve"><value>清空</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ChooseModuleRemindersToShowInTheFooterTheSettingIsSaved" xml:space="preserve"><value>选择在 Footer 显示的模块提醒。设置保存在当前账号的浏览器中。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SupportsPlainTextAndATagsWithAbsoluteHttpHttpsLinksOther" xml:space="preserve"><value>支持普通文本和绝对 http/https 链接的 &lt;a&gt; 标签；其他 HTML 会被编码。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OneHour" xml:space="preserve"><value>1 小时</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.24Hours" xml:space="preserve"><value>24 小时</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SevenDays" xml:space="preserve"><value>7 天</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AdminChatCommand" xml:space="preserve"><value>AdminChat 命令</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AnonymousHTMLSnapshotSharing" xml:space="preserve"><value>HTML 匿名快照分享</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.HarnessTaskTrace" xml:space="preserve"><value>Harness 任务轨迹</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkspacePDFPreview" xml:space="preserve"><value>Workspace PDF 预览</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkspaceName" xml:space="preserve"><value>Workspace 名称</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkspaceFilesAndPaths" xml:space="preserve"><value>Workspace 文件和路径</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WorkspaceAssets" xml:space="preserve"><value>Workspace 资产</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PreviousSection" xml:space="preserve"><value>上一段</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.UploadMaterials" xml:space="preserve"><value>上传资料</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NextSection" xml:space="preserve"><value>下一段</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DownloadSaveAs" xml:space="preserve"><value>下载 / 另存为</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DownloadCurrentDirectoryZip" xml:space="preserve"><value>下载当前目录 (.zip)</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DoNotUseWorkspace" xml:space="preserve"><value>不使用 Workspace</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.StartDirectlyWithoutReferencingModules" xml:space="preserve"><value>不引用模块也可以直接开始</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AddCallableModulesOrWorkflowsToTheCurrentConversation" xml:space="preserve"><value>为当前对话添加可调用模块或 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectAWorkspaceForTheCurrentConversation" xml:space="preserve"><value>为当前对话选择工作区</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AuthorizeSendingACompressedImageToTheVisionModelForThisTurn" xml:space="preserve"><value>仅本轮授权发送压缩图片给视觉模型，可能产生额外 Token。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.RemoveFromThisTurnAndDeleteWorkspaceFiles" xml:space="preserve"><value>从本轮移除并删除 Workspace 文件</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AnyoneWithTheLinkCanViewThisSnapshot" xml:space="preserve"><value>任何持有链接的人都能查看此快照。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TaskTrace" xml:space="preserve"><value>任务轨迹</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ForExampleYieldCSampleProject" xml:space="preserve"><value>例如：Yield C# 示例项目</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SaveFile" xml:space="preserve"><value>保存文件</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Allow" xml:space="preserve"><value>允许</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AllowAIToWriteFiles" xml:space="preserve"><value>允许 AI 写入文件</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AllowAIToExecutePython" xml:space="preserve"><value>允许 AI 执行 Python</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CloseAssetPanel" xml:space="preserve"><value>关闭资产面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ShareExpiration" xml:space="preserve"><value>分享有效期</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CreateReadOnlySnapshotLink" xml:space="preserve"><value>创建只读快照链接</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AnonymousSnapshotLink" xml:space="preserve"><value>匿名快照链接</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CancelEditing" xml:space="preserve"><value>取消编辑</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Writable" xml:space="preserve"><value>可写入</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CLIExecutable" xml:space="preserve"><value>可执行 CLI</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OptionalAddANoteOrRejectionReason" xml:space="preserve"><value>可选：补充说明或拒绝原因</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OpenInExternalBrowserReadOnly" xml:space="preserve"><value>在外部浏览器打开（只读）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ExpandToTheMaximumAvailableWidth" xml:space="preserve"><value>展开至最大可用宽度</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ReferencedModules" xml:space="preserve"><value>引用模块</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CurrentSession" xml:space="preserve"><value>当前会话</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CurrentDirectoryIsEmpty" xml:space="preserve"><value>当前目录为空</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Reject" xml:space="preserve"><value>拒绝</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchModels" xml:space="preserve"><value>搜索模型</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Undo" xml:space="preserve"><value>撤销</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CreateWorkspace" xml:space="preserve"><value>新建 Workspace</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoHarnessTraces" xml:space="preserve"><value>暂无 Harness 轨迹</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Unsaved" xml:space="preserve"><value>未保存</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ViewLiveExecution" xml:space="preserve"><value>查看实时执行过程</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SearchTracesToolsOrResults" xml:space="preserve"><value>检索轨迹、工具或结果</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.FindingWorkspace" xml:space="preserve"><value>正在查找 Workspace…</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TextPreviewIsNotSupportedForThisFileType" xml:space="preserve"><value>此文件类型暂不支持文本预览</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NoMatchingFilesOrPaths" xml:space="preserve"><value>没有匹配的文件或路径</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ManageAnonymousSharing" xml:space="preserve"><value>管理匿名分享</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EditFile" xml:space="preserve"><value>编辑文件</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Vision" xml:space="preserve"><value>视觉</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Assets" xml:space="preserve"><value>资产</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GoTo" xml:space="preserve"><value>跳转</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GoToLine" xml:space="preserve"><value>跳转到行</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TheDefaultSystemPromptIsManagedByPromptRangeTheCurrentTextContains" xml:space="preserve"><value>默认系统提示词由 PromptRange 管理；当前文本是个人或租户附加偏好。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ReferenceFileOrPath" xml:space="preserve"><value>，@@ 引用文件或路径</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EnterToReferenceAFileOrPath" xml:space="preserve"><value>，输入 @@ 引用文件或路径</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SupportsPlainTextAndATagsWithAbsoluteHttpHttpsLinksOtherAlternate" xml:space="preserve"><value>支持普通文本和绝对 http/https 链接的 &amp;lt;a&amp;gt; 标签；其他 HTML 会被编码。</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Fork" xml:space="preserve"><value>分叉</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Thinking" xml:space="preserve"><value>正在思考</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.WaitingForToolConfirmation" xml:space="preserve"><value>等待工具确认</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ReplayEventValue" xml:space="preserve"><value>回放事件 #{0} ·</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.PressCtrlEnterOrCmdEnterToStart" xml:space="preserve"><value>按 Ctrl + Enter 或 Cmd + Enter 开始</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+
+  <data name="Frontend.Admin.NoValidShares" xml:space="preserve"><value>暂无有效分享</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ValueMoreItems" xml:space="preserve"><value>还有 {0} 项</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ViewPreview" xml:space="preserve"><value>查看预览</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ReturnToText" xml:space="preserve"><value>返回文本</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TreeView" xml:space="preserve"><value>树状展开</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ViewSource" xml:space="preserve"><value>查看源码</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.LoadingPreview" xml:space="preserve"><value>正在加载预览…</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.MissingFunction" xml:space="preserve"><value>缺少 Function：</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectAllFilteredResults" xml:space="preserve"><value>当前筛选结果全选</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.SelectedValueValue" xml:space="preserve"><value>已选 {0} / {1}</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.NeuBellWebHookSettingsAlternate" xml:space="preserve"><value>NeuBell · WebHook 设置</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.EditWebHook" xml:space="preserve"><value>编辑 WebHook</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AddWebHookAlternate" xml:space="preserve"><value>新增 WebHook</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+
+  <data name="Frontend.Admin.NoMatchingWorkflow" xml:space="preserve"><value>当前没有匹配的 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.DatabasePoliciesValue" xml:space="preserve"><value>数据库策略 {0} 条</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.OrphanPoliciesValue" xml:space="preserve"><value>孤儿策略 {0} 条</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.AvailableWorkflowsAlternate" xml:space="preserve"><value>个可用 Workflow</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Panels" xml:space="preserve"><value>个面板</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.UpToValueFiles" xml:space="preserve"><value>最多 {0} 个文件</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ShowUnavailableModulesValue" xml:space="preserve"><value>显示不可用模块（{0}）</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ModuleVersion" xml:space="preserve"><value>模块版本</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+
+  <data name="Frontend.Admin.ValueTotal" xml:space="preserve"><value>共 {0} 条</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ValuePerPage" xml:space="preserve"><value>{0}条/页</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GoToAlternate" xml:space="preserve"><value>前往</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Page" xml:space="preserve"><value>页</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TenPerPage" xml:space="preserve"><value>10条/页</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.20PerPage" xml:space="preserve"><value>20条/页</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.30PerPage" xml:space="preserve"><value>30条/页</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.40PerPage" xml:space="preserve"><value>40条/页</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CommandPrefixValueRequired" xml:space="preserve"><value>命令前缀 {0} · 必填</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CommandPrefixValueOptional" xml:space="preserve"><value>命令前缀 {0} · 可选</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.HarnessDisabled" xml:space="preserve"><value>Harness 未开启</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.BindWeChatAccount" xml:space="preserve"><value>绑定微信账号</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.GetWorkflowList" xml:space="preserve"><value>获取 Workflow 列表</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.TheCurrentCommandPrefixIs" xml:space="preserve"><value>当前命令前缀为</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ValueValueItems" xml:space="preserve"><value>{0} / {1} 条</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.Input" xml:space="preserve"><value>输入内容</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.ValueNewMessages" xml:space="preserve"><value>{0} 条新消息</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+  <data name="Frontend.Admin.CommandPrefix" xml:space="preserve"><value>命令前缀</value><comment>Auto-completed for locale parity from the neutral Chinese source.</comment></data>
+
+  <data name="WeixinClaw.Workflow.IntegrationDisabled" xml:space="preserve"><value>Workflow 集成未启用，或宿主未加载 NeuCharWorkflow 模块。</value></data>
+  <data name="WeixinClaw.Workflow.NoAvailable" xml:space="preserve"><value>当前没有可用 Workflow。</value></data>
+  <data name="WeixinClaw.Workflow.ListPrompt" xml:space="preserve"><value>可用 Workflow 列表如下。下一次请发送 /workflow &lt;WorkflowId&gt; &lt;输入&gt; 执行指定 Workflow：</value></data>
+  <data name="WeixinClaw.Workflow.NotFound" xml:space="preserve"><value>Workflow 不存在、未启用，或当前管理员没有访问权限。</value></data>
+  <data name="WeixinClaw.Workflow.Completed" xml:space="preserve"><value>Workflow「{0}」执行完成：
+{1}</value></data>
+  <data name="WeixinClaw.Workflow.Failed" xml:space="preserve"><value>Workflow「{0}」执行失败：{1}</value></data>
+  <data name="WeixinClaw.Workflow.HelpList" xml:space="preserve"><value>{0}workflow - 列出可用 Workflow 和 WorkflowId</value></data>
+  <data name="WeixinClaw.Workflow.HelpExecute" xml:space="preserve"><value>{0}workflow &lt;WorkflowId&gt; &lt;输入&gt; - 执行指定 Workflow</value></data>
+
+  <data name="Frontend.Admin.NeuCharPivotAccessControl" xml:space="preserve"><value>NeuCharPivot · 访问控制</value></data>
+
+
+
+
+
+  <data name="Frontend.Admin.ConfigureDatabaseAccessPoliciesForFunctionsInAnyXNCFModuleByBindingAlternate" xml:space="preserve"><value>为任意 XNCF 模块的 Function 设置数据库访问策略，绑定用户 / 角色 / 权限码。数据库策略存在时覆盖代码属性（AllowGlobalPivot / GlobalPivotRoleCodes / GlobalPivotPermissionCodes）；模块被清除后策略冗余保留，模块重装后自动继续生效，仅手动清除才会删除。</value></data>
+
+
+
+  <data name="Frontend.Admin.RefreshAlternate" xml:space="preserve"><value>刷新</value></data>
+
+  <data name="Frontend.Admin.ValueFunctions" xml:space="preserve"><value>Function 共 {0} 个</value></data>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.GlobalAccessAllowed" xml:space="preserve"><value>允许全局</value></data>
+
+  <data name="Frontend.Admin.GlobalAccessNotDeclared" xml:space="preserve"><value>未声明全局</value></data>
+
+
+
+
+
+  <data name="Frontend.Admin.SourceDatabasePolicy" xml:space="preserve"><value>来源：数据库策略</value></data>
+
+  <data name="Frontend.Admin.EffectiveAfterReinstall" xml:space="preserve"><value>重装后生效</value></data>
+
+  <data name="Frontend.Admin.SourceCodeAttributes" xml:space="preserve"><value>来源：代码属性</value></data>
+
+
+
+  <data name="Frontend.Admin.ActionsAlternate" xml:space="preserve"><value>操作</value></data>
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.UnknownVersion" xml:space="preserve"><value>未知版本</value></data>
+
+  <data name="Frontend.Admin.RetainedAsAnOrphanAfterSavingBecomesEffectiveAfterModuleReinstall" xml:space="preserve"><value>策略保存后冗余保留，模块重装后自动生效</value></data>
+
+  <data name="Frontend.Admin.TheFunctionNoLongerExistsThePolicyRemainsAsAnOrphan" xml:space="preserve"><value>Function 已不存在，策略冗余保留</value></data>
+
+
+
+  <data name="Frontend.Admin.DescriptionAlternate" xml:space="preserve"><value>说明</value></data>
+
+
+
+  <data name="Frontend.Admin.AllowedInGlobalProvit" xml:space="preserve"><value>允许出现在全局 Provit</value></data>
+
+  <data name="Frontend.Admin.NotAllowedInGlobalProvit" xml:space="preserve"><value>不允许出现在全局 Provit</value></data>
+
+  <data name="Frontend.Admin.TheModuleWasClearedSoTheCodeBaselineCannotBeReadThe" xml:space="preserve"><value>模块已清除，无法读取代码基线；策略以数据库记录为准。</value></data>
+
+
+
+
+
+  <data name="Frontend.Admin.CreatedAt" xml:space="preserve"><value>创建时间</value></data>
+
+
+
+  <data name="Frontend.Admin.NotesAlternate" xml:space="preserve"><value>备注</value></data>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.EnterPermissionCodesForExampleSandboxExecuteAnyMatchGrantsAccess" xml:space="preserve"><value>输入权限资源码（如 sandbox.execute，任一命中即放行）</value></data>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.ApplyTheRestrictedPolicyToTheValueSelectedFunctionsInRestrictedMode" xml:space="preserve"><value>将对选中的 {0} 个 Function 应用“受限”策略。受限模式下，仅绑定的用户 / 角色 / 权限码（任一命中）可访问全局 Provit，请至少绑定一项。</value></data>
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.UnknownAlternate" xml:space="preserve"><value>未知</value></data>
+
+  <data name="Frontend.Admin.EffectiveAfterReinstallAlternate" xml:space="preserve"><value>待重装生效</value></data>
+
+  <data name="Frontend.Admin.DoNotUseDatabasePoliciesFollowCodeAttributesOnlyAllowGlobalPivotGlobalPivotRoleCodesGlobalPivotPermi" xml:space="preserve"><value>不使用数据库策略，完全按代码属性（AllowGlobalPivot / GlobalPivotRoleCodes / GlobalPivotPermissionCodes）执行。</value></data>
+
+  <data name="Frontend.Admin.AnySignedInAdminCanAccessThisFunctionThroughGlobalProvitOverrides" xml:space="preserve"><value>任意已登录后台管理员均可通过全局 Provit 访问该 Function（覆盖代码约束，请谨慎）。</value></data>
+
+  <data name="Frontend.Admin.OnlyUsersRolesOrPermissionCodesBoundBelowAnyMatchMayAccess" xml:space="preserve"><value>仅下方绑定的用户 / 角色 / 权限码（任一命中）可访问，其余账号一律拒绝。</value></data>
+
+  <data name="Frontend.Admin.ExplicitlyDenyAllGlobalProvitAccessEvenWhenCodeAttributesAllowIt" xml:space="preserve"><value>显式拒绝所有全局 Provit 访问，即使代码属性声明允许。</value></data>
+
+  <data name="Frontend.Admin.PolicySaved" xml:space="preserve"><value>策略已保存</value></data>
+
+  <data name="Frontend.Admin.SaveFailed" xml:space="preserve"><value>保存失败</value></data>
+
+  <data name="Frontend.Admin.ClearTheDatabasePolicyForValueValueTheCodeBaselineWillApply" xml:space="preserve"><value>确定清除 {0} / {1} 的数据库策略？清除后恢复为按代码基线执行。</value></data>
+
+  <data name="Frontend.Admin.ClearPolicy" xml:space="preserve"><value>清除策略</value></data>
+
+  <data name="Frontend.Admin.PolicyCleared" xml:space="preserve"><value>策略已清除</value></data>
+
+  <data name="Frontend.Admin.ClearFailed" xml:space="preserve"><value>清除失败</value></data>
+
+  <data name="Frontend.Admin.OpenAllValueSelectedFunctionsAnySignedInAdministratorCanAccessThem" xml:space="preserve"><value>将选中的 {0} 个 Function 全部“开放”（任意登录管理员可访问）？</value></data>
+
+  <data name="Frontend.Admin.DisableAllValueSelectedFunctionsGlobalProvitAccessWillAlwaysBeDenied" xml:space="preserve"><value>将选中的 {0} 个 Function 全部“禁用”（全局 Provit 一律拒绝）？</value></data>
+
+  <data name="Frontend.Admin.RestoreValueSelectedFunctionsToInheritCodeDatabasePoliciesWillNoLonger" xml:space="preserve"><value>将选中的 {0} 个 Function 恢复为“继承代码”（数据库策略不再覆盖代码基线）？</value></data>
+
+  <data name="Frontend.Admin.ClearDatabasePoliciesForValueSelectedFunctionsRestoreTheCodeBaselineThis" xml:space="preserve"><value>清除选中的 {0} 个 Function 的数据库策略（恢复代码基线）？此操作不可恢复。</value></data>
+
+  <data name="Frontend.Admin.ConfirmOperation" xml:space="preserve"><value>确定执行？</value></data>
+
+  <data name="Frontend.Admin.BulkOperation" xml:space="preserve"><value>批量操作</value></data>
+
+  <data name="Frontend.Admin.ConfirmSupplemental" xml:space="preserve"><value>确定</value></data>
+
+  <data name="Frontend.Admin.BulkOperationCompletedValuePoliciesAffected" xml:space="preserve"><value>批量操作完成，影响 {0} 条策略</value></data>
+
+  <data name="Frontend.Admin.BulkOperationFailed" xml:space="preserve"><value>批量操作失败</value></data>
+
+  <data name="Frontend.Admin.ChooseWhichModuleRemindersAppearInTheFooterTheSettingIsSaved" xml:space="preserve"><value>选择在 Footer 显示的模块提醒。设置保存在当前账号的浏览器中。</value></data>
+
+
+
+  <data name="Frontend.Admin.NeuBellReminders" xml:space="preserve"><value>NeuBell 提醒</value></data>
+
+  <data name="Frontend.Admin.Collapse" xml:space="preserve"><value>收起</value></data>
+  <data name="Frontend.Admin.ValueMoreClickToExpand" xml:space="preserve"><value>还有 {0} 条，点击展开</value></data>
+  <data name="Frontend.Admin.NeuBellTestReminder" xml:space="preserve"><value>NeuBell 测试提醒</value></data>
+  <data name="Frontend.Admin.SentByAFunctionConsumeThisItemInFunctionOrClearAll" xml:space="preserve"><value>由 Function 发送；可在 Function 中消费本条，或清除当前订阅全部提醒。</value></data>
+  <data name="Frontend.Admin.DesktopBridgeRemoteConnectionReview" xml:space="preserve"><value>DesktopBridge 远程连接审核</value></data>
+  <data name="Frontend.Admin.ValueDevicePairingRequestsAreWaitingForReview" xml:space="preserve"><value>有 {0} 个设备配对请求等待处理。</value></data>
+  <data name="Frontend.Admin.ThereAreNoPendingDevicePairingRequests" xml:space="preserve"><value>当前没有待处理的设备配对请求。</value></data>
+  <data name="AdminChat.WorkflowCreation.Capabilities.Description" xml:space="preserve"><value>列出 AI 创建工作流可用的安全触发器、节点和 FunctionRender 选项。设计图前请先调用。</value></data>
+  <data name="AdminChat.WorkflowCreation.Validate.Description" xml:space="preserve"><value>校验一个待创建的安全工作流图，不保存。图中必须有一个手动触发节点和一个结束节点。</value></data>
+  <data name="AdminChat.WorkflowCreation.Create.Description" xml:space="preserve"><value>创建并按请求启用已校验的工作流。此操作始终需要管理员明确审批。</value></data>
+  <data name="AdminChat.WorkflowCreation.Name" xml:space="preserve"><value>工作流名称，最多 200 个字符。</value></data>
+  <data name="AdminChat.WorkflowCreation.DescriptionField" xml:space="preserve"><value>可选的工作流说明。</value></data>
+  <data name="AdminChat.WorkflowCreation.Trigger" xml:space="preserve"><value>AI 创建的工作流目前只支持手动触发。</value></data>
+  <data name="AdminChat.WorkflowCreation.Graph" xml:space="preserve"><value>包含 nodes 和 edges 的 JSON 图。请使用 workflow_get_creation_capabilities 返回的节点类型和 FunctionRender 引用。</value></data>
+  <data name="AdminChat.WorkflowCreation.Enabled" xml:space="preserve"><value>创建后是否启用。手动触发工作流仍需管理员运行。</value></data>
+  <data name="AdminChat.OllamaToolSupportRequired" xml:space="preserve"><value>当前 Ollama 模型 {0} 不支持工具调用。请切换到普通对话模式，或选择声明了 tools capability 的模型。</value></data>
+  <data name="AdminChat.PromptShotting" xml:space="preserve"><value>提示词打靶</value></data>
+  <data name="AdminChat.PromptShotting.Range" xml:space="preserve"><value>选择靶场</value></data>
+  <data name="AdminChat.PromptShotting.ExistingRange" xml:space="preserve"><value>现有靶场</value></data>
+  <data name="AdminChat.PromptShotting.NewRange" xml:space="preserve"><value>新建靶场</value></data>
+  <data name="AdminChat.PromptShotting.SelectRange" xml:space="preserve"><value>请选择靶场</value></data>
+  <data name="AdminChat.PromptShotting.RangeNamePlaceholder" xml:space="preserve"><value>输入新靶场名称</value></data>
+  <data name="AdminChat.PromptShotting.RangeCount" xml:space="preserve"><value>{0} 条提示词</value></data>
+  <data name="AdminChat.PromptShotting.Prompt" xml:space="preserve"><value>Prompt</value></data>
+  <data name="AdminChat.PromptShotting.Model" xml:space="preserve"><value>AI 算力</value></data>
+  <data name="AdminChat.PromptShotting.DefaultParameters" xml:space="preserve"><value>使用当前会话的 AI 算力，以及默认参数（TopP 0.5、Temperature 0.5、MaxToken 2000）。</value></data>
+  <data name="AdminChat.PromptShotting.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="AdminChat.PromptShotting.SaveAndRun" xml:space="preserve"><value>保存并打靶</value></data>
+  <data name="AdminChat.PromptShotting.SaveSuccess" xml:space="preserve"><value>已保存至 {0}</value></data>
+  <data name="AdminChat.PromptShotting.ShotSuccess" xml:space="preserve"><value>{0} 打靶完成</value></data>
+  <data name="AdminChat.PromptShotting.Result" xml:space="preserve"><value>{0} 的执行结果</value></data>
+  <data name="AdminChat.PromptShotting.OpenTarget" xml:space="preserve"><value>打开靶道并定位</value></data>
+  <data name="AdminChat.PromptShotting.Unavailable" xml:space="preserve"><value>PromptRange 模块不可用，无法进行提示词打靶。</value></data>
+  <data name="AdminChat.PromptShotting.LoadFailed" xml:space="preserve"><value>加载靶场失败，请稍后重试。</value></data>
+  <data name="AdminChat.PromptShotting.SaveFailed" xml:space="preserve"><value>保存打靶内容失败。</value></data>
+  <data name="AdminChat.PromptShotting.PromptRequired" xml:space="preserve"><value>Prompt 不能为空。</value></data>
+  <data name="AdminChat.PromptShotting.RangeRequired" xml:space="preserve"><value>请选择现有靶场或输入新靶场名称。</value></data>
+  <data name="AdminChat.PromptPreview.Preview" xml:space="preserve"><value>预览</value></data>
+  <data name="AdminChat.PromptPreview.Source" xml:space="preserve"><value>查看源码</value></data>
+  <data name="AdminChat.PromptPreview.Download" xml:space="preserve"><value>下载</value></data>
+  <data name="AdminChat.PromptPreview.Title" xml:space="preserve"><value>{0} 安全预览</value></data>
+  <data name="AdminChat.Copied" xml:space="preserve"><value>已复制</value></data>
+  <data name="AdminChat.WorkspaceArtifact.Preview" xml:space="preserve"><value>在右侧预览：{0}</value></data>
+  <data name="AdminChat.WorkspaceArtifact.Download" xml:space="preserve"><value>下载原文件：{0}</value></data>
+  <data name="AdminChat.Workspace3D.Loading" xml:space="preserve"><value>正在加载安全 3D 预览…</value></data>
+  <data name="AdminChat.Workspace3D.LoadError" xml:space="preserve"><value>3D 预览加载失败</value></data>
 </root>

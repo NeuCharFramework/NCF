@@ -1,15 +1,56 @@
 @using System.Text.Json
+@using System.Reflection
+@using Microsoft.Extensions.Localization
+@using System.Collections.Generic
+@using Senparc.Ncf.Core.Localization
+@inject IStringLocalizerFactory LocalizationFactory
 @{
     var translations = AR.GetAllStrings(includeParentCultures: true)
         .GroupBy(item => item.Name)
         .ToDictionary(group => group.Key, group => group.First().Value);
     var translationsJson = JsonSerializer.Serialize(translations);
-    var sourceTranslations = AR.GetAllStrings(includeParentCultures: true)
-        .Where(item => item.Name.StartsWith("Frontend.", StringComparison.Ordinal))
-        .Select(item => item.Value.Split(new[] { "||" }, 2, StringSplitOptions.None))
-        .Where(parts => parts.Length == 2)
-        .GroupBy(parts => parts[0])
-        .ToDictionary(group => group.Key, group => group.First()[1]);
+    var sourceTranslations = new Dictionary<string, string>(StringComparer.Ordinal);
+    void AddSourceTranslations(Type resourceType)
+    {
+        foreach (var item in FrontendTranslationCatalog.Get(LocalizationFactory, resourceType))
+        {
+            if (!sourceTranslations.ContainsKey(item.Key))
+            {
+                sourceTranslations[item.Key] = item.Value;
+            }
+        }
+    }
+
+    AddSourceTranslations(typeof(Senparc.Areas.Admin.AdminResource));
+    var resourceTypes = AppDomain.CurrentDomain.GetAssemblies()
+        .Where(assembly => !assembly.IsDynamic)
+        .SelectMany(assembly =>
+        {
+            try
+            {
+                return assembly.GetTypes();
+            }
+            catch (ReflectionTypeLoadException exception)
+            {
+                return exception.Types.Where(type => type != null).Select(type => type!);
+            }
+        })
+        .Where(type => type is not null
+                       && type.Name.EndsWith("Resource", StringComparison.Ordinal)
+                       && type.Namespace?.StartsWith("Senparc.", StringComparison.Ordinal) == true
+                       && type != typeof(Senparc.Areas.Admin.AdminResource))
+        .OrderBy(type => type!.FullName, StringComparer.Ordinal);
+    foreach (var resourceType in resourceTypes)
+    {
+        try
+        {
+            AddSourceTranslations(resourceType!);
+        }
+        catch
+        {
+            // A module resource must never prevent the Admin layout from rendering.
+        }
+    }
 }
 <script>
     window.ncfI18n = Object.assign(window.ncfI18n || {}, @Html.Raw(translationsJson));
@@ -23,6 +64,43 @@
             return typeof args[index] === 'undefined' ? match : args[index];
         });
     };
+    // Localize Element UI services used by legacy Vue pages at the shared boundary.
+    // This keeps existing business values unchanged while translating visible messages.
+    (function () {
+        var vue = window.Vue;
+        if (!vue || !vue.prototype || vue.prototype.__ncfLocalizationServicesWrapped) return;
+
+        function translate(value) {
+            if (typeof value !== 'string') return value;
+            return typeof window.ncfST === 'function' ? window.ncfST(value) : window.ncfT(value);
+        }
+
+        function translateOptions(options) {
+            if (!options || typeof options !== 'object') return options;
+            var copy = Object.assign({}, options);
+            ['message', 'title', 'confirmButtonText', 'cancelButtonText', 'inputPlaceholder'].forEach(function (key) {
+                if (typeof copy[key] === 'string') copy[key] = translate(copy[key]);
+            });
+            return copy;
+        }
+
+        ['message', 'confirm', 'alert', 'prompt'].forEach(function (serviceName) {
+            var original = vue.prototype['$' + serviceName];
+            if (typeof original !== 'function') return;
+            vue.prototype['$' + serviceName] = function () {
+                var args = Array.prototype.slice.call(arguments);
+                if (serviceName === 'message') {
+                    args[0] = typeof args[0] === 'string' ? translate(args[0]) : translateOptions(args[0]);
+                } else {
+                    args[0] = translate(args[0]);
+                    if (typeof args[1] === 'string') args[1] = translate(args[1]);
+                    if (args[2] && typeof args[2] === 'object') args[2] = translateOptions(args[2]);
+                }
+                return original.apply(this, args);
+            };
+        });
+        vue.prototype.__ncfLocalizationServicesWrapped = true;
+    })();
     window.ncfSwitchLanguage = window.ncfSwitchLanguage || function (culture) {
         var returnUrl = window.location.pathname + window.location.search + window.location.hash;
         window.location.href = '/api/Language/Set?culture=' + encodeURIComponent(culture)
@@ -37,7 +115,11 @@
         var activeNamespace = '';
         var patterns = [];
         var observer;
-        var translatedAttributes = ['placeholder', 'title', 'aria-label', 'alt'];
+        var translatedAttributes = [
+            'placeholder', 'title', 'aria-label', 'alt',
+            'data-placeholder', 'label', 'empty-text', 'active-text',
+            'inactive-text', 'description'
+        ];
 
         function escapeRegExp(value) {
             return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -174,4 +256,17 @@
         };
     })();
     window.ncfRegisterSourceTranslations(@Html.Raw(JsonSerializer.Serialize(sourceTranslations)));
+    if (window.ELEMENT && typeof window.ELEMENT.i18n === 'function') {
+        window.ELEMENT.i18n(function (key) {
+            var pagination = {
+                'el.pagination.goto': window.ncfT('Admin.Pagination.Goto'),
+                'el.pagination.pagesize': window.ncfT('Admin.Pagination.PageSize'),
+                'el.pagination.total': window.ncfT('Admin.Pagination.Total'),
+                'el.pagination.pageClassifier': window.ncfT('Admin.Pagination.Page')
+            };
+            return Object.prototype.hasOwnProperty.call(pagination, key)
+                ? pagination[key]
+                : null;
+        });
+    }
 </script>

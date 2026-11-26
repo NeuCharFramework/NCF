@@ -1,6 +1,6 @@
 async page => {
-    const admin = 'tools/NcfSimulatedSite/Senparc.Areas.Admin';
-    const web = 'tools/NcfSimulatedSite/Senparc.Web/wwwroot';
+    const admin = 'tools/NcfWebAdminBaseline/Senparc.Areas.Admin';
+    const web = 'tools/NcfWebAdminBaseline/Senparc.Web/wwwroot';
     const origin = 'http://ncf-sidebar.test';
     const failures = [];
     const check = (condition, message) => { if (!condition) throw new Error(message); };

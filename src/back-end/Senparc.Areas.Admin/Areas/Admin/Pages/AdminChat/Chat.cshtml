@@ -17,7 +17,7 @@
 
 <div class="admin-chat-container">
     <input ref="workspaceFileInput" type="file" hidden multiple
-        accept=".txt,.md,.csv,.tsv,.json,.docx,.xlsx,.pptx,.pdf,.doc,.xls,.ppt,.png,.jpg,.jpeg,.webp"
+        accept=".txt,.md,.csv,.tsv,.json,.docx,.xlsx,.pptx,.pdf,.doc,.xls,.ppt,.png,.jpg,.jpeg,.webp,.glb,.gltf,.obj,.stl,.ply"
         @@change="handleWorkspaceFilesSelected" />
     <el-container
         ref="workspaceContainer"
@@ -282,137 +282,179 @@
                             <el-tag v-if="currentSessionWorkspaceCliEnabled" size="mini" type="danger">可执行 CLI</el-tag>
                         </div>
                     </div>
-                    <div class="chat-modules" v-if="currentSessionModules.length > 0">
+                    <div class="chat-modules chat-context-references" v-if="sessionContextReferences.length > 0">
                         <el-popover
-                            v-for="module in currentSessionModules.slice(0, 3)"
-                            :key="module.id"
+                            v-for="reference in visibleSessionContextReferences"
+                            :key="reference.key"
                             placement="bottom-start"
                             width="420"
                             trigger="hover"
                             popper-class="chat-module-detail-popover">
                             <div class="chat-module-detail-wrapper">
-                                <div class="module-selector-preview-title">
-                                    <i :class="[resolveModuleDetail(module).icon, 'selector-module-icon']"></i>
-                                    <span>{{ resolveModuleDetail(module).name }}</span>
-                                    <span class="selector-module-version" v-if="resolveModuleDetail(module).version">v{{ resolveModuleDetail(module).version }}</span>
-                                </div>
-                                <div class="module-selector-preview-subtitle">{{ resolveModuleDetail(module).description }}</div>
-
-                                <div class="module-selector-preview-body">
-                                    <div class="module-selector-preview-section" v-if="resolveModuleDetail(module).menus && resolveModuleDetail(module).menus.length > 0">
-                                        <div class="module-selector-preview-section-title">@AR["AdminChat.MenuHierarchy"]</div>
-                                        <el-tree
-                                            :data="resolveModuleDetail(module).menus"
-                                            node-key="id"
-                                            :props="{ label: 'name', children: 'children' }"
-                                            default-expand-all
-                                            class="module-selector-menu-tree">
-                                            <span class="custom-tree-node" slot-scope="{ data }">
-                                                <a :href="data.url">{{ data.name }}</a>
-                                            </span>
-                                        </el-tree>
+                                <template v-if="reference.kind === 'module'">
+                                    <div class="module-selector-preview-title">
+                                        <i :class="[reference.detail.icon, 'selector-module-icon']"></i>
+                                        <span>{{ reference.detail.name }}</span>
+                                        <span class="selector-module-version" v-if="reference.detail.version">v{{ reference.detail.version }}</span>
                                     </div>
-
-                                    <div class="module-selector-preview-section" v-if="resolveModuleDetail(module).functions && resolveModuleDetail(module).functions.length > 0">
-                                        <div class="module-selector-preview-section-title">@AR["AdminChat.Functions"]</div>
+                                    <div class="module-selector-preview-subtitle">{{ reference.detail.description }}</div>
+                                    <div class="module-selector-preview-body">
+                                        <div class="module-selector-preview-section" v-if="reference.detail.menus.length > 0">
+                                            <div class="module-selector-preview-section-title">@AR["AdminChat.MenuHierarchy"]</div>
+                                            <el-tree
+                                                :data="reference.detail.menus"
+                                                node-key="id"
+                                                :props="{ label: 'name', children: 'children' }"
+                                                default-expand-all
+                                                class="module-selector-menu-tree">
+                                                <span class="custom-tree-node" slot-scope="{ data }">
+                                                    <a :href="data.url">{{ data.name }}</a>
+                                                </span>
+                                            </el-tree>
+                                        </div>
+                                        <div class="module-selector-preview-section" v-if="reference.detail.functions.length > 0">
+                                            <div class="module-selector-preview-section-title">@AR["AdminChat.Functions"]</div>
+                                            <div class="module-selector-functions-list">
+                                                <div v-for="func in reference.detail.functions" :key="func.name" class="module-selector-function-item">
+                                                    <div class="module-selector-function-name">{{ func.name }}</div>
+                                                    <div class="module-selector-function-description">{{ func.description }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="module-selector-preview-empty"
+                                             v-if="reference.detail.menus.length === 0 && reference.detail.functions.length === 0">
+                                            @AR["AdminChat.NoPreview"]
+                                        </div>
+                                    </div>
+                                </template>
+                                <template v-else>
+                                    <div class="module-selector-preview-title">
+                                        <i class="fa fa-random selector-module-icon"></i>
+                                        <span>{{ reference.detail.name }}</span>
+                                        <span class="selector-module-version">#{{ reference.detail.id }}</span>
+                                    </div>
+                                    <div class="module-selector-preview-subtitle">{{ reference.detail.description || ncfT('AdminChat.ReferenceWorkflowEnabled') }}</div>
+                                    <div class="module-selector-preview-section" v-if="reference.detail.parameters.length > 0">
+                                        <div class="module-selector-preview-section-title">{{ ncfT('AdminChat.WorkflowParameters') }}</div>
                                         <div class="module-selector-functions-list">
-                                            <div v-for="func in resolveModuleDetail(module).functions" :key="func.name" class="module-selector-function-item">
-                                                <div class="module-selector-function-name">{{ func.name }}</div>
-                                                <div class="module-selector-function-description">{{ func.description }}</div>
+                                            <div v-for="parameter in reference.detail.parameters"
+                                                 :key="`${reference.key}-${parameter.name}`"
+                                                 class="module-selector-function-item">
+                                                <div class="module-selector-function-name">{{ parameter.name }}</div>
+                                                <div class="module-selector-function-description">{{ parameter.description || ncfT('AdminChat.OptionalParameter') }}</div>
                                             </div>
                                         </div>
                                     </div>
-
-                                    <div
-                                        class="module-selector-preview-empty"
-                                        v-if="(!resolveModuleDetail(module).menus || resolveModuleDetail(module).menus.length === 0) && (!resolveModuleDetail(module).functions || resolveModuleDetail(module).functions.length === 0)">
-                                        @AR["AdminChat.NoPreview"]
-                                    </div>
-                                </div>
+                                    <div class="module-selector-preview-empty" v-else>{{ ncfT('AdminChat.WorkflowNoParameters') }}</div>
+                                </template>
                             </div>
 
                             <el-tag
                                 slot="reference"
                                 size="mini"
-                                type="info"
-                                :title="module.moduleDescription || module.xncfModuleUid"
-                                class="chat-module-tag-detail">
-                                <i class="fa fa-cube"></i>
-                                {{ module.displayName || module.menuName || module.moduleName || module.xncfModuleUid }}
-                                <span v-if="module.moduleVersion"> v{{ module.moduleVersion }}</span>
+                                :type="reference.kind === 'workflow' ? 'success' : 'info'"
+                                :class="['chat-reference-chip', reference.kind === 'workflow' ? 'chat-workflow-tag' : 'chat-module-tag-detail']"
+                                :title="reference.detail.description">
+                                <i :class="reference.kind === 'workflow' ? 'fa fa-random' : reference.detail.icon" aria-hidden="true"></i>
+                                <span class="chat-reference-chip-name">{{ reference.detail.name }}</span>
+                                <span v-if="reference.kind === 'module' && reference.detail.version"> v{{ reference.detail.version }}</span>
                             </el-tag>
                         </el-popover>
+
                         <el-popover
-                            v-if="currentSessionModules.length > 3"
+                            v-if="overflowSessionContextReferences.length > 0"
                             placement="bottom-start"
-                            width="300"
-                            trigger="click">
-                            <div class="chat-context-popover-list">
-                                <div
-                                    v-for="module in currentSessionModules.slice(3)"
-                                    :key="`extra-module-${module.id}`"
-                                    class="chat-context-popover-item">
-                                    <i class="fa fa-cube"></i>
-                                    <span>{{ module.displayName || module.menuName || module.moduleName || module.xncfModuleUid }}</span>
-                                </div>
-                            </div>
-                            <el-button slot="reference" size="mini" plain class="chat-context-more">
-                                +{{ currentSessionModules.length - 3 }}
-                            </el-button>
-                        </el-popover>
-                    </div>
-                    <div class="chat-modules" v-if="currentSessionWorkflows.length > 0">
-                        <el-popover
-                            v-for="workflow in currentSessionWorkflows.slice(0, 2)"
-                            :key="workflow.id"
-                            placement="bottom-start"
-                            width="360"
+                            width="420"
                             trigger="hover"
-                            popper-class="chat-module-detail-popover">
-                            <div class="chat-module-detail-wrapper">
-                                <div class="module-selector-preview-title">
-                                    <i class="fa fa-random selector-module-icon"></i>
-                                    <span>{{ workflow.workflowName }}</span>
-                                    <span class="selector-module-version">#{{ workflow.workflowId }}</span>
-                                </div>
-                                <div class="module-selector-preview-subtitle">{{ workflow.workflowDescription || '已启用 Workflow' }}</div>
-                                <div class="module-selector-preview-section" v-if="workflow.parameters && workflow.parameters.length > 0">
-                                    <div class="module-selector-preview-section-title">Function Calling 参数</div>
-                                    <div class="module-selector-functions-list">
-                                        <div v-for="parameter in workflow.parameters"
-                                             :key="`session-workflow-${workflow.workflowId}-${parameter.name}`"
-                                             class="module-selector-function-item">
-                                            <div class="module-selector-function-name">{{ parameter.name }}</div>
-                                            <div class="module-selector-function-description">{{ parameter.description || '可选参数' }}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <el-tag
-                                slot="reference"
-                                size="mini"
-                                type="success"
-                                class="chat-workflow-tag">
-                                <i class="fa fa-random"></i>
-                                {{ workflow.workflowName }}
-                            </el-tag>
-                        </el-popover>
-                        <el-popover
-                            v-if="currentSessionWorkflows.length > 2"
-                            placement="bottom-start"
-                            width="300"
-                            trigger="click">
+                            :open-delay="80"
+                            :close-delay="160"
+                            popper-class="chat-context-overflow-popover">
                             <div class="chat-context-popover-list">
-                                <div
-                                    v-for="workflow in currentSessionWorkflows.slice(2)"
-                                    :key="`extra-workflow-${workflow.id}`"
-                                    class="chat-context-popover-item">
-                                    <i class="fa fa-random"></i>
-                                    <span>{{ workflow.workflowName }}</span>
-                                </div>
+                                <el-popover
+                                    v-for="reference in overflowSessionContextReferences"
+                                    :key="reference.key"
+                                    placement="right-start"
+                                    width="420"
+                                    trigger="hover"
+                                    :open-delay="80"
+                                    :close-delay="140"
+                                    popper-class="chat-module-detail-popover">
+                                    <div class="chat-module-detail-wrapper">
+                                        <template v-if="reference.kind === 'module'">
+                                            <div class="module-selector-preview-title">
+                                                <i :class="[reference.detail.icon, 'selector-module-icon']"></i>
+                                                <span>{{ reference.detail.name }}</span>
+                                                <span class="selector-module-version" v-if="reference.detail.version">v{{ reference.detail.version }}</span>
+                                            </div>
+                                            <div class="module-selector-preview-subtitle">{{ reference.detail.description }}</div>
+                                            <div class="module-selector-preview-body">
+                                                <div class="module-selector-preview-section" v-if="reference.detail.menus.length > 0">
+                                                    <div class="module-selector-preview-section-title">@AR["AdminChat.MenuHierarchy"]</div>
+                                                    <el-tree
+                                                        :data="reference.detail.menus"
+                                                        node-key="id"
+                                                        :props="{ label: 'name', children: 'children' }"
+                                                        default-expand-all
+                                                        class="module-selector-menu-tree">
+                                                        <span class="custom-tree-node" slot-scope="{ data }">
+                                                            <a :href="data.url">{{ data.name }}</a>
+                                                        </span>
+                                                    </el-tree>
+                                                </div>
+                                                <div class="module-selector-preview-section" v-if="reference.detail.functions.length > 0">
+                                                    <div class="module-selector-preview-section-title">@AR["AdminChat.Functions"]</div>
+                                                    <div class="module-selector-functions-list">
+                                                        <div v-for="func in reference.detail.functions" :key="`${reference.key}-${func.name}`" class="module-selector-function-item">
+                                                            <div class="module-selector-function-name">{{ func.name }}</div>
+                                                            <div class="module-selector-function-description">{{ func.description }}</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="module-selector-preview-empty"
+                                                     v-if="reference.detail.menus.length === 0 && reference.detail.functions.length === 0">
+                                                    @AR["AdminChat.NoPreview"]
+                                                </div>
+                                            </div>
+                                        </template>
+                                        <template v-else>
+                                            <div class="module-selector-preview-title">
+                                                <i class="fa fa-random selector-module-icon"></i>
+                                                <span>{{ reference.detail.name }}</span>
+                                                <span class="selector-module-version">#{{ reference.detail.id }}</span>
+                                            </div>
+                                            <div class="module-selector-preview-subtitle">{{ reference.detail.description || ncfT('AdminChat.ReferenceWorkflowEnabled') }}</div>
+                                            <div class="module-selector-preview-section" v-if="reference.detail.parameters.length > 0">
+                                                <div class="module-selector-preview-section-title">{{ ncfT('AdminChat.WorkflowParameters') }}</div>
+                                                <div class="module-selector-functions-list">
+                                                    <div v-for="parameter in reference.detail.parameters"
+                                                         :key="`${reference.key}-${parameter.name}`"
+                                                         class="module-selector-function-item">
+                                                        <div class="module-selector-function-name">{{ parameter.name }}</div>
+                                                        <div class="module-selector-function-description">{{ parameter.description || ncfT('AdminChat.OptionalParameter') }}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="module-selector-preview-empty" v-else>{{ ncfT('AdminChat.WorkflowNoParameters') }}</div>
+                                        </template>
+                                    </div>
+                                    <button
+                                        slot="reference"
+                                        type="button"
+                                        class="chat-context-popover-item">
+                                        <span class="chat-context-popover-kind" :class="reference.kind">
+                                            <i :class="reference.kind === 'workflow' ? 'fa fa-random' : reference.detail.icon" aria-hidden="true"></i>
+                                        </span>
+                                        <span class="chat-context-popover-name">
+                                            <strong>{{ reference.detail.name }}</strong>
+                                            <small v-if="reference.kind === 'module' && reference.detail.version">v{{ reference.detail.version }}</small>
+                                            <small v-else-if="reference.kind === 'workflow'">#{{ reference.detail.id }}</small>
+                                        </span>
+                                        <i class="el-icon-arrow-right chat-context-popover-chevron" aria-hidden="true"></i>
+                                    </button>
+                                </el-popover>
                             </div>
                             <el-button slot="reference" size="mini" plain class="chat-context-more">
-                                +{{ currentSessionWorkflows.length - 2 }}
+                                +{{ overflowSessionContextReferences.length }}
                             </el-button>
                         </el-popover>
                     </div>
@@ -420,7 +462,10 @@
             </div>
 
             <div class="messages-stage" v-if="currentSessionId">
-            <div class="messages-container" ref="messagesContainer" v-loading="loadingMessages" @@scroll="updateActiveUserMarker">
+            <div class="messages-container" ref="messagesContainer" v-loading="loadingMessages"
+                 @@scroll="updateActiveUserMarker"
+                 @@mouseup="handleMessageSelectionEnd"
+                 @@click="handleRichPreviewClick">
                 <div class="message-manage-toolbar" v-if="isManageMode">
                     <el-checkbox
                         :value="messageList.length > 0 && selectedMessageIds.length === messageList.length"
@@ -454,16 +499,29 @@
                             <span class="message-role">{{ getRoleTypeName(message.roleType) }}</span>
                             <span class="message-time">{{ formatTime(message.addTime) }}</span>
                         </div>
+                        <div v-if="message.roleType === 0 && !isManageMode" class="message-hover-actions">
+                            <button type="button" @@click.stop="openPromptShotting(message.content, message)">
+                                <i class="fa fa-bullseye" aria-hidden="true"></i>
+                                <span>@AR["AdminChat.PromptShotting"]</span>
+                            </button>
+                            <button type="button" @@click.stop="copyMessageContent(message.content)">
+                                <i class="el-icon-document-copy" aria-hidden="true"></i>
+                                <span>@AR["AdminChat.Copy"]</span>
+                            </button>
+                        </div>
                         <prompt-reference-content v-if="message.promptReferences && message.promptReferences.length"
                             class="message-text" :content="message.content" :references="message.promptReferences"
                             :ai-score="promptReferenceAiScorer(message)"></prompt-reference-content>
                         <div v-else class="message-text" v-html="formatMessageContent(message.content)"></div>
                         <div v-if="message.attachments && message.attachments.length" class="chat-message-attachments">
                             <button v-for="attachment in message.attachments" :key="attachment.relativePath"
-                                type="button" :title="'下载原文件：' + attachment.name"
-                                @@click="downloadWorkspaceEntry(attachment.relativePath)">
-                                <i :class="workspaceFileIcon(attachment.relativePath)"></i>
+                                type="button"
+                                :class="{ 'is-workspace-artifact': attachment.isWorkspaceArtifact }"
+                                :title="attachment.isWorkspaceArtifact || attachment.previewKind === '3d' ? ncfT('AdminChat.WorkspaceArtifact.Preview', attachment.name) : ncfT('AdminChat.WorkspaceArtifact.Download', attachment.name)"
+                                @@click="attachment.isWorkspaceArtifact || attachment.previewKind === '3d' ? openWorkspaceArtifact(attachment) : downloadWorkspaceEntry(attachment.relativePath)">
+                                <i :class="attachment.previewKind === '3d' ? 'fa fa-cube' : workspaceFileIcon(attachment.relativePath)"></i>
                                 <span>{{ attachment.name }}</span>
+                                <small v-if="attachment.isWorkspaceArtifact">Workspace</small>
                                 <small v-if="attachment.useVision">视觉</small>
                             </button>
                         </div>
@@ -498,6 +556,8 @@
                         <div class="message-trajectory-approvals" v-if="message.roleType === 1 && !isManageMode && message.pendingApprovals && message.pendingApprovals.length > 0">
                             <div v-for="approval in message.pendingApprovals" :key="approval.requestId" class="trajectory-approval-item">
                                 <span><i class="fa fa-shield"></i> {{ approval.toolName }}</span>
+                                <el-input v-model="approval.reason" size="mini" class="trajectory-approval-reason"
+                                          placeholder="可选：补充说明或拒绝原因"></el-input>
                                 <el-button type="success" size="mini" @@click="respondApproval(message.trajectoryId, approval, true)">允许</el-button>
                                 <el-button type="danger" plain size="mini" @@click="respondApproval(message.trajectoryId, approval, false)">拒绝</el-button>
                             </div>
@@ -551,7 +611,7 @@
                     <div class="message-content">
                         <div class="message-meta">
                             <span class="message-role">@AR["AdminChat.RoleAssistant"]</span>
-                            <span class="live-run-status">{{ liveStatusText || (chatMode === 'harness' ? '正在规划任务…' : '正在生成回答…') }}</span>
+                            <span class="live-run-status">{{ liveStatusText || (chatMode === 'simple' ? '正在生成回答…' : (chatMode === 'execute' ? '正在执行任务…' : '正在规划任务…')) }}</span>
                         </div>
                         <div class="message-text live-generation-text" v-if="liveThinkingText || liveAssistantText">
                             <div v-if="liveThinkingText" class="live-thinking-preview">
@@ -662,6 +722,19 @@
                             <small>{{ item.relativePath }}{{ item.isDirectory ? '/' : '' }}</small>
                         </button>
                     </div>
+                    <div v-if="chatCommandMenuOpen && chatCommandSuggestionsFor === 'inputMessage' && slashCommandOptions('inputMessage').length"
+                         class="chat-command-popover" role="listbox" aria-label="AdminChat 命令">
+                        <button v-for="option in slashCommandOptions('inputMessage')" :key="option.value"
+                                type="button" class="chat-command-option" role="option"
+                                @@mousedown.prevent="selectSlashCommand('inputMessage', option)">
+                            <strong>{{ option.value }}</strong>
+                            <span>{{ option.label }}</span>
+                            <em v-if="option.moduleName"
+                                class="chat-command-module"
+                                :style="{ '--chat-command-accent': option.accentColor || '#909399' }">{{ option.moduleName }}</em>
+                            <small>{{ option.hint }}</small>
+                        </button>
+                    </div>
                     <el-input
                         type="textarea"
                         v-model="inputMessage"
@@ -671,10 +744,10 @@
                         :rows="3"
                         :disabled="!currentSessionId || isCurrentSessionRunning"
                         @@keydown.native="handleChatInputKeydown"
-                        @@input.native="handleWorkspaceMentionEdit('inputMessage', $event)"
+                        @@input.native="handleWorkspaceMentionEdit('inputMessage', $event); updateSlashCommandMenu('inputMessage')"
                         @@click.native="handleWorkspaceMentionEdit('inputMessage', $event)"
                         @@keyup.native="handleWorkspaceMentionEdit('inputMessage', $event)"
-                        @@blur.native="closeWorkspaceMention"
+                        @@blur.native="closeWorkspaceMention(); chatCommandMenuOpen = false"
                         @@paste.native="handleWorkspacePaste"
                         class="message-input">
                     </el-input>
@@ -693,7 +766,7 @@
                     <details class="chat-inline-settings">
                         <summary>
                             <i class="fa fa-sliders"></i>
-                            <span>对话设置</span>
+                            <span>{{ ncfT('AdminChat.Settings.Title') }}</span>
                             <i class="fa fa-angle-down chat-inline-settings-arrow"></i>
                         </summary>
                         <div class="chat-inline-settings-panel">
@@ -720,14 +793,49 @@
                                 </el-option>
                             </el-select>
                             <span class="ncf-doc-help-group">
-                                <el-radio-group v-model="chatMode" size="mini" class="chat-mode-toggle" :disabled="isCurrentSessionRunning">
-                                    <el-radio-button label="simple">
-                                        <i class="fa fa-comment"></i> @AR["AdminChat.ModeSimple"]
-                                    </el-radio-button>
-                                    <el-radio-button label="harness">
-                                        <i class="fa fa-rocket"></i> @AR["AdminChat.ModeHarness"]
-                                    </el-radio-button>
-                                </el-radio-group>
+                                <el-popover v-model="chatModePopoverOpen" placement="top-start" trigger="click"
+                                            width="370" popper-class="admin-chat-mode-popper" :visible-arrow="false">
+                                    <div class="chat-mode-popover-content">
+                                        <div class="chat-mode-popover-title">{{ ncfT('AdminChat.Settings.ModeTitle') }}</div>
+                                        <p class="chat-mode-popover-caption">{{ ncfT('AdminChat.Settings.ModeCaption') }}</p>
+                                        <button v-for="option in chatModeOptions" :key="'chat-mode-' + option.value"
+                                                type="button" class="chat-mode-option"
+                                                :class="{ 'is-active': chatMode === option.value }"
+                                                :disabled="isCurrentSessionRunning"
+                                                @@click="selectChatMode(option.value)">
+                                            <i :class="option.icon" aria-hidden="true"></i>
+                                            <span class="chat-mode-option-main">
+                                                <strong>{{ option.label }}</strong>
+                                                <small>{{ option.description }}</small>
+                                            </span>
+                                            <i v-if="chatMode === option.value" class="el-icon-check chat-mode-option-check"></i>
+                                        </button>
+                                        <div v-if="chatMode !== 'simple'" class="chat-harness-options">
+                                            <div class="chat-mode-popover-section-title">{{ ncfT('AdminChat.Settings.HarnessAdvanced') }}</div>
+                                            <div class="chat-harness-number-row">
+                                                <span>{{ ncfT('AdminChat.Settings.MaxIterations') }}</span>
+                                                <el-input-number v-model="harnessMaxIterations" size="mini" :min="1" :max="64" :step="1" :disabled="isCurrentSessionRunning"></el-input-number>
+                                            </div>
+                                            <div class="chat-harness-number-row">
+                                                <span>{{ ncfT('AdminChat.Settings.MaxOutputTokens') }}</span>
+                                                <el-input-number v-model="chatMaxOutputTokens" size="mini" :min="256" :max="8000" :step="256" :disabled="isCurrentSessionRunning"></el-input-number>
+                                            </div>
+                                            <div class="chat-harness-option-grid">
+                                                <el-checkbox v-for="item in harnessOptionItems" :key="'chat-harness-' + item.key"
+                                                             v-model="harnessCapabilities[item.key]" :disabled="isCurrentSessionRunning">
+                                                    {{ item.label }}
+                                                </el-checkbox>
+                                            </div>
+                                            <p class="chat-mode-popover-caption">{{ ncfT('AdminChat.Settings.CapabilityNotice') }}</p>
+                                        </div>
+                                    </div>
+                                    <el-button slot="reference" size="mini" class="chat-mode-trigger"
+                                               :disabled="isCurrentSessionRunning">
+                                        <i :class="currentChatModeOption.icon"></i>
+                                        {{ chatModeLabel(chatMode) }}
+                                        <i class="el-icon-arrow-down"></i>
+                                    </el-button>
+                                </el-popover>
                                 <ncf-doc-help topic="admin.harness"></ncf-doc-help>
                             </span>
                             <span class="ncf-doc-help-group">
@@ -746,7 +854,7 @@
                                 </el-dropdown>
                                 <ncf-doc-help topic="admin.memory.modes"></ncf-doc-help>
                             </span>
-                            <button type="button" class="chat-inline-settings-close" aria-label="关闭对话设置" title="关闭" @@click.stop="closeInlineChatSettings">
+                            <button type="button" class="chat-inline-settings-close" :aria-label="ncfT('AdminChat.Settings.Close')" :title="ncfT('AdminChat.Settings.Close')" @@click.stop="closeInlineChatSettings">
                                 <i class="fa fa-times" aria-hidden="true"></i>
                             </button>
                         </div>
@@ -759,7 +867,7 @@
                             :loading="isStopping"
                             :disabled="isStopping"
                             @@click="stopCurrentRequest">
-                            终止
+                            @AR["AdminChat.Settings.Stop"]
                         </el-button>
                         <el-button
                             v-else
@@ -811,6 +919,19 @@
                                             <small>{{ item.relativePath }}{{ item.isDirectory ? '/' : '' }}</small>
                                         </button>
                                     </div>
+                                    <div v-if="chatCommandMenuOpen && chatCommandSuggestionsFor === 'chatInputText' && slashCommandOptions('chatInputText').length"
+                                         class="chat-command-popover" role="listbox" aria-label="AdminChat 命令">
+                                        <button v-for="option in slashCommandOptions('chatInputText')" :key="option.value"
+                                                type="button" class="chat-command-option" role="option"
+                                                @@mousedown.prevent="selectSlashCommand('chatInputText', option)">
+                                            <strong>{{ option.value }}</strong>
+                                            <span>{{ option.label }}</span>
+                                            <em v-if="option.moduleName"
+                                                class="chat-command-module"
+                                                :style="{ '--chat-command-accent': option.accentColor || '#909399' }">{{ option.moduleName }}</em>
+                                            <small>{{ option.hint }}</small>
+                                        </button>
+                                    </div>
                                     <el-input
                                         type="textarea"
                                         v-model="chatInputText"
@@ -820,10 +941,10 @@
                                         :rows="4"
                                         :autosize="{ minRows: 4, maxRows: 8 }"
                                         @@keydown.native="handleLauncherInputKeydown"
-                                        @@input.native="handleWorkspaceMentionEdit('chatInputText', $event)"
+                                        @@input.native="handleWorkspaceMentionEdit('chatInputText', $event); updateSlashCommandMenu('chatInputText')"
                                         @@click.native="handleWorkspaceMentionEdit('chatInputText', $event)"
                                         @@keyup.native="handleWorkspaceMentionEdit('chatInputText', $event)"
-                                        @@blur.native="closeWorkspaceMention"
+                                        @@blur.native="closeWorkspaceMention(); chatCommandMenuOpen = false"
                                         @@paste.native="handleWorkspacePaste"
                                         class="chat-entrance-input"
                                         resize="none">
@@ -885,16 +1006,49 @@
                                 <div class="launcher-toolbar-control launcher-toolbar-mode">
                                     <span class="launcher-toolbar-label">
                                         <i class="fa fa-sliders"></i>
-                                        <span>执行模式</span>
+                                        <span>{{ ncfT('AdminChat.Settings.ModeLabel') }}</span>
                                     </span>
-                                    <el-radio-group v-model="launcherChatMode" size="mini" class="launcher-mode-toggle">
-                                        <el-radio-button label="simple">
-                                            <i class="fa fa-comment"></i> @AR["AdminChat.ModeSimple"]
-                                        </el-radio-button>
-                                        <el-radio-button label="harness">
-                                            <i class="fa fa-rocket"></i> @AR["AdminChat.ModeHarness"]
-                                        </el-radio-button>
-                                    </el-radio-group>
+                                    <el-popover v-model="launcherModePopoverOpen" placement="top-start" trigger="click"
+                                                width="370" popper-class="admin-chat-mode-popper" :visible-arrow="false">
+                                        <div class="chat-mode-popover-content">
+                                            <div class="chat-mode-popover-title">{{ ncfT('AdminChat.Settings.ModeTitle') }}</div>
+                                            <p class="chat-mode-popover-caption">{{ ncfT('AdminChat.Settings.LauncherModeCaption') }}</p>
+                                            <button v-for="option in chatModeOptions" :key="'launcher-mode-' + option.value"
+                                                    type="button" class="chat-mode-option"
+                                                    :class="{ 'is-active': launcherChatMode === option.value }"
+                                                    @@click="selectLauncherMode(option.value)">
+                                                <i :class="option.icon" aria-hidden="true"></i>
+                                                <span class="chat-mode-option-main">
+                                                    <strong>{{ option.label }}</strong>
+                                                    <small>{{ option.description }}</small>
+                                                </span>
+                                                <i v-if="launcherChatMode === option.value" class="el-icon-check chat-mode-option-check"></i>
+                                            </button>
+                                            <div v-if="launcherChatMode !== 'simple'" class="chat-harness-options">
+                                                <div class="chat-mode-popover-section-title">{{ ncfT('AdminChat.Settings.HarnessAdvanced') }}</div>
+                                                <div class="chat-harness-number-row">
+                                                    <span>{{ ncfT('AdminChat.Settings.MaxIterations') }}</span>
+                                                    <el-input-number v-model="harnessMaxIterations" size="mini" :min="1" :max="64" :step="1"></el-input-number>
+                                                </div>
+                                                <div class="chat-harness-number-row">
+                                                    <span>{{ ncfT('AdminChat.Settings.MaxOutputTokens') }}</span>
+                                                    <el-input-number v-model="chatMaxOutputTokens" size="mini" :min="256" :max="8000" :step="256"></el-input-number>
+                                                </div>
+                                                <div class="chat-harness-option-grid">
+                                                    <el-checkbox v-for="item in harnessOptionItems" :key="'launcher-harness-' + item.key"
+                                                                 v-model="harnessCapabilities[item.key]">
+                                                        {{ item.label }}
+                                                    </el-checkbox>
+                                                </div>
+                                                <p class="chat-mode-popover-caption">{{ ncfT('AdminChat.Settings.CapabilityNotice') }}</p>
+                                            </div>
+                                        </div>
+                                        <el-button slot="reference" size="mini" class="chat-mode-trigger">
+                                            <i :class="launcherChatModeOption.icon"></i>
+                                            {{ chatModeLabel(launcherChatMode) }}
+                                            <i class="el-icon-arrow-down"></i>
+                                        </el-button>
+                                    </el-popover>
                                     <ncf-doc-help topic="admin.harness"></ncf-doc-help>
                                 </div>
 
@@ -1232,7 +1386,7 @@
                         <div :style="{ height: workspaceLineBottomPad + 'px' }"></div>
                     </div>
                     <iframe
-                        v-else-if="workspacePreviewIsDocument"
+                        v-else-if="workspacePreviewIsDocument || workspacePreviewIs3D"
                         class="chat-workspace-html-frame"
                         sandbox="allow-scripts"
                         :srcdoc="workspacePreviewSrcdoc"
@@ -1538,7 +1692,16 @@
                           :disabled="memoryBusy"></el-input>
             </el-tab-pane>
             <el-tab-pane :label="ncfT('AdminChat.Memory.SystemMessage')" name="system">
-                <div class="chat-memory-panel-heading"><h3>@AR["AdminChat.Memory.SystemMessage"]<ncf-doc-help topic="admin.memory.system"></ncf-doc-help></h3></div>
+                <div class="chat-memory-panel-heading">
+                    <div>
+                        <h3>@AR["AdminChat.Memory.SystemMessage"]<ncf-doc-help topic="admin.memory.system"></ncf-doc-help></h3>
+                        <p class="chat-memory-caption">默认系统提示词由 PromptRange 管理；当前文本是个人或租户附加偏好。</p>
+                    </div>
+                    <el-button type="primary" plain size="mini" icon="el-icon-edit-outline"
+                               @@click="openSystemMessagePromptRange">
+                        在 PromptRange 中编辑和评分
+                    </el-button>
+                </div>
                 <p class="chat-memory-caption">@AR["AdminChat.Memory.SystemNotice"]</p>
                 <el-input type="textarea" :rows="6" v-model="memorySystemMessage" :maxlength="2000"
                           :disabled="memoryBusy"></el-input>
@@ -1562,6 +1725,94 @@
             </el-button>
             <el-button size="small" :disabled="memoryBusy" @@click="memoryDialogVisible = false">@AR["Xncf.CloseDialog"]</el-button>
             <el-button v-if="memoryTab === 'edit' || memoryTab === 'system'" type="primary" size="small" :loading="memoryBusy" @@click="saveMemory">@AR["AdminChat.Memory.SaveChanges"]</el-button>
+        </div>
+    </el-dialog>
+
+    <button v-show="selectionShotVisible" type="button" class="chat-selection-shot"
+            :style="{ left: selectionShotLeft + 'px', top: selectionShotTop + 'px' }"
+            @@mousedown.prevent
+            @@click="openPromptShotting(selectionShotText)">
+        <i class="fa fa-bullseye" aria-hidden="true"></i>
+        <span>@AR["AdminChat.PromptShotting"]</span>
+    </button>
+
+    <el-dialog
+        :visible.sync="promptShottingVisible"
+        width="720px"
+        custom-class="prompt-shotting-dialog"
+        :close-on-click-modal="!promptShottingSaving"
+        :close-on-press-escape="!promptShottingSaving">
+        <div slot="title" class="prompt-shotting-title">
+            <i class="fa fa-bullseye" aria-hidden="true"></i>
+            <span>@AR["AdminChat.PromptShotting"]</span>
+        </div>
+        <el-form label-position="top" size="small" v-loading="promptShottingLoading">
+            <el-form-item label="@AR["AdminChat.PromptShotting.Range"]">
+                <el-radio-group v-model="promptShottingRangeMode">
+                    <el-radio label="existing">@AR["AdminChat.PromptShotting.ExistingRange"]</el-radio>
+                    <el-radio label="new">@AR["AdminChat.PromptShotting.NewRange"]</el-radio>
+                </el-radio-group>
+                <el-select v-if="promptShottingRangeMode === 'existing'"
+                           v-model="promptShottingRangeId"
+                           filterable
+                           class="prompt-shotting-range-select"
+                           :placeholder="ncfT('AdminChat.PromptShotting.SelectRange')">
+                    <el-option v-for="range in promptShottingRanges"
+                               :key="range.id"
+                               :label="range.name"
+                               :value="range.id">
+                        <span>{{ range.name }}</span>
+                        <small class="prompt-shotting-range-count">{{ ncfT('AdminChat.PromptShotting.RangeCount', range.promptCount) }}</small>
+                    </el-option>
+                </el-select>
+                <el-input v-else v-model="promptShottingNewRangeName"
+                          :placeholder="ncfT('AdminChat.PromptShotting.RangeNamePlaceholder')"></el-input>
+            </el-form-item>
+            <el-form-item label="@AR["AdminChat.PromptShotting.Prompt"]">
+                <el-input v-model="promptShottingPrompt"
+                          type="textarea"
+                          :autosize="{ minRows: 5, maxRows: 14 }"></el-input>
+            </el-form-item>
+            <el-form-item label="@AR["AdminChat.PromptShotting.Model"]">
+                <el-select v-model="promptShottingModelId" class="prompt-shotting-range-select">
+                    <el-option v-for="model in aiModelOptions"
+                               :key="model.id"
+                               :label="model.name"
+                               :value="model.id"></el-option>
+                </el-select>
+                <div class="prompt-shotting-defaults">
+                    <i class="el-icon-info" aria-hidden="true"></i>
+                    @AR["AdminChat.PromptShotting.DefaultParameters"]
+                </div>
+            </el-form-item>
+            <el-alert v-if="promptShottingResult"
+                      type="success"
+                      :closable="false"
+                      class="prompt-shotting-output"
+                      :title="ncfT('AdminChat.PromptShotting.Result', promptShottingResult.promptCode)">
+                <div class="prompt-shotting-result-meta">
+                    <span class="prompt-shotting-code">
+                        <i class="fa fa-code-fork" aria-hidden="true"></i>
+                        {{ promptShottingResult.promptCode }}
+                    </span>
+                    <el-button type="text" size="mini"
+                               @@click="openPromptShottingTarget(promptShottingResult.rangeId, promptShottingResult.promptItemId)">
+                        <i class="el-icon-position" aria-hidden="true"></i>
+                        @AR["AdminChat.PromptShotting.OpenTarget"]
+                    </el-button>
+                </div>
+                <div v-if="promptShottingResult.output" class="prompt-shotting-output-content">{{ promptShottingResult.output }}</div>
+            </el-alert>
+        </el-form>
+        <div slot="footer">
+            <el-button :disabled="promptShottingSaving" @@click="promptShottingVisible = false">@AR["Xncf.CloseDialog"]</el-button>
+            <el-button :loading="promptShottingSaving" @@click="savePromptShot(false)">
+                @AR["AdminChat.PromptShotting.Save"]
+            </el-button>
+            <el-button type="primary" :loading="promptShottingSaving" @@click="savePromptShot(true)">
+                <i class="fa fa-bullseye" aria-hidden="true"></i>
+                @AR["AdminChat.PromptShotting.SaveAndRun"]
+            </el-button>
         </div>
     </el-dialog>
 
@@ -1640,7 +1891,8 @@
             initialMessage: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.InitialMessage ?? string.Empty)),
             currentUserId: @Model.CurrentUserId,
             isSuperAdmin: @(Model.IsSuperAdmin ? "true" : "false"),
-            moduleUids: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ModuleUids ?? string.Empty))
+            moduleUids: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ModuleUids ?? string.Empty)),
+            chatTools: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ChatTools))
         };
     </script>
     <script src="~/js/Admin/Pages/AdminChat/Chat.js" asp-append-version="true"></script>

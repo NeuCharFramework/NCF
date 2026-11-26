@@ -173,8 +173,13 @@ test('every runtime Admin page is explicitly mapped or excluded and every inline
     const { api, context } = setup();
     const catalog = context.window.NcfDocHelpCatalog;
     const root = path.resolve(admin, '../../..');
-    const files = execFileSync('git', ['ls-files', '*Areas/Admin/Pages/*.cshtml'], { cwd: root, encoding: 'utf8' })
-        .trim().split('\n').filter(file => !/(\/Tests\/|\/templates\/|\/Template_)/.test(file));
+    const trackedFiles = execFileSync('git', ['ls-files', '*Areas/Admin/Pages/*.cshtml'],
+        { cwd: root, encoding: 'utf8' }).trim().split('\n');
+    const untrackedFiles = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '*Areas/Admin/Pages/*.cshtml'],
+        { cwd: root, encoding: 'utf8' }).trim().split('\n');
+    const files = [...new Set([...trackedFiles, ...untrackedFiles])]
+        .filter(file => file && fs.existsSync(path.join(root, file)))
+        .filter(file => !/(\/Tests\/|\/templates\/|\/Template_)/.test(file));
     const routes = new Set();
     for (const file of files) {
         const source = fs.readFileSync(path.join(root, file), 'utf8');
@@ -210,6 +215,7 @@ test('page overviews and nearby controls retain their audited contextual topics'
         '/Admin/SenparcTrace/DateLog': 'admin.logs.details',
         '/Admin/XncfModule/Start': 'modules.lifecycle',
         '/Admin/MCP/Index': 'mcp.home',
+        '/Admin/Connectors/Index': 'connectors.manage',
         '/Admin/AgentsManager/Index': 'agents.manage',
         '/Admin/PromptRange/Index': 'prompts.dashboard',
         '/Admin/PromptRange/Prompt': 'prompts.workbench',
@@ -261,6 +267,7 @@ test('substantial help opens its owning guide directly, not the general director
         ['neubell-webhooks', ['admin.neubell']],
         ['neuchar-pivot', ['pivot.boards', 'pivot.aggregate', 'pivot.access']],
         ['mcp-manager', ['mcp.home', 'mcp.connections']],
+        ['connectors', ['connectors.manage']],
         ['aikernel-admin', ['ai.models', 'ai.vectors', 'ai.tokens', 'ai.dashboard']],
         ['aikernel-local-fine-tuning', ['ai.fine-tuning', 'ai.workers']],
         ['knowledge-base', ['knowledge.manage', 'knowledge.create', 'knowledge.recall', 'knowledge.recall.top-k']],

@@ -19,13 +19,13 @@
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="9.0.0" />
-    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.0-preview11" />
+    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Senparc.Web\Senparc.Web.csproj" />
     <ProjectReference Include="..\Senparc.Xncf.Accounts\Senparc.Xncf.Accounts.csproj" />
-    <ProjectReference Include="..\Senparc.Xncf.Installer\Senparc.Xncf.Installer.csproj" />
+    <ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\System\Senparc.Xncf.Installer\[5930]Senparc.Xncf.Installer.csproj" />
   </ItemGroup>
 
 </Project>

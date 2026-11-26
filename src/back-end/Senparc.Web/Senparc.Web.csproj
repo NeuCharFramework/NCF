@@ -24,31 +24,32 @@
 		</PackageReleaseNotes>
 	</PropertyGroup>
 	<ItemGroup>
-		<PackageReference Include="Senparc.Ncf.Core" Version="0.31.0-preview11" />
-		<PackageReference Include="Senparc.Xncf.Connectors" Version="0.1.0" />
-		<PackageReference Include="Senparc.Xncf.DesktopBridge" Version="0.4.11" />
+		<PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
+		<PackageReference Include="Senparc.Xncf.Connectors" Version="0.1.1.1" />
+		<PackageReference Include="Senparc.Xncf.DesktopBridge" Version="0.4.12.1" />
 		<PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.14" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.33" />
 		<PackageReference Include="Senparc.CO2NET.AspNet" Version="2.1.4" />
 		<PackageReference Include="Senparc.CO2NET" Version="4.2.0" />
-		<PackageReference Include="Senparc.Ncf.Database.Sqlite" Version="0.20.13" />
-		<PackageReference Include="Senparc.Ncf.Database.SqlServer" Version="0.20.13" />
-		<PackageReference Include="Senparc.Xncf.AreasBase" Version="0.13.13" />
-		<PackageReference Include="Senparc.Xncf.DatabaseToolkit" Version="0.27.12" />
-		<PackageReference Include="Senparc.Xncf.Menu" Version="0.14.13" />
-		<PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.13" />
-		<PackageReference Include="Senparc.Xncf.SystemManager" Version="0.15.13" />
-		<PackageReference Include="Senparc.Xncf.SystemPermission" Version="0.15.13" />
-		<PackageReference Include="Senparc.Xncf.Tenant" Version="0.15.16" />
-		<PackageReference Include="Senparc.Xncf.Terminal" Version="0.22.13" />
-		<PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="0.15.13" />
-		<PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="0.4.6" />
-		<PackageReference Include="Senparc.Xncf.Sandbox" Version="0.4.3" />
+		<PackageReference Include="Senparc.Ncf.Database.Sqlite" Version="0.20.14.1" />
+		<PackageReference Include="Senparc.Ncf.Database.SqlServer" Version="0.20.14.1" />
+		<PackageReference Include="Senparc.Xncf.AreasBase" Version="0.13.14.1" />
+		<PackageReference Include="Senparc.Xncf.DatabaseToolkit" Version="0.27.13.1" />
+		<PackageReference Include="Senparc.Xncf.Menu" Version="0.14.14.1" />
+		<PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.14.1" />
+		<PackageReference Include="Senparc.Xncf.SystemManager" Version="0.15.14.1" />
+		<PackageReference Include="Senparc.Xncf.SystemPermission" Version="0.15.14.1" />
+		<PackageReference Include="Senparc.Xncf.Tenant" Version="0.15.17.1" />
+		<PackageReference Include="Senparc.Xncf.Terminal" Version="0.22.14.1" />
+		<PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="0.15.14.1" />
+		<PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="0.4.8.1" />
+		<PackageReference Include="Senparc.Xncf.Sandbox" Version="0.4.4.1" />
 	</ItemGroup>
 	<ItemGroup>
 		<!--<ProjectReference Include="..\Senparc.Aspire.ServiceDefaults\Senparc.Aspire.ServiceDefaults.csproj" />-->
 		<!--<ProjectReference Include="..\Senparc.Xncf.Accounts\Senparc.Xncf.Accounts.csproj" />-->
-		<ProjectReference Include="..\Senparc.Xncf.Installer\Senparc.Xncf.Installer.csproj" />
+		<ProjectReference Include="..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
+		<ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\System\Senparc.Xncf.Installer\[5930]Senparc.Xncf.Installer.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Remove="App_Data/**/*.cs" />

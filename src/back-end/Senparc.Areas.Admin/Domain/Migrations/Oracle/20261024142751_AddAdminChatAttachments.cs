@@ -1,14 +1,14 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：20261024142751_AddAdminChatAttachments.cs
-    文件功能描述：20261024142751_AddAdminChatAttachments 相关定义与实现
+    File name: 20261024142751_AddAdminChatAttachments.cs
+    File description: 20261024142751_AddAdminChatAttachments related definitions and implementation
 
+    Created by: Senparc - 20250120
 
-    创建标识：Senparc - 20250120
-
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 支持 AddAdminChatAttachments 数据库迁移
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
 
 ----------------------------------------------------------------*/
 
@@ -27,7 +27,7 @@ namespace Senparc.Areas.Admin.Domain.Migrations.Oracle
             migrationBuilder.AddColumn<string>(
                 name: "AttachmentsJson",
                 table: "ADMIN_AdminChatMessage",
-                type: "NCLOB",
+                type: "NVARCHAR2(2000)",
                 nullable: true);
         }
 

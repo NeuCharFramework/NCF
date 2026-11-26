@@ -146,7 +146,7 @@
   <data name="AdminChat.Memory.Failed" xml:space="preserve"><value>Memory operation failed. Reload before retrying.</value></data>
   <data name="AdminChat.Memory.UpdateWarning" xml:space="preserve"><value>Memory was not updated this turn; existing memories were retained. Check PromptRange or reopen Memory settings.</value></data>
   <data name="Admin.Title" xml:space="preserve">
-    <value>NCF Admin Panel</value>
+    <value>System Admin Panel</value>
   </data>
   <data name="Admin.Nav.Home" xml:space="preserve">
     <value>Home</value>
@@ -160,6 +160,8 @@
   <data name="Admin.Tabs.Untitled" xml:space="preserve">
     <value>Untitled page</value>
   </data>
+  <data name="Admin.Tabs.BackToSource" xml:space="preserve"><value>Back to source:</value></data>
+  <data name="Admin.Tabs.CurrentPage" xml:space="preserve"><value>Current page</value></data>
   <data name="Admin.Tabs.ScrollLeft" xml:space="preserve">
     <value>Scroll tabs left</value>
   </data>
@@ -312,7 +314,7 @@
   <data name="Xncf.Install.ModuleNotFound" xml:space="preserve"><value>The target module was not found and cannot be installed.</value></data>
   <data name="Xncf.Install.Success" xml:space="preserve"><value>Installation completed successfully.</value></data>
   <data name="Xncf.Install.Failed" xml:space="preserve"><value>Installation failed: {0}</value></data>
-  <data name="Admin.Register.MenuName" xml:space="preserve"><value>NCF System Admin Panel</value></data>
+  <data name="Admin.Register.MenuName" xml:space="preserve"><value>System Admin Panel</value></data>
   <data name="Admin.Register.Description" xml:space="preserve"><value>This is the admin backend module used for self-management of the NCF system backend. Do not remove this module. If you really must, back up your data first.</value></data>
   <data name="Admin.Area.MenuManagement" xml:space="preserve"><value>Menu Management</value></data>
   <data name="Admin.Area.TraceLog" xml:space="preserve"><value>SenparcTrace Logs</value></data>
@@ -450,6 +452,10 @@
   <data name="AdminChat.Done" xml:space="preserve"><value>Done</value></data>
   <data name="AdminChat.MenuHierarchy" xml:space="preserve"><value>Menu hierarchy</value></data>
   <data name="AdminChat.NoPreview" xml:space="preserve"><value>This module has no preview details</value></data>
+  <data name="AdminChat.ReferenceWorkflowEnabled" xml:space="preserve"><value>Enabled Workflow</value></data>
+  <data name="AdminChat.WorkflowParameters" xml:space="preserve"><value>Workflow parameters</value></data>
+  <data name="AdminChat.WorkflowNoParameters" xml:space="preserve"><value>This Workflow requires no input parameters</value></data>
+  <data name="AdminChat.OptionalParameter" xml:space="preserve"><value>Optional parameter</value></data>
   <data name="AdminChat.SelectedCount" xml:space="preserve"><value>{0} selected</value></data>
   <data name="AdminChat.Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="AdminChat.ClearSelection" xml:space="preserve"><value>Clear selection</value></data>
@@ -703,6 +709,35 @@
   <data name="Trace.Content" xml:space="preserve"><value>Content</value></data>
   <data name="Trace.ReturnResult" xml:space="preserve"><value>Return result</value></data>
   <data name="Trace.PostData" xml:space="preserve"><value>POST data</value></data>
+  <data name="Trace.TotalRecords" xml:space="preserve"><value>Total records</value></data>
+  <data name="Trace.FileSize" xml:space="preserve"><value>File size</value></data>
+  <data name="Trace.LastUpdated" xml:space="preserve"><value>Last updated</value></data>
+  <data name="Trace.Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="Trace.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Trace.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Trace.Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Trace.Loading" xml:space="preserve"><value>Loading logs</value></data>
+  <data name="Trace.LoadFailed" xml:space="preserve"><value>Unable to load logs. Please try again.</value></data>
+  <data name="Trace.NoData" xml:space="preserve"><value>No matching logs</value></data>
+  <data name="Trace.RedactedNotice" xml:space="preserve"><value>Tokens, passwords, cookies, authorization values, and other sensitive log values are redacted.</value></data>
+  <data name="Trace.Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Trace.Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="Trace.CopyFailed" xml:space="preserve"><value>Copy failed. Check the browser permission.</value></data>
+  <data name="Trace.ExceptionStackTrace" xml:space="preserve"><value>Stack trace</value></data>
+  <data name="Trace.TypeNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Trace.TypeAPI" xml:space="preserve"><value>API</value></data>
+  <data name="Trace.TypePostRequest" xml:space="preserve"><value>POST request</value></data>
+  <data name="Trace.TypeGetRequest" xml:space="preserve"><value>GET request</value></data>
+  <data name="Trace.TypeException" xml:space="preserve"><value>Exception</value></data>
+  <data name="AdminChat.Command.AnalyzeSystemLogs" xml:space="preserve"><value>Analyze system logs</value></data>
+  <data name="AdminChat.Command.AnalyzeSystemLogsHint" xml:space="preserve"><value>Specify --date=yyyyMMdd and enter an analysis question</value></data>
+  <data name="AdminChat.Command.HelpSummary" xml:space="preserve"><value>/mode simple|plan|execute · /maxiterations 1-64 · /harness &lt;capability&gt; on|off · /maxtoken 256-8000</value></data>
+  <data name="Trace.AI.OverviewName" xml:space="preserve"><value>Get system log overview</value></data>
+  <data name="Trace.AI.OverviewDescription" xml:space="preserve"><value>Return redacted totals, types, grouped exceptions, and time range for a date; use as the first analysis step.</value></data>
+  <data name="Trace.AI.SearchName" xml:space="preserve"><value>Search system logs</value></data>
+  <data name="Trace.AI.SearchDescription" xml:space="preserve"><value>Search redacted log summaries by date, keyword, type, exception state, and thread; return at most 30 rows.</value></data>
+  <data name="Trace.AI.EvidenceName" xml:space="preserve"><value>Read system log evidence</value></data>
+  <data name="Trace.AI.EvidenceDescription" xml:space="preserve"><value>Read one redacted evidence entry by date and line, capped at 8000 characters.</value></data>
   <data name="AdminChat.AddReferenceModule" xml:space="preserve"><value>Add reference modules</value></data>
   <data name="AdminChat.SearchModulePlaceholder" xml:space="preserve"><value>Search module name / description / UID</value></data>
   <data name="AdminChat.SelectFiltered" xml:space="preserve"><value>Select all filtered results</value></data>
@@ -712,114 +747,114 @@
   <data name="AdminChat.NoMenuOrFunctions" xml:space="preserve"><value>This module has no available menus or functions.</value></data>
   <data name="AdminChat.NoMatchingModules" xml:space="preserve"><value>No matching modules</value></data>
   <data name="AdminChat.ConfirmAdd" xml:space="preserve"><value>Confirm add</value></data>
-  <data name="Frontend.001" xml:space="preserve"><value>Extension Modules||Extension Modules</value></data>
-  <data name="Frontend.002" xml:space="preserve"><value>Home||Home</value></data>
-  <data name="Frontend.003" xml:space="preserve"><value>Database sample||Database sample</value></data>
-  <data name="Frontend.004" xml:space="preserve"><value>Add||Add</value></data>
-  <data name="Frontend.005" xml:space="preserve"><value>Add||Add</value></data>
-  <data name="Frontend.006" xml:space="preserve"><value>Edit||Edit</value></data>
-  <data name="Frontend.007" xml:space="preserve"><value>Delete||Delete</value></data>
-  <data name="Frontend.008" xml:space="preserve"><value>Cancel||Cancel</value></data>
-  <data name="Frontend.009" xml:space="preserve"><value>Confirm||Confirm</value></data>
-  <data name="Frontend.010" xml:space="preserve"><value>Confirm||Confirm</value></data>
-  <data name="Frontend.011" xml:space="preserve"><value>Save||Save</value></data>
-  <data name="Frontend.012" xml:space="preserve"><value>Close||Close</value></data>
-  <data name="Frontend.013" xml:space="preserve"><value>Back||Back</value></data>
-  <data name="Frontend.014" xml:space="preserve"><value>Search||Search</value></data>
-  <data name="Frontend.015" xml:space="preserve"><value>Search||Search</value></data>
-  <data name="Frontend.016" xml:space="preserve"><value>Reset||Reset</value></data>
-  <data name="Frontend.017" xml:space="preserve"><value>Refresh||Refresh</value></data>
-  <data name="Frontend.018" xml:space="preserve"><value>Actions||Actions</value></data>
-  <data name="Frontend.019" xml:space="preserve"><value>Name||Name</value></data>
-  <data name="Frontend.020" xml:space="preserve"><value>Kind||Kind</value></data>
-  <data name="Frontend.021" xml:space="preserve"><value>Status||Status</value></data>
-  <data name="Frontend.022" xml:space="preserve"><value>Notes||Notes</value></data>
-  <data name="Frontend.023" xml:space="preserve"><value>Description||Description</value></data>
-  <data name="Frontend.024" xml:space="preserve"><value>Details||Details</value></data>
-  <data name="Frontend.025" xml:space="preserve"><value>Configure||Configure</value></data>
-  <data name="Frontend.026" xml:space="preserve"><value>Manage||Manage</value></data>
-  <data name="Frontend.027" xml:space="preserve"><value>List||List</value></data>
-  <data name="Frontend.028" xml:space="preserve"><value>Upload||Upload</value></data>
-  <data name="Frontend.029" xml:space="preserve"><value>Download||Download</value></data>
-  <data name="Frontend.030" xml:space="preserve"><value>Import||Import</value></data>
-  <data name="Frontend.031" xml:space="preserve"><value>Export||Export</value></data>
-  <data name="Frontend.032" xml:space="preserve"><value>Enabled||Enabled</value></data>
-  <data name="Frontend.033" xml:space="preserve"><value>Disabled||Disabled</value></data>
-  <data name="Frontend.034" xml:space="preserve"><value>All||All</value></data>
-  <data name="Frontend.035" xml:space="preserve"><value>No Data||No Data</value></data>
-  <data name="Frontend.036" xml:space="preserve"><value>No content||No content</value></data>
-  <data name="Frontend.037" xml:space="preserve"><value>Select||Select</value></data>
-  <data name="Frontend.038" xml:space="preserve"><value>Please fill in||Please fill in</value></data>
-  <data name="Frontend.039" xml:space="preserve"><value>Please enter||Please enter</value></data>
-  <data name="Frontend.040" xml:space="preserve"><value>Added time||Added time</value></data>
-  <data name="Frontend.041" xml:space="preserve"><value>Started||Started</value></data>
-  <data name="Frontend.042" xml:space="preserve"><value>Finished||Finished</value></data>
-  <data name="Frontend.043" xml:space="preserve"><value>Created||Created</value></data>
-  <data name="Frontend.044" xml:space="preserve"><value>Updated at||Updated at</value></data>
-  <data name="Frontend.045" xml:space="preserve"><value>File name||File name</value></data>
-  <data name="Frontend.046" xml:space="preserve"><value>File size||File size</value></data>
-  <data name="Frontend.047" xml:space="preserve"><value>Upload time||Upload time</value></data>
-  <data name="Frontend.048" xml:space="preserve"><value>Delete selected||Delete selected</value></data>
-  <data name="Frontend.049" xml:space="preserve"><value>Add file||Add file</value></data>
-  <data name="Frontend.050" xml:space="preserve"><value>Select file||Select file</value></data>
-  <data name="Frontend.051" xml:space="preserve"><value>Previous||Previous</value></data>
-  <data name="Frontend.052" xml:space="preserve"><value>Next||Next</value></data>
-  <data name="Frontend.053" xml:space="preserve"><value>Success||Success</value></data>
-  <data name="Frontend.054" xml:space="preserve"><value>Failed||Failed</value></data>
-  <data name="Frontend.055" xml:space="preserve"><value>Success||Success</value></data>
-  <data name="Frontend.056" xml:space="preserve"><value>Operation failed||Operation failed</value></data>
-  <data name="Frontend.057" xml:space="preserve"><value>Failed to load||Failed to load</value></data>
-  <data name="Frontend.058" xml:space="preserve"><value>Modules added successfully||Modules added successfully</value></data>
-  <data name="Frontend.059" xml:space="preserve"><value>Add failed||Add failed</value></data>
-  <data name="Frontend.060" xml:space="preserve"><value>Updated successfully||Updated successfully</value></data>
-  <data name="Frontend.061" xml:space="preserve"><value>Update failed||Update failed</value></data>
-  <data name="Frontend.062" xml:space="preserve"><value>Deleted successfully||Deleted successfully</value></data>
-  <data name="Frontend.063" xml:space="preserve"><value>Delete failed||Delete failed</value></data>
-  <data name="Frontend.064" xml:space="preserve"><value>Uploaded successfully||Uploaded successfully</value></data>
-  <data name="Frontend.065" xml:space="preserve"><value>Upload failed||Upload failed</value></data>
-  <data name="Frontend.066" xml:space="preserve"><value>Copied successfully||Copied successfully</value></data>
-  <data name="Frontend.067" xml:space="preserve"><value>Copy failed||Copy failed</value></data>
-  <data name="Frontend.068" xml:space="preserve"><value>Notice||Notice</value></data>
-  <data name="Frontend.069" xml:space="preserve"><value>Warning||Warning</value></data>
-  <data name="Frontend.070" xml:space="preserve"><value>Error||Error</value></data>
-  <data name="Frontend.071" xml:space="preserve"><value>Yes||Yes</value></data>
-  <data name="Frontend.072" xml:space="preserve"><value>No||No</value></data>
-  <data name="Frontend.073" xml:space="preserve"><value>Enabled||Enabled</value></data>
-  <data name="Frontend.074" xml:space="preserve"><value>Unknown||Unknown</value></data>
-  <data name="Frontend.075" xml:space="preserve"><value>Not set||Not set</value></data>
-  <data name="Frontend.076" xml:space="preserve"><value>No records||No records</value></data>
-  <data name="Frontend.077" xml:space="preserve"><value>Enter a keyword||Enter a keyword</value></data>
-  <data name="Frontend.078" xml:space="preserve"><value>Select a type||Select a type</value></data>
-  <data name="Frontend.079" xml:space="preserve"><value>Select status||Select status</value></data>
-  <data name="Frontend.080" xml:space="preserve"><value>Create||Create</value></data>
-  <data name="Frontend.081" xml:space="preserve"><value>Submit||Submit</value></data>
-  <data name="Frontend.082" xml:space="preserve"><value>View||View</value></data>
-  <data name="Frontend.083" xml:space="preserve"><value>Set as default||Set as default</value></data>
-  <data name="Frontend.084" xml:space="preserve"><value>Test||Test</value></data>
-  <data name="Frontend.085" xml:space="preserve"><value>Connected successfully||Connected successfully</value></data>
-  <data name="Frontend.086" xml:space="preserve"><value>Connection failed||Connection failed</value></data>
-  <data name="Frontend.087" xml:space="preserve"><value>Password is required!||Password is required!</value></data>
-  <data name="Frontend.088" xml:space="preserve"><value>{0} is duplicated.||{0} is duplicated.</value></data>
-  <data name="Frontend.089" xml:space="preserve"><value>Administrators cannot delete themselves!||Administrators cannot delete themselves!</value></data>
-  <data name="Frontend.090" xml:space="preserve"><value>Administrator does not exist!||Administrator does not exist!</value></data>
-  <data name="Frontend.091" xml:space="preserve"><value>Deleted successfully!||Deleted successfully!</value></data>
-  <data name="Frontend.092" xml:space="preserve"><value>WeChat log file does not exist:||WeChat log file does not exist:</value></data>
-  <data name="Frontend.093" xml:space="preserve"><value>{0} must be longer than 16 characters!||{0} must be longer than 16 characters!</value></data>
-  <data name="Frontend.094" xml:space="preserve"><value>The current session is not linked to any XNCF Module.||The current session is not linked to any XNCF Module.</value></data>
-  <data name="Frontend.095" xml:space="preserve"><value>No matching Module was found: "{0}". Call GetSessionModuleList first to confirm the modules in the current session.||No matching Module was found: "{0}". Call GetSessionModuleList first to confirm the modules in the current session.</value></data>
-  <data name="Frontend.096" xml:space="preserve"><value>Module not found: "{0}". Call GetSessionModuleList first to confirm the available modules.||Module not found: "{0}". Call GetSessionModuleList first to confirm the available modules.</value></data>
-  <data name="Frontend.097" xml:space="preserve"><value>Runtime registration for Module {0} was not found, so database information cannot be read.||Runtime registration for Module {0} was not found, so database information cannot be read.</value></data>
-  <data name="Frontend.098" xml:space="preserve"><value>No Module is registered in the system.||No Module is registered in the system.</value></data>
-  <data name="Frontend.099" xml:space="preserve"><value>SenparcAiSetting was not loaded. Check the appsettings.json configuration.||SenparcAiSetting was not loaded. Check the appsettings.json configuration.</value></data>
-  <data name="Frontend.100" xml:space="preserve"><value>SenparcAiSetting.AiPlatform is still UnSet. Set an available platform in appsettings.json first.||SenparcAiSetting.AiPlatform is still UnSet. Set an available platform in appsettings.json first.</value></data>
-  <data name="Frontend.101" xml:space="preserve"><value>The AIKernel Module is not installed or not enabled, so the system cannot switch to the specified AI model.||The AIKernel Module is not installed or not enabled, so the system cannot switch to the specified AI model.</value></data>
-  <data name="Frontend.102" xml:space="preserve"><value>AIModelService could not be resolved, so the specified AI model cannot be loaded.||AIModelService could not be resolved, so the specified AI model cannot be loaded.</value></data>
-  <data name="Frontend.103" xml:space="preserve"><value>The selected AI model does not exist: {0}||The selected AI model does not exist: {0}</value></data>
-  <data name="Frontend.104" xml:space="preserve"><value>The selected AI model is not a Chat type: {0}||The selected AI model is not a Chat type: {0}</value></data>
-  <data name="Frontend.105" xml:space="preserve"><value>The current user is not signed in, so renewal is not possible.||The current user is not signed in, so renewal is not possible.</value></data>
-  <data name="Frontend.106" xml:space="preserve"><value>User information does not exist!||User information does not exist!</value></data>
-  <data name="Frontend.107" xml:space="preserve"><value>The username does not exist or the password is incorrect: {0}!||The username does not exist or the password is incorrect: {0}!</value></data>
-  <data name="Frontend.108" xml:space="preserve"><value>The username does not exist or the password is incorrect!||The username does not exist or the password is incorrect!</value></data>
+  <data name="Frontend.Admin.ExtensionModules" xml:space="preserve"><value>Extension Modules</value></data>
+  <data name="Frontend.Admin.Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Frontend.Admin.DatabaseSample" xml:space="preserve"><value>Database sample</value></data>
+  <data name="Frontend.Admin.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Frontend.Admin.AddAlternate" xml:space="preserve"><value>Add</value></data>
+  <data name="Frontend.Admin.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Frontend.Admin.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Frontend.Admin.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Frontend.Admin.Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Frontend.Admin.ConfirmAlternate" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Frontend.Admin.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Frontend.Admin.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Frontend.Admin.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Frontend.Admin.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Frontend.Admin.SearchAlternate" xml:space="preserve"><value>Search</value></data>
+  <data name="Frontend.Admin.Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Frontend.Admin.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Frontend.Admin.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Frontend.Admin.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Frontend.Admin.Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="Frontend.Admin.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Frontend.Admin.Notes" xml:space="preserve"><value>Notes</value></data>
+  <data name="Frontend.Admin.Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Frontend.Admin.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Frontend.Admin.Configure" xml:space="preserve"><value>Configure</value></data>
+  <data name="Frontend.Admin.Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="Frontend.Admin.List" xml:space="preserve"><value>List</value></data>
+  <data name="Frontend.Admin.Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="Frontend.Admin.Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Frontend.Admin.Import" xml:space="preserve"><value>Import</value></data>
+  <data name="Frontend.Admin.Export" xml:space="preserve"><value>Export</value></data>
+  <data name="Frontend.Admin.Enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Frontend.Admin.Disabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="Frontend.Admin.All" xml:space="preserve"><value>All</value></data>
+  <data name="Frontend.Admin.NoData" xml:space="preserve"><value>No Data</value></data>
+  <data name="Frontend.Admin.NoContent" xml:space="preserve"><value>No content</value></data>
+  <data name="Frontend.Admin.Select" xml:space="preserve"><value>Select</value></data>
+  <data name="Frontend.Admin.PleaseFillIn" xml:space="preserve"><value>Please fill in</value></data>
+  <data name="Frontend.Admin.PleaseEnter" xml:space="preserve"><value>Please enter</value></data>
+  <data name="Frontend.Admin.AddedTime" xml:space="preserve"><value>Added time</value></data>
+  <data name="Frontend.Admin.Started" xml:space="preserve"><value>Started</value></data>
+  <data name="Frontend.Admin.Finished" xml:space="preserve"><value>Finished</value></data>
+  <data name="Frontend.Admin.Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Frontend.Admin.UpdatedAt" xml:space="preserve"><value>Updated at</value></data>
+  <data name="Frontend.Admin.FileName" xml:space="preserve"><value>File name</value></data>
+  <data name="Frontend.Admin.FileSize" xml:space="preserve"><value>File size</value></data>
+  <data name="Frontend.Admin.UploadTime" xml:space="preserve"><value>Upload time</value></data>
+  <data name="Frontend.Admin.DeleteSelected" xml:space="preserve"><value>Delete selected</value></data>
+  <data name="Frontend.Admin.AddFile" xml:space="preserve"><value>Add file</value></data>
+  <data name="Frontend.Admin.SelectFile" xml:space="preserve"><value>Select file</value></data>
+  <data name="Frontend.Admin.Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Frontend.Admin.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Frontend.Admin.Success" xml:space="preserve"><value>Success</value></data>
+  <data name="Frontend.Admin.Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Frontend.Admin.SuccessAlternate" xml:space="preserve"><value>Success</value></data>
+  <data name="Frontend.Admin.OperationFailed" xml:space="preserve"><value>Operation failed</value></data>
+  <data name="Frontend.Admin.FailedToLoad" xml:space="preserve"><value>Failed to load</value></data>
+  <data name="Frontend.Admin.ModulesAddedSuccessfully" xml:space="preserve"><value>Modules added successfully</value></data>
+  <data name="Frontend.Admin.AddFailed" xml:space="preserve"><value>Add failed</value></data>
+  <data name="Frontend.Admin.UpdatedSuccessfully" xml:space="preserve"><value>Updated successfully</value></data>
+  <data name="Frontend.Admin.UpdateFailed" xml:space="preserve"><value>Update failed</value></data>
+  <data name="Frontend.Admin.DeletedSuccessfully" xml:space="preserve"><value>Deleted successfully</value></data>
+  <data name="Frontend.Admin.DeleteFailed" xml:space="preserve"><value>Delete failed</value></data>
+  <data name="Frontend.Admin.UploadedSuccessfully" xml:space="preserve"><value>Uploaded successfully</value></data>
+  <data name="Frontend.Admin.UploadFailed" xml:space="preserve"><value>Upload failed</value></data>
+  <data name="Frontend.Admin.CopiedSuccessfully" xml:space="preserve"><value>Copied successfully</value></data>
+  <data name="Frontend.Admin.CopyFailed" xml:space="preserve"><value>Copy failed</value></data>
+  <data name="Frontend.Admin.Notice" xml:space="preserve"><value>Notice</value></data>
+  <data name="Frontend.Admin.Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Frontend.Admin.Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Frontend.Admin.Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Frontend.Admin.No" xml:space="preserve"><value>No</value></data>
+  <data name="Frontend.Admin.EnabledAlternate" xml:space="preserve"><value>Enabled</value></data>
+  <data name="Frontend.Admin.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Frontend.Admin.NotSet" xml:space="preserve"><value>Not set</value></data>
+  <data name="Frontend.Admin.NoRecords" xml:space="preserve"><value>No records</value></data>
+  <data name="Frontend.Admin.EnterAKeyword" xml:space="preserve"><value>Enter a keyword</value></data>
+  <data name="Frontend.Admin.SelectAType" xml:space="preserve"><value>Select a type</value></data>
+  <data name="Frontend.Admin.SelectStatus" xml:space="preserve"><value>Select status</value></data>
+  <data name="Frontend.Admin.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Frontend.Admin.Submit" xml:space="preserve"><value>Submit</value></data>
+  <data name="Frontend.Admin.View" xml:space="preserve"><value>View</value></data>
+  <data name="Frontend.Admin.SetAsDefault" xml:space="preserve"><value>Set as default</value></data>
+  <data name="Frontend.Admin.Test" xml:space="preserve"><value>Test</value></data>
+  <data name="Frontend.Admin.ConnectedSuccessfully" xml:space="preserve"><value>Connected successfully</value></data>
+  <data name="Frontend.Admin.ConnectionFailed" xml:space="preserve"><value>Connection failed</value></data>
+  <data name="Frontend.Admin.PasswordIsRequired" xml:space="preserve"><value>Password is required!</value></data>
+  <data name="Frontend.Admin.ValueIsDuplicated" xml:space="preserve"><value>{0} is duplicated.</value></data>
+  <data name="Frontend.Admin.AdministratorsCannotDeleteThemselves" xml:space="preserve"><value>Administrators cannot delete themselves!</value></data>
+  <data name="Frontend.Admin.AdministratorDoesNotExist" xml:space="preserve"><value>Administrator does not exist!</value></data>
+  <data name="Frontend.Admin.DeletedSuccessfullyEmphasis" xml:space="preserve"><value>Deleted successfully!</value></data>
+  <data name="Frontend.Admin.WeChatLogFileDoesNotExist" xml:space="preserve"><value>WeChat log file does not exist:</value></data>
+  <data name="Frontend.Admin.ValueMustBeLongerThan16Characters" xml:space="preserve"><value>{0} must be longer than 16 characters!</value></data>
+  <data name="Frontend.Admin.TheCurrentSessionIsNotLinkedToAnyXNCFModule" xml:space="preserve"><value>The current session is not linked to any XNCF Module.</value></data>
+  <data name="Frontend.Admin.NoMatchingModuleWasFoundValueCallGetSessionModuleListFirstToConfirmThe" xml:space="preserve"><value>No matching Module was found: "{0}". Call GetSessionModuleList first to confirm the modules in the current session.</value></data>
+  <data name="Frontend.Admin.ModuleNotFoundValueCallGetSessionModuleListFirstToConfirmTheAvailableModules" xml:space="preserve"><value>Module not found: "{0}". Call GetSessionModuleList first to confirm the available modules.</value></data>
+  <data name="Frontend.Admin.RuntimeRegistrationForModuleValueWasNotFoundSoDatabaseInformationCannot" xml:space="preserve"><value>Runtime registration for Module {0} was not found, so database information cannot be read.</value></data>
+  <data name="Frontend.Admin.NoModuleIsRegisteredInTheSystem" xml:space="preserve"><value>No Module is registered in the system.</value></data>
+  <data name="Frontend.Admin.SenparcAiSettingWasNotLoadedCheckTheAppsettingsJsonConfiguration" xml:space="preserve"><value>SenparcAiSetting was not loaded. Check the appsettings.json configuration.</value></data>
+  <data name="Frontend.Admin.SenparcAiSettingAiPlatformIsStillUnSetSetAnAvailablePlatformInAppsettingsJson" xml:space="preserve"><value>SenparcAiSetting.AiPlatform is still UnSet. Set an available platform in appsettings.json first.</value></data>
+  <data name="Frontend.Admin.TheAIKernelModuleIsNotInstalledOrNotEnabledSoTheSystem" xml:space="preserve"><value>The AIKernel Module is not installed or not enabled, so the system cannot switch to the specified AI model.</value></data>
+  <data name="Frontend.Admin.AIModelServiceCouldNotBeResolvedSoTheSpecifiedAIModelCannotBe" xml:space="preserve"><value>AIModelService could not be resolved, so the specified AI model cannot be loaded.</value></data>
+  <data name="Frontend.Admin.TheSelectedAIModelDoesNotExistValue" xml:space="preserve"><value>The selected AI model does not exist: {0}</value></data>
+  <data name="Frontend.Admin.TheSelectedAIModelIsNotAChatTypeValue" xml:space="preserve"><value>The selected AI model is not a Chat type: {0}</value></data>
+  <data name="Frontend.Admin.TheCurrentUserIsNotSignedInSoRenewalIsNotPossible" xml:space="preserve"><value>The current user is not signed in, so renewal is not possible.</value></data>
+  <data name="Frontend.Admin.UserInformationDoesNotExist" xml:space="preserve"><value>User information does not exist!</value></data>
+  <data name="Frontend.Admin.TheUsernameDoesNotExistOrThePasswordIsIncorrectValue" xml:space="preserve"><value>The username does not exist or the password is incorrect: {0}!</value></data>
+  <data name="Frontend.Admin.TheUsernameDoesNotExistOrThePasswordIsIncorrect" xml:space="preserve"><value>The username does not exist or the password is incorrect!</value></data>
   <data name="Admin.Home.AgentsOverview" xml:space="preserve"><value>Agents operations overview</value></data>
   <data name="Admin.Home.AgentsOverviewLive" xml:space="preserve"><value>Live</value></data>
   <data name="Admin.Home.AgentsManage" xml:space="preserve"><value>Manage Agents</value></data>
@@ -865,6 +900,28 @@
   <data name="DocHelp.LoadFailed" xml:space="preserve"><value>Document loading failed or timed out. Retry or open in a new window.</value></data>
   <data name="DocHelp.Retry" xml:space="preserve"><value>Retry</value></data>
   <data name="DocHelp.InvalidTopic" xml:space="preserve"><value>The documentation index is invalid. Please contact your administrator.</value></data>
+  <data name="AdminChat.Settings.Title" xml:space="preserve"><value>Chat settings</value></data>
+  <data name="AdminChat.Settings.ModeLabel" xml:space="preserve"><value>Mode</value></data>
+  <data name="AdminChat.Settings.ModeTitle" xml:space="preserve"><value>Choose execution mode</value></data>
+  <data name="AdminChat.Settings.ModeCaption" xml:space="preserve"><value>Strategy used by the next request in this conversation.</value></data>
+  <data name="AdminChat.Settings.LauncherModeCaption" xml:space="preserve"><value>This mode applies only to the next request; Plan and Execute use MAF Harness.</value></data>
+  <data name="AdminChat.Settings.HarnessAdvanced" xml:space="preserve"><value>Harness advanced settings</value></data>
+  <data name="AdminChat.Settings.MaxIterations" xml:space="preserve"><value>Max iterations</value></data>
+  <data name="AdminChat.Settings.MaxOutputTokens" xml:space="preserve"><value>Max output tokens</value></data>
+  <data name="AdminChat.Settings.CapabilityNotice" xml:space="preserve"><value>FileMemory can only be changed with /harness file-memory on|off; Agent Skills and Hosted Web Search are off by default. Enabling them changes privacy, tool, and external-access boundaries.</value></data>
+  <data name="AdminChat.Settings.Close" xml:space="preserve"><value>Close chat settings</value></data>
+  <data name="AdminChat.Settings.Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="AdminChat.Mode.Simple" xml:space="preserve"><value>Chat</value></data>
+  <data name="AdminChat.Mode.SimpleDescription" xml:space="preserve"><value>One response without the MAF long-running task loop.</value></data>
+  <data name="AdminChat.Mode.Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="AdminChat.Mode.PlanDescription" xml:space="preserve"><value>Plan first, then call tools as needed and wait for approval.</value></data>
+  <data name="AdminChat.Mode.Execute" xml:space="preserve"><value>Execute</value></data>
+  <data name="AdminChat.Mode.ExecuteDescription" xml:space="preserve"><value>Enter MAF execution mode directly for well-defined tasks.</value></data>
+  <data name="AdminChat.Command.Mode" xml:space="preserve"><value>Switch execution mode</value></data>
+  <data name="AdminChat.Command.Help" xml:space="preserve"><value>Show available commands</value></data>
+  <data name="AdminChat.Command.MaxToken" xml:space="preserve"><value>Set output limit</value></data>
+  <data name="AdminChat.Command.MaxIterations" xml:space="preserve"><value>Set Harness max iterations</value></data>
+  <data name="AdminChat.Command.Harness" xml:space="preserve"><value>Set Harness capabilities</value></data>
   <data name="AdminChat.UserStats" xml:space="preserve"><value>Usage Stats</value></data>
   <data name="AdminChat.UserStatsTitle" xml:space="preserve"><value>User Usage Statistics (AdminChat)</value></data>
   <data name="AdminChat.UserStatsTip" xml:space="preserve"><value>Only the per-account session/message counts are shown. No session or message content is exposed.</value></data>
@@ -939,4 +996,632 @@
   <data name="SystemMenu.TenantInfo" xml:space="preserve"><value>Tenant information</value></data>
   <data name="SystemMenu.ExtensionModules" xml:space="preserve"><value>Extension modules</value></data>
   <data name="SystemMenu.ModuleManagement" xml:space="preserve"><value>Module management</value></data>
+  <data name="Xncf.ModuleFunctionCatalog" xml:space="preserve"><value>Module Function catalog and execution entry points</value></data>
+  <data name="Xncf.ModuleFunctionAccessControl" xml:space="preserve"><value>Manage access control in a NeuCharPivot iframe tab</value></data>
+  <data name="Xncf.Capabilities" xml:space="preserve"><value>Capabilities</value></data>
+  <data name="Xncf.ModuleCapabilities" xml:space="preserve"><value>Module capabilities</value></data>
+  <data name="Xncf.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Xncf.NoAdditionalInterfaces" xml:space="preserve"><value>No additional interfaces declared</value></data>
+  <data name="Xncf.RuntimeDataCapabilities" xml:space="preserve"><value>Runtime and data capabilities</value></data>
+  <data name="Xncf.RegisteredThreads" xml:space="preserve"><value>Registered threads</value></data>
+  <data name="Xncf.DedicatedDatabase" xml:space="preserve"><value>Dedicated database</value></data>
+  <data name="Xncf.DatabasePrefix" xml:space="preserve"><value>Database prefix</value></data>
+  <data name="Xncf.DatabaseContext" xml:space="preserve"><value>Database context</value></data>
+  <data name="Xncf.DataTables" xml:space="preserve"><value>Data tables</value></data>
+  <data name="Xncf.DataTablesAndMigrations" xml:space="preserve"><value>Data tables and migrations</value></data>
+  <data name="Xncf.DatabaseReauthenticationRequired" xml:space="preserve"><value>This area contains database schema and data statistics. Re-enter the current administrator password to continue.</value></data>
+  <data name="Xncf.CurrentAdministratorPassword" xml:space="preserve"><value>Current administrator password</value></data>
+  <data name="Xncf.VerifyAndView" xml:space="preserve"><value>Verify and view</value></data>
+  <data name="Xncf.EntityCount" xml:space="preserve"><value>Entity count</value></data>
+  <data name="Xncf.TablePrefix" xml:space="preserve"><value>Table prefix</value></data>
+  <data name="Xncf.AppliedMigrations" xml:space="preserve"><value>Applied migrations</value></data>
+  <data name="Xncf.PendingMigrations" xml:space="preserve"><value>Pending migrations</value></data>
+  <data name="Xncf.Table" xml:space="preserve"><value>Table</value></data>
+  <data name="Xncf.Entity" xml:space="preserve"><value>Entity</value></data>
+  <data name="Xncf.CurrentRowCount" xml:space="preserve"><value>Current row count</value></data>
+  <data name="Xncf.Columns" xml:space="preserve"><value>Columns</value></data>
+  <data name="Xncf.MigrationHistory" xml:space="preserve"><value>Migration history</value></data>
+  <data name="Xncf.LoadCapabilitiesFailed" xml:space="preserve"><value>Failed to load module capabilities.</value></data>
+  <data name="Xncf.EnterCurrentAdministratorPassword" xml:space="preserve"><value>Enter the current administrator password.</value></data>
+  <data name="Xncf.PasswordVerificationFailed" xml:space="preserve"><value>Password verification failed.</value></data>
+  <data name="Xncf.LoadDataTablesFailed" xml:space="preserve"><value>Failed to load data table information.</value></data>
+  <data name="Xncf.NeuCharPivotAccessControl" xml:space="preserve"><value>NeuCharPivot - Access control</value></data>
+  <data name="Xncf.ModuleNotLoaded" xml:space="preserve"><value>The module is not loaded.</value></data>
+  <data name="Xncf.PasswordRequired" xml:space="preserve"><value>Enter the password.</value></data>
+  <data name="Xncf.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="Xncf.Key" xml:space="preserve"><value>Key</value></data>
+  <data name="Xncf.NeuCharPivot" xml:space="preserve"><value>NeuCharPivot</value></data>
+  <data name="Admin.Pagination.Goto" xml:space="preserve"><value>Go to</value></data>
+  <data name="Admin.Pagination.PageSize" xml:space="preserve"><value>per page</value></data>
+  <data name="Admin.Pagination.Total" xml:space="preserve"><value>{total} total</value></data>
+  <data name="Admin.Pagination.Page" xml:space="preserve"><value>Page</value></data>
+
+  <data name="Frontend.Admin.GETNoBodyDataIsPassedThroughURLPlaceholders" xml:space="preserve"><value>GET (no body; data is passed through URL placeholders)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuBellWebHookSettings" xml:space="preserve"><value>NeuBell WebHook settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.POSTDefaultWithAJSONBody" xml:space="preserve"><value>POST (default, with a JSON body)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PUTWithARequestBody" xml:space="preserve"><value>PUT (with a request body)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ProviderFilter" xml:space="preserve"><value>Provider filter</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WebHookURL" xml:space="preserve"><value>WebHook URL</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WebHookSettings" xml:space="preserve"><value>WebHook settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WebHookRequestPayload" xml:space="preserve"><value>WebHook request payload</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ForExampleOperationsDutyBot" xml:space="preserve"><value>For example: operations duty bot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ThisRecordsRequestDataAndResultsForParameterTriggeredNeuBellNotificationsSettings" xml:space="preserve"><value>This records request data and results for parameter-triggered NeuBell notifications, settings-page tests, and monitored change notifications.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ActionValue" xml:space="preserve"><value>Action value ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Placeholders" xml:space="preserve"><value>Placeholders</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CompleteDefaultJSONPayload" xml:space="preserve"><value>Complete default JSON payload</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Configured" xml:space="preserve"><value>Configured</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Payload" xml:space="preserve"><value>Payload</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchNameURLOrProvider" xml:space="preserve"><value>Search name, URL, or Provider</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Count" xml:space="preserve"><value>Count ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AddWebHook" xml:space="preserve"><value>Add WebHook</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NotifyOnAdded" xml:space="preserve"><value>Notify on added</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Method" xml:space="preserve"><value>Method</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Time" xml:space="preserve"><value>Time</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoRequestLogsYet" xml:space="preserve"><value>No request logs yet.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TitlesAddedRemovedInThisEventJoinedWith" xml:space="preserve"><value>Titles added/removed in this event (joined with 、)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ItemID" xml:space="preserve"><value>Item ID ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ItemUpdatedAt" xml:space="preserve"><value>Item updated at</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ItemTitle" xml:space="preserve"><value>Item title ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ItemLinkAbsoluteWhenASiteRootIsConfigured" xml:space="preserve"><value>Item link (absolute when a site root is configured) ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Template" xml:space="preserve"><value>Template</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ClearKeep50" xml:space="preserve"><value>Clear (keep 50)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ChooseAddWebHookInTheUpperRightToConfigureAnExternalWebAPI" xml:space="preserve"><value>Choose Add WebHook in the upper right to configure an external WebAPI notification endpoint.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LeaveEmptyToUseTheDefaultJSONPayloadValuesStartingWithOr" xml:space="preserve"><value>Leave empty to use the default JSON payload; values starting with { or [ are treated as JSON. For example: {</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LeaveEmptyForAllProviders" xml:space="preserve"><value>Leave empty for all Providers</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TenantIdentifierEmptyWithoutATenant" xml:space="preserve"><value>Tenant identifier (empty without a tenant)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Removed" xml:space="preserve"><value>Removed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NotifyOnRemoved" xml:space="preserve"><value>Notify on removed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Signature" xml:space="preserve"><value>Signature</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SigningSecret" xml:space="preserve"><value>Signing secret</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Result" xml:space="preserve"><value>Result</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Duration" xml:space="preserve"><value>Duration</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RequestBodyTemplate" xml:space="preserve"><value>Request body template</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RequestMethod" xml:space="preserve"><value>Request method</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RequestLogs" xml:space="preserve"><value>Request logs</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoWebHooksYet" xml:space="preserve"><value>No WebHooks yet</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NotificationTimeISO8601" xml:space="preserve"><value>Notification time (ISO 8601) ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ConfiguredRequestsIncludeXNeuBellSignatureHMACSHA256" xml:space="preserve"><value>Configured requests include X-NeuBell-Signature (HMAC-SHA256)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SameFormatAsWorkflowTextTemplates" xml:space="preserve"><value>(same format as Workflow text templates,</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuCharPivotPanel" xml:space="preserve"><value>NeuCharPivot panel</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ProvitBlockListDragToReorder" xml:space="preserve"><value>Provit Block list (drag to reorder)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AdminHomeAdminHome" xml:space="preserve"><value>admin-home (Admin home)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OneLineDescription" xml:space="preserve"><value>One-line description</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ThemeColor" xml:space="preserve"><value>Theme color</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ForExampleAdminHomeOperationsPanel" xml:space="preserve"><value>For example: Admin home operations panel</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ColumnCount" xml:space="preserve"><value>Column count</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CreatePanel" xml:space="preserve"><value>Create panel</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Send" xml:space="preserve"><value>Send</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BlockTitle" xml:space="preserve"><value>Block title</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BindAPanelProvitPanelToAPageSuchAsAdminHome" xml:space="preserve"><value>Bind a panel (Provit Panel) to a page such as admin-home, combine Provit Blocks from any XNCF module, and support creation or editing through AI Chat.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DisabledAlternate" xml:space="preserve"><value>Disabled</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ReferencesPrefilledFromMissingBlocksOnTheHomePage" xml:space="preserve"><value>References prefilled from missing blocks on the home page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchPanelNameOrPageIdentifier" xml:space="preserve"><value>Search panel name or page identifier</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoBlocksYetClickAddBlockToChooseFromPivotFunctionsIn" xml:space="preserve"><value>No blocks yet. Click “Add block” to choose from Pivot Functions in any XNCF module.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleUID" xml:space="preserve"><value>Module UID:</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Orange" xml:space="preserve"><value>Orange</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AddProvitBlock" xml:space="preserve"><value>Add Provit Block</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AddBlock" xml:space="preserve"><value>Add block</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Gray" xml:space="preserve"><value>Gray</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ClickCreatePanelInTheUpperRightToBindThePanelTo" xml:space="preserve"><value>Click “Create panel” in the upper-right to bind the panel to a page such as admin-home.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DescribeYourNeedToAIInOneSentenceForExampleAddHost" xml:space="preserve"><value>Describe your need to AI in one sentence, for example: add host monitoring and to-do blocks in three columns</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Purple" xml:space="preserve"><value>Purple</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Green" xml:space="preserve"><value>Green</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Blue" xml:space="preserve"><value>Blue</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoPanelsYet" xml:space="preserve"><value>No panels yet</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectFunction" xml:space="preserve"><value>Select Function</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ChooseAPivotFunctionFromAnyXNCFModuleAsABlockFor" xml:space="preserve"><value>Choose a Pivot Function from any XNCF module as a block for this panel.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectModule" xml:space="preserve"><value>Select module</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Panel" xml:space="preserve"><value>Panel</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PanelName" xml:space="preserve"><value>Panel name</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PageIdentifier" xml:space="preserve"><value>Page identifier</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionStatus" xml:space="preserve"><value>Function status</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionAll" xml:space="preserve"><value>Function: all</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionAvailable" xml:space="preserve"><value>Function: available</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionRemoved" xml:space="preserve"><value>Function: removed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskStatus" xml:space="preserve"><value>LoopTask status</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskLastFailed" xml:space="preserve"><value>LoopTask: last failed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskCountdown" xml:space="preserve"><value>LoopTask: countdown</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskAll" xml:space="preserve"><value>LoopTask: all</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskDisabled" xml:space="preserve"><value>LoopTask: disabled</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskPending" xml:space="preserve"><value>LoopTask: pending</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskRunning" xml:space="preserve"><value>LoopTask: running</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoopTaskNotConfigured" xml:space="preserve"><value>LoopTask: not configured</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuCharPivotModuleNavigation" xml:space="preserve"><value>NeuCharPivot module navigation</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuCharPivotAggregate" xml:space="preserve"><value>NeuCharPivot aggregate</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PivotExecution" xml:space="preserve"><value>Pivot execution</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkflowLinks" xml:space="preserve"><value>Workflow links</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkflowTrigger" xml:space="preserve"><value>Workflow trigger</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkflowAll" xml:space="preserve"><value>Workflow: all</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkflowLinked" xml:space="preserve"><value>Workflow: linked</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkflowUnlinked" xml:space="preserve"><value>Workflow: unlinked</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LastFailed" xml:space="preserve"><value>Last failed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AvailableTotal" xml:space="preserve"><value>Available / total</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EnabledConfigured" xml:space="preserve"><value>Enabled / configured</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RemovedInCurrentVersion" xml:space="preserve"><value>Removed in current version</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SuccessFailed" xml:space="preserve"><value>Success / failed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Run" xml:space="preserve"><value>Run</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RunningCountdown" xml:space="preserve"><value>Running / countdown</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ExecutionStatus" xml:space="preserve"><value>Execution status</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchModulesFunctionsOrWorkflows" xml:space="preserve"><value>Search modules, Functions, or Workflows</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Module" xml:space="preserve"><value>Module</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleNavigation" xml:space="preserve"><value>Module navigation</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleClosed" xml:space="preserve"><value>Module closed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleStatus" xml:space="preserve"><value>Module status</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleStatusUnavailable" xml:space="preserve"><value>Module status: unavailable</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleStatusAll" xml:space="preserve"><value>Module status: all</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleStatusAvailable" xml:space="preserve"><value>Module status: available</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoMatchingNeuCharPivot" xml:space="preserve"><value>No matching NeuCharPivot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Aggregate" xml:space="preserve"><value>Aggregate</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ThisModuleIsNotInstalledOrEnabledFunctionsRetainTheirConfigurationBut" xml:space="preserve"><value>This module is not installed or enabled; Functions retain their configuration but cannot run.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AdjustTheFiltersOrOpenSettingsExecuteNeuCharPivotInAnyModuleTo" xml:space="preserve"><value>Adjust the filters, or open “Settings / Execute → NeuCharPivot” in any module to generate an action panel first.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ResetFilters" xml:space="preserve"><value>Reset filters</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ReviewModulePanelsParameterizedFunctionsLoopTaskCountdownsAndWorkflowsTriggeredAfterCompletion" xml:space="preserve"><value>Review module panels, parameterized Functions, LoopTask countdowns, and Workflows triggered after completion in one place.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GlobalFunctionProvitAccessControl" xml:space="preserve"><value>Global Function Provit access control</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionNoLongerExistsPolicyRetainedAsRedundant" xml:space="preserve"><value>Function no longer exists; policy retained as redundant</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ApplyTheRestrictedPolicyToFunctionsInRestrictedModeOnlyBoundUsers" xml:space="preserve"><value>Apply the “restricted” policy to Functions. In restricted mode, only bound users, roles, or permission codes can access global Provit; bind at least one item.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ConfigureDatabaseAccessPoliciesForFunctionsInAnyXNCFModuleByBinding" xml:space="preserve"><value>Configure database access policies for Functions in any XNCF module by binding users, roles, or permission codes. A database policy overrides code attributes; after a module is removed, the policy remains redundant and becomes effective again after reinstall until manually cleared.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CodeBaseline" xml:space="preserve"><value>Code baseline</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CodeBaselineFunctionRenderAttribute" xml:space="preserve"><value>Code baseline (FunctionRenderAttribute)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AnySignedInAdministrator" xml:space="preserve"><value>Any signed-in administrator</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SavePolicy" xml:space="preserve"><value>Save policy</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AllowedPermissionCodes" xml:space="preserve"><value>Allowed permission codes</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AllowedUsers" xml:space="preserve"><value>Allowed users</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AllowedRoles" xml:space="preserve"><value>Allowed roles</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Restricted" xml:space="preserve"><value>Restricted</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ApplyToSelected" xml:space="preserve"><value>Apply to selected</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoDatabasePolicyIsConfiguredTheCodeBaselineIsCurrentlyApplied" xml:space="preserve"><value>No database policy is configured; the code baseline is currently applied.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ExistingBindings" xml:space="preserve"><value>Existing bindings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Apply" xml:space="preserve"><value>Apply</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Open" xml:space="preserve"><value>Open</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CurrentDatabasePolicy" xml:space="preserve"><value>Current database policy</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BulkRestricted" xml:space="preserve"><value>Bulk restricted</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BulkRestrictedSettings" xml:space="preserve"><value>Bulk restricted settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BulkOpen" xml:space="preserve"><value>Bulk open</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BulkRestoreInheritance" xml:space="preserve"><value>Bulk restore inheritance</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BulkClear" xml:space="preserve"><value>Bulk clear</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BulkDisable" xml:space="preserve"><value>Bulk disable</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchModuleFunction" xml:space="preserve"><value>Search module / Function</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DatabasePolicy" xml:space="preserve"><value>Database policy</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NotSetCodeBaseline" xml:space="preserve"><value>Not set (code baseline)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleUnavailable" xml:space="preserve"><value>Module unavailable</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleCleared" xml:space="preserve"><value>Module cleared</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleClearedTheCodeBaselineCannotBeReadSoTheDatabaseRecord" xml:space="preserve"><value>Module cleared; the code baseline cannot be read, so the database record is authoritative.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Mode" xml:space="preserve"><value>Mode</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Clear" xml:space="preserve"><value>Clear</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EffectivePolicy" xml:space="preserve"><value>Effective policy</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TargetInformation" xml:space="preserve"><value>Target information</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DisabledSupplemental" xml:space="preserve"><value>Disabled</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RetainedAsRedundantAfterSavingTakesEffectAutomaticallyAfterModuleReinstall" xml:space="preserve"><value>Retained as redundant after saving; takes effect automatically after module reinstall</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PolicyMode" xml:space="preserve"><value>Policy mode</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.InheritCode" xml:space="preserve"><value>Inherit code</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RecordTheReasonForThisPolicyChangeForLaterAuditing" xml:space="preserve"><value>Record the reason for this policy change for later auditing</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Settings" xml:space="preserve"><value>Settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ConfigureGlobalProvitAccessPolicy" xml:space="preserve"><value>Configure global Provit access policy</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AccessControl" xml:space="preserve"><value>Access control</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EnterPermissionResourceCodes" xml:space="preserve"><value>Enter permission resource codes</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EnterPermissionResourceCodesForExampleSandboxExecuteAnyMatchGrantsAccess" xml:space="preserve"><value>Enter permission resource codes (for example sandbox.execute; any match grants access)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectAdminUsers" xml:space="preserve"><value>Select admin users</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectAdminUsersAnyMatchGrantsAccess" xml:space="preserve"><value>Select admin users (any match grants access)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectOrEnterRoleCodes" xml:space="preserve"><value>Select or enter role codes</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectOrEnterRoleCodesAnyMatchGrantsAccess" xml:space="preserve"><value>Select or enter role codes (any match grants access)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.None" xml:space="preserve"><value>(None)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ChatEditing" xml:space="preserve"><value>Chat editing</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ChatAgentCurrentXNCFModule" xml:space="preserve"><value>ChatAgent · current XNCF module</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ChatAgentSummarizesAllFunctionsIntoADeclarativeQuickActionPanelItDoes" xml:space="preserve"><value>ChatAgent summarizes all Functions into a declarative quick-action panel. It does not execute AI-generated scripts or arbitrary internal methods.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuBellNotification" xml:space="preserve"><value>NeuBell notification</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionCallingIsDisabledDuringNeuCharPivotGenerationFullAdminChatStillLoadsOnly" xml:space="preserve"><value>Function Calling is disabled during NeuCharPivot generation; full AdminChat still loads only publicly registered FunctionRender functions from modules explicitly associated with the session. Pivot/Workflow execution performs server-side allowlist and module-state checks again.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NotLinked" xml:space="preserve"><value>Not linked</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ForExamplePutFrequentActionsInTheFirstGroupAndExposeOnly" xml:space="preserve"><value>For example: put frequent actions in the first group and expose only required parameters</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SendAndUpdatePivot" xml:space="preserve"><value>Send and update Pivot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AllRequiredParametersAreCheckedAgainBeforeEnablingNothingRunsWhenThe" xml:space="preserve"><value>All required parameters are checked again before enabling; nothing runs when the module is disabled or the Function is removed.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TriggerWorkflowAfterCompletion" xml:space="preserve"><value>Trigger Workflow after completion</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CurrentReference" xml:space="preserve"><value>Current reference:</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OpenFullAdminChat" xml:space="preserve"><value>Open full AdminChat</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TheModuleIsNotInstalledOrEnabledAllPivotFunctionsAndScheduled" xml:space="preserve"><value>The module is not installed or enabled; all Pivot Functions and scheduled tasks are disabled at the foundation.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GenerateNeuCharPivotForThisModule" xml:space="preserve"><value>Generate NeuCharPivot for this module</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GenerateInterface" xml:space="preserve"><value>Generate interface</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AutomaticExecution" xml:space="preserve"><value>Automatic execution</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectAICompute" xml:space="preserve"><value>Select AI compute</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.IntervalSeconds" xml:space="preserve"><value>Interval (seconds)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkflowCapabilityIsNotEnabledTheListRemainsVisibleButMobileCommands" xml:space="preserve"><value>Workflow capability is not enabled. The list remains visible, but mobile commands will not take effect.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PersonalWeChatBot" xml:space="preserve"><value>Personal WeChat Bot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PersonalWeChatIntegration" xml:space="preserve"><value>Personal WeChat integration</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PersonalWeChatIntegrationIsDisabledMobileCommandsWillNotEnterAdmin" xml:space="preserve"><value>Personal WeChat integration is disabled; mobile commands will not enter Admin.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CreateBindingConfiguration" xml:space="preserve"><value>Create binding configuration</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AvailableWorkflows" xml:space="preserve"><value>Available Workflows</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CommandPrefixModelPageDataCommandPrefixModelPageDataRequireCommandPrefixRequiredOptional" xml:space="preserve"><value>Command prefix @Model.PageData.CommandPrefix@(Model.PageData.RequireCommandPrefix ? " · required" : " · optional")</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CompleteBindingInWeChat" xml:space="preserve"><value>Complete binding in WeChat</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Copy" xml:space="preserve"><value>Copy</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CurrentAdminUserID" xml:space="preserve"><value>Current Admin user ID</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoWorkflowIsAvailableForTheCurrentAdministrator" xml:space="preserve"><value>No Workflow is available for the current administrator.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CurrentCapabilities" xml:space="preserve"><value>Current capabilities</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.MobileCommands" xml:space="preserve"><value>Mobile commands</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OpenPersonalWeChatBot" xml:space="preserve"><value>Open Personal WeChat Bot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BindTheCurrentAdministratorToAWeChatAccountToQueryAndRun" xml:space="preserve"><value>Bind the current administrator to a WeChat account to query and run Workflows from a phone.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SendTheBindingCodeToTheOtherPerson" xml:space="preserve"><value>Send the binding code to the other person</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.QueryByTheCurrentAdministratorIDModelPageDataWorkflowUserIdSendingGetWorkflow" xml:space="preserve"><value>Query by the current administrator ID @Model.PageData.WorkflowUserId. Sending “Get Workflow list” on the phone returns the same result.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchIDOrName" xml:space="preserve"><value>Search ID or name</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DatabaseBindingConfiguration" xml:space="preserve"><value>Database binding configuration</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EnabledSupplemental" xml:space="preserve"><value>enabled</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TheSystemStoresOnlyAnIrreversibleHashAfterCreationOrModificationSucceeds" xml:space="preserve"><value>The system stores only an irreversible hash. After creation or modification succeeds, immediately send the plaintext binding code to the corresponding WeChat user.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AskTheOtherPersonToSendBindWeChatAccountAfterBindingSend" xml:space="preserve"><value>Ask the other person to send “Bind WeChat account”. After binding, send “Get Workflow list” to see the same list as this page.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoEnabledBindingConfigurationExistsCreateABindingForTheWeChatAccount" xml:space="preserve"><value>No enabled binding configuration exists. Create a binding for the WeChat account in Personal WeChat Bot first so the phone can identify the administrator.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.IntegrationStatus" xml:space="preserve"><value>Integration status</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FirstBinding" xml:space="preserve"><value>First binding</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PivotBlockIsNotInitialized" xml:space="preserve"><value>Pivot Block is not initialized</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OpenModuleNeuCharPivotSettings" xml:space="preserve"><value>Open module NeuCharPivot settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OpenPanelSettingsAndPrefillTheCode" xml:space="preserve"><value>Open panel settings and prefill the code</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TheFunctionReferencedByThisBlockWasNotFoundInTheDatabase" xml:space="preserve"><value>The Function referenced by this block was not found in the database. Initialize or restore the Function, then return to panel settings and select it again.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ManagePanels" xml:space="preserve"><value>Manage panels</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Text" xml:space="preserve"><value>日本語</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SimplifiedChinese" xml:space="preserve"><value>Simplified Chinese</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SuzhouSenparcNetworkTechnologyCoLtd" xml:space="preserve"><value>Suzhou Senparc Network Technology Co., Ltd.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FunctionCallingParameters" xml:space="preserve"><value>Function Calling parameters</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.XNCFModule" xml:space="preserve"><value>XNCF module</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AcceptsRegularInputParametersOnly" xml:space="preserve"><value>Accepts regular input parameters only</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OpenAlternate" xml:space="preserve"><value>Open</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchWorkflowNameDescriptionParameters" xml:space="preserve"><value>Search Workflow name / description / parameters</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoEnabledWorkflowIsAvailable" xml:space="preserve"><value>No enabled Workflow is available</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ClearSelection" xml:space="preserve"><value>Clear selection</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AIQuickChat" xml:space="preserve"><value>AI quick chat</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AdminChatQuickChat" xml:space="preserve"><value>Admin Chat quick chat</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuBellReminder" xml:space="preserve"><value>NeuBell reminder</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ShowsOnlyBrowserLogsCapturedAfterThisPageLoadedServerStdoutIs" xml:space="preserve"><value>Shows only browser logs captured after this page loaded; server stdout is not included.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CloseAll" xml:space="preserve"><value>Close all</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SwitchToTheFullPage" xml:space="preserve"><value>Switch to the full page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoModuleCurrentlyProvidesNeuBellInformation" xml:space="preserve"><value>No module currently provides NeuBell information.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoLogs" xml:space="preserve"><value>No logs</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ServerTime" xml:space="preserve"><value>Server time</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BrowserConsole" xml:space="preserve"><value>Browser Console</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Consume" xml:space="preserve"><value>Consume</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ConsumeAll" xml:space="preserve"><value>Consume all</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ClearAlternate" xml:space="preserve"><value>Clear</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ChooseModuleRemindersToShowInTheFooterTheSettingIsSaved" xml:space="preserve"><value>Choose module reminders to show in the Footer. The setting is saved in this account’s browser.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SupportsPlainTextAndATagsWithAbsoluteHttpHttpsLinksOther" xml:space="preserve"><value>Supports plain text and &lt;a&gt; tags with absolute http/https links; other HTML is encoded.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OneHour" xml:space="preserve"><value>1 hour</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.24Hours" xml:space="preserve"><value>24 hours</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SevenDays" xml:space="preserve"><value>7 days</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AdminChatCommand" xml:space="preserve"><value>AdminChat command</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AnonymousHTMLSnapshotSharing" xml:space="preserve"><value>Anonymous HTML snapshot sharing</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.HarnessTaskTrace" xml:space="preserve"><value>Harness task trace</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkspacePDFPreview" xml:space="preserve"><value>Workspace PDF preview</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkspaceName" xml:space="preserve"><value>Workspace name</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkspaceFilesAndPaths" xml:space="preserve"><value>Workspace files and paths</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WorkspaceAssets" xml:space="preserve"><value>Workspace assets</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PreviousSection" xml:space="preserve"><value>Previous section</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.UploadMaterials" xml:space="preserve"><value>Upload materials</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NextSection" xml:space="preserve"><value>Next section</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DownloadSaveAs" xml:space="preserve"><value>Download / save as</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DownloadCurrentDirectoryZip" xml:space="preserve"><value>Download current directory (.zip)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DoNotUseWorkspace" xml:space="preserve"><value>Do not use Workspace</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.StartDirectlyWithoutReferencingModules" xml:space="preserve"><value>Start directly without referencing modules</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AddCallableModulesOrWorkflowsToTheCurrentConversation" xml:space="preserve"><value>Add callable modules or Workflows to the current conversation</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectAWorkspaceForTheCurrentConversation" xml:space="preserve"><value>Select a Workspace for the current conversation</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AuthorizeSendingACompressedImageToTheVisionModelForThisTurn" xml:space="preserve"><value>Authorize sending a compressed image to the vision model for this turn only; this may use extra tokens.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.RemoveFromThisTurnAndDeleteWorkspaceFiles" xml:space="preserve"><value>Remove from this turn and delete Workspace files</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AnyoneWithTheLinkCanViewThisSnapshot" xml:space="preserve"><value>Anyone with the link can view this snapshot.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TaskTrace" xml:space="preserve"><value>Task trace</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ForExampleYieldCSampleProject" xml:space="preserve"><value>For example: Yield C# sample project</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SaveFile" xml:space="preserve"><value>Save file</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Allow" xml:space="preserve"><value>Allow</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AllowAIToWriteFiles" xml:space="preserve"><value>Allow AI to write files</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AllowAIToExecutePython" xml:space="preserve"><value>Allow AI to execute Python</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CloseAssetPanel" xml:space="preserve"><value>Close asset panel</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ShareExpiration" xml:space="preserve"><value>Share expiration</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CreateReadOnlySnapshotLink" xml:space="preserve"><value>Create read-only snapshot link</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AnonymousSnapshotLink" xml:space="preserve"><value>Anonymous snapshot link</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CancelEditing" xml:space="preserve"><value>Cancel editing</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Writable" xml:space="preserve"><value>Writable</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CLIExecutable" xml:space="preserve"><value>CLI executable</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OptionalAddANoteOrRejectionReason" xml:space="preserve"><value>Optional: add a note or rejection reason</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OpenInExternalBrowserReadOnly" xml:space="preserve"><value>Open in external browser (read-only)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ExpandToTheMaximumAvailableWidth" xml:space="preserve"><value>Expand to the maximum available width</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ReferencedModules" xml:space="preserve"><value>Referenced modules</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CurrentSession" xml:space="preserve"><value>Current session</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CurrentDirectoryIsEmpty" xml:space="preserve"><value>Current directory is empty</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Reject" xml:space="preserve"><value>Reject</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchModels" xml:space="preserve"><value>Search models</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Undo" xml:space="preserve"><value>Undo</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CreateWorkspace" xml:space="preserve"><value>Create Workspace</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoHarnessTraces" xml:space="preserve"><value>No Harness traces</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Unsaved" xml:space="preserve"><value>Unsaved</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ViewLiveExecution" xml:space="preserve"><value>View live execution</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SearchTracesToolsOrResults" xml:space="preserve"><value>Search traces, tools, or results</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.FindingWorkspace" xml:space="preserve"><value>Finding Workspace…</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TextPreviewIsNotSupportedForThisFileType" xml:space="preserve"><value>Text preview is not supported for this file type</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NoMatchingFilesOrPaths" xml:space="preserve"><value>No matching files or paths</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ManageAnonymousSharing" xml:space="preserve"><value>Manage anonymous sharing</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EditFile" xml:space="preserve"><value>Edit file</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Vision" xml:space="preserve"><value>Vision</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Assets" xml:space="preserve"><value>Assets</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GoTo" xml:space="preserve"><value>Go to</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GoToLine" xml:space="preserve"><value>Go to line</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TheDefaultSystemPromptIsManagedByPromptRangeTheCurrentTextContains" xml:space="preserve"><value>The default system prompt is managed by PromptRange; the current text contains personal or tenant preferences.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ReferenceFileOrPath" xml:space="preserve"><value>, @@ reference file or path</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EnterToReferenceAFileOrPath" xml:space="preserve"><value>, enter @@ to reference a file or path</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SupportsPlainTextAndATagsWithAbsoluteHttpHttpsLinksOtherAlternate" xml:space="preserve"><value>Supports plain text and &lt;a&gt; tags with absolute http/https links; other HTML is encoded.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Fork" xml:space="preserve"><value>Fork</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Thinking" xml:space="preserve"><value>Thinking</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.WaitingForToolConfirmation" xml:space="preserve"><value>Waiting for tool confirmation</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ReplayEventValue" xml:space="preserve"><value>Replay event #{0} ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.PressCtrlEnterOrCmdEnterToStart" xml:space="preserve"><value>Press Ctrl + Enter or Cmd + Enter to start</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+
+  <data name="Frontend.Admin.NoValidShares" xml:space="preserve"><value>No valid shares</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ValueMoreItems" xml:space="preserve"><value>{0} more items</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ViewPreview" xml:space="preserve"><value>View preview</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ReturnToText" xml:space="preserve"><value>Return to text</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TreeView" xml:space="preserve"><value>Tree view</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ViewSource" xml:space="preserve"><value>View source</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.LoadingPreview" xml:space="preserve"><value>Loading preview…</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.MissingFunction" xml:space="preserve"><value>Missing Function:</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectAllFilteredResults" xml:space="preserve"><value>Select all filtered results</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.SelectedValueValue" xml:space="preserve"><value>Selected {0} / {1}</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.NeuBellWebHookSettingsAlternate" xml:space="preserve"><value>NeuBell · WebHook settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.EditWebHook" xml:space="preserve"><value>Edit WebHook</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AddWebHookAlternate" xml:space="preserve"><value>Add WebHook</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+
+  <data name="Frontend.Admin.NoMatchingWorkflow" xml:space="preserve"><value>No matching Workflow</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.DatabasePoliciesValue" xml:space="preserve"><value>Database policies: {0}</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.OrphanPoliciesValue" xml:space="preserve"><value>Orphan policies: {0}</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.AvailableWorkflowsAlternate" xml:space="preserve"><value>available Workflows</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Panels" xml:space="preserve"><value>panels</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.UpToValueFiles" xml:space="preserve"><value>Up to {0} files</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ShowUnavailableModulesValue" xml:space="preserve"><value>Show unavailable modules ({0})</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ModuleVersion" xml:space="preserve"><value>Module version</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+
+  <data name="Frontend.Admin.ValueTotal" xml:space="preserve"><value>{0} total</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ValuePerPage" xml:space="preserve"><value>{0} per page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GoToAlternate" xml:space="preserve"><value>Go to</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Page" xml:space="preserve"><value>Page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TenPerPage" xml:space="preserve"><value>10 per page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.20PerPage" xml:space="preserve"><value>20 per page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.30PerPage" xml:space="preserve"><value>30 per page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.40PerPage" xml:space="preserve"><value>40 per page</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CommandPrefixValueRequired" xml:space="preserve"><value>Command prefix {0} · required</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CommandPrefixValueOptional" xml:space="preserve"><value>Command prefix {0} · optional</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.HarnessDisabled" xml:space="preserve"><value>Harness disabled</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.BindWeChatAccount" xml:space="preserve"><value>Bind WeChat account</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.GetWorkflowList" xml:space="preserve"><value>Get Workflow list</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.TheCurrentCommandPrefixIs" xml:space="preserve"><value>The current command prefix is</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ValueValueItems" xml:space="preserve"><value>{0} / {1} items</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.Input" xml:space="preserve"><value>Input</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.ValueNewMessages" xml:space="preserve"><value>{0} new messages</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+  <data name="Frontend.Admin.CommandPrefix" xml:space="preserve"><value>Command prefix</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
+
+  <data name="WeixinClaw.Workflow.IntegrationDisabled" xml:space="preserve"><value>Workflow integration is disabled or the host has not loaded the NeuCharWorkflow module.</value></data>
+  <data name="WeixinClaw.Workflow.NoAvailable" xml:space="preserve"><value>No Workflows are currently available.</value></data>
+  <data name="WeixinClaw.Workflow.ListPrompt" xml:space="preserve"><value>Available Workflows are listed below. Send /workflow &lt;WorkflowId&gt; &lt;input&gt; next time to run a specific Workflow:</value></data>
+  <data name="WeixinClaw.Workflow.NotFound" xml:space="preserve"><value>The Workflow does not exist, is disabled, or the current administrator has no access.</value></data>
+  <data name="WeixinClaw.Workflow.Completed" xml:space="preserve"><value>Workflow "{0}" completed:
+{1}</value></data>
+  <data name="WeixinClaw.Workflow.Failed" xml:space="preserve"><value>Workflow "{0}" failed: {1}</value></data>
+  <data name="WeixinClaw.Workflow.HelpList" xml:space="preserve"><value>{0}workflow - List available Workflows and Workflow IDs</value></data>
+  <data name="WeixinClaw.Workflow.HelpExecute" xml:space="preserve"><value>{0}workflow &lt;WorkflowId&gt; &lt;input&gt; - Execute the specified Workflow</value></data>
+
+  <data name="Frontend.Admin.NeuCharPivotAccessControl" xml:space="preserve"><value>NeuCharPivot · Access control</value></data>
+
+
+
+
+
+  <data name="Frontend.Admin.ConfigureDatabaseAccessPoliciesForFunctionsInAnyXNCFModuleByBindingAlternate" xml:space="preserve"><value>Configure database access policies for Functions in any XNCF module by binding users, roles, or permission codes. Database policies override code attributes; after a module is cleared, the policy is retained and becomes effective again after reinstall until manually cleared.</value></data>
+
+
+
+  <data name="Frontend.Admin.RefreshAlternate" xml:space="preserve"><value>Refresh</value></data>
+
+  <data name="Frontend.Admin.ValueFunctions" xml:space="preserve"><value>{0} Functions</value></data>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.GlobalAccessAllowed" xml:space="preserve"><value>Global access allowed</value></data>
+
+  <data name="Frontend.Admin.GlobalAccessNotDeclared" xml:space="preserve"><value>Global access not declared</value></data>
+
+
+
+
+
+  <data name="Frontend.Admin.SourceDatabasePolicy" xml:space="preserve"><value>Source: database policy</value></data>
+
+  <data name="Frontend.Admin.EffectiveAfterReinstall" xml:space="preserve"><value>Effective after reinstall</value></data>
+
+  <data name="Frontend.Admin.SourceCodeAttributes" xml:space="preserve"><value>Source: code attributes</value></data>
+
+
+
+  <data name="Frontend.Admin.ActionsAlternate" xml:space="preserve"><value>Actions</value></data>
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.UnknownVersion" xml:space="preserve"><value>Unknown version</value></data>
+
+  <data name="Frontend.Admin.RetainedAsAnOrphanAfterSavingBecomesEffectiveAfterModuleReinstall" xml:space="preserve"><value>Retained as an orphan after saving; becomes effective after module reinstall</value></data>
+
+  <data name="Frontend.Admin.TheFunctionNoLongerExistsThePolicyRemainsAsAnOrphan" xml:space="preserve"><value>The Function no longer exists; the policy remains as an orphan</value></data>
+
+
+
+  <data name="Frontend.Admin.DescriptionAlternate" xml:space="preserve"><value>Description</value></data>
+
+
+
+  <data name="Frontend.Admin.AllowedInGlobalProvit" xml:space="preserve"><value>Allowed in global Provit</value></data>
+
+  <data name="Frontend.Admin.NotAllowedInGlobalProvit" xml:space="preserve"><value>Not allowed in global Provit</value></data>
+
+  <data name="Frontend.Admin.TheModuleWasClearedSoTheCodeBaselineCannotBeReadThe" xml:space="preserve"><value>The module was cleared, so the code baseline cannot be read; the database policy is authoritative.</value></data>
+
+
+
+
+
+  <data name="Frontend.Admin.CreatedAt" xml:space="preserve"><value>Created at</value></data>
+
+
+
+  <data name="Frontend.Admin.NotesAlternate" xml:space="preserve"><value>Notes</value></data>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.EnterPermissionCodesForExampleSandboxExecuteAnyMatchGrantsAccess" xml:space="preserve"><value>Enter permission codes (for example sandbox.execute; any match grants access)</value></data>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.ApplyTheRestrictedPolicyToTheValueSelectedFunctionsInRestrictedMode" xml:space="preserve"><value>Apply the “restricted” policy to the {0} selected Functions. In restricted mode, only bound users, roles, or permission codes (any match) can access global Provit; bind at least one item.</value></data>
+
+
+
+
+
+
+
+
+
+  <data name="Frontend.Admin.UnknownAlternate" xml:space="preserve"><value>Unknown</value></data>
+
+  <data name="Frontend.Admin.EffectiveAfterReinstallAlternate" xml:space="preserve"><value>Effective after reinstall</value></data>
+
+  <data name="Frontend.Admin.DoNotUseDatabasePoliciesFollowCodeAttributesOnlyAllowGlobalPivotGlobalPivotRoleCodesGlobalPivotPermi" xml:space="preserve"><value>Do not use database policies; follow code attributes only (AllowGlobalPivot / GlobalPivotRoleCodes / GlobalPivotPermissionCodes).</value></data>
+
+  <data name="Frontend.Admin.AnySignedInAdminCanAccessThisFunctionThroughGlobalProvitOverrides" xml:space="preserve"><value>Any signed-in admin can access this Function through global Provit (overrides code constraints; use with care).</value></data>
+
+  <data name="Frontend.Admin.OnlyUsersRolesOrPermissionCodesBoundBelowAnyMatchMayAccess" xml:space="preserve"><value>Only users, roles, or permission codes bound below (any match) may access it; all other accounts are denied.</value></data>
+
+  <data name="Frontend.Admin.ExplicitlyDenyAllGlobalProvitAccessEvenWhenCodeAttributesAllowIt" xml:space="preserve"><value>Explicitly deny all global Provit access, even when code attributes allow it.</value></data>
+
+  <data name="Frontend.Admin.PolicySaved" xml:space="preserve"><value>Policy saved</value></data>
+
+  <data name="Frontend.Admin.SaveFailed" xml:space="preserve"><value>Save failed</value></data>
+
+  <data name="Frontend.Admin.ClearTheDatabasePolicyForValueValueTheCodeBaselineWillApply" xml:space="preserve"><value>Clear the database policy for {0} / {1}? The code baseline will apply again after clearing.</value></data>
+
+  <data name="Frontend.Admin.ClearPolicy" xml:space="preserve"><value>Clear policy</value></data>
+
+  <data name="Frontend.Admin.PolicyCleared" xml:space="preserve"><value>Policy cleared</value></data>
+
+  <data name="Frontend.Admin.ClearFailed" xml:space="preserve"><value>Clear failed</value></data>
+
+  <data name="Frontend.Admin.OpenAllValueSelectedFunctionsAnySignedInAdministratorCanAccessThem" xml:space="preserve"><value>Open all {0} selected Functions (any signed-in administrator can access them)?</value></data>
+
+  <data name="Frontend.Admin.DisableAllValueSelectedFunctionsGlobalProvitAccessWillAlwaysBeDenied" xml:space="preserve"><value>Disable all {0} selected Functions (global Provit access will always be denied)?</value></data>
+
+  <data name="Frontend.Admin.RestoreValueSelectedFunctionsToInheritCodeDatabasePoliciesWillNoLonger" xml:space="preserve"><value>Restore {0} selected Functions to “inherit code” (database policies will no longer override the code baseline)?</value></data>
+
+  <data name="Frontend.Admin.ClearDatabasePoliciesForValueSelectedFunctionsRestoreTheCodeBaselineThis" xml:space="preserve"><value>Clear database policies for {0} selected Functions (restore the code baseline)? This cannot be undone.</value></data>
+
+  <data name="Frontend.Admin.ConfirmOperation" xml:space="preserve"><value>Confirm operation?</value></data>
+
+  <data name="Frontend.Admin.BulkOperation" xml:space="preserve"><value>Bulk operation</value></data>
+
+  <data name="Frontend.Admin.ConfirmSupplemental" xml:space="preserve"><value>Confirm</value></data>
+
+  <data name="Frontend.Admin.BulkOperationCompletedValuePoliciesAffected" xml:space="preserve"><value>Bulk operation completed; {0} policies affected</value></data>
+
+  <data name="Frontend.Admin.BulkOperationFailed" xml:space="preserve"><value>Bulk operation failed</value></data>
+
+  <data name="Frontend.Admin.ChooseWhichModuleRemindersAppearInTheFooterTheSettingIsSaved" xml:space="preserve"><value>Choose which module reminders appear in the Footer. The setting is saved in this account’s browser.</value></data>
+
+
+
+  <data name="Frontend.Admin.NeuBellReminders" xml:space="preserve"><value>NeuBell reminders</value></data>
+
+  <data name="Frontend.Admin.Collapse" xml:space="preserve"><value>Collapse</value></data>
+  <data name="Frontend.Admin.ValueMoreClickToExpand" xml:space="preserve"><value>{0} more; click to expand</value></data>
+  <data name="Frontend.Admin.NeuBellTestReminder" xml:space="preserve"><value>NeuBell test reminder</value></data>
+  <data name="Frontend.Admin.SentByAFunctionConsumeThisItemInFunctionOrClearAll" xml:space="preserve"><value>Sent by a Function; consume this item in Function or clear all reminders for the current subscription.</value></data>
+  <data name="Frontend.Admin.DesktopBridgeRemoteConnectionReview" xml:space="preserve"><value>DesktopBridge remote connection review</value></data>
+  <data name="Frontend.Admin.ValueDevicePairingRequestsAreWaitingForReview" xml:space="preserve"><value>{0} device pairing requests are waiting for review.</value></data>
+  <data name="Frontend.Admin.ThereAreNoPendingDevicePairingRequests" xml:space="preserve"><value>There are no pending device pairing requests.</value></data>
+  <data name="AdminChat.WorkflowCreation.Capabilities.Description" xml:space="preserve"><value>List safe triggers, nodes, and FunctionRender choices available for AI Workflow creation. Call this before designing a graph.</value></data>
+  <data name="AdminChat.WorkflowCreation.Validate.Description" xml:space="preserve"><value>Validate a proposed safe Workflow graph without saving it. The graph must contain one manual trigger and one end node.</value></data>
+  <data name="AdminChat.WorkflowCreation.Create.Description" xml:space="preserve"><value>Create and optionally enable a validated Workflow. This operation always requires explicit administrator approval.</value></data>
+  <data name="AdminChat.WorkflowCreation.Name" xml:space="preserve"><value>Workflow name, at most 200 characters.</value></data>
+  <data name="AdminChat.WorkflowCreation.DescriptionField" xml:space="preserve"><value>Optional Workflow description.</value></data>
+  <data name="AdminChat.WorkflowCreation.Trigger" xml:space="preserve"><value>The only supported AI-created trigger is manual.</value></data>
+  <data name="AdminChat.WorkflowCreation.Graph" xml:space="preserve"><value>JSON graph with nodes and edges. Use node types and FunctionRender references returned by workflow_get_creation_capabilities.</value></data>
+  <data name="AdminChat.WorkflowCreation.Enabled" xml:space="preserve"><value>Enable after creation. Manual-trigger Workflows remain operator-triggered.</value></data>
+  <data name="AdminChat.OllamaToolSupportRequired" xml:space="preserve"><value>Ollama model {0} does not support tool calling. Switch to Simple chat mode, or select a model that declares the tools capability.</value></data>
+  <data name="AdminChat.PromptShotting" xml:space="preserve"><value>Prompt Shotting</value></data>
+  <data name="AdminChat.PromptShotting.Range" xml:space="preserve"><value>Select a range</value></data>
+  <data name="AdminChat.PromptShotting.ExistingRange" xml:space="preserve"><value>Existing range</value></data>
+  <data name="AdminChat.PromptShotting.NewRange" xml:space="preserve"><value>New range</value></data>
+  <data name="AdminChat.PromptShotting.SelectRange" xml:space="preserve"><value>Select a range</value></data>
+  <data name="AdminChat.PromptShotting.RangeNamePlaceholder" xml:space="preserve"><value>Enter a new range name</value></data>
+  <data name="AdminChat.PromptShotting.RangeCount" xml:space="preserve"><value>{0} prompts</value></data>
+  <data name="AdminChat.PromptShotting.Prompt" xml:space="preserve"><value>Prompt</value></data>
+  <data name="AdminChat.PromptShotting.Model" xml:space="preserve"><value>AI model</value></data>
+  <data name="AdminChat.PromptShotting.DefaultParameters" xml:space="preserve"><value>Uses this session's AI model and default parameters (TopP 0.5, Temperature 0.5, MaxToken 2000).</value></data>
+  <data name="AdminChat.PromptShotting.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="AdminChat.PromptShotting.SaveAndRun" xml:space="preserve"><value>Save and shoot</value></data>
+  <data name="AdminChat.PromptShotting.SaveSuccess" xml:space="preserve"><value>Saved to {0}</value></data>
+  <data name="AdminChat.PromptShotting.ShotSuccess" xml:space="preserve"><value>{0} completed</value></data>
+  <data name="AdminChat.PromptShotting.Result" xml:space="preserve"><value>Result from {0}</value></data>
+  <data name="AdminChat.PromptShotting.OpenTarget" xml:space="preserve"><value>Open and locate target</value></data>
+  <data name="AdminChat.PromptShotting.Unavailable" xml:space="preserve"><value>PromptRange is unavailable, so Prompt Shotting cannot run.</value></data>
+  <data name="AdminChat.PromptShotting.LoadFailed" xml:space="preserve"><value>Failed to load prompt ranges. Please try again.</value></data>
+  <data name="AdminChat.PromptShotting.SaveFailed" xml:space="preserve"><value>Failed to save the prompt shot.</value></data>
+  <data name="AdminChat.PromptShotting.PromptRequired" xml:space="preserve"><value>Prompt cannot be empty.</value></data>
+  <data name="AdminChat.PromptShotting.RangeRequired" xml:space="preserve"><value>Select an existing range or enter a new range name.</value></data>
+  <data name="AdminChat.PromptPreview.Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="AdminChat.PromptPreview.Source" xml:space="preserve"><value>Source</value></data>
+  <data name="AdminChat.PromptPreview.Download" xml:space="preserve"><value>Download</value></data>
+  <data name="AdminChat.PromptPreview.Title" xml:space="preserve"><value>Safe {0} preview</value></data>
+  <data name="AdminChat.Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="AdminChat.WorkspaceArtifact.Preview" xml:space="preserve"><value>Preview on the right: {0}</value></data>
+  <data name="AdminChat.WorkspaceArtifact.Download" xml:space="preserve"><value>Download original file: {0}</value></data>
+  <data name="AdminChat.Workspace3D.Loading" xml:space="preserve"><value>Loading secure 3D preview…</value></data>
+  <data name="AdminChat.Workspace3D.LoadError" xml:space="preserve"><value>3D preview failed to load</value></data>
 </root>
