@@ -25,7 +25,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Senparc.Web\Senparc.Web.csproj" />
     <ProjectReference Include="..\Senparc.Xncf.Accounts\Senparc.Xncf.Accounts.csproj" />
-    <ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\System\Senparc.Xncf.Installer\[5930]Senparc.Xncf.Installer.csproj" />
   </ItemGroup>
 
 </Project>

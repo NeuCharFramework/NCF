@@ -1,7 +1,7 @@
 <img src="https://github.com/user-attachments/assets/b7d0607a-900d-41e0-a50e-0d33e0df5df0" width="300" />
 
 # NCF - NeuCharFramework
-NeuCharFramework(NCF) 是一整套可用于构建基础项目的框架，包含了基础的缓存、数据库、模型、验证及配套管理后台，高度模块化，严格遵循 DDD 设计模式，具有高度的可扩展性。
+NeuCharFramework（NCF）是一套面向 AI 原生应用的企业级通用 .NET 基础平台，以 DDD 和 XNCF 高度模块化架构为底座，按需组合 AI 模型、知识库与 RAG、Prompt、智能体协作、Function Calling、MCP、工作流、沙箱与 Workspace 等能力；同时提供缓存、数据库、仓储、服务、验证、权限、多租户及管理后台等企业级基础设施，帮助开发者快速构建、持续扩展经得起长期演进的业务系统。
 
 NCF Web 项目模板：[![Senparc.NCF.Template](https://img.shields.io/nuget/vpre/Senparc.NCF.Template?label=Senparc.NCF.Template)](https://www.nuget.org/packages/Senparc.NCF.Template/)
 
@@ -115,7 +115,7 @@ XNCF 模块模板：[![Senparc.Xncf.XncfBuilder.Template](https://img.shields.io
 ## 待办事项：
 
 - [x] 定制命名空间
-- [x] 提供交流社区，包括但不仅限于[问答网站](https://weixin.senparc.com/QA)、[QQ群](#qq-技术交流群)、微信群、直播群。
+- [x] 提供交流社区，包括但不仅限于[问答网站](https://dev.senparc.com/QA)、[QQ群](#qq-技术交流群)、微信群、直播群。
 - [x] 进一步完善的示例代码和文档。
 - [ ] 提供博客和视频教程（也欢迎开发者参与或发起）。
 - [ ] 完善 DDD 实践

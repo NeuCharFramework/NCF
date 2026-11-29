@@ -119,7 +119,7 @@
   <data name="Footer.Copyright" xml:space="preserve">
     <value>蘇州盛派ネットワーク科技有限公司 版権所有</value>
   </data>
-  <data name="Site.MetaDescription" xml:space="preserve"><value>DDD と高度なモジュール設計を採用した、基盤プロジェクト構築用 .NET フレームワーク</value></data>
+  <data name="Site.MetaDescription" xml:space="preserve"><value>AI ネイティブアプリケーション向けのエンタープライズ .NET プラットフォーム。DDD と高度にモジュール化された XNCF アーキテクチャを基盤に、AI、エージェント、ナレッジベース、ワークフロー、MCP などを組み合わせて利用できます。</value></data>
   <data name="Nav.Brand" xml:space="preserve"><value>NeuCharFramework デモ</value></data>
   <data name="Nav.ToggleNavigation" xml:space="preserve"><value>ナビゲーションを切り替え</value></data>
   <data name="Nav.Documentation" xml:space="preserve"><value>ドキュメント</value></data>
@@ -136,9 +136,9 @@
   <data name="Footer.ReleaseNotes" xml:space="preserve"><value>更新履歴</value></data>
   <data name="Footer.ContactUs" xml:space="preserve"><value>お問い合わせ</value></data>
   <data name="Home.Tagline" xml:space="preserve"><value>シンプル · 柔軟 · 拡張可能</value></data>
-  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NCF（NeuCharFramework）は、基盤プロジェクトを構築するためのエンタープライズ向け汎用 .NET フレームワークです。</value></data>
-  <data name="Home.Introduction.Line2" xml:space="preserve"><value>DDD を厳格に採用し、キャッシュ、データベース、モデル、検証、管理画面を備えています。</value></data>
-  <data name="Home.Introduction.Line3" xml:space="preserve"><value>高度なモジュール設計により、優れた拡張性と堅牢性を実現します。</value></data>
+  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NeuCharFramework（NCF）は、AI ネイティブアプリケーションを構築するためのエンタープライズ向け汎用 .NET プラットフォームです。</value></data>
+  <data name="Home.Introduction.Line2" xml:space="preserve"><value>DDD と高度にモジュール化された XNCF アーキテクチャを基盤とし、AI モデル、ナレッジベースと RAG、Prompt、エージェント協調、Function Calling、MCP、ワークフロー、サンドボックス、Workspace などの機能を必要に応じて組み合わせられます。</value></data>
+  <data name="Home.Introduction.Line3" xml:space="preserve"><value>さらに、キャッシュ、データベース、リポジトリ、サービス、検証、権限、マルチテナント、管理画面などのエンタープライズ基盤を提供し、長期的に進化できる業務システムの構築を支援します。</value></data>
   <data name="Home.Notice.Framework" xml:space="preserve"><value>NeuCharFramework は .NET 10.0+ を全面的にサポートしています。</value></data>
   <data name="Home.Notice.Databases" xml:space="preserve"><value>SQLite、SQL Server、MySQL、PostgreSQL、Oracle、DM（Dameng）に対応しています。</value></data>
   <data name="Home.Notice.Feedback" xml:space="preserve"><value>対応データベースは順次追加中です。ご要望をお聞かせください。</value></data>
@@ -148,7 +148,7 @@
   <data name="Home.Features.QuickStart.Title" xml:space="preserve"><value>クイック構築</value></data>
   <data name="Home.Features.QuickStart.Description" xml:space="preserve"><value>フレームワークテンプレートでワンクリック導入。</value></data>
   <data name="Home.Features.AiNative.Title" xml:space="preserve"><value>AI ネイティブ</value></data>
-  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>AI を活用したスマートな開発体験と基盤機能により、AI アプリを簡単に構築できます。</value></data>
+  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>AI モデル、ナレッジベースと RAG、エージェント、Function Calling、MCP、ワークフロー、制御された実行環境を組み合わせ、真に AI ネイティブなアプリケーションを構築できます。</value></data>
   <data name="Home.Features.Modular.Title" xml:space="preserve"><value>モジュール設計</value></data>
   <data name="Home.Features.Modular.Description" xml:space="preserve"><value>モジュールを自由に組み合わせて拡張できます。各機能は個別に開発、テスト、統合、配置できます。</value></data>
   <data name="Home.Features.Databases.Title" xml:space="preserve"><value>複数データベース対応</value></data>

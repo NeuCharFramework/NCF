@@ -44,12 +44,19 @@
 		<PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="0.15.14.1" />
 		<PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="0.4.8.1" />
 		<PackageReference Include="Senparc.Xncf.Sandbox" Version="0.4.4.1" />
+		<PackageReference Include="Senparc.Xncf.Installer" Version="0.6.0.1" />
+		<PackageReference Include="Senparc.Xncf.AgentsManager" Version="0.19.4.1" />
+		<PackageReference Include="Senparc.Xncf.AIKernel" Version="0.17.4.1" />
+		<PackageReference Include="Senparc.Xncf.KnowledgeBase" Version="0.8.4.1" />
+		<PackageReference Include="Senparc.Xncf.MCP" Version="0.5.14.1" />
+		<PackageReference Include="Senparc.Xncf.FirmwareUpdate" Version="0.4.11.1" />
+		<PackageReference Include="Senparc.Xncf.Swagger" Version="0.20.12.1" />
+		<PackageReference Include="Senparc.Xncf.XncfBuilder" Version="0.41.10.1" />
 	</ItemGroup>
 	<ItemGroup>
-		<!--<ProjectReference Include="..\Senparc.Aspire.ServiceDefaults\Senparc.Aspire.ServiceDefaults.csproj" />-->
+		<ProjectReference Include="..\Senparc.Aspire.ServiceDefaults\Senparc.Aspire.ServiceDefaults.csproj" />
 		<!--<ProjectReference Include="..\Senparc.Xncf.Accounts\Senparc.Xncf.Accounts.csproj" />-->
 		<ProjectReference Include="..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
-		<ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\System\Senparc.Xncf.Installer\[5930]Senparc.Xncf.Installer.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<Compile Remove="App_Data/**/*.cs" />
