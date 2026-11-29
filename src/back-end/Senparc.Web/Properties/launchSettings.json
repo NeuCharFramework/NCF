@@ -11,10 +11,10 @@
       "commandName": "Project",
       "launchBrowser": true,
       "dotnetRunMessages": true,
-  "environmentVariables": {
+      "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "http://localhost:5660"
+      "applicationUrl": "http://localhost:5080"
     },
     "https": {
       "commandName": "Project",
@@ -23,7 +23,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "https://localhost:5666"
+      "applicationUrl": "https://localhost:5081;http://localhost:5080"
     },
     "Docker": {
       "commandName": "Docker",
@@ -31,13 +31,21 @@
       "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "ASPNETCORE_URLS": "http://*:5000;https://*:5001",
-        "HTTP_PORTS": "5000",
-        "HTTPS_PORTS": "5001"
+        "ASPNETCORE_URLS": "http://*:5080;https://*:5081",
+        "HTTP_PORTS": "5080",
+        "HTTPS_PORTS": "5081"
       },
-      "applicationUrl": "https://localhost:5001;http://localhost:5000",
+      "applicationUrl": "https://localhost:5081;http://localhost:5080",
       "publishAllPorts": true,
       "useSSL": true
+    },
+    "database-upgrade": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "commandLineArgs": "--database-upgrade",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
     }
   },
   "iisSettings": {

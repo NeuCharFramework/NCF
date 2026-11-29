@@ -22,6 +22,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.12.29 Localized administration, chat, and workflow surfaces
 
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preivew.1 fix: align NeuChar dynamic API routes
+
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.Authentication;
@@ -46,6 +52,11 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         private readonly AdminUserInfoService _adminUserInfoService = adminUserInfoService;
         private readonly IStringLocalizer<AdminResource> _localizer = localizer;
 
+        /// <summary>
+        /// Returns the current administrator authentication type, server time, and
+        /// effective cookie/JWT expiration values.
+        /// </summary>
+        /// <returns>An authentication status response or HTTP 401.</returns>
         public async Task<IActionResult> OnGetStatusAsync()
         {
             var now = DateTimeOffset.UtcNow;
@@ -82,6 +93,11 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return Unauthorized();
         }
 
+        /// <summary>
+        /// Renews the authenticated cookie or issues a refreshed backend JWT and
+        /// returns the resulting expiration metadata.
+        /// </summary>
+        /// <returns>The refreshed authentication status or HTTP 401/validation failure.</returns>
         public async Task<IActionResult> OnGetKeepAliveAsync()
         {
             var now = DateTimeOffset.UtcNow;

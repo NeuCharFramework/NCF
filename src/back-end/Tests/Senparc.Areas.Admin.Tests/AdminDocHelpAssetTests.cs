@@ -52,7 +52,7 @@ public class AdminDocHelpAssetTests
             {
                 "/js/Admin/Shared/NcfDocHelpCatalog.js", "/js/Admin/Shared/NcfDocHelp.js",
                 "/js/Admin/Shared/NcfDocHelpStandalone.js", "/css/Admin/Shared/NcfDocHelp.css",
-                "/css/Admin/Pages/AdminChat/Chat.css"
+                "/css/Admin/Pages/NeuChar/Chat.css"
             })
             {
                 var versioned = versions.AddFileVersionToPath(PathString.Empty, path);

@@ -17,6 +17,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.12.29 Localized administration, chat, and workflow surfaces
 
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preivew.1 fix: align NeuChar dynamic API routes
+
 ----------------------------------------------------------------*/
 
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
@@ -29,6 +35,13 @@ public interface INeuCharFunctionProvitAccessRepository : IClientRepositoryBase<
 
 public sealed class NeuCharFunctionProvitAccessRepository : ClientRepositoryBase<NeuCharFunctionProvitAccess>, INeuCharFunctionProvitAccessRepository
 {
+    /// <summary>
+    /// Reserved parameterless constructor for repository infrastructure.
+    /// </summary>
     private NeuCharFunctionProvitAccessRepository() : base(null) { }
+    /// <summary>
+    /// Initializes the repository with the current NCF database data provider.
+    /// </summary>
+    /// <param name="ncfDbData">The database data provider used by the base repository.</param>
     public NeuCharFunctionProvitAccessRepository(INcfDbData ncfDbData) : base(ncfDbData) { }
 }

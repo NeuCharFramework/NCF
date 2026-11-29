@@ -1,7 +1,7 @@
 //Legacy comment translated to English.
 //Legacy comment translated to English.
 //Legacy comment translated to English.
-// /Admin/Index?ncfShell=1#/Admin/AdminChat/Chat?sessionId=15&mode=1#session-15
+// /Admin/Index?ncfShell=1#/Admin/NeuChar/Chat?sessionId=15&mode=1#session-15
 //Legacy comment translated to English.
 (function (root) {
     'use strict';

@@ -1,7 +1,6 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
-  <Sdk Name="Aspire.AppHost.Sdk" Version="9.0.0" />
-
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="Aspire.AppHost.Sdk" Version="13.4.6" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -16,15 +15,15 @@
     <IsAspireHost>true</IsAspireHost>
     <UserSecretsId>c36808d5-a2b5-4421-9af4-99e77d4fedc0</UserSecretsId>
   </PropertyGroup>
-
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.AppHost" Version="9.0.0" />
-    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
+    <!--<PackageReference Include="Senparc.Ncf.Core" Version="0.23.3.4-preview1" />-->
+    <!--<ProjectReference Include="..\..\..\src\Basic\Senparc.Ncf.Core\Senparc.Ncf.Core.csproj" />-->
   </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\Senparc.Web\Senparc.Web.csproj" />
     <ProjectReference Include="..\Senparc.Xncf.Accounts\Senparc.Xncf.Accounts.csproj" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="9.0.0" />
+    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
+    <PackageReference Include="Senparc.Xncf.Installer" Version="1.0.0-preivew.1" />
   </ItemGroup>
-
 </Project>

@@ -13,6 +13,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.12.29 Localized administration, chat, and workflow surfaces
 
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preivew.1 fix: align NeuChar dynamic API routes
+
 ----------------------------------------------------------------*/
 
 using Senparc.Areas.Admin.ACL.Repository;
@@ -43,10 +49,9 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Recursively converts flat menu DTOs into localized hierarchical menu items.
+        /// Children are ordered by descending stored sort value.
         /// </summary>
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
         private IList<SysMenuTreeItemDto> BuildTreeItems(IEnumerable<SysMenuDto> iteration, IEnumerable<SysMenuDto> source)
         {
             var items = new List<SysMenuTreeItemDto>();
@@ -73,10 +78,10 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
+        /// Loads all menus, localizes their display metadata, and builds the root menu hierarchy.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="hasButton">Whether button definitions should be included in the source query.</param>
+        /// <returns>The localized hierarchical menu items.</returns>
         public async Task<IEnumerable<SysMenuTreeItemDto>> GetAllMenusTreeAsync(bool hasButton)
         {
             var allMenus = (await _repo.GetAllMenuDtosAsync(hasButton))
@@ -90,10 +95,10 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Loads all menu DTOs and applies current localization metadata without building a hierarchy.
         /// </summary>
-        ///Legacy comment translated to English.
-        /// <returns></returns>
+        /// <param name="hasButton">Whether button definitions should be included in the source query.</param>
+        /// <returns>The localized flat menu DTO collection.</returns>
         public async Task<IEnumerable<SysMenuDto>> GetAllMenuListAsync(bool hasButton)
         {
             return (await _repo.GetAllMenuDtosAsync(hasButton))

@@ -311,7 +311,7 @@
             const parsedServerTime = Date.parse(initialState.serverTime || '');
             return {
                 footerAiDialogVisible: false,
-                footerAiUrl: '/Admin/AdminChat/Chat?embedded=1',
+                footerAiUrl: '/Admin/NeuChar/Chat?embedded=1',
                 consoleDialogVisible: false,
                 consoleEntries: [],
                 neuBellDrawerVisible: false,
@@ -429,7 +429,7 @@
         methods: {
             openFooterAi() {
                 const initialMessage = this.footerAiInitialMessage();
-                this.footerAiUrl = '/Admin/AdminChat/Chat?embedded=1&footer=' + Date.now()
+                this.footerAiUrl = '/Admin/NeuChar/Chat?embedded=1&footer=' + Date.now()
                     + (initialMessage ? '&typeInitialMessage=1&initialMessage=' + encodeURIComponent(initialMessage) : '');
                 this.footerAiDialogVisible = true;
             },
@@ -487,7 +487,7 @@
                 const params = [];
                 if (Number.isInteger(sessionId) && sessionId > 0) params.push('sessionId=' + sessionId);
                 if (mode === '0' || mode === '1') params.push('mode=' + mode);
-                const chatUrl = '/Admin/AdminChat/Chat'
+                const chatUrl = '/Admin/NeuChar/Chat'
                     + (params.length ? '?' + params.join('&') : '')
                     + (Number.isInteger(sessionId) && sessionId > 0 ? '#session-' + sessionId : '');
                 console.debug('[NCF][AdminTabs] 从快捷对话打开', chatUrl);

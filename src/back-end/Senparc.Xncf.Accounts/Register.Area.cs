@@ -13,6 +13,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.3.14 Updated module behavior, localization metadata, and English source comments
 
+    Modified by: Senparc - 20261127
+    Change description: v0.3.14.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preivew.1 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
@@ -34,6 +40,12 @@ namespace Senparc.Xncf.Accounts
 	{
 		private static readonly ResourceManager AreaResourceManager = new("Senparc.Xncf.Accounts.AccountsResource", typeof(AccountsResource).Assembly);
 
+		/// <summary>
+		/// Resolves an Accounts area resource in the current UI culture.
+		/// </summary>
+		/// <param name="key">The resource key.</param>
+		/// <param name="fallback">The fallback label.</param>
+		/// <returns>The localized or fallback label.</returns>
 		private static string AreaT(string key, string fallback)
 		{
 			return AreaResourceManager.GetString(key, CultureInfo.CurrentUICulture) ?? fallback;
@@ -48,6 +60,12 @@ namespace Senparc.Xncf.Accounts
 		 			 new AreaPageMenuItem(GetAreaUrl($"/Admin/Account/DatabaseSample"), AreaT("Accounts.DatabaseSample", "数据库操作示例"),"fa fa-bookmark-o")
 			 		};
 
+		/// <summary>
+		/// Registers Accounts Razor Pages and emits module startup diagnostics.
+		/// </summary>
+		/// <param name="builder">The MVC builder being configured.</param>
+		/// <param name="env">The host environment used by the area contract.</param>
+		/// <returns>The configured MVC builder.</returns>
 		public IMvcBuilder AuthorizeConfig(IMvcBuilder builder, IHostEnvironment env)
 		{
 			builder.AddRazorPagesOptions(options =>

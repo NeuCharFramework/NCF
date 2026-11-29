@@ -16,6 +16,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
 
+    Modified by: Senparc - 20261127
+    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preivew.1 enhance workspace runtime capabilities in NeuChar
+
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -24,6 +30,9 @@ namespace Senparc.Web.Pages.Maintenance;
 
 public sealed class DatabaseUpgradeModel : PageModel
 {
+    /// <summary>
+    /// Marks the maintenance response as unavailable to caches and search engines.
+    /// </summary>
     public void OnGet()
     {
         Response.StatusCode = StatusCodes.Status503ServiceUnavailable;

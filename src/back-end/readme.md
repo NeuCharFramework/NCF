@@ -4,9 +4,16 @@
 > 和 XNCF 模块的源码集成开发与联调。
 
 `NcfWebAdminBaseline` 自身不是面向最终用户发布的 `Senparc.NCF.Template`。
-其 Web Admin 与模块源码由 `NcfWebAdminSyncTool` 同步到独立的 NCF 模板仓库；
+其共享 Web Admin 与模块源码由 `NcfTemplateProjection` 确定性投影到独立的
+NCF 模板仓库；旧的 `NcfWebAdminSyncTool` 仍作为兼容入口保留。
 其中的 `Template_OrgName.Xncf.Template_XncfName` 则作为
 `Senparc.Xncf.XncfBuilder.Template` 的权威母版。
+
+新的 NCF Template 投影操作请参阅：
+
+```text
+tools/NcfTemplateProjection/README.cn.md
+```
 
 ## 分支说明
 

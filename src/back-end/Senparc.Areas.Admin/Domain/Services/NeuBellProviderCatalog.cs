@@ -16,6 +16,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.12.29 Localized administration, chat, and workflow surfaces
 
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preivew.1 fix: align NeuChar dynamic API routes
+
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Logging;
@@ -51,6 +57,13 @@ public sealed class NeuBellProviderCatalog
         _logger = logger;
     }
 
+    /// <summary>
+    /// Returns providers whose declaring XNCF modules are currently open.
+    /// Providers without a module UID or when module availability cannot be read
+    /// are excluded to keep the notification surface fail-closed.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to query module availability.</param>
+    /// <returns>The available provider instances in stable provider-ID order.</returns>
     public async Task<IReadOnlyList<INeuBellProvider>> GetAvailableProvidersAsync(
         CancellationToken cancellationToken = default)
     {

@@ -235,7 +235,8 @@
             const uid = resizeUrl().uid;
             const res = await service.get(`/Admin/XncfModule/Start?handler=Detail&uid=${uid}`);
             this.data = res.data.data;
-            this.data.xncfRegister.interfaces = this.data.xncfRegister.interfaces.splice(1);
+            this.data.xncfRegister.interfaces = this.data.xncfRegister.interfaces || [];
+            this.data.xncfRegister.interfaces = this.data.xncfRegister.interfaces.slice(1);
             window.document.title = this.data.xncfModule.menuName;
             await Promise.all([this.loadPivot(), this.loadAiModels()]);
             await this.loadCapabilities();
@@ -371,7 +372,7 @@
         },
         async loadAiModels() {
             try {
-                const response = await service.get('/api/Senparc.Areas.Admin/AdminChatAppService/Areas.Admin_AdminChatAppService.GetAiModelOptionsAsync');
+                const response = await service.get('/api/Senparc.Xncf.NeuChar/NeuCharAppService/Xncf.NeuChar_NeuCharAppService.GetAiModelOptionsAsync');
                 const payload = this.unwrapResponse(response) || {};
                 this.pivot.aiModels = payload.models || [{ id: 0, name: '系统默认模型' }];
                 if (!this.pivot.aiModels.some(model => Number(model.id) === Number(this.pivot.aiModelId))) {
@@ -540,7 +541,7 @@
         },
         openFullModuleChat() {
             const uid = this.data.xncfModule.uid;
-            window.location.href = `/Admin/AdminChat/Chat?moduleUids=${encodeURIComponent(uid)}`;
+            window.location.href = `/Admin/NeuChar/Chat?moduleUids=${encodeURIComponent(uid)}`;
         },
         async runPivotFunction(fn) {
             if (!this.pivot.moduleAvailable || !fn || !fn.available || !this.validatePivotRequired(fn)) {

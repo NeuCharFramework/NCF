@@ -1,0 +1,9 @@
+{
+  "toolVersion": "1.1.0",
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-11-29T15:26:40.1010780Z",
+  "sourceRoot": "tools/NcfWebAdminBaseline",
+  "targetRoot": "../NCF/src/back-end",
+  "sourceRevision": "f08ef58d62936ff85f320cbe69c4a8e3ba64567b",
+  "templateVersion": "0.42.0"
+}
