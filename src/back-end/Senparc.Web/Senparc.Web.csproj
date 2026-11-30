@@ -69,7 +69,7 @@
     <PackageReference Include="Senparc.CO2NET" Version="4.2.0" />
     <PackageReference Include="Senparc.CO2NET.AspNet" Version="2.1.4" />
     <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
-    <PackageReference Include="Senparc.Ncf.Database.MySql" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Ncf.Database.MySql" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Ncf.Database.Sqlite" Version="0.20.14.1" />
     <PackageReference Include="Senparc.Ncf.Database.SqlServer" Version="0.20.14.1" />
     <PackageReference Include="Senparc.Xncf.AgentsManager" Version="0.19.4.1" />
@@ -78,16 +78,16 @@
     <PackageReference Include="Senparc.Xncf.Connectors" Version="0.1.1.1" />
     <PackageReference Include="Senparc.Xncf.DatabaseToolkit" Version="0.27.13.1" />
     <PackageReference Include="Senparc.Xncf.DesktopBridge" Version="0.4.12.1" />
-    <PackageReference Include="Senparc.Xncf.DynamicData" Version="1.0.0-preivew.1" />
-    <PackageReference Include="Senparc.Xncf.FileManager" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.DynamicData" Version="1.0.0-preview.1" />
+    <PackageReference Include="Senparc.Xncf.FileManager" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Xncf.FirmwareUpdate" Version="0.4.11.1" />
     <PackageReference Include="Senparc.Xncf.Installer" Version="0.6.0.1" />
     <PackageReference Include="Senparc.Xncf.KnowledgeBase" Version="0.8.4.1" />
     <PackageReference Include="Senparc.Xncf.MCP" Version="0.5.14.1" />
     <PackageReference Include="Senparc.Xncf.Menu" Version="0.14.14.1" />
-    <PackageReference Include="Senparc.Xncf.NeuChar" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.NeuChar" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="0.4.8.1" />
-    <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Xncf.Sandbox" Version="0.4.4.1" />
     <PackageReference Include="Senparc.Xncf.Swagger" Version="0.20.12.1" />
     <PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.14.1" />
@@ -95,7 +95,7 @@
     <PackageReference Include="Senparc.Xncf.SystemPermission" Version="0.15.14.1" />
     <PackageReference Include="Senparc.Xncf.Tenant" Version="0.15.17.1" />
     <PackageReference Include="Senparc.Xncf.Terminal" Version="0.22.14.1" />
-    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Xncf.XncfBuilder" Version="0.41.10.1" />
     <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="0.15.14.1" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="10.0.14" />

@@ -17,7 +17,7 @@
     Change description: v0.3.14 Updated module behavior, localization metadata, and English source comments
 
     Modified by: Senparc - 20261129
-    Change description: v1.0.0-preivew.1 Improve source documentation, headers, and module metadata consistency.
+    Change description: v1.0.0-preview.1 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 using Senparc.Ncf.Core.Enums;
@@ -55,7 +55,7 @@ namespace Senparc.Xncf.Accounts
 
         public override string Uid => Senparc.Ncf.Core.Config.SiteConfig.SYSTEM_XNCF_MODULE_ACCOUNTS_UID;//Legacy comment translated to English.
 
-        public override string Version => "1.0.0-preivew.1";//the version number is required
+        public override string Version => "1.0.0-preview.1";//the version number is required
 
         public override string MenuName => RegisterText.MenuName;
 

@@ -24,6 +24,6 @@
     <ProjectReference Include="..\Senparc.Xncf.Accounts\Senparc.Xncf.Accounts.csproj" />
     <PackageReference Include="Aspire.Hosting.AppHost" Version="9.0.0" />
     <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
-    <PackageReference Include="Senparc.Xncf.Installer" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.Installer" Version="1.0.0-preview.1" />
   </ItemGroup>
 </Project>

@@ -74,7 +74,7 @@
     Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
 
     Modified by: Senparc - 20261129
-    Change description: v1.0.0-preivew.1 fix: align NeuChar dynamic API routes
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -169,7 +169,7 @@ namespace Senparc.Areas.Admin
 
         public override string Uid => ModuleUid;// "00000000-0000-0001-0001-000000000001";
 
-        public override string Version => "1.0.0-preivew.1";
+        public override string Version => "1.0.0-preview.1";
 
         public override string MenuName => RegisterText.MenuName;
 

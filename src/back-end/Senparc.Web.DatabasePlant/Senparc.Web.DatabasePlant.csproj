@@ -15,11 +15,11 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.10" />
     <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
     <PackageReference Include="Senparc.Ncf.DatabasePlant" Version="0.21.16.1" />
-    <PackageReference Include="Senparc.Xncf.AgentsManager" Version="1.0.0-preivew.1" />
-    <PackageReference Include="Senparc.Xncf.Connectors" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.AgentsManager" Version="1.0.0-preview.1" />
+    <PackageReference Include="Senparc.Xncf.Connectors" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Xncf.Swagger" Version="0.20.4-preview8" />
     <PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.14.1" />
-    <PackageReference Include="Senparc.Xncf.XncfBuilder" Version="1.0.0-preivew.1" />
+    <PackageReference Include="Senparc.Xncf.XncfBuilder" Version="1.0.0-preview.1" />
   </ItemGroup>
   <ItemGroup>
     <!--<ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\Senparc.Xncf.AgentsManager\Senparc.Xncf.AgentsManager.ForNcf.csproj" />-->
