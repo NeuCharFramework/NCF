@@ -23,7 +23,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Admin Chat Session Workflow.
 /// </summary>
 [Table(Register.DATABASE_PREFIX + nameof(AdminChatSessionWorkflow))]
 [Serializable]

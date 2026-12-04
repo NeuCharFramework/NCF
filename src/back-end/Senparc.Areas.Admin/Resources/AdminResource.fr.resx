@@ -866,7 +866,7 @@
   <data name="Admin.Home.AgentsActive" xml:space="preserve"><value>Actifs</value></data>
   <data name="Admin.Home.AgentsGroups" xml:space="preserve"><value>Groupes de collaboration</value></data>
   <data name="Admin.Home.AgentsChatting" xml:space="preserve"><value>En conversation</value></data>
-  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>Tâches actives</value></data>
+  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>Actives</value></data>
   <data name="Admin.Home.AgentsWaitingOrPaused" xml:space="preserve"><value>En attente / en pause</value></data>
   <data name="Admin.Home.AiQuickDescription" xml:space="preserve"><value>Utilisez le chat IA rapide du Footer pour ouvrir la conversation complète et choisir le contexte au besoin.</value></data>
   <data name="Admin.Home.AiQuickDialog" xml:space="preserve"><value>Ouvrir le chat rapide</value></data>
@@ -1645,4 +1645,47 @@
   <data name="AdminChat.Action.PreviewAsyncTask" xml:space="preserve"><value>Aperçu de {0} : {1} #{2}</value></data>
   <data name="AdminChat.Action.OpenAsyncTask" xml:space="preserve"><value>Ouvrir {0} : {1}</value></data>
   <data name="AdminChat.Action.AsyncTaskPreviewTitle" xml:space="preserve"><value>Aperçu direct de {0} : {1} #{2}</value></data>
+  <data name="Admin.PivotPage.Invalid" xml:space="preserve"><value>Le DSL de la page n'a pas réussi la validation de sécurité.</value></data>
+  <data name="Admin.PivotPage.NotFound" xml:space="preserve"><value>La page est introuvable ou n'appartient pas à l'administrateur actuel.</value></data>
+  <data name="Admin.PivotPage.ScopeDenied" xml:space="preserve"><value>Le locataire ou le propriétaire de la page ne correspond pas au contexte actuel.</value></data>
+  <data name="Admin.PivotPage.DraftCreated" xml:space="preserve"><value>Le brouillon de page a été créé et n'est pas publié.</value></data>
+  <data name="UserPivot.Title" xml:space="preserve"><value>Mes pages</value></data>
+  <data name="UserPivot.Description" xml:space="preserve"><value>Créez un brouillon sécurisé, prévisualisez-le, puis envoyez-le pour approbation.</value></data>
+  <data name="UserPivot.PageKey" xml:space="preserve"><value>Clé de page</value></data>
+  <data name="UserPivot.PageKeyPlaceholder" xml:space="preserve"><value>Par exemple : my-home</value></data>
+  <data name="UserPivot.PageTitle" xml:space="preserve"><value>Titre de page</value></data>
+  <data name="UserPivot.TextContent" xml:space="preserve"><value>Contenu texte</value></data>
+  <data name="UserPivot.TextPlaceholder" xml:space="preserve"><value>Saisissez le contenu à afficher</value></data>
+  <data name="UserPivot.SaveDraft" xml:space="preserve"><value>Enregistrer le brouillon</value></data>
+  <data name="UserPivot.Preview" xml:space="preserve"><value>Prévisualiser</value></data>
+  <data name="UserPivot.Clear" xml:space="preserve"><value>Effacer</value></data>
+  <data name="UserPivot.PreviewTitle" xml:space="preserve"><value>Prévisualisation statique</value></data>
+  <data name="UserPivot.PreviewEmpty" xml:space="preserve"><value>Cette page ne contient pas encore de contenu</value></data>
+  <data name="UserPivot.DraftRequired" xml:space="preserve"><value>La clé et le titre sont obligatoires.</value></data>
+  <data name="UserPivot.PreviewRequired" xml:space="preserve"><value>Enregistrez d'abord un brouillon.</value></data>
+  <data name="UserPivot.Drafts" xml:space="preserve"><value>Mes pages</value></data>
+  <data name="UserPivot.NoDrafts" xml:space="preserve"><value>Aucun brouillon de page</value></data>
+  <data name="UserPivot.Revision" xml:space="preserve"><value>Révision</value></data>
+  <data name="UserPivot.Published" xml:space="preserve"><value>Publié</value></data>
+  <data name="UserPivot.Unpublished" xml:space="preserve"><value>Non publié</value></data>
+  <data name="UserPivot.Loaded" xml:space="preserve"><value>Brouillon de page chargé</value></data>
+  <data name="Reviewer.Title" xml:space="preserve"><value>Revue des ChangeSet</value></data>
+  <data name="Reviewer.Description" xml:space="preserve"><value>Examinez les changements sécurisés en attente du tenant actuel.</value></data>
+  <data name="Reviewer.Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Reviewer.Owner" xml:space="preserve"><value>Propriétaire</value></data>
+  <data name="Reviewer.Risk" xml:space="preserve"><value>Risque</value></data>
+  <data name="Reviewer.Approve" xml:space="preserve"><value>Approuver</value></data>
+  <data name="Reviewer.Approved" xml:space="preserve"><value>Approuvé</value></data>
+  <data name="Reviewer.Empty" xml:space="preserve"><value>Aucun changement en attente</value></data>
+  <data name="UserPivot.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="UserPivot.FunctionPlaceholder" xml:space="preserve"><value>Sélectionnez une Function autorisée</value></data>
+  <data name="UserPivot.AddFunction" xml:space="preserve"><value>Ajouter une Function</value></data>
+  <data name="UserPivot.FunctionHelp" xml:space="preserve"><value>Seules les Functions tenant-scoped autorisées sans paramètre obligatoire sont affichées.</value></data>
+  <data name="UserPivot.SubmitForReview" xml:space="preserve"><value>Envoyer pour approbation</value></data>
+  <data name="UserPivot.SubmitRequired" xml:space="preserve"><value>Enregistrez d'abord un brouillon.</value></data>
+  <data name="UserPivot.SubmittedForReview" xml:space="preserve"><value>Envoyé pour une révision indépendante.</value></data>
+  <data name="UserPivot.SubmitStateInvalid" xml:space="preserve"><value>Seul un ChangeSet de page en brouillon ou planifié peut être envoyé pour révision.</value></data>
+  <data name="UserPivot.PublishApproved" xml:space="preserve"><value>Publier la version approuvée</value></data>
+  <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>Une approbation indépendante est requise avant la publication.</value></data>
+  <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>Publié après une révision indépendante.</value></data>
 </root>

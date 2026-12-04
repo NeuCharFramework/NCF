@@ -13,6 +13,12 @@
     Modified by: Senparc - 20261119
     Change description: v0.12.29 Localized administration, chat, and workflow surfaces
 
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 using Senparc.Ncf.XncfBase.FunctionRenders;
 using Microsoft.Extensions.Localization;
@@ -30,6 +36,12 @@ namespace Senparc.Areas.Admin.OHS.PL
         [Required]
         public string UserName { get; set; }
         public string Password { get; set; }
+
+        /// <summary>
+        /// Tenant key selected during administrator login.
+        /// </summary>
+        [MaxLength(100)]
+        public string TenantKey { get; set; }
     }
 
     public class AdminUserInfo_AddRoleRequest
@@ -41,13 +53,13 @@ namespace Senparc.Areas.Admin.OHS.PL
         public IEnumerable<string> RoleId { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the account id.
         /// </summary>
         public int AccountId { get; set; }
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Admin User Info Create Or Update Request.
     /// </summary>
     public class AdminUserInfo_CreateOrUpdateRequest : IValidatableObject
     {
@@ -93,7 +105,7 @@ namespace Senparc.Areas.Admin.OHS.PL
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the admin remark.
         /// </summary>
         [MaxLength(150)]
         public string AdminRemark
@@ -103,7 +115,7 @@ namespace Senparc.Areas.Admin.OHS.PL
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the remark.
         /// </summary>
         [MaxLength(150)]
         public string Remark

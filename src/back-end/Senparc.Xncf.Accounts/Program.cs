@@ -44,9 +44,9 @@ builder.Services.AddProblemDetails();
 builder.Services.AddDaprClient();
 builder.Services.AddControllers().AddDapr();
 
-//Legacy comment translated to English.
+
 var logMsg = builder.StartWebEngine(new[] { "Senparc.Xncf.Accounts" });
-//Legacy comment translated to English.
+
 
 Console.WriteLine("============ logMsg =============");
 Console.WriteLine(logMsg);
@@ -63,12 +63,12 @@ if (app.Environment.IsDevelopment())
 IOptions<SenparcCoreSetting> senparcCoreSetting = app.Services.GetService<IOptions<SenparcCoreSetting>>();
 
 //start CO2NET global registration，must！
-//Legacy comment translated to English.
+
 var registerService = app.UseSenparcGlobal(app.Environment);
 
 //XncfModules（must）
 app.UseXncfModules(registerService, senparcCoreSetting.Value)
-//Legacy comment translated to English.
+
    .UseNcfDatabase<BySettingDatabaseConfiguration>();
 
 using (var scope = app.Services.CreateScope())

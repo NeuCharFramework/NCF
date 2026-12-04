@@ -1,5 +1,5 @@
 async page => {
-    const admin = 'tools/NcfWebAdminBaseline/Senparc.Areas.Admin';
+    const admin = 'src/Extensions/Senparc.Xncf.NeuCharChat';
     const web = 'tools/NcfWebAdminBaseline/Senparc.Web/wwwroot';
     const origin = 'http://ncf-memory-review.test';
     const check = (condition, message) => { if (!condition) throw new Error(message); };
@@ -10,9 +10,9 @@ async page => {
         if (url === origin + '/') {
             await route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body></body></html>' });
         } else if (url === origin + '/template') {
-            await route.fulfill({ path: admin + '/Areas/Admin/Pages/AdminChat/Chat.cshtml', contentType: 'text/plain' });
+            await route.fulfill({ path: admin + '/Areas/Admin/Pages/NeuCharChat/Chat.cshtml', contentType: 'text/plain' });
         } else if (url.startsWith(origin + '/resources/')) {
-            await route.fulfill({ path: admin + '/Resources/AdminResource.' + url.split('/').pop() + '.resx' });
+            await route.fulfill({ path: admin + '/Resources/NeuCharChatResource.' + url.split('/').pop() + '.resx' });
         } else if (url.startsWith(origin + '/fonts/')) {
             await route.fulfill({ path: web + '/lib/element-ui_2.13.2/fonts/' + url.split('/').pop() });
         } else {
@@ -39,14 +39,14 @@ async page => {
             (fixture.labels[key] || key).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))
             .replace(/@@/g, '@');
         const alertStart = raw.indexOf('<el-alert v-if="memoryUpdateResult');
-        const dialogStart = raw.indexOf('<el-dialog :title="ncfT(\'AdminChat.Memory.Settings\')"');
+        const dialogStart = raw.indexOf('<el-dialog :title="ncfT(\'NeuCharChat.Memory.Settings\')"');
         check(alertStart >= 0 && dialogStart >= 0, 'Actual receipt and dialog must exist');
         await page.setContent('<div id="app">' +
             localize(raw.slice(alertStart, raw.indexOf('</el-alert>', alertStart) + '</el-alert>'.length)) +
             localize(raw.slice(dialogStart, raw.indexOf('</el-dialog>', dialogStart) + '</el-dialog>'.length)) +
             '</div>');
         await page.addStyleTag({ path: web + '/lib/element-ui_2.13.2/element.css' });
-        await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/AdminChat/Chat.css' });
+        await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/NeuCharChat/Chat.css' });
         await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Shared/NcfDocHelp.css' });
         await page.addScriptTag({ path: web + '/lib/vue/vue.js' });
         await page.addScriptTag({ path: web + '/lib/element-ui_2.13.2/element.js' });
@@ -58,7 +58,7 @@ async page => {
             window.ChatLauncherMixin = {};
             window.Vue = function(options) { window.memoryOptions = options; };
         }, { labels: fixture.labels, culture });
-        await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/AdminChat/Chat.js' });
+        await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js' });
         await page.evaluate(() => { window.Vue = window.NativeVue; });
         await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Shared/NcfDocHelpCatalog.js' });
         await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Shared/NcfDocHelp.js' });
@@ -134,7 +134,7 @@ async page => {
             }), reason);
             const receipt = page.locator('.chat-memory-update-result');
             check((await receipt.getAttribute('class')).includes('el-alert--info'), 'Non-saving intent is informational');
-            check((await receipt.innerText()).includes(fixture.labels['AdminChat.Memory.UpdateReason.' + reason]),
+            check((await receipt.innerText()).includes(fixture.labels['NeuCharChat.Memory.UpdateReason.' + reason]),
                 'Non-saving intent must use the current locale and never claim persistence');
             check(await proposal.count() === 0, 'Deferred intent must not retain a stale save candidate');
             check(await page.evaluate(() => memoryWrites.length) === 2, 'Intent receipt must not write Memory');

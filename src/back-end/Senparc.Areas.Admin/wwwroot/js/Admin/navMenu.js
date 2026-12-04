@@ -1,27 +1,27 @@
-﻿//Legacy comment translated to English.
+﻿
 Vue.prototype.toggleSideBar = function () {
     Store.commit('changeIsCollapse', !Store.state.navMenu.isCollapse);
     let isCollapse = JSON.parse(window.sessionStorage.getItem('isCollapse')) || false;
-    //Legacy comment translated to English.
+
     window.sessionStorage.setItem('isCollapse', !isCollapse);
 };
 
-//Legacy comment translated to English.
+
 Vue.prototype.menuSelect = function (key, keypath) {
     if (document.body.classList.contains('ncf-admin-embedded')) {
         return;
     }
     window.sessionStorage.setItem('activeMenu', key);
-    //Legacy comment translated to English.
+
     saveOpenedMenus((keypath || []).slice(0, -1), true);
 };
 
-//Legacy comment translated to English.
+
 Vue.prototype.menuOpen = function (key, keypath) {
     saveOpenedMenus(keypath || [key], true);
 };
 
-//Legacy comment translated to English.
+
 Vue.prototype.menuClose = function (key) {
     saveOpenedMenus([key], false);
 };
@@ -42,7 +42,7 @@ function saveOpenedMenus(menuIndexes, isOpened) {
     try {
         window.sessionStorage.setItem(NCF_ADMIN_NAV_STORAGE_KEYS.openedMenus, JSON.stringify(openedMenus));
     } catch (e) {
-        //Legacy comment translated to English.
+
     }
 }
 
@@ -71,7 +71,7 @@ function restoreNavMenuScroll() {
         try {
             window.sessionStorage.setItem(NCF_ADMIN_NAV_STORAGE_KEYS.scrollTop, String(scrollWrap.scrollTop));
         } catch (e) {
-            //Legacy comment translated to English.
+
         }
     };
 
@@ -80,15 +80,15 @@ function restoreNavMenuScroll() {
     scrollWrap._ncfNavScrollPersistenceBound = true;
 }
 
-//Legacy comment translated to English.
+
 function getNavMenu() {
     service.get("/Admin/index?handler=MenuResource").then(res => {
         if (res.data.success) {
             var temp = res.data.data.menuList;
             myfunctionMain(temp);
-            //Legacy comment translated to English.
+
             Store.commit('savenavMenuList', temp);
-            //Legacy comment translated to English.
+
             Vue.nextTick(function () {
                 if (typeof window.ncfSyncAdminTabsWithMenu === 'function') {
                     window.ncfSyncAdminTabsWithMenu(temp);
@@ -99,7 +99,7 @@ function getNavMenu() {
                     window.setTimeout(restoreNavMenuScroll, 0);
                 }
             });
-            //Legacy comment translated to English.
+
             window.sessionStorage.setItem('saveResourceCodes', JSON.stringify(res.data.data.resourceCodes));
         }
     });
@@ -107,9 +107,9 @@ function getNavMenu() {
 
 getNavMenu();
 
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-//Legacy comment translated to English.
+
+
+
 var ncfNavSearchAutocompleteToken = 'ncf-nav-search-' + Math.random().toString(36).slice(2);
 Vue.prototype.ncfNavSearchAutocomplete = ncfNavSearchAutocompleteToken;
 
@@ -153,7 +153,7 @@ function clearNavMenuSearchAutofill(input) {
     }
 }
 
-//Legacy comment translated to English.
+
 document.addEventListener('keydown', function (event) {
     if (isNavMenuSearchInput(event.target)) {
         markNavMenuSearchUserEdited(event.target);
@@ -222,7 +222,7 @@ function watchNavMenuSearchAutofill() {
 
     var start = function () {
         scan();
-        //Legacy comment translated to English.
+
         var timer = window.setInterval(function () {
             scan();
             ticks++;
@@ -241,7 +241,7 @@ function watchNavMenuSearchAutofill() {
 
 watchNavMenuSearchAutofill();
 
-//Legacy comment translated to English.
+
 function myfunctionMain(list) {
     if (!list || list.length === 0) {
         return;
@@ -251,7 +251,7 @@ function myfunctionMain(list) {
     //}
     for (var i in list) {
         let setNavMenuActive = window.sessionStorage.getItem('setNavMenuActive');
-        //Legacy comment translated to English.
+
         if (!document.body.classList.contains('ncf-admin-embedded') && setNavMenuActive && setNavMenuActive !== "null" && list[i].menuName === setNavMenuActive) {
             window.sessionStorage.setItem('setNavMenuActive', null);
             if (list[i].children.length > 0) {

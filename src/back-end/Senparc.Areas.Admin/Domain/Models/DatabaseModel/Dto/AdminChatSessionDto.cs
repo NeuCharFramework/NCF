@@ -123,14 +123,14 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
 
             return new AdminChatSessionDto
             {
-                //Legacy comment translated to English.
+
                 Id = entity.Id,
                 AddTime = entity.AddTime,
                 LastUpdateTime = entity.LastUpdateTime,
                 TenantId = entity.TenantId,
                 Flag = entity.Flag,
 
-                //Legacy comment translated to English.
+
                 Title = entity.Title,
                 UserId = entity.UserId,
                 Status = entity.Status,

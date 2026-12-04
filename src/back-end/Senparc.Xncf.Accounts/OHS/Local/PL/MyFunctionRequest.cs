@@ -39,7 +39,7 @@ namespace Senparc.Xncf.Accounts.OHS.Local.PL
         [Description("数字||数字2")]
         public int Number2 { get; set; }
 
-        [Description("运算符||")]//Legacy comment translated to English.
+        [Description("运算符||")]
            [FunctionParameterUi(ParameterType.DropDownList, nameof(OperatorOptions))]
            public string Operator { get; set; }
 
@@ -51,7 +51,7 @@ namespace Senparc.Xncf.Accounts.OHS.Local.PL
                  new SelectionItem("÷","除法","数字1 ÷ 数字2",false)
             });
 
-        [Description("计算平方||")]//Legacy comment translated to English.
+        [Description("计算平方||")]
            [FunctionParameterUi(ParameterType.CheckBoxList, nameof(PowerOptions))]
            public string[] Power { get; set; }
 

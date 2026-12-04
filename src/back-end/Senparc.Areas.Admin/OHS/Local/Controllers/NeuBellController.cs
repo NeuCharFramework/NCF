@@ -148,7 +148,7 @@ public sealed class NeuBellController : ControllerBase
     [HttpGet("events")]
     public async Task GetEvents(CancellationToken cancellationToken)
     {
-        //Legacy comment translated to English.
+
         if (!await _snapshotService.HasAvailableProvidersAsync(cancellationToken).ConfigureAwait(false))
         {
             Response.StatusCode = StatusCodes.Status204NoContent;
@@ -175,7 +175,7 @@ public sealed class NeuBellController : ControllerBase
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-            //Legacy comment translated to English.
+
         }
     }
 

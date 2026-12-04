@@ -72,6 +72,8 @@ public sealed class NeuCharExecutionLogRepository : ClientRepositoryBase<NeuChar
 }
 
 public interface INeuCharPivotBoardRepository : IClientRepositoryBase<NeuCharPivotBoard> { }
+public interface INeuCharPivotPageRepository : IClientRepositoryBase<NeuCharPivotPage> { }
+public interface INeuCharPivotPageRevisionRepository : IClientRepositoryBase<NeuCharPivotPageRevision> { }
 
 public sealed class NeuCharPivotBoardRepository : ClientRepositoryBase<NeuCharPivotBoard>, INeuCharPivotBoardRepository
 {
@@ -80,4 +82,22 @@ public sealed class NeuCharPivotBoardRepository : ClientRepositoryBase<NeuCharPi
     /// <summary>Initializes the repository with the NCF database provider.</summary>
     /// <param name="ncfDbData">The database data provider used by the base repository.</param>
     public NeuCharPivotBoardRepository(INcfDbData ncfDbData) : base(ncfDbData) { }
+}
+
+public sealed class NeuCharPivotPageRepository : ClientRepositoryBase<NeuCharPivotPage>, INeuCharPivotPageRepository
+{
+    /// <summary>Reserved parameterless constructor for repository infrastructure.</summary>
+    private NeuCharPivotPageRepository() : base(null) { }
+    /// <summary>Initializes the repository with the NCF database provider.</summary>
+    /// <param name="ncfDbData">The database data provider used by the base repository.</param>
+    public NeuCharPivotPageRepository(INcfDbData ncfDbData) : base(ncfDbData) { }
+}
+
+public sealed class NeuCharPivotPageRevisionRepository : ClientRepositoryBase<NeuCharPivotPageRevision>, INeuCharPivotPageRevisionRepository
+{
+    /// <summary>Reserved parameterless constructor for repository infrastructure.</summary>
+    private NeuCharPivotPageRevisionRepository() : base(null) { }
+    /// <summary>Initializes the repository with the NCF database provider.</summary>
+    /// <param name="ncfDbData">The database data provider used by the base repository.</param>
+    public NeuCharPivotPageRevisionRepository(INcfDbData ncfDbData) : base(ncfDbData) { }
 }

@@ -4,16 +4,16 @@
 
     File name: NeuCharFunctionProvitAccessModels.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
+
+
+
+
+
+
+
     Change description: v0.9.1 Updated module behavior and related support.
 
     Created by: Senparc - 20260917

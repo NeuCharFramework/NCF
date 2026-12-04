@@ -28,7 +28,6 @@ namespace Senparc.Areas.Admin.Domain.Models.VD
     public interface IError_BaseVD : IBaseVD
     {
         ///// <summary>
-        ///Legacy comment translated to English.
         ///// </summary>
         //HandleErrorInfo HandleErrorInfo { get; set; }
 
@@ -50,7 +49,7 @@ namespace Senparc.Areas.Admin.Domain.Models.VD
         //public HandleErrorInfo HandleErrorInfo { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the url.
         /// </summary>
         public string Url { get; set; }
     }

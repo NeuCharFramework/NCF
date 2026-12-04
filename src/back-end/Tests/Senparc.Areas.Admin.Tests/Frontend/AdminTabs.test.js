@@ -127,6 +127,38 @@ test('XNCF 标签会携带模块名称、注册页面和稳定的 UID 颜色', f
     assert.match(tab.accentColor, /^hsl\(/);
 });
 
+test('iframe Element 通知会转发到顶层 Shell', function () {
+    const delivered = [];
+    const parent = {
+        ncfShowAdminMessage(options) {
+            delivered.push(options);
+            return 'forwarded';
+        }
+    };
+    parent.parent = parent;
+    const child = { parent };
+    const fallback = () => assert.fail('不应回退到 iframe 内通知');
+    fallback.success = () => assert.fail('不应回退到 iframe 内通知');
+    const forward = tabs.createNotificationForwarder(child, fallback, 'ncfShowAdminMessage');
+
+    assert.equal(forward.success('策略已保存'), 'forwarded');
+    assert.deepEqual(delivered, [{ message: '策略已保存', type: 'success' }]);
+});
+
+test('独立页面通知在没有 Shell 时保持原行为', function () {
+    const received = [];
+    const standalone = {};
+    standalone.parent = standalone;
+    const fallback = options => {
+        received.push(options);
+        return 'local';
+    };
+    const forward = tabs.createNotificationForwarder(standalone, fallback, 'ncfShowAdminMessage');
+
+    assert.equal(forward({ message: '本地提醒' }), 'local');
+    assert.deepEqual(received, [{ message: '本地提醒' }]);
+});
+
 test('UID 配色会混合 GUID 各段，避免相同前缀导致颜色过于接近', function () {
     const prefix = '11111111-2222-3333-4444-';
     const first = tabs.accentColorFromUid(prefix + '000000000001');
@@ -240,41 +272,41 @@ test('当前页面写进外壳锚点，复制后能打开同一页', function ()
     assert.equal(tabs.shellAddress(active), '/Admin/Index?ncfShell=1#/Admin/Role/Index?id=8');
     assert.equal(tabs.shellAddress(home), '/Admin/Index?ncfShell=1');
     assert.equal(tabs.pageUrlFromLocationHash('#/Admin/Role/Index?id=8'), '/Admin/Role/Index?id=8');
-    assert.equal(tabs.pageUrlFromLocationHash('#/Admin/AdminChat/Chat?mode=1#session-15'), '/Admin/AdminChat/Chat?mode=1#session-15');
+    assert.equal(tabs.pageUrlFromLocationHash('#/Admin/NeuCharChat/Chat?mode=1#session-15'), '/Admin/NeuCharChat/Chat?mode=1#session-15');
     assert.equal(tabs.pageUrlFromLocationHash(''), '');
     assert.equal(tabs.pageUrlFromLocationHash('#session-15'), '');
     assert.equal(tabs.pageUrlFromLocationHash('#/Admin/Login'), '');
     assert.equal(tabs.pageUrlFromLocationHash('#/Admin/Login/Index'), '');
 
     const restored = initial({
-        openUrl: tabs.pageUrlFromLocationHash('#/Admin/AdminChat/Chat?mode=1#session-15')
+        openUrl: tabs.pageUrlFromLocationHash('#/Admin/NeuCharChat/Chat?mode=1#session-15')
     });
     assert.equal(restored.activeId, '/admin/adminchat/chat?mode=1');
     const chat = restored.tabs.find(function (tab) { return tab.id === restored.activeId; });
-    assert.equal(chat.url, '/Admin/AdminChat/Chat?mode=1#session-15');
+    assert.equal(chat.url, '/Admin/NeuCharChat/Chat?mode=1#session-15');
     assert.equal(chat.frameUrl.includes('#session-15'), true);
 });
 
 test('iframe 内部的查询和锚点写回外壳地址，并且仍是同一个标签', function () {
-    const state = tabs.openTab(initial(), '/Admin/AdminChat/Chat', 'Admin Chat', 3, 20, shellHref).state;
+    const state = tabs.openTab(initial(), '/Admin/NeuCharChat/Chat', 'Admin Chat', 3, 20, shellHref).state;
     state.tabs.forEach(function (tab) {
         if (!tab.isShell) tab.loaded = true;
     });
     const chatBefore = state.tabs.find(function (tab) { return tab.id === '/admin/adminchat/chat'; });
-    const live = 'http://localhost:5080/Admin/AdminChat/Chat?embedded=1&ncfTab=1&sessionId=15&mode=1#session-15';
+    const live = 'http://localhost:5080/Admin/NeuCharChat/Chat?embedded=1&ncfTab=1&sessionId=15&mode=1#session-15';
     const result = tabs.rememberTabAddress(state, live, live);
     assert.equal(result.changed, true);
     assert.equal(result.state.tabs.length, 2);
     assert.equal(result.tab.frameUrl, chatBefore.frameUrl);
-    assert.equal(tabs.shellAddress(result.tab), '/Admin/Index?ncfShell=1#/Admin/AdminChat/Chat?mode=1&sessionId=15#session-15');
+    assert.equal(tabs.shellAddress(result.tab), '/Admin/Index?ncfShell=1#/Admin/NeuCharChat/Chat?mode=1&sessionId=15#session-15');
     assert.equal(tabs.rememberTabAddress(result.state, live, live).changed, false);
 });
 
 test('刷新时带会话锚点会回到原来的 AdminChat 标签', function () {
     const restored = initial({
-        storedTabs: [{ url: '/Admin/AdminChat/Chat', title: 'Admin Chat', address: '/Admin/AdminChat/Chat' }],
+        storedTabs: [{ url: '/Admin/NeuCharChat/Chat', title: 'Admin Chat', address: '/Admin/NeuCharChat/Chat' }],
         activeId: '/admin/adminchat/chat',
-        openUrl: '/Admin/AdminChat/Chat?mode=1&sessionId=15#session-15'
+        openUrl: '/Admin/NeuCharChat/Chat?mode=1&sessionId=15#session-15'
     });
     const chats = restored.tabs.filter(function (tab) { return !tab.isShell; });
     assert.equal(chats.length, 1);
@@ -283,7 +315,7 @@ test('刷新时带会话锚点会回到原来的 AdminChat 标签', function () 
     assert.equal(chats[0].frameUrl.includes('sessionId=15'), true);
     assert.equal(chats[0].frameUrl.includes('#session-15'), true);
     assert.equal(chats[0].frameUrl.includes('embedded=1'), true);
-    assert.equal(tabs.shellAddress(chats[0]), '/Admin/Index?ncfShell=1#/Admin/AdminChat/Chat?mode=1&sessionId=15#session-15');
+    assert.equal(tabs.shellAddress(chats[0]), '/Admin/Index?ncfShell=1#/Admin/NeuCharChat/Chat?mode=1&sessionId=15#session-15');
 });
 
 test('Workflow 当前设计器地址刷新后仍恢复选中的工作流', function () {

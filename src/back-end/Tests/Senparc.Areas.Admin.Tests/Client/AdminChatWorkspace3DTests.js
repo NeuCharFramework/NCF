@@ -4,14 +4,14 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-const root = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
-const page = fs.readFileSync(path.join(root, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
-const chat = fs.readFileSync(path.join(root, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'), 'utf8');
-const viewer = fs.readFileSync(path.join(root, 'wwwroot/js/Admin/Pages/AdminChat/Workspace3DViewer.js'), 'utf8');
-const controller = fs.readFileSync(path.join(root, 'OHS/Local/Controllers/AdminChatWorkspaceAssetsController.cs'), 'utf8');
+const root = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
+const page = fs.readFileSync(path.join(root, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
+const chat = fs.readFileSync(path.join(root, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js'), 'utf8');
+const viewer = fs.readFileSync(path.join(root, 'wwwroot/js/Admin/Pages/NeuCharChat/Workspace3DViewer.js'), 'utf8');
+const controller = fs.readFileSync(path.join(root, 'OHS/Local/Controllers/NeuCharChatWorkspaceAssetsController.cs'), 'utf8');
 const builder = fs.readFileSync(path.join(root, 'Domain/Services/WorkspaceAssetPreviewBuilder.cs'), 'utf8');
-const message = fs.readFileSync(path.join(root, 'Domain/Services/AdminChatMessageService.cs'), 'utf8');
-const attachment = fs.readFileSync(path.join(root, 'Domain/Models/DatabaseModel/Dto/AdminChatAttachment.cs'), 'utf8');
+const message = fs.readFileSync(path.join(root, 'Domain/Services/NeuCharChatMessageService.cs'), 'utf8');
+const attachment = fs.readFileSync(path.join(root, 'Domain/Models/DatabaseModel/Dto/NeuCharChatAttachment.cs'), 'utf8');
 
 for (const extension of ['glb', 'gltf', 'obj', 'stl', 'ply']) {
     assert.ok(viewer.includes(`extension === '${extension}'`), `3D viewer must support .${extension}.`);

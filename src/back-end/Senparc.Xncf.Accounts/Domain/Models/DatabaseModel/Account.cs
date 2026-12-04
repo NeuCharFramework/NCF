@@ -70,7 +70,7 @@ namespace Senparc.Xncf.Accounts.Domain.Models
         public string WeixinOpenId { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the locked.
         /// </summary>
         public bool? Locked { get; set; }
         

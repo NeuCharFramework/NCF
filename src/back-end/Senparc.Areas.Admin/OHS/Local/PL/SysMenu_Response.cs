@@ -37,7 +37,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
     public class SysMenu_CreateOrUpdateResponse
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the id.
         /// </summary>
         public string Id { get; set; }
     }

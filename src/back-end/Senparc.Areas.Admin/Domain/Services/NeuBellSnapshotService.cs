@@ -85,7 +85,7 @@ public sealed class NeuBellSnapshotService
         }
 
         var cache = CacheStrategyFactory.GetObjectCacheStrategyInstance();
-        //Legacy comment translated to English.
+
         var snapshotTasks = providers
             .Select(provider => GetSnapshotAsync(provider, context, cache, cancellationToken))
             .ToArray();
@@ -116,7 +116,7 @@ public sealed class NeuBellSnapshotService
             var snapshot = cache.Get<NeuBellSnapshot>(cacheKey);
             if (snapshot == null)
             {
-                //Legacy comment translated to English.
+
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
                 timeout.CancelAfter(ProviderTimeout);
                 snapshot = await provider.GetSnapshotAsync(context, timeout.Token).ConfigureAwait(false);
@@ -129,7 +129,7 @@ public sealed class NeuBellSnapshotService
             if (snapshot != null
                 && !string.Equals(snapshot.ModuleUid, provider.ModuleUid, StringComparison.OrdinalIgnoreCase))
             {
-                //Legacy comment translated to English.
+
                 _logger.LogWarning(
                     "纽铃 Provider {ProviderId} 返回了不匹配的 ModuleUid {SnapshotModuleUid}，已忽略。",
                     provider.ProviderId,

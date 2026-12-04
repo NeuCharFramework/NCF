@@ -26,7 +26,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Sys Role Get List Response.
     /// </summary>
     public class SysRole_GetListResponse
     {
@@ -36,7 +36,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Sys Role Get Single Response.
     /// </summary>
     public class SysRole_GetSingleResponse
     {
@@ -55,7 +55,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Sys Role Permissions Response.
     /// </summary>
     public class SysRole_PermissionsResponse
     {

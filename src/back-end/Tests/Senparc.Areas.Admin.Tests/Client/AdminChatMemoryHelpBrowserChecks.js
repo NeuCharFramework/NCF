@@ -1,5 +1,5 @@
 async page => {
-    const admin = 'tools/NcfWebAdminBaseline/Senparc.Areas.Admin';
+    const admin = 'src/Extensions/Senparc.Xncf.NeuCharChat';
     const web = 'tools/NcfWebAdminBaseline/Senparc.Web/wwwroot';
     const origin = 'http://ncf-memory-help.test';
     const docsDist = await page.evaluate(() => window.NCF_DOC_HELP_TEST_DIST || '');
@@ -20,10 +20,10 @@ async page => {
     await page.route(origin + '/**', async route => {
         const pathname = route.request().url().slice(origin.length).split('?')[0];
         if (pathname === '/template') {
-            await route.fulfill({ path: admin + '/Areas/Admin/Pages/AdminChat/Chat.cshtml', contentType: 'text/plain' });
+            await route.fulfill({ path: admin + '/Areas/Admin/Pages/NeuCharChat/Chat.cshtml', contentType: 'text/plain' });
         } else if (pathname.startsWith('/resources/')) {
             const locale = pathname.split('/').pop();
-            await route.fulfill({ path: admin + '/Resources/AdminResource' + (locale === 'base' ? '' : '.' + locale) + '.resx' });
+            await route.fulfill({ path: admin + '/Resources/NeuCharChatResource' + (locale === 'base' ? '' : '.' + locale) + '.resx' });
         } else if (pathname.startsWith('/fonts/')) {
             await route.fulfill({ path: web + '/lib/element-ui_2.13.2' + pathname });
         } else if (pathname === '/') {
@@ -51,7 +51,7 @@ async page => {
         const localize = source => source.replace(/@AR\["([^"]+)"\]/g, (_, key) =>
             (labels[key] || key).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))
             .replace(/@@/g, '@');
-        const dialogStart = raw.indexOf('<el-dialog :title="ncfT(\'AdminChat.Memory.Settings\')"');
+        const dialogStart = raw.indexOf('<el-dialog :title="ncfT(\'NeuCharChat.Memory.Settings\')"');
         check(dialogStart >= 0, 'Actual Memory dialog must exist');
         const dialog = raw.slice(dialogStart, raw.indexOf('</el-dialog>', dialogStart) + '</el-dialog>'.length);
         const composers = [...raw.matchAll(/<el-dropdown trigger="click" @@command="handleMemoryCommand[\s\S]+?<\/el-dropdown>\s*<ncf-doc-help topic="admin.memory.modes"><\/ncf-doc-help>/g)];
@@ -71,8 +71,8 @@ async page => {
                 </el-container>
             </div>${localize(dialog)}</div>`);
         await page.addStyleTag({ path: web + '/lib/element-ui_2.13.2/element.css' });
-        await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/AdminChat/ChatLauncher.css' });
-        await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/AdminChat/Chat.css' });
+        await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/NeuCharChat/ChatLauncher.css' });
+        await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/NeuCharChat/Chat.css' });
         await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Shared/NcfDocHelp.css' });
         await page.route(origin + '/font-awesome.css', route => route.fulfill({
             path: web + '/lib/font-awesome/css/font-awesome.min.css', contentType: 'text/css'
@@ -91,8 +91,8 @@ async page => {
             window.NativeVue = Vue;
             window.Vue = function(options) { window.memoryHelpOptions = options; };
         }, { culture, labels });
-        await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/AdminChat/ChatLauncherMixin.js' });
-        await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/AdminChat/Chat.js' });
+        await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/NeuCharChat/ChatLauncherMixin.js' });
+        await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js' });
         await page.evaluate(() => { window.Vue = window.NativeVue; });
         await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Shared/NcfDocHelpCatalog.js' });
         await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Shared/NcfDocHelp.js' });

@@ -41,26 +41,26 @@ using Senparc.Xncf.PromptRange.Abstractions.References;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Admin Chat Message.
     /// </summary>
     [Table(Register.DATABASE_PREFIX + nameof(AdminChatMessage))]
     [Serializable]
     public class AdminChatMessage : EntityBase<int>
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the session id.
         /// </summary>
         [Required]
         public int SessionId { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the role type.
         /// </summary>
         [Required]
         public ChatMessageRoleType RoleType { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the content.
         /// </summary>
         [Required]
         public string Content { get; private set; }
@@ -111,18 +111,18 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the sequence.
         /// </summary>
         [Required]
         public int Sequence { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the user feedback.
         /// </summary>
         public MessageFeedbackType UserFeedback { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the model identifier.
         /// </summary>
         [MaxLength(100)]
         public string ModelIdentifier { get; private set; }
@@ -138,13 +138,13 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         public int? TrajectorySequence { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the session.
         /// </summary>
         [ForeignKey(nameof(SessionId))]
         public virtual AdminChatSession Session { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Initializes an empty chat message for persistence.
         /// </summary>
         private AdminChatMessage() { }
 
@@ -215,39 +215,39 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Defines the available Chat Message Role Type values.
     /// </summary>
     public enum ChatMessageRoleType
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the User value.
         /// </summary>
         User = 0,
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Assistant value.
         /// </summary>
         Assistant = 1,
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the System value.
         /// </summary>
         System = 2
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Defines the available Message Feedback Type values.
     /// </summary>
     public enum MessageFeedbackType
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the None value.
         /// </summary>
         None = 0,
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Like value.
         /// </summary>
         Like = 1,
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Dislike value.
         /// </summary>
         Dislike = 2
     }

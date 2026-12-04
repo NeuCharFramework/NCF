@@ -1,5 +1,5 @@
 async page => {
-    const admin = 'tools/NcfWebAdminBaseline/Senparc.Areas.Admin';
+    const admin = 'src/Extensions/Senparc.Xncf.NeuCharChat';
     const web = 'tools/NcfWebAdminBaseline/Senparc.Web/wwwroot';
     const origin = 'http://ncf-message-rail.test';
     const failures = [];
@@ -8,7 +8,7 @@ async page => {
     await page.route(origin + '/**', async route => {
         const pathname = route.request().url().slice(origin.length).split('?')[0];
         if (pathname === '/template') {
-            await route.fulfill({ path: admin + '/Areas/Admin/Pages/AdminChat/Chat.cshtml', contentType: 'text/plain' });
+            await route.fulfill({ path: admin + '/Areas/Admin/Pages/NeuCharChat/Chat.cshtml', contentType: 'text/plain' });
         } else {
             await route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body></body></html>' });
         }
@@ -20,7 +20,7 @@ async page => {
         .replace(/@AR\["([^"]+)"\]/g, '$1').replace(/@@/g, '@');
     await page.setContent(`<div id="app"><div class="admin-chat-container"><div class="chat-content" style="height:640px;display:flex;flex-direction:column;">${stage}</div></div></div>`);
     await page.addStyleTag({ path: web + '/lib/element-ui_2.13.2/element.css' });
-    await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/AdminChat/Chat.css' });
+    await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/NeuCharChat/Chat.css' });
     await page.addStyleTag({ content: '.messages-stage{height:420px;flex:none}.message-item{min-height:160px}' });
     await page.addScriptTag({ path: web + '/lib/vue/vue.js' });
     await page.addScriptTag({ path: web + '/lib/element-ui_2.13.2/element.js' });
@@ -33,7 +33,7 @@ async page => {
         Vue.prototype.ncfT = window.ncfT;
         window.Vue = function (options) { window.railOptions = options; };
     });
-    await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/AdminChat/Chat.js' });
+    await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js' });
     await page.evaluate(async () => {
         window.Vue = window.NativeVue;
         const options = window.railOptions;
@@ -82,7 +82,7 @@ async page => {
     const previews = await menu.locator('button span').allTextContents();
     check(previews[3].includes('第 4 项'), 'Hover preview shows the human message');
     check(previews[3].length < 60, 'Preview stays brief');
-    check(previews[14] === 'AdminChat.Rail.EmptyMessage', 'Empty human messages remain selectable');
+    check(previews[14] === 'NeuCharChat.Rail.EmptyMessage', 'Empty human messages remain selectable');
     check(await menu.evaluate(el => el.scrollHeight > el.clientHeight + 4), 'Long conversations scroll inside the preview menu');
     const before = await page.locator('.messages-container').evaluate(el => el.scrollTop);
     await menu.locator('button').nth(12).hover();

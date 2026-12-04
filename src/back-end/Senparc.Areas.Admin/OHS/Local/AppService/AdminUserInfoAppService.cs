@@ -34,6 +34,12 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 using Microsoft.AspNetCore.Mvc;
 using Senparc.Areas.Admin.Domain;
@@ -157,7 +163,8 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 var result = await _adminUserInfoService.LoginAsync(new AccountLoginDto()
                 {
                     UserName = request.UserName,
-                    Password = request.Password
+                    Password = request.Password,
+                    TenantKey = request.TenantKey
                 });
                 logger.Append("管理员登录：" + request.UserName);
                 logger.Append("结果：" + !result.UserName.IsNullOrEmpty());

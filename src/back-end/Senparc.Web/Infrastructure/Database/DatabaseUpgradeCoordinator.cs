@@ -70,8 +70,8 @@ public sealed class DatabaseUpgradeCoordinator
 
             if (!installFinished)
             {
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 installedUids = await LoadInstalledModuleUidsAsync(scope.ServiceProvider, cancellationToken);
                 if (installedUids.Count == 0)
                 {
@@ -79,7 +79,7 @@ public sealed class DatabaseUpgradeCoordinator
                 }
             }
 
-            //Legacy comment translated to English.
+
             var pendingModules = await InspectPendingMigrationsAsync(
                 scope.ServiceProvider,
                 SelectCriticalDatabaseModules(),
@@ -99,8 +99,8 @@ public sealed class DatabaseUpgradeCoordinator
 
             if (pendingModules.Count == 0)
             {
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 await ValidateCoreSchemaAsync(scope.ServiceProvider, cancellationToken);
             }
 
@@ -119,7 +119,7 @@ public sealed class DatabaseUpgradeCoordinator
         }
         catch (Exception ex) when (DatabaseInstallState.IsDatabaseUnavailableForInstallation(ex))
         {
-            //Legacy comment translated to English.
+
             return installFinished
                 ? SetState(DatabaseRuntimeState.Unavailable(
                     "已安装数据库当前不可用，请检查连接、权限和基础表完整性。",
@@ -161,7 +161,7 @@ public sealed class DatabaseUpgradeCoordinator
             var cache = CacheStrategyFactory.GetObjectCacheStrategyInstance();
             using (await cache.BeginCacheLockAsync("NCF.DatabaseUpgrade", "Global").ConfigureAwait(false))
             {
-                //Legacy comment translated to English.
+
                 var current = await InspectAsync(cancellationToken).ConfigureAwait(false);
                 for (var batch = 0; batch < 32; batch++)
                 {
@@ -190,7 +190,7 @@ public sealed class DatabaseUpgradeCoordinator
                         messages.Add($"开始升级 {module.Name}: {string.Join(", ", module.PendingMigrations)}");
                         await dbContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
 
-                        //Legacy comment translated to English.
+
                         await register.InstallOrUpdateAsync(
                                 scope.ServiceProvider,
                                 Senparc.Ncf.Core.Enums.InstallOrUpdate.Update)
@@ -200,7 +200,7 @@ public sealed class DatabaseUpgradeCoordinator
                         messages.Add($"完成升级 {module.Name} -> {module.Version}");
                     }
 
-                    //Legacy comment translated to English.
+
                     current = await InspectAsync(cancellationToken).ConfigureAwait(false);
                 }
 
@@ -413,8 +413,8 @@ public sealed class DatabaseUpgradeCoordinator
     /// <exception cref="IOException">Thrown when the lock remains unavailable past the deadline.</exception>
     private async Task<FileStream> AcquireFileLockAsync(CancellationToken cancellationToken)
     {
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         var databaseIdentity = $"{SiteConfig.SenparcCoreSetting?.DatabaseType}:{SiteConfig.SenparcCoreSetting?.DatabaseName}";
         var identityHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(databaseIdentity)))[..24];
         var lockDirectory = Path.Combine(Path.GetTempPath(), "ncf-database-upgrade-locks");

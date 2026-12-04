@@ -19,6 +19,9 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 Improve source documentation, headers, and module metadata consistency.
 
+    Modified by: Senparc - 20261204
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 using Senparc.Ncf.Core.Enums;
 using Senparc.Ncf.XncfBase;
@@ -53,9 +56,9 @@ namespace Senparc.Xncf.Accounts
 
         public override string Name => "Senparc.Xncf.Accounts";
 
-        public override string Uid => Senparc.Ncf.Core.Config.SiteConfig.SYSTEM_XNCF_MODULE_ACCOUNTS_UID;//Legacy comment translated to English.
+        public override string Uid => Senparc.Ncf.Core.Config.SiteConfig.SYSTEM_XNCF_MODULE_ACCOUNTS_UID;
 
-        public override string Version => "1.0.0-preview.1";//the version number is required
+        public override string Version => "1.0.1-preview.2";//the version number is required
 
         public override string MenuName => RegisterText.MenuName;
 
@@ -105,7 +108,7 @@ namespace Senparc.Xncf.Accounts
 
         public override IServiceCollection AddXncfModule(IServiceCollection services, IConfiguration configuration, IHostEnvironment env)
         {
-            //Legacy comment translated to English.
+
             services.AddAuthorization(options =>
             {
                 options.AddPolicy("UserAnonymous", policy =>

@@ -9,6 +9,9 @@
     Modified by: Senparc - 20261119
     Change description: v0.3.14 Updated module behavior, localization metadata, and English source comments
 
+    Modified by: Senparc - 20261204
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 using Microsoft.EntityFrameworkCore;
@@ -31,13 +34,13 @@ namespace Senparc.Xncf.Accounts.Models
         public virtual DbSet<Account> Accounts { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the account pay logs.
         /// </summary>
 
         public virtual DbSet<AccountPayLog> AccountPayLogs { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the points logs.
         /// </summary>
         public virtual DbSet<PointsLog> PointsLogs { get; set; }
 
@@ -46,10 +49,10 @@ namespace Senparc.Xncf.Accounts.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            //Legacy comment translated to English.
-            //modelBuilder.ApplyConfiguration(new AccountConfigurationMapping());
-            //modelBuilder.ApplyConfiguration(new AccountPayLogConfigurationMapping());
-            //modelBuilder.ApplyConfiguration(new PointsLogConfigurationMapping());
+            modelBuilder.ApplyConfiguration(new AccountConfigurationMapping());
+            modelBuilder.ApplyConfiguration(new AccountPayLogConfigurationMapping());
+            modelBuilder.ApplyConfiguration(new PointsLogConfigurationMapping());
+            base.OnModelCreating(modelBuilder);
         }
     }
 

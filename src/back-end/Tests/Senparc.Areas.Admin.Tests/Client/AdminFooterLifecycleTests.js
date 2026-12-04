@@ -254,7 +254,7 @@ async function run() {
         'The Footer Console must retain different diagnostics while suppressing only identical repeats.');
     unsubscribeConsole();
 
-    //Legacy comment translated to English.
+
     vm.runInContext(script, context, { filename: scriptPath });
     assert.strictEqual(window.NcfAdminConsole, firstConsole);
     assert.strictEqual(mixinRegistrationCount, 1);
@@ -272,7 +272,7 @@ async function run() {
     assert.strictEqual(stateRequestCount, 1);
     assert.strictEqual(eventSourceCount, 1);
 
-    //Legacy comment translated to English.
+
     stateProviders = [{
         providerId: 'test-provider',
         displayName: 'Test Provider',
@@ -294,7 +294,7 @@ async function run() {
     assert.ok(layoutRoot.neuBellToastTimers['test-provider:function-reminder']);
     assert.strictEqual(capturedMixin.computed.neuBellTotalCount.call(layoutRoot), 1);
 
-    //Legacy comment translated to English.
+
     await layoutRoot.consumeNeuBell(layoutRoot.neuBellProviders[0], layoutRoot.neuBellProviders[0].items[0], false);
     await flushPromises();
     assert.strictEqual(stateRequestCount, 3);
@@ -305,7 +305,7 @@ async function run() {
     assert.strictEqual(layoutRoot.neuBellToastEntries.length, 0);
     assert.strictEqual(capturedMixin.computed.neuBellTotalCount.call(layoutRoot), 0);
 
-    //Legacy comment translated to English.
+
     stateProviders = [{
         providerId: 'test-provider',
         displayName: 'Test Provider',
@@ -348,7 +348,7 @@ async function run() {
     assert.strictEqual(stateRequestCount, 5);
     assert.strictEqual(capturedMixin.computed.neuBellTotalCount.call(layoutRoot), 0);
 
-    //Legacy comment translated to English.
+
     const duplicateLayoutRoot = createViewModel(layoutElement);
     capturedMixin.mounted.call(duplicateLayoutRoot);
     await flushPromises();
@@ -356,7 +356,7 @@ async function run() {
     assert.strictEqual(stateRequestCount, 5);
     assert.strictEqual(eventSourceCount, 1);
 
-    //Legacy comment translated to English.
+
     for (let index = 0; index < 10; index++) {
         layoutRoot.handleFooterTimeClick();
     }
@@ -374,7 +374,7 @@ async function run() {
     assert.strictEqual(animationFrameCallbacks.size, 0);
     assert.ok(animationFrameCancelCount > 0);
 
-    //Legacy comment translated to English.
+
     capturedMixin.mounted.call(duplicateLayoutRoot);
     await flushPromises();
     assert.strictEqual(duplicateLayoutRoot.footerCommunicationOwner, true);
@@ -388,14 +388,14 @@ async function run() {
     });
     window.location = { href: '' };
     createViewModel(layoutElement).openFullAdminChat();
-    assert.strictEqual(window.location.href, '/Admin/AdminChat/Chat?sessionId=18&mode=0#session-18',
+    assert.strictEqual(window.location.href, '/Admin/NeuCharChat/Chat?sessionId=18&mode=0#session-18',
         'Opening the full Chat page must keep the footer dialog session.');
     document.querySelector = () => ({ contentWindow: { location: { search: '', hash: '#session-27' } } });
     createViewModel(layoutElement).openFullAdminChat();
-    assert.strictEqual(window.location.href, '/Admin/AdminChat/Chat?sessionId=27#session-27');
+    assert.strictEqual(window.location.href, '/Admin/NeuCharChat/Chat?sessionId=27#session-27');
     document.querySelector = () => null;
     createViewModel(layoutElement).openFullAdminChat();
-    assert.strictEqual(window.location.href, '/Admin/AdminChat/Chat');
+    assert.strictEqual(window.location.href, '/Admin/NeuCharChat/Chat');
 
     process.stdout.write('AdminFooter lifecycle tests passed.\n');
 }

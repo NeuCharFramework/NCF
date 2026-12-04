@@ -35,15 +35,23 @@
     Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
 
     Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
+    Change description: v1.0.1-preview.2 enhance workspace runtime capabilities in NeuChar
+
+    Modified by: Senparc - 20261203
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 
 
 
 using Microsoft.AspNetCore.DataProtection;
+using System.Security.Cryptography;
 
 using Microsoft.Extensions.DependencyInjection;
+using Senparc.Ncf.Core.Security;
 
 using Microsoft.Extensions.Options;
 
@@ -101,8 +109,8 @@ namespace Senparc.Web
 
 
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             builder.Services.Configure<HostOptions>(options =>
 
             {
@@ -125,14 +133,14 @@ namespace Senparc.Web
 
 
 
-            //Legacy comment translated to English.
+
             var logMsg = builder.StartWebEngine(new[]
             {
                 "Senparc.Areas.Admin",
-                "Senparc.Xncf.NeuChar"
+                "Senparc.Xncf.NeuCharChat"
             });
 
-            //Legacy comment translated to English.
+
 
 
             Console.WriteLine("============ logMsg =============");
@@ -146,8 +154,8 @@ namespace Senparc.Web
             #region Legacy section
 
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             var dataProtectionKeysDirectory = Path.Combine(
 
                 builder.Environment.ContentRootPath,
@@ -157,19 +165,45 @@ namespace Senparc.Web
                 "DataProtection-Keys");
 
             Directory.CreateDirectory(dataProtectionKeysDirectory);
+            if (!OperatingSystem.IsWindows())
+            {
+                File.SetUnixFileMode(
+                    dataProtectionKeysDirectory,
+                    UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
 
             builder.Services.AddDataProtection()
-
                 .SetApplicationName("Senparc.NCF")
-
                 .PersistKeysToFileSystem(new DirectoryInfo(dataProtectionKeysDirectory));
 
+            var postQuantumKeysDirectory = Path.Combine(
+                builder.Environment.ContentRootPath,
+                "App_Data",
+                "PostQuantum-Keys");
+            if (MLKem.IsSupported)
+            {
+                var postQuantumKeys = new FileSystemPostQuantumKeyProvider(postQuantumKeysDirectory);
+                using (var currentKey = postQuantumKeys.GetCurrentEncapsulationKey().Key)
+                {
+                    Console.WriteLine("Post-quantum key ring initialized.");
+                }
+                builder.Services.AddSingleton<IPostQuantumKeyProvider>(postQuantumKeys);
+                Console.WriteLine("Post-quantum secret protection is enabled with ML-KEM-768.");
+            }
+            else
+            {
+                Console.WriteLine(
+                    "[Security warning] ML-KEM is unavailable on this runtime provider. " +
+                    "The system will use legacy v1 protection for new values; existing pqc:v2 values " +
+                    "cannot be decrypted until a compatible runtime is installed.");
+            }
 
 
-            //Legacy comment translated to English.
+
+
             // Windows: %LOCALAPPDATA%\ASP.NET\DataProtection-Keys）。
 
-            //Legacy comment translated to English.
+
             // builder.Services.AddDataProtection().SetApplicationName("Senparc.NCF");
 
 
@@ -178,8 +212,8 @@ namespace Senparc.Web
 
 
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             var assembliesToScan = AppDomain.CurrentDomain.GetAssemblies()
 
                 .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.FullName))
@@ -245,7 +279,7 @@ namespace Senparc.Web
             #region Legacy section
 
 
-            //Legacy comment translated to English.
+
             // https://github.com/Senparc/Senparc.CO2NET/blob/master/Sample/Senparc.CO2NET.Sample.net7/Startup.cs
 
 
@@ -282,7 +316,7 @@ namespace Senparc.Web
 
 
 
-            //Legacy comment translated to English.
+
             //https://docs.microsoft.com/zh-cn/aspnet/core/host-and-deploy/iis/index?view=aspnetcore-2.1&tabs=aspnetcore2x#supported-operating-systems
 
             //services.Configure<IISOptions>(options =>
@@ -295,7 +329,7 @@ namespace Senparc.Web
 
 
 
-            //Legacy comment translated to English.
+
             //services.AddHttpsRedirection(options =>
 
             //{
@@ -316,7 +350,7 @@ namespace Senparc.Web
 
         {
 
-            //Legacy comment translated to English.
+
             app.UseSenparcMvcDI();
 
 
@@ -331,7 +365,7 @@ namespace Senparc.Web
 
             // start CO2NET global registration，must！
 
-            //Legacy comment translated to English.
+
             var registerService = app
 
                 //global registration
@@ -340,7 +374,7 @@ namespace Senparc.Web
 
                 {
 
-                    //Legacy comment translated to English.
+
                     SetCache(senparcSetting);
 
 
@@ -364,38 +398,6 @@ namespace Senparc.Web
 
                .UseNcfDatabase<TDatabaseConfiguration>();
 
-
-
-            /*  Legacy comment translated to English.
-
-             *                
-
-             *                  method                            |         description
-
-             * -------------------------------------------------|-------------------------
-
-             *  Legacy comment translated to English.
-
-             *  UseNcf<SqlServerDatabaseConfiguration>()        |  use SQLServer database
-
-             *  UseNcf<SqliteMemoryDatabaseConfiguration>()     |  use SQLite database
-
-             *  UseNcf<MySqlDatabaseConfiguration>()            |  use MySQL database
-
-             *  UseNcf<PostgreSQLDatabaseConfiguration>()       |  use PostgreSQL database
-
-             *  UseNcf<OracleDatabaseConfiguration>()           |  use Oracle database（V12+）
-
-             *  UseNcf<OracleDatabaseConfigurationForV11>()     |  use Oracle database（V11+）
-
-             *  Legacy comment translated to English.
-
-             *  Legacy comment translated to English.
-
-             *  
-
-             */
-
         }
 
 
@@ -410,14 +412,14 @@ namespace Senparc.Web
 
         {
 
-            if (UseRedis(senparcSetting.Value, out string redisConfigurationStr))//Legacy comment translated to English.
+            if (UseRedis(senparcSetting.Value, out string redisConfigurationStr))
             {
 
                 /* description：
 
-                 * Legacy comment translated to English.
 
-                Legacy comment translated to English.
+
+
 
                  */
 
@@ -425,19 +427,19 @@ namespace Senparc.Web
 
 
 
-                //Legacy comment translated to English.
-                Senparc.CO2NET.Cache.CsRedis.Register.UseKeyValueRedisNow(); //Legacy comment translated to English.
-                /*Senparc.CO2NET.Cache.CsRedis.Register.UseHashRedisNow();*/ //Legacy comment translated to English.
+
+                Senparc.CO2NET.Cache.CsRedis.Register.UseKeyValueRedisNow();
+                /*Senparc.CO2NET.Cache.CsRedis.Register.UseHashRedisNow();*/
 
 
-                //Legacy comment translated to English.
+
                 //CacheStrategyFactory.RegisterObjectCacheStrategy(() => RedisObjectCacheStrategy.Instance);//key-value pair
 
                 //CacheStrategyFactory.RegisterObjectCacheStrategy(() => RedisHashSetObjectCacheStrategy.Instance);//HashSet
 
             }
 
-            //Legacy comment translated to English.
+
         }
 
 
@@ -509,21 +511,21 @@ namespace Senparc.Web
 
         {
 
-            //Legacy comment translated to English.
 
 
-            //Legacy comment translated to English.
+
+
             Senparc.CO2NET.Trace.SenparcTrace.SendCustomLog("系统日志",
 
-                "NeuCharFramework 系统启动"); //Legacy comment translated to English.
+                "NeuCharFramework 系统启动");
 
 
-            //Legacy comment translated to English.
+
             Senparc.CO2NET.Trace.SenparcTrace.OnLogFunc = () =>
 
             {
 
-                //Legacy comment translated to English.
+
             };
 
         }

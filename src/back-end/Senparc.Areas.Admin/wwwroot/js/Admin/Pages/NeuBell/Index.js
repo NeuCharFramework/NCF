@@ -2,10 +2,10 @@
 
     File name: Index.js
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
 ----------------------------------------------------------------*/
-//Legacy comment translated to English.
+
 window.NeuBellWebHookUi = {
     unwrap(response) {
         const body = response && response.data;
@@ -246,7 +246,7 @@ new Vue({
                 try {
                     text = JSON.stringify(JSON.parse(text), null, 2);
                 } catch (error) {
-                    //Legacy comment translated to English.
+
                 }
                 this.payloadText = text;
             } finally {

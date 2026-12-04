@@ -28,15 +28,15 @@ namespace Senparc.Web.FirefoxDriverTest
     public class AdminUserInfoModuleTest : FireFoxBaseDriverTest
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the verify admin module.
         /// </summary>
         [TestMethod]
         public void VerifyAdminModule()
         {
-            _verifyLogin();//Legacy comment translated to English.
-            System.Collections.ObjectModel.ReadOnlyCollection<IWebElement> firstNavs = _driver.FindElementsByCssSelector("ul.el-menu:nth-child(1) > li.el-submenu");//Legacy comment translated to English.
+            _verifyLogin();
+            System.Collections.ObjectModel.ReadOnlyCollection<IWebElement> firstNavs = _driver.FindElementsByCssSelector("ul.el-menu:nth-child(1) > li.el-submenu");
             IWebElement systemManager_li = firstNavs.FirstOrDefault(_ => "系统管理".Equals(_.FindElement(By.CssSelector("div.el-submenu__title span")).Text));
-            systemManager_li.Click();//Legacy comment translated to English.
+            systemManager_li.Click();
             captureScreenShot();
             System.Collections.ObjectModel.ReadOnlyCollection<IWebElement> subNavs_li = systemManager_li.FindElements(By.CssSelector("ul.el-menu li.el-menu-item"));//
             IWebElement adminUserInfoManager_li = subNavs_li.FirstOrDefault(_ => "管理员管理".Equals(_.FindElement(By.CssSelector("span")).Text));
@@ -48,7 +48,7 @@ namespace Senparc.Web.FirefoxDriverTest
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the add admin user info.
         /// </summary>
         private IWebElement _addAdminUserInfo()
         {
@@ -56,7 +56,7 @@ namespace Senparc.Web.FirefoxDriverTest
             addBtn.Click();
             captureScreenShot();
             fillAdminUserInfoForm(out string userName);
-            _driver.FindElementByCssSelector(".el-dialog .el-dialog__footer button.el-button--primary").Click();//Legacy comment translated to English.
+            _driver.FindElementByCssSelector(".el-dialog .el-dialog__footer button.el-button--primary").Click();
             captureScreenShot();
             System.Collections.ObjectModel.ReadOnlyCollection<IWebElement> trs = _driver.FindElementsByCssSelector(".el-table__body tbody tr");
             IWebElement webElement = trs.FirstOrDefault(_ => userName.Equals(_.FindElement(By.CssSelector("td:nth-child(2) div.cell")).Text));
@@ -76,10 +76,10 @@ namespace Senparc.Web.FirefoxDriverTest
             captureScreenShot();
             IWebElement[] checkBoxs = _driver.FindElementsByCssSelector(".el-dialog .el-dialog__body .el-checkbox-group label").ToArray();
             ICollection<string> checkedRole = new List<string>();
-            int checkCount = new Random().Next(1, checkBoxs.Length);//Legacy comment translated to English.
+            int checkCount = new Random().Next(1, checkBoxs.Length);
             for (int i = 0; i < checkCount; i++)
             {
-                int checkIndex = new Random(BitConverter.ToInt32(Guid.NewGuid().ToByteArray())).Next(0, checkBoxs.Length);//Legacy comment translated to English.
+                int checkIndex = new Random(BitConverter.ToInt32(Guid.NewGuid().ToByteArray())).Next(0, checkBoxs.Length);
                 checkBoxs[checkIndex].Click();
                 checkedRole.Add(checkBoxs[checkIndex].Text);
             }
@@ -99,7 +99,7 @@ namespace Senparc.Web.FirefoxDriverTest
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the fill admin user info form.
         /// </summary>
         private void fillAdminUserInfoForm(out string userName)
         {

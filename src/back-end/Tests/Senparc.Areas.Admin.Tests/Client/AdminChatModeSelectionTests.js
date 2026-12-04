@@ -6,7 +6,7 @@ const path = require('path');
 
 const scriptPath = path.resolve(
     __dirname,
-    '../../../Senparc.Areas.Admin/wwwroot/js/Admin/Pages/AdminChat/Chat.js');
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js');
 const script = fs.readFileSync(scriptPath, 'utf8');
 
 const launcherMethodStart = script.indexOf('selectLauncherMode(mode) {');

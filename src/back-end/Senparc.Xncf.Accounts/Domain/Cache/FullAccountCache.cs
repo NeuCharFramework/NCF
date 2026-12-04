@@ -93,9 +93,9 @@ namespace Senparc.Xncf.Accounts.Domain.Cache
             {
                 return null;
             }
-            UserIdNameRelationshop[fullUser.Id] = fullUser.UserName;//Legacy comment translated to English.
+            UserIdNameRelationshop[fullUser.Id] = fullUser.UserName;
 
-            this.UpdateToCache(key, fullUser); //Legacy comment translated to English.
+            this.UpdateToCache(key, fullUser);
             return fullUser;
         }
 
@@ -142,7 +142,7 @@ namespace Senparc.Xncf.Accounts.Domain.Cache
             var userName = GetUserName(accountId);
             if (userName == null)
             {
-                //Legacy comment translated to English.
+
                 var account = this.GetAccount(z => z.Id == accountId);
                 if (account == null)
                 {
@@ -187,9 +187,9 @@ namespace Senparc.Xncf.Accounts.Domain.Cache
             {
                 return null;
             }
-            UserIdNameRelationshop[fullUser.Id] = fullUser.UserName;//Legacy comment translated to English.
+            UserIdNameRelationshop[fullUser.Id] = fullUser.UserName;
 
-            await this.UpdateToCacheAsync(key, fullUser).ConfigureAwait(false); //Legacy comment translated to English.
+            await this.UpdateToCacheAsync(key, fullUser).ConfigureAwait(false);
             return fullUser;
         }
 

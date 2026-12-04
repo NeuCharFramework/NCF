@@ -169,7 +169,7 @@ Post Data：
 
 """);
 
-            //Legacy comment translated to English.
+
             await using (var writer = new FileStream(logPath, FileMode.Append, FileAccess.Write, FileShare.ReadWrite))
             await using (var sw = new StreamWriter(writer))
             {

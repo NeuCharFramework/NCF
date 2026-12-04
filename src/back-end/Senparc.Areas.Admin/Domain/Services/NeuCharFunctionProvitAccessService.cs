@@ -4,8 +4,8 @@
 
     File name: NeuCharFunctionProvitAccessService.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
     Change description: v0.9.1 Updated module behavior and related support.
 
     Created by: Senparc - 20260917
@@ -36,7 +36,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Char Function Provit Access Input.
 /// </summary>
 public sealed class NeuCharFunctionProvitAccessInput
 {
@@ -50,7 +50,7 @@ public sealed class NeuCharFunctionProvitAccessInput
 }
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Char Function Provit Access Service.
 /// </summary>
 public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCharFunctionProvitAccess>
 {
@@ -70,7 +70,7 @@ public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCh
     #region Legacy section
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the get policy.
     /// </summary>
     public NeuCharFunctionProvitAccess GetPolicy(string moduleUid, string functionKey)
     {
@@ -79,7 +79,7 @@ public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCh
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the get all policies.
     /// </summary>
     public IReadOnlyList<NeuCharFunctionProvitAccess> GetAllPolicies()
     {
@@ -94,7 +94,7 @@ public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCh
     #region Legacy section
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the upsert policy.
     /// </summary>
     public async Task<NeuCharFunctionProvitAccess> UpsertPolicyAsync(
         NeuCharFunctionProvitAccessInput input,
@@ -127,9 +127,9 @@ public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCh
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Stores the delete policy.
+
+    /// Stores the delete policy.
     /// </summary>
     public async Task<bool> DeletePolicyAsync(
         string moduleUid,
@@ -151,9 +151,9 @@ public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCh
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the batch upsert.
     /// </summary>
-    ///Legacy comment translated to English.
+
     public async Task<int> BatchUpsertAsync(
         IEnumerable<NeuCharFunctionProvitAccessInput> inputs,
         CancellationToken cancellationToken = default)
@@ -193,9 +193,9 @@ public sealed class NeuCharFunctionProvitAccessService : BaseClientService<NeuCh
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the batch delete.
     /// </summary>
-    ///Legacy comment translated to English.
+
     public async Task<int> BatchDeleteAsync(
         IEnumerable<(string ModuleUid, string FunctionKey)> keys,
         CancellationToken cancellationToken = default)

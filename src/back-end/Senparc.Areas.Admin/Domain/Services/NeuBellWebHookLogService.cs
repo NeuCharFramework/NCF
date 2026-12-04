@@ -4,7 +4,7 @@
 
     File name: NeuBellWebHookLogService.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
     Created by: Senparc - 20260910
 
@@ -42,12 +42,12 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Defines the contract for I Neu Bell Web Hook Log Service implementations.
 /// </summary>
 public interface INeuBellWebHookLogService
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Creates a pending webhook delivery log.
     /// </summary>
     Task<NeuBellWebHookLog> CreatePendingAsync(
         string eventKind,
@@ -59,7 +59,7 @@ public interface INeuBellWebHookLogService
         int adminUserId);
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Records the final result of a webhook delivery attempt.
     /// </summary>
     Task CompleteAsync(
         int logId,
@@ -70,7 +70,7 @@ public interface INeuBellWebHookLogService
 }
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Log Service.
 /// </summary>
 public sealed class NeuBellWebHookLogService : BaseClientService<NeuBellWebHookLog>, INeuBellWebHookLogService
 {

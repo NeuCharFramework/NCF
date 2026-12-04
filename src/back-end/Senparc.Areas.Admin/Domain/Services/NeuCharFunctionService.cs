@@ -31,6 +31,7 @@ using Senparc.Ncf.Service;
 using Senparc.Ncf.XncfBase;
 using Senparc.Ncf.XncfBase.FunctionRenders;
 using Senparc.Ncf.XncfBase.Functions;
+using Senparc.Ncf.Shared.Abstractions.Pivot;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -56,7 +57,8 @@ public sealed record NeuCharFunctionDescriptor(
     bool AllowGlobalPivot = false,
     IReadOnlyList<string> GlobalPivotRoleCodes = null,
     IReadOnlyList<string> GlobalPivotPermissionCodes = null,
-    string MethodName = null);
+    string MethodName = null,
+    PivotPageScope PivotPageScope = PivotPageScope.None);
 
 public sealed record NeuCharFunctionOutputFieldDescriptor(
     string Path,
@@ -79,8 +81,8 @@ public sealed record NeuCharFunctionExecutionResult(
     string RequestTempId);
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Neu Char Function Service.
+
 /// </summary>
 public sealed class NeuCharFunctionService
 {
@@ -164,7 +166,8 @@ public sealed class NeuCharFunctionService
                     bag.FunctionRenderAttribute.AllowGlobalPivot,
                     ParseCodes(bag.FunctionRenderAttribute.GlobalPivotRoleCodes),
                     ParseCodes(bag.FunctionRenderAttribute.GlobalPivotPermissionCodes),
-                    bag.MethodInfo.Name));
+                    bag.MethodInfo.Name,
+                    bag.FunctionRenderAttribute.PivotPageScope));
             }
         }
 

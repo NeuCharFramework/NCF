@@ -121,7 +121,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             List<Dictionary<string, object>> rows = null;
             if (enableMultiTenant)
             {
-                //Legacy comment translated to English.
+
                 rows = tenantInfo.AsEnumerable().Select(z => new Dictionary<string, object>
                 {
                     ["id"] = z.Id,
@@ -223,7 +223,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                     return Ok(false, _localizer["Tenant.NotFound"]);
                 }
 
-                //Legacy comment translated to English.
+
                 ISenparcEntitiesDbContext senparcDB = _adminUserInfoService.BaseData.BaseDB.BaseDataContext as ISenparcEntitiesDbContext;
                 if (senparcDB == null)
                 {

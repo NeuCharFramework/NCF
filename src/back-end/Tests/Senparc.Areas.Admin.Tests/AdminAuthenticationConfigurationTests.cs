@@ -6,12 +6,26 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using Moq;
 using Senparc.Ncf.AreaBase.Admin.Filters;
+using Senparc.Areas.Admin.OHS.PL;
 
 namespace Senparc.Areas.Admin.Tests;
 
 [TestClass]
 public class AdminAuthenticationConfigurationTests
 {
+    [TestMethod]
+    public void LoginRequest_ExposesTenantKeyBoundary()
+    {
+        var property = typeof(AdminUserInfo_LoginRequest).GetProperty(nameof(AdminUserInfo_LoginRequest.TenantKey));
+
+        Assert.IsNotNull(property);
+        Assert.AreEqual(typeof(string), property.PropertyType);
+        Assert.AreEqual(100, property.GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.MaxLengthAttribute), true)
+            .Cast<System.ComponentModel.DataAnnotations.MaxLengthAttribute>()
+            .Single()
+            .Length);
+    }
+
     [TestMethod]
     public void AuthorizeConfig_AllowsLocalHttpLoginWithoutWeakeningHttpsCookies()
     {

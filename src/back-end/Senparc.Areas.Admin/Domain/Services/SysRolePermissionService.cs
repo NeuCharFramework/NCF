@@ -58,9 +58,9 @@ namespace Senparc.Areas.Admin.Domain.Services
             {
                 return false;
             }
-            string cacheKey = string.Format("adminUserInfoPermission:{0}", adminUserInfoId); //Legacy comment translated to English.
+            string cacheKey = string.Format("adminUserInfoPermission:{0}", adminUserInfoId);
             var distributedCache = _serviceProvider.GetService<IDistributedCache>();
-            string codesJsonValue = await distributedCache.GetStringAsync(cacheKey); //Legacy comment translated to English.
+            string codesJsonValue = await distributedCache.GetStringAsync(cacheKey);
             IEnumerable<string> codes = null;
             if (string.IsNullOrEmpty(codesJsonValue))
             {
@@ -69,7 +69,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                 await distributedCache.SetStringAsync(cacheKey, codesJsonValue, new DistributedCacheEntryOptions()
                 {
                     SlidingExpiration = TimeSpan.FromHours(8)
-                }); //Legacy comment translated to English.
+                });
             }
             else
             {
@@ -79,7 +79,7 @@ namespace Senparc.Areas.Admin.Domain.Services
             {
                 return false;
             }
-            //Legacy comment translated to English.
+
             return codes.Intersect(resourceCodes).Any();
         }
     }

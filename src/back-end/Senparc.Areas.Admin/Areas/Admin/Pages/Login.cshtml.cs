@@ -52,15 +52,15 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     {
         //[BindProperty]
         //[FromBody]
-        //Legacy comment translated to English.
+
         //public string Name { get; set; }
 
         //[BindProperty]
         //[FromBody]
-        //Legacy comment translated to English.
+
         //public string Password { get; set; }
 
-        //Legacy comment translated to English.
+
         //[BindProperty(SupportsGet = true)]
         //public string ReturnUrl { get; set; }
 
@@ -89,8 +89,8 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         public async Task<IActionResult> OnGetAsync(string ReturnUrl)
         {
             await Task.CompletedTask;
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
 
             //if (logined)
             //{
@@ -115,13 +115,13 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         //    var userInfo = await _userInfoService.GetUserInfo(this.Name);
         //    if (userInfo == null)
         //    {
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         //    }
         //    else if (_userInfoService.TryLogin(this.Name, this.Password, true) == null)
         //    {
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         //    }
 
         //    if (!errorMsg.IsNullOrEmpty() || !ModelState.IsValid)
@@ -156,8 +156,8 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 return Ok(new { loginInDto.Name, loginInDto.Password });
             }
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
 
             AdminUserInfo userInfo = null;
             string tenantKey = loginInDto.Tenant;
@@ -193,10 +193,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             {
                 SenparcTrace.SendCustomLog("登录失败", $"用户名：{loginInDto.Name}, 错误：账号或密码错误！101");
                 return new JsonResult(LoginResultDto.Fail(_localizer["Admin.Login.Error.InvalidCredentials"]));
-                //Legacy comment translated to English.
+
             }
 
-            //Legacy comment translated to English.
+
             int failedCount = await _userInfoService.GetFailedLoginCountAsync(userInfo.UserName);
             if (failedCount >= LoginCaptchaService.CaptchaRequiredFailedCount)
             {
@@ -212,12 +212,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
             try
             {
-                //Legacy comment translated to English.
+
                 if (await _userInfoService.TryLoginAsync(userInfo, loginInDto.Password, true, tenantKey) == null)
                 {
-                    //Legacy comment translated to English.
+
                     SenparcTrace.SendCustomLog("登录失败", $"用户名：{loginInDto.Name}, 错误：账号或密码错误！102");
-                    //Legacy comment translated to English.
+
                     int failedCountAfter = await _userInfoService.GetFailedLoginCountAsync(userInfo.UserName);
                     if (failedCountAfter >= LoginCaptchaService.CaptchaRequiredFailedCount)
                     {
@@ -242,7 +242,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             catch (Exception ex)
             {
                 SenparcTrace.SendCustomLog("登录失败", $"用户名：{loginInDto.Name}, 错误：{ex.Message}");
-                //Legacy comment translated to English.
+
                 return new JsonResult(LoginResultDto.Fail(_localizer["Admin.Login.Error.InvalidCredentials"]));
             }
         }
@@ -254,7 +254,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         public async Task<IActionResult> OnGetCaptcha()
         {
             var captcha = await _captchaService.CreateAsync();
-            //Legacy comment translated to English.
+
             HttpContext.Response.Headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
             return Ok(new { captcha.Token, captcha.Image });
         }
@@ -338,8 +338,8 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns><see langword="true"/> for the current validation contract.</returns>
         public bool ValidateTenant()
         {
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             return true;
         }
     }

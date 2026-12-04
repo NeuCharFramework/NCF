@@ -65,7 +65,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         {
             AccountPayLog accountPayLog = new AccountPayLog()
             {
-                OrderNumber = orderNumber, //Legacy comment translated to English.
+                OrderNumber = orderNumber,
                 AddTime = DateTime.Now,
                 CompleteTime = DateTime.Now,
                 AccountId = fullAccount.Id,
@@ -134,7 +134,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             //catch (Exception ex)
             //{
 
-            //Legacy comment translated to English.
+
             //}
         }
 

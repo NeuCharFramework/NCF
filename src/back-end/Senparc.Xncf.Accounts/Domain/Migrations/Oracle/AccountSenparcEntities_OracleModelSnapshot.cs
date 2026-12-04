@@ -17,10 +17,10 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.3")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-            OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder, 1, 1);
+            OracleModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
             modelBuilder.Entity("Senparc.Xncf.Accounts.Domain.Models.Account", b =>
                 {
@@ -28,7 +28,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .ValueGeneratedOnAdd()
                         .HasColumnType("NUMBER(10)");
 
-                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1, 1);
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("AddTime")
                         .HasColumnType("TIMESTAMP(7)");
@@ -98,8 +98,8 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .HasColumnType("DECIMAL(18, 2)");
 
                     b.Property<string>("Password")
-                        .HasMaxLength(100)
-                        .HasColumnType("NVARCHAR2(100)");
+                        .HasMaxLength(512)
+                        .HasColumnType("NVARCHAR2(512)");
 
                     b.Property<string>("PasswordSalt")
                         .HasMaxLength(100)
@@ -176,7 +176,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .ValueGeneratedOnAdd()
                         .HasColumnType("NUMBER(10)");
 
-                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AccountId")
                         .HasColumnType("NUMBER(10)");
@@ -199,13 +199,13 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .HasColumnType("varchar(250)");
 
                     b.Property<decimal>("Fee")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<bool>("Flag")
                         .HasColumnType("NUMBER(1)");
 
                     b.Property<decimal>("GetPoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<DateTime>("LastUpdateTime")
                         .HasColumnType("TIMESTAMP(7)");
@@ -252,7 +252,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .HasColumnType("NUMBER(3)");
 
                     b.Property<decimal?>("UsedPoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.HasKey("Id");
 
@@ -267,7 +267,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .ValueGeneratedOnAdd()
                         .HasColumnType("NUMBER(10)");
 
-                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+                    OraclePropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AccountId")
                         .HasColumnType("NUMBER(10)");
@@ -283,10 +283,10 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .HasColumnType("NVARCHAR2(300)");
 
                     b.Property<decimal>("AfterPoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<decimal>("BeforePoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("Description")
                         .HasColumnType("NVARCHAR2(2000)");
@@ -298,7 +298,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Oracle
                         .HasColumnType("TIMESTAMP(7)");
 
                     b.Property<decimal>("Points")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("Remark")
                         .HasMaxLength(300)

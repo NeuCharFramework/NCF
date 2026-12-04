@@ -866,7 +866,7 @@
   <data name="Admin.Home.AgentsActive" xml:space="preserve"><value>Активные</value></data>
   <data name="Admin.Home.AgentsGroups" xml:space="preserve"><value>Группы сотрудничества</value></data>
   <data name="Admin.Home.AgentsChatting" xml:space="preserve"><value>В диалоге</value></data>
-  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>Активные задачи</value></data>
+  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>Активные</value></data>
   <data name="Admin.Home.AgentsWaitingOrPaused" xml:space="preserve"><value>Ожидание / пауза</value></data>
   <data name="Admin.Home.AiQuickDescription" xml:space="preserve"><value>Используйте быстрый AI-чат в Footer, чтобы при необходимости открыть полный диалог и выбрать контекст.</value></data>
   <data name="Admin.Home.AiQuickDialog" xml:space="preserve"><value>Открыть быстрый чат</value></data>
@@ -1645,4 +1645,47 @@
   <data name="AdminChat.Action.PreviewAsyncTask" xml:space="preserve"><value>Просмотр {0}: {1} #{2}</value></data>
   <data name="AdminChat.Action.OpenAsyncTask" xml:space="preserve"><value>Открыть {0}: {1}</value></data>
   <data name="AdminChat.Action.AsyncTaskPreviewTitle" xml:space="preserve"><value>Просмотр {0}: {1} #{2}</value></data>
+  <data name="Admin.PivotPage.Invalid" xml:space="preserve"><value>DSL страницы не прошёл проверку безопасности.</value></data>
+  <data name="Admin.PivotPage.NotFound" xml:space="preserve"><value>Страница не найдена или не принадлежит текущему администратору.</value></data>
+  <data name="Admin.PivotPage.ScopeDenied" xml:space="preserve"><value>Тенант или владелец страницы не соответствует текущему контексту.</value></data>
+  <data name="Admin.PivotPage.DraftCreated" xml:space="preserve"><value>Черновик страницы создан и ещё не опубликован.</value></data>
+  <data name="UserPivot.Title" xml:space="preserve"><value>Мои страницы</value></data>
+  <data name="UserPivot.Description" xml:space="preserve"><value>Создайте безопасный черновик, просмотрите его и отправьте на утверждение.</value></data>
+  <data name="UserPivot.PageKey" xml:space="preserve"><value>Ключ страницы</value></data>
+  <data name="UserPivot.PageKeyPlaceholder" xml:space="preserve"><value>Например: my-home</value></data>
+  <data name="UserPivot.PageTitle" xml:space="preserve"><value>Заголовок страницы</value></data>
+  <data name="UserPivot.TextContent" xml:space="preserve"><value>Текстовое содержимое</value></data>
+  <data name="UserPivot.TextPlaceholder" xml:space="preserve"><value>Введите отображаемое содержимое</value></data>
+  <data name="UserPivot.SaveDraft" xml:space="preserve"><value>Сохранить черновик</value></data>
+  <data name="UserPivot.Preview" xml:space="preserve"><value>Предпросмотр</value></data>
+  <data name="UserPivot.Clear" xml:space="preserve"><value>Очистить</value></data>
+  <data name="UserPivot.PreviewTitle" xml:space="preserve"><value>Статический предпросмотр</value></data>
+  <data name="UserPivot.PreviewEmpty" xml:space="preserve"><value>На странице пока нет содержимого</value></data>
+  <data name="UserPivot.DraftRequired" xml:space="preserve"><value>Ключ и заголовок страницы обязательны.</value></data>
+  <data name="UserPivot.PreviewRequired" xml:space="preserve"><value>Сначала сохраните черновик.</value></data>
+  <data name="UserPivot.Drafts" xml:space="preserve"><value>Мои страницы</value></data>
+  <data name="UserPivot.NoDrafts" xml:space="preserve"><value>Черновиков страниц пока нет</value></data>
+  <data name="UserPivot.Revision" xml:space="preserve"><value>Версия</value></data>
+  <data name="UserPivot.Published" xml:space="preserve"><value>Опубликовано</value></data>
+  <data name="UserPivot.Unpublished" xml:space="preserve"><value>Не опубликовано</value></data>
+  <data name="UserPivot.Loaded" xml:space="preserve"><value>Черновик страницы загружен</value></data>
+  <data name="Reviewer.Title" xml:space="preserve"><value>Проверка ChangeSet</value></data>
+  <data name="Reviewer.Description" xml:space="preserve"><value>Проверьте ожидающие безопасные изменения текущего арендатора.</value></data>
+  <data name="Reviewer.Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Reviewer.Owner" xml:space="preserve"><value>Владелец</value></data>
+  <data name="Reviewer.Risk" xml:space="preserve"><value>Риск</value></data>
+  <data name="Reviewer.Approve" xml:space="preserve"><value>Одобрить</value></data>
+  <data name="Reviewer.Approved" xml:space="preserve"><value>Одобрено</value></data>
+  <data name="Reviewer.Empty" xml:space="preserve"><value>Нет ожидающих изменений</value></data>
+  <data name="UserPivot.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="UserPivot.FunctionPlaceholder" xml:space="preserve"><value>Выберите разрешённую Function</value></data>
+  <data name="UserPivot.AddFunction" xml:space="preserve"><value>Добавить Function</value></data>
+  <data name="UserPivot.FunctionHelp" xml:space="preserve"><value>Показываются только разрешённые tenant-scoped Functions без обязательных параметров.</value></data>
+  <data name="UserPivot.SubmitForReview" xml:space="preserve"><value>Отправить на утверждение</value></data>
+  <data name="UserPivot.SubmitRequired" xml:space="preserve"><value>Сначала сохраните черновик.</value></data>
+  <data name="UserPivot.SubmittedForReview" xml:space="preserve"><value>Отправлено на независимую проверку.</value></data>
+  <data name="UserPivot.SubmitStateInvalid" xml:space="preserve"><value>На проверку можно отправить только черновой или запланированный ChangeSet страницы.</value></data>
+  <data name="UserPivot.PublishApproved" xml:space="preserve"><value>Опубликовать утверждённую версию</value></data>
+  <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>Перед публикацией требуется независимое утверждение.</value></data>
+  <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>Опубликовано после независимой проверки.</value></data>
 </root>

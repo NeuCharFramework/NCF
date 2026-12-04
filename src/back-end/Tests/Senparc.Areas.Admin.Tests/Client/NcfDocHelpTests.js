@@ -78,8 +78,8 @@ test('global routing accepts Razor Index aliases and ignores unknown pages and m
 
 test('Chat and Memory help cover both composers and settings without crowding sidebar actions', () => {
     const { api } = setup();
-    assert.equal(api.pageTopic('/Admin/AdminChat/Chat?embedded=1'), 'admin.chat');
-    const source = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
+    assert.equal(api.pageTopic('/Admin/NeuCharChat/Chat?embedded=1'), 'admin.chat');
+    const source = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/Admin/NeuCharChat/Chat.cshtml'), 'utf8');
     for (const [topic, count] of Object.entries({
         'admin.chat': 2, 'admin.memory': 1, 'admin.memory.modes': 2,
         'admin.memory.entries': 1, 'admin.memory.loaded': 1,
@@ -267,6 +267,7 @@ test('high-value page sections keep contextual help beside their controls', () =
         ['src/Extensions/Senparc.Xncf.AIKernel/Areas/Admin/Pages/Dashboard/Index.cshtml', 'ai.dashboard'],
         ['src/Extensions/Senparc.Xncf.AIKernel/Areas/Admin/Pages/AIFineTuning/Index.cshtml', 'ai.fine-tuning'],
         ['src/Extensions/Senparc.Xncf.Connectors/Areas/Admin/Pages/Connectors/Index.cshtml', 'connectors.manage'],
+        ['src/Extensions/Senparc.Xncf.Connectors/Areas/Admin/Pages/Connectors/Index.cshtml', 'connectors.microsoft365'],
         ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/DataSheetSet.cshtml', 'dynamic.tables'],
         ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/LayoutSet.cshtml', 'dynamic.layouts'],
         ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/PageSet.cshtml', 'dynamic.pages'],
@@ -307,7 +308,7 @@ test('substantial help opens its owning guide directly, not the general director
         ['neubell-webhooks', ['admin.neubell']],
         ['neuchar-pivot', ['pivot.boards', 'pivot.aggregate', 'pivot.access']],
         ['mcp-manager', ['mcp.home', 'mcp.connections']],
-        ['connectors', ['connectors.manage']],
+        ['connectors', ['connectors.manage', 'connectors.microsoft365']],
         ['aikernel-admin', ['ai.models', 'ai.vectors', 'ai.tokens', 'ai.dashboard']],
         ['aikernel-local-fine-tuning', ['ai.fine-tuning', 'ai.workers']],
         ['knowledge-base', ['knowledge.manage', 'knowledge.create', 'knowledge.recall', 'knowledge.recall.top-k']],

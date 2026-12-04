@@ -75,7 +75,7 @@ namespace Senparc.Web
         /// <inheritdoc/>
         protected override async Task AfterRunBotAsync(IServiceProvider serviceProvider, RequestMessageText requestMessage, MpAccountDto mpAccountDto, SenparcAiResult senparcAiResult, DateTimeOffset startTime)
         {
-            /* Legacy comment translated to English.*/
+
 
             /*
 
@@ -85,7 +85,7 @@ namespace Senparc.Web
 
             {
 
-                Legacy comment translated to English.
+
 
 
 
@@ -93,7 +93,7 @@ namespace Senparc.Web
 
 
 
-                Legacy comment translated to English.
+
 
                 var userId = "Jeffrey";
 
@@ -107,9 +107,9 @@ namespace Senparc.Web
 
 
 
-Legacy comment translated to English.
 
-Legacy comment translated to English.
+
+
 
                 var dallE = iWantTo.GetRequiredService<ITextToImageService>();
 
@@ -119,15 +119,15 @@ Legacy comment translated to English.
 
                 var imageUrl = await dallE.GenerateImageAsync(requestMessage.Content, 1024, 1024);
 
-Legacy comment translated to English.
 
 
 
-                Legacy comment translated to English.
 
 
 
-                Legacy comment translated to English.
+
+
+
 
                 var filePath = Senparc.CO2NET.Utilities.ServerUtility.ContentRootMapPath($"~/Senparc.AI.Dalle-{SystemTime.NowTicks}.jpg");
 
@@ -145,7 +145,7 @@ Legacy comment translated to English.
 
                     fs.Close();
 
-                    Legacy comment translated to English.
+
 
                 }
 
@@ -155,13 +155,13 @@ Legacy comment translated to English.
 
                 {
 
-                    Legacy comment translated to English.
+
 
                     var uploadResult = await Senparc.Weixin.MP.AdvancedAPIs.MediaApi.UploadTemporaryMediaAsync(mpAccountDto.AppId, Senparc.Weixin.MP.UploadMediaFileType.image, filePath, timeOut: 50000000);
 
 
 
-                    Legacy comment translated to English.
+
 
                     await Senparc.Weixin.MP.AdvancedAPIs.CustomApi.SendImageAsync(mpAccountDto.AppId, requestMessage.FromUserName, uploadResult.media_id);
 
@@ -179,13 +179,13 @@ Legacy comment translated to English.
 
 
 
-                    Legacy comment translated to English.
+
 
 
 
                 }
 
-Legacy comment translated to English.
+
 
             }
 

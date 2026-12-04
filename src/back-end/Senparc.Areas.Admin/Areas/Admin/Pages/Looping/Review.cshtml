@@ -1,0 +1,106 @@
+@page
+@model Senparc.Areas.Admin.Areas.Admin.Pages.Looping.ReviewModel
+@{
+    Layout = "_Layout_Vue";
+    ViewData["Title"] = Model.Text("Reviewer.Title");
+}
+
+@section Style {
+    <style>
+        .loop-review-page { max-width: 1180px; margin: 0 auto; padding: 24px; }
+        .loop-review-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
+        .loop-review-head h2 { margin: 0 0 6px; }
+        .loop-review-head p { margin: 0; color: #667085; }
+        .loop-review-list { display: grid; gap: 12px; }
+        .loop-review-item { border: 1px solid #e4e7ed; border-radius: 8px; padding: 16px; background: #fff; }
+        .loop-review-item-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+        .loop-review-meta { display: flex; gap: 12px; flex-wrap: wrap; color: #667085; margin-top: 8px; }
+        .loop-review-intent { margin: 12px 0 0; color: #344054; }
+        .loop-review-empty { padding: 48px 12px; text-align: center; color: #98a2b3; }
+    </style>
+}
+
+<div id="loop-review-app" class="loop-review-page">
+    @Html.AntiForgeryToken()
+    <header class="loop-review-head">
+        <div>
+            <h2>@Model.Text("Reviewer.Title")</h2>
+            <p>@Model.Text("Reviewer.Description")</p>
+        </div>
+        <el-button icon="el-icon-refresh" @@click="load" :loading="loading">
+            @Model.Text("Reviewer.Refresh")
+        </el-button>
+    </header>
+
+    <div v-if="items.length" class="loop-review-list">
+        <article v-for="item in items" :key="item.changeSetId" class="loop-review-item">
+            <div class="loop-review-item-head">
+                <div>
+                    <strong>{{item.targetId}}</strong>
+                    <div class="loop-review-meta">
+                        <span>@Model.Text("Reviewer.Owner")：{{item.ownerId}}</span>
+                        <span>@Model.Text("Reviewer.Risk")：{{item.riskClass}}</span>
+                        <span>{{item.status}}</span>
+                    </div>
+                </div>
+                <el-button type="primary" size="mini" icon="el-icon-check"
+                           :loading="approving === item.changeSetId"
+                           @@click="approve(item)">
+                    @Model.Text("Reviewer.Approve")
+                </el-button>
+            </div>
+            <p class="loop-review-intent">{{item.intent}}</p>
+        </article>
+    </div>
+    <div v-else-if="!loading" class="loop-review-empty">
+        @Model.Text("Reviewer.Empty")
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        new Vue({
+            el: '#loop-review-app',
+            data: { items: [], loading: false, approving: '' },
+            created() { this.load(); },
+            methods: {
+                async load() {
+                    this.loading = true;
+                    try {
+                        const response = await fetch('?handler=Pending', { credentials: 'same-origin' });
+                        const body = await response.json();
+                        if (!body.success) throw new Error(body.errorMessage || 'load failed');
+                        this.items = body.data || [];
+                    } catch (error) {
+                        this.$message.error(error.message || 'load failed');
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                async approve(item) {
+                    this.approving = item.changeSetId;
+                    try {
+                        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+                        const response = await fetch('?handler=Approve', {
+                            method: 'POST',
+                            credentials: 'same-origin',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'RequestVerificationToken': token
+                            },
+                            body: JSON.stringify({ changeSetId: item.changeSetId })
+                        });
+                        const body = await response.json();
+                        if (!body.success) throw new Error(body.errorMessage || 'approval failed');
+                        this.$message.success('@Model.Text("Reviewer.Approved")');
+                        await this.load();
+                    } catch (error) {
+                        this.$message.error(error.message || 'approval failed');
+                    } finally {
+                        this.approving = '';
+                    }
+                }
+            }
+        });
+    </script>
+}

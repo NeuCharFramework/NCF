@@ -107,12 +107,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 return Ok(false, "未找到可排序的菜单");
             }
 
-            //Legacy comment translated to English.
+
             var sortableMenus = menus
                 .Where(_ => _.MenuType == MenuType.菜单 || _.MenuType == MenuType.页面)
                 .ToList();
 
-            //Legacy comment translated to English.
+
             var parentGroups = new Dictionary<string, List<(int Index, SysMenu Menu)>>();
             foreach (var menu in sortableMenus)
             {
@@ -133,7 +133,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 for (int i = 0; i < ordered.Count; i++)
                 {
                     var menu = ordered[i].Menu;
-                    //Legacy comment translated to English.
+
                     int newSort = (total - i) * 10;
                     if (menu.Sort != newSort)
                     {
@@ -149,7 +149,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 await _sysMenuService.SaveObjectListAsync(toUpdate);
             }
 
-            //Legacy comment translated to English.
+
             await _sysMenuService.GetMenuDtoByCacheAsync(true);
 
             return Ok(true);

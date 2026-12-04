@@ -4,7 +4,7 @@
 
     File name: NeuBellTestProvider.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
     Created by: Senparc - 20260805
 
@@ -47,7 +47,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Bell Test Provider.
 /// </summary>
 public sealed class NeuBellTestProvider : INeuBellProvider, INeuBellConsumableProvider
 {
@@ -81,7 +81,7 @@ public sealed class NeuBellTestProvider : INeuBellProvider, INeuBellConsumablePr
     public string ModuleUid => Register.ModuleUid;
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the pending count.
     /// </summary>
     public int PendingCount
     {
@@ -114,8 +114,8 @@ public sealed class NeuBellTestProvider : INeuBellProvider, INeuBellConsumablePr
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Stores the send and get item.
+
     /// </summary>
     public NeuBellItem SendAndGetItem()
     {

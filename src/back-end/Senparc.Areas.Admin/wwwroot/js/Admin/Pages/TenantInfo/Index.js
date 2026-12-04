@@ -35,7 +35,7 @@
                     ]
                 },
                 updateLoading: false,
-                updateLoadingSet: false, //Legacy comment translated to English.
+                updateLoadingSet: false,
                 nameError: '',
                 tenantKeyError: ''
             },
@@ -211,7 +211,7 @@
             };
         },
 
-        //Legacy comment translated to English.
+
         submitInitialize() {
             this.$refs['initializeForm'].validate(valid => {
                 if (valid) {
@@ -219,7 +219,7 @@
                     service.post("/Admin/TenantInfo/Index?handler=Initialize", this.initializeDialog.data).then(res => {
                         if (res.data.success) {
                             this.initializeDialog.visible = false;
-                            //Legacy comment translated to English.
+
                             this.resultDialog.data = res.data.data;
                             this.resultDialog.visible = true;
                         } else {

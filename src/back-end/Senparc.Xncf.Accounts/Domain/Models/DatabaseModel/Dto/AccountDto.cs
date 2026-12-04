@@ -32,7 +32,7 @@ namespace Senparc.Xncf.Accounts.Domain.Models.Dto
         public string Password { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the validate code.
         /// </summary>
         public string ValidateCode { get; set; }
     }
@@ -50,7 +50,7 @@ namespace Senparc.Xncf.Accounts.Domain.Models.Dto
         public string Token { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the role codes.
         /// </summary>
         public IEnumerable<string> RoleCodes { get; set; }
     }

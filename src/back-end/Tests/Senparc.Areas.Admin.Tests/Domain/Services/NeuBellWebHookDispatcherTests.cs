@@ -4,8 +4,8 @@
 
     File name: NeuBellWebHookDispatcherTests.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
 
     Created by: Senparc - 20260906
 
@@ -69,7 +69,7 @@ public class NeuBellWebHookDispatcherTests
         Assert.AreEqual(2, changes[0].Added.Count);
         await handler.WaitUntilAsync(1);
 
-        //Legacy comment translated to English.
+
         CollectionAssert.Contains(
             handler.Requests.Select(request => request.Url).ToList(),
             "https://example.com/hook-all");
@@ -125,14 +125,14 @@ public class NeuBellWebHookDispatcherTests
         });
 
         await dispatcher.ObserveAsync(new[] { Snapshot("provider-a", ("item-1", "任务一")) }, new[] { "provider-a" });
-        //Legacy comment translated to English.
+
         var changes = await dispatcher.ObserveAsync(Array.Empty<NeuBellSnapshot>(), new[] { "provider-a" });
 
         Assert.AreEqual(0, changes.Count);
         await Task.Delay(200);
         Assert.AreEqual(0, handler.Requests.Count);
 
-        //Legacy comment translated to English.
+
         var recovered = await dispatcher.ObserveAsync(
             new[] { Snapshot("provider-a", ("item-1", "任务一"), ("item-2", "任务二")) },
             new[] { "provider-a" });
@@ -150,7 +150,7 @@ public class NeuBellWebHookDispatcherTests
         });
 
         await dispatcher.ObserveAsync(new[] { Snapshot("provider-a", ("item-1", "任务一")) }, new[] { "provider-a" });
-        //Legacy comment translated to English.
+
         var changes = await dispatcher.ObserveAsync(Array.Empty<NeuBellSnapshot>(), Array.Empty<string>());
 
         Assert.AreEqual(1, changes.Count);
@@ -168,7 +168,7 @@ public class NeuBellWebHookDispatcherTests
         });
 
         await dispatcher.ObserveAsync(new[] { Snapshot("provider-a", ("item-1", "任务一")) });
-        //Legacy comment translated to English.
+
         var changes = await dispatcher.ObserveAsync(Array.Empty<NeuBellSnapshot>());
 
         Assert.AreEqual(0, changes.Count);
@@ -287,14 +287,14 @@ public class NeuBellWebHookDispatcherTests
             "provider-a",
             adminUserId: 7);
 
-        //Legacy comment translated to English.
+
         Assert.IsTrue(await logFake.WaitUntilPendingAsync(1), "应快速创建“发送中”日志");
         var pending = logFake.Pending.Single();
         Assert.AreEqual(NeuBellWebHookDispatcher.EventKindItemCreated, pending.EventKind);
         Assert.AreEqual("https://example.com/item-hook", pending.WebHookUrl);
         Assert.AreEqual("任务一", pending.Title);
         Assert.AreEqual(7, pending.AdminUserId);
-        //Legacy comment translated to English.
+
         using (var pendingDoc = JsonDocument.Parse(pending.Payload))
         {
             Assert.AreEqual("NeuBell", pendingDoc.RootElement.GetProperty("source").GetString());
@@ -482,7 +482,7 @@ public class NeuBellWebHookDispatcherTests
         Assert.AreEqual("POST", pending.HttpMethod);
         using var logDoc = JsonDocument.Parse(pending.Payload);
         Assert.AreEqual("[NeuBell] 任务一（info）", logDoc.RootElement.GetProperty("text").GetString());
-        //Legacy comment translated to English.
+
         Assert.IsTrue(await logFake.WaitUntilCompletedAsync(1));
         var completed = logFake.Completed.Single();
         Assert.IsTrue(completed.Success, $"成功发送应记录为 success（实际：{completed.StatusCode}）");
@@ -510,7 +510,7 @@ public class NeuBellWebHookDispatcherTests
     [TestMethod]
     public async Task ObserveAsync_InvalidRenderedUrl_ShouldLogFailureWithoutHttp()
     {
-        //Legacy comment translated to English.
+
         var (dispatcher, handler, _, logFake) = CreateDispatcher(new()
         {
             CreateHook("hook-bad-render", "https://{{unknownToken}}/hook")
@@ -834,7 +834,7 @@ public class NeuBellWebHookDispatcherTests
                 : await request.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
             _requests.Enqueue(new CapturedRequest
             {
-                //Legacy comment translated to English.
+
                 Url = request.RequestUri?.AbsoluteUri,
                 Method = request.Method.Method,
                 Body = body,

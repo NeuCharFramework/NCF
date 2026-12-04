@@ -12,15 +12,19 @@ const workflowScriptPath = path.resolve(
     '../../../../../src/Extensions/Senparc.Xncf.NeuCharWorkflow/wwwroot/js/NeuCharWorkflow/Workflow.js');
 const chatPagePath = path.resolve(
     __dirname,
-    '../../../Senparc.Areas.Admin/Areas/Admin/Pages/AdminChat/Chat.cshtml');
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/Areas/Admin/Pages/NeuCharChat/Chat.cshtml');
 const chatScriptPath = path.resolve(
     __dirname,
-    '../../../Senparc.Areas.Admin/wwwroot/js/Admin/Pages/AdminChat/Chat.js');
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js');
+const launcherScriptPath = path.resolve(
+    __dirname,
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/wwwroot/js/Admin/Pages/NeuCharChat/ChatLauncherMixin.js');
 
 const selector = fs.readFileSync(selectorPath, 'utf8');
 const workflowScript = fs.readFileSync(workflowScriptPath, 'utf8');
 const chatPage = fs.readFileSync(chatPagePath, 'utf8');
 const chatScript = fs.readFileSync(chatScriptPath, 'utf8');
+const launcherScript = fs.readFileSync(launcherScriptPath, 'utf8');
 
 assert.match(
     selector,
@@ -31,7 +35,7 @@ assert.ok(
     'AdminChat must not use the obsolete hash-only Workflow locator.');
 assert.ok(
     workflowScript.includes('const workflowId = Number(query.get(\'workflowId\'));'),
-    'The Workflow designer must consume the workflowId query parameter emitted by AdminChat.');
+    'The Workflow designer must consume the workflowId query parameter emitted by NeuCharChat.');
 assert.match(
     chatPage,
     /class="chat-modules chat-context-references"[\s\S]*v-for="reference in visibleSessionContextReferences"/,
@@ -52,5 +56,15 @@ assert.ok(
         chatScript.includes('visibleSessionContextReferences()') &&
         chatScript.includes('overflowSessionContextReferences()'),
     'AdminChat must provide hover-only folded reference state without manual accordion interaction.');
+assert.ok(
+    chatPage.includes('openCurrentSessionReferenceSelector') &&
+        chatPage.includes('prepareCurrentSessionWorkspaceSettings') &&
+        chatPage.includes('saveCurrentSessionWorkspaceSettings'),
+    'Existing AdminChat sessions must expose editable references and Workspace permissions.');
+assert.ok(
+    launcherScript.includes('SetSessionModulesAsync') &&
+        launcherScript.includes('SetSessionWorkflowsAsync') &&
+        launcherScript.includes('SetSessionWorkspaceSettingsAsync'),
+    'Existing AdminChat changes must persist through the session settings APIs.');
 
 console.log('AdminChat Workflow selector tests passed.');

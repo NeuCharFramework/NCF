@@ -13,11 +13,11 @@ var validateUser = (rule, value, callback) => {
     }
 };
 var validateTenant = (rule, value, callback) => {
-    //Legacy comment translated to English.
+
     callback();
 };
 var validateCaptcha = (rule, value, callback) => {
-    //Legacy comment translated to English.
+
     var required = typeof app !== 'undefined' && app && app.captchaRequired;
     if (required && (!value || value.trim() === '')) {
         callback(new Error((window.ncfLoginI18n && window.ncfLoginI18n.captchaRequired) || 'Captcha is required'));
@@ -57,7 +57,7 @@ var app = new Vue({
         // checkwhether enabledmulti-tenancy
         service.get('/Admin/Login?handler=CheckMultiTenant').then(res => {
             this.enableMultiTenant = res.data.data;
-            //Legacy comment translated to English.
+
             if (!this.enableMultiTenant) {
                 this.ruleForm.tenant = '';
             }
@@ -147,7 +147,7 @@ var app = new Vue({
                 console.error('检查验证码状态失败:', error);
             });
         },
-        resizeUrl() {//Legacy comment translated to English.
+        resizeUrl() {
             let url = window.location.href;
             let obj = {};
             let reg = /[?&][^?&]+=[^?&]+/g;

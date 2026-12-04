@@ -4,7 +4,7 @@
 
     File name: NeuBellWebHookService.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
     Created by: Senparc - 20260906
 
@@ -39,18 +39,18 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Defines the contract for I Neu Bell Web Hook Service implementations.
 /// </summary>
 public interface INeuBellWebHookService
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets the enabled NeuBell webhook configurations.
     /// </summary>
     Task<List<NeuBellWebHook>> GetEnabledListAsync();
 }
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Service.
 /// </summary>
 public sealed class NeuBellWebHookService : BaseClientService<NeuBellWebHook>, INeuBellWebHookService
 {
@@ -149,7 +149,7 @@ public sealed class NeuBellWebHookService : BaseClientService<NeuBellWebHook>, I
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the get enabled list.
     /// </summary>
     public async Task<List<NeuBellWebHook>> GetEnabledListAsync()
     {

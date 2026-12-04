@@ -866,7 +866,7 @@
   <data name="Admin.Home.AgentsActive" xml:space="preserve"><value>アクティブ</value></data>
   <data name="Admin.Home.AgentsGroups" xml:space="preserve"><value>協働グループ</value></data>
   <data name="Admin.Home.AgentsChatting" xml:space="preserve"><value>対話中</value></data>
-  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>アクティブなタスク</value></data>
+  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>アクティブ</value></data>
   <data name="Admin.Home.AgentsWaitingOrPaused" xml:space="preserve"><value>待機 / 一時停止</value></data>
   <data name="Admin.Home.AiQuickDescription" xml:space="preserve"><value>Footer の AI クイックチャットから、必要なときに完全な会話とコンテキスト選択を開けます。</value></data>
   <data name="Admin.Home.AiQuickDialog" xml:space="preserve"><value>クイックチャットを開く</value></data>
@@ -1645,4 +1645,47 @@
   <data name="AdminChat.Action.PreviewAsyncTask" xml:space="preserve"><value>{0}をプレビュー：{1} #{2}</value></data>
   <data name="AdminChat.Action.OpenAsyncTask" xml:space="preserve"><value>{0}を別ページで開く：{1}</value></data>
   <data name="AdminChat.Action.AsyncTaskPreviewTitle" xml:space="preserve"><value>{0}ライブプレビュー：{1} #{2}</value></data>
+  <data name="Admin.PivotPage.Invalid" xml:space="preserve"><value>ページ DSL はセキュリティ検証に合格しませんでした。</value></data>
+  <data name="Admin.PivotPage.NotFound" xml:space="preserve"><value>ページが見つからないか、現在の管理者が所有していません。</value></data>
+  <data name="Admin.PivotPage.ScopeDenied" xml:space="preserve"><value>ページのテナントまたは所有者が現在のコンテキストと一致しません。</value></data>
+  <data name="Admin.PivotPage.DraftCreated" xml:space="preserve"><value>ページの下書きを作成しました。まだ公開されていません。</value></data>
+  <data name="UserPivot.Title" xml:space="preserve"><value>マイページ</value></data>
+  <data name="UserPivot.Description" xml:space="preserve"><value>安全なページの下書きを作成し、プレビューして承認に送信します。</value></data>
+  <data name="UserPivot.PageKey" xml:space="preserve"><value>ページキー</value></data>
+  <data name="UserPivot.PageKeyPlaceholder" xml:space="preserve"><value>例：my-home</value></data>
+  <data name="UserPivot.PageTitle" xml:space="preserve"><value>ページタイトル</value></data>
+  <data name="UserPivot.TextContent" xml:space="preserve"><value>テキスト内容</value></data>
+  <data name="UserPivot.TextPlaceholder" xml:space="preserve"><value>表示する内容を入力</value></data>
+  <data name="UserPivot.SaveDraft" xml:space="preserve"><value>下書きを保存</value></data>
+  <data name="UserPivot.Preview" xml:space="preserve"><value>プレビュー</value></data>
+  <data name="UserPivot.Clear" xml:space="preserve"><value>クリア</value></data>
+  <data name="UserPivot.PreviewTitle" xml:space="preserve"><value>静的プレビュー</value></data>
+  <data name="UserPivot.PreviewEmpty" xml:space="preserve"><value>ページにはまだ内容がありません</value></data>
+  <data name="UserPivot.DraftRequired" xml:space="preserve"><value>ページキーとタイトルは必須です。</value></data>
+  <data name="UserPivot.PreviewRequired" xml:space="preserve"><value>先に下書きを保存してください。</value></data>
+  <data name="UserPivot.Drafts" xml:space="preserve"><value>マイページ</value></data>
+  <data name="UserPivot.NoDrafts" xml:space="preserve"><value>ページの下書きはまだありません</value></data>
+  <data name="UserPivot.Revision" xml:space="preserve"><value>リビジョン</value></data>
+  <data name="UserPivot.Published" xml:space="preserve"><value>公開済み</value></data>
+  <data name="UserPivot.Unpublished" xml:space="preserve"><value>未公開</value></data>
+  <data name="UserPivot.Loaded" xml:space="preserve"><value>ページの下書きを読み込みました</value></data>
+  <data name="Reviewer.Title" xml:space="preserve"><value>ChangeSet 審査</value></data>
+  <data name="Reviewer.Description" xml:space="preserve"><value>現在のテナントの保留中の安全な変更を確認します。</value></data>
+  <data name="Reviewer.Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Reviewer.Owner" xml:space="preserve"><value>所有者</value></data>
+  <data name="Reviewer.Risk" xml:space="preserve"><value>リスク</value></data>
+  <data name="Reviewer.Approve" xml:space="preserve"><value>承認</value></data>
+  <data name="Reviewer.Approved" xml:space="preserve"><value>承認済み</value></data>
+  <data name="Reviewer.Empty" xml:space="preserve"><value>保留中の変更はありません</value></data>
+  <data name="UserPivot.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="UserPivot.FunctionPlaceholder" xml:space="preserve"><value>許可された Function を選択</value></data>
+  <data name="UserPivot.AddFunction" xml:space="preserve"><value>Function を追加</value></data>
+  <data name="UserPivot.FunctionHelp" xml:space="preserve"><value>必須パラメーターがない、許可済みの tenant-scoped Function のみ表示されます。</value></data>
+  <data name="UserPivot.SubmitForReview" xml:space="preserve"><value>承認に提出</value></data>
+  <data name="UserPivot.SubmitRequired" xml:space="preserve"><value>先に下書きを保存してください。</value></data>
+  <data name="UserPivot.SubmittedForReview" xml:space="preserve"><value>独立レビューに提出しました。</value></data>
+  <data name="UserPivot.SubmitStateInvalid" xml:space="preserve"><value>下書きまたは計画済みのページ ChangeSet だけをレビューに提出できます。</value></data>
+  <data name="UserPivot.PublishApproved" xml:space="preserve"><value>承認済みバージョンを公開</value></data>
+  <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>公開するには独立した承認が必要です。</value></data>
+  <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>独立レビュー後に公開しました。</value></data>
 </root>

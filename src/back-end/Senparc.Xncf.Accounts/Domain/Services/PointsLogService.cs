@@ -70,12 +70,12 @@ namespace Senparc.Service
         {
             if (notRecordIfPointIsZero && points == 0)
             {
-                return;//Legacy comment translated to English.
+                return;
             }
 
             if (throwIfNotEnoughPoints && points < 0 && accountPoints + points < 0)
             {
-                //Legacy comment translated to English.
+
                 throw new Exception($"积分不足,还需{Convert.ToInt32(accountPoints + points)}积分！");
             }
 
@@ -94,7 +94,7 @@ namespace Senparc.Service
             };
             this.SaveObject(pointsLog);
 
-            //Legacy comment translated to English.
+
             var fullAccountCache = _serviceProvider.GetService<FullAccountCache>();
             fullAccountCache.RemoveObject(userName);
         }

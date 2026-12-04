@@ -19,11 +19,15 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 using Senparc.CO2NET.Extensions;
 using Senparc.CO2NET.Helpers;
 using Senparc.Ncf.Core.Exceptions;
 using Senparc.Ncf.Core.Models;
+using Senparc.Ncf.Core.Security;
 using Senparc.Ncf.Core.Utility;
 using Senparc.NeuChar.App.AppStore;
 using System;
@@ -81,11 +85,11 @@ namespace Senparc.Areas.Admin.Domain.Models
         public AdminUserInfo(CreateOrUpdate_AdminUserInfoDto objDto)
         {
             objDto.UserName ??= GenerateUserName();//recorduser name
-            objDto.Password ??= GeneratePassword();//Legacy comment translated to English.
+            objDto.Password ??= GeneratePassword();
 
             UserName = objDto.UserName;
-            PasswordSalt = GeneratePasswordSalt();//Legacy comment translated to English.
-            Password = GetSHA512Password(objDto.Password, PasswordSalt, true);//Legacy comment translated to English.
+            PasswordSalt = GeneratePasswordSalt();
+            Password = NcfPasswordHasher.HashPassword(objDto.Password);
             RealName = objDto.RealName;
             Phone = objDto.Phone;
             Note = objDto.Note;
@@ -95,7 +99,7 @@ namespace Senparc.Areas.Admin.Domain.Models
             ThisLoginTime = now;
             LastLoginTime = now;
 
-            //Legacy comment translated to English.
+
         }
 
         /// <summary>
@@ -107,8 +111,29 @@ namespace Senparc.Areas.Admin.Domain.Models
         /// <returns><see langword="true"/> when the candidate matches the persisted password.</returns>
         public bool CheckPassword(string password, bool usePasswordSaltToken = true)
         {
+            if (NcfPasswordHasher.IsCurrentFormat(Password))
+            {
+                return NcfPasswordHasher.Verify(password, Password);
+            }
+
             var encodedPassword = GetSHA512Password(password, PasswordSalt, usePasswordSaltToken);
             return encodedPassword.Equals(Password);
+        }
+
+        /// <summary>
+        /// Replaces a verified legacy hash with the current Argon2id format.
+        /// </summary>
+        public bool UpgradePasswordHash(string password)
+        {
+            if (NcfPasswordHasher.IsCurrentFormat(Password)
+                && !NcfPasswordHasher.NeedsRehash(Password))
+            {
+                return false;
+            }
+
+            Password = NcfPasswordHasher.HashPassword(password);
+            PasswordSalt = GeneratePasswordSalt();
+            return true;
         }
 
         /// <summary>
@@ -203,7 +228,8 @@ namespace Senparc.Areas.Admin.Domain.Models
             UserName = objDto.UserName;
             if (!objDto.Password.IsNullOrEmpty())
             {
-                Password = GetSHA512Password(objDto.Password, this.PasswordSalt, true);
+                Password = NcfPasswordHasher.HashPassword(objDto.Password);
+                PasswordSalt = GeneratePasswordSalt();
             }
 
             RealName = objDto.RealName;

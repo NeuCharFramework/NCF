@@ -1,0 +1,133 @@
+.user-pivot-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.user-pivot-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.user-pivot-header h2 {
+    margin: 0 0 8px;
+}
+
+.user-pivot-header p {
+    margin: 0;
+    color: #667085;
+}
+
+.user-pivot-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.user-pivot-editor,
+.user-pivot-preview,
+.user-pivot-history {
+    background: #fff;
+    border: 1px solid #e4e7ed;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.user-pivot-history-head,
+.user-pivot-page-item,
+.user-pivot-page-meta {
+    display: flex;
+    align-items: center;
+}
+
+.user-pivot-history-head {
+    justify-content: space-between;
+}
+
+.user-pivot-history-head h3 {
+    margin: 0 0 12px;
+}
+
+.user-pivot-page-list {
+    display: grid;
+    gap: 8px;
+}
+
+.user-pivot-page-item {
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 12px;
+    border: 1px solid #ebeef5;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.user-pivot-page-item small {
+    display: block;
+    color: #909399;
+    margin-top: 4px;
+}
+
+.user-pivot-page-meta {
+    gap: 12px;
+    color: #667085;
+    white-space: nowrap;
+}
+
+.user-pivot-history-empty {
+    color: #909399;
+    padding: 8px 0;
+}
+
+.user-pivot-function-picker {
+    display: flex;
+    gap: 8px;
+}
+
+.user-pivot-function-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.user-pivot-help {
+    display: block;
+    color: #667085;
+    margin-top: 8px;
+}
+
+.user-pivot-preview-node {
+    padding: 14px 16px;
+    border-left: 3px solid #409eff;
+    background: #f5f9ff;
+    margin-top: 10px;
+    white-space: pre-wrap;
+}
+
+.user-pivot-placeholder {
+    color: #909399;
+}
+
+.user-pivot-preview-empty {
+    color: #909399;
+    padding: 24px 0;
+}
+
+@media (max-width: 760px) {
+    .user-pivot-page {
+        padding: 16px;
+    }
+
+    .user-pivot-header {
+        display: block;
+    }
+
+    .user-pivot-actions {
+        margin-top: 16px;
+    }
+}

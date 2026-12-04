@@ -4,14 +4,14 @@
 
     File name: ResourceMonitorRecorder.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
+
+
+
+
+
     Change description: v0.12.0 Updated module behavior and related support.
 
     Created by: Senparc - 20260926
@@ -46,7 +46,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Resource Monitor Recorder.
     /// </summary>
     public sealed class ResourceMonitorRecorder : BackgroundService
     {
@@ -54,13 +54,13 @@ namespace Senparc.Areas.Admin.Domain.Services
         public const string CacheKeyMid = "NcfResourceMonitor:mid";
         public const string CacheKeyCoarse = "NcfResourceMonitor:coarse";
 
-        ///Legacy comment translated to English.
+        /// Stores the sample interval seconds.
         public const int SampleIntervalSeconds = 10;
-        ///Legacy comment translated to English.
+        /// Stores the fine max points.
         public const int FineMaxPoints = 180;
-        ///Legacy comment translated to English.
+        /// Stores the mid max points.
         public const int MidMaxPoints = 360;
-        ///Legacy comment translated to English.
+        /// Stores the coarse max points.
         public const int CoarseMaxPoints = 288;
 
         private static readonly TimeSpan FineTtl = TimeSpan.FromMinutes(40);
@@ -70,11 +70,11 @@ namespace Senparc.Areas.Admin.Domain.Services
         private readonly IBaseObjectCacheStrategy _cache;
         private readonly ILogger<ResourceMonitorRecorder> _logger;
 
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         private readonly HostMetricsCollector _collector = new();
 
-        //Legacy comment translated to English.
+
         private readonly List<ResourceMonitorPoint> _pendingMinute = new();
         private readonly List<ResourceMonitorPoint> _recentMinutes = new();
         private long _currentMinuteIndex;
@@ -97,7 +97,7 @@ namespace Senparc.Areas.Admin.Domain.Services
     /// </remarks>
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            //Legacy comment translated to English.
+
             try
             {
                 _collector.Collect();
@@ -123,14 +123,14 @@ namespace Senparc.Areas.Admin.Domain.Services
                     }
                     catch (Exception ex)
                     {
-                        //Legacy comment translated to English.
+
                         _logger.LogWarning(ex, "资源监控采样失败，等待下一个周期。");
                     }
                 }
             }
             catch (OperationCanceledException)
             {
-                //Legacy comment translated to English.
+
             }
         }
 
@@ -268,7 +268,7 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the append window.
         /// </summary>
         private async Task AppendWindowAsync(
             string key,

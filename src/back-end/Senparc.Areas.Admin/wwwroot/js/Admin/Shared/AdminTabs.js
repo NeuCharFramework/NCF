@@ -1,8 +1,8 @@
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-// /Admin/Index?ncfShell=1#/Admin/NeuChar/Chat?sessionId=15&mode=1#session-15
-//Legacy comment translated to English.
+
+
+
+// /Admin/Index?ncfShell=1#/Admin/NeuCharChat/Chat?sessionId=15&mode=1#session-15
+
 (function (root) {
     'use strict';
 
@@ -743,7 +743,7 @@
         return '#' + url;
     }
 
-    //Legacy comment translated to English.
+
     function rememberTabAddress(state, liveHref, baseHref) {
         var parsed = parseAdminUrl(liveHref, baseHref || liveHref);
         var current = cloneState(state || { enabled: true, shellId: '', activeId: '', tabs: [] });
@@ -832,7 +832,7 @@
         return '/Admin/Index?ncfShell=1' + shellPageHash(tab);
     }
 
-    //Legacy comment translated to English.
+
     function pageUrlFromLocationHash(hash) {
         var value = String(hash || '');
         if (value.charAt(0) === '#') {
@@ -1165,7 +1165,123 @@
         root.addEventListener('hashchange', reportFrameLocation);
     }
 
+    function notificationOptions(value, type) {
+        var options = value && typeof value === 'object'
+            ? Object.assign({}, value)
+            : { message: value == null ? '' : String(value) };
+        if (type) {
+            options.type = type;
+        }
+        return options;
+    }
+
+    function findNotificationBridge(root, name) {
+        var current = root && root.parent;
+        var visited = [];
+        while (current && current !== root && visited.indexOf(current) < 0) {
+            visited.push(current);
+            try {
+                if (typeof current[name] === 'function') {
+                    return current[name];
+                }
+                current = current.parent;
+            } catch (error) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    function createNotificationForwarder(root, fallback, bridgeName) {
+        if (typeof fallback !== 'function') {
+            return fallback;
+        }
+        function forward(value) {
+            var bridge = findNotificationBridge(root, bridgeName);
+            if (bridge) {
+                try {
+                    return bridge(notificationOptions(value));
+                } catch (error) {
+                    console.debug('[NCF][AdminTabs] 转发顶部通知失败', error && error.message);
+                }
+            }
+            return fallback.apply(root, arguments);
+        }
+        ['success', 'warning', 'info', 'error'].forEach(function (type) {
+            forward[type] = function (value) {
+                var bridge = findNotificationBridge(root, bridgeName);
+                if (bridge) {
+                    try {
+                        return bridge(notificationOptions(value, type));
+                    } catch (error) {
+                        console.debug('[NCF][AdminTabs] 转发顶部通知失败', error && error.message);
+                    }
+                }
+                return typeof fallback[type] === 'function'
+                    ? fallback[type](value)
+                    : fallback(notificationOptions(value, type));
+            };
+        });
+        forward.close = typeof fallback.close === 'function' ? fallback.close.bind(fallback) : function () {};
+        forward.closeAll = typeof fallback.closeAll === 'function' ? fallback.closeAll.bind(fallback) : function () {};
+        return forward;
+    }
+
+    function installPageNotificationBridge(root) {
+        if (!root.Vue || !root.parent || root.parent === root ||
+            (root.document && root.document.__ncfNotificationBridgeInstalled)) {
+            return;
+        }
+        if (root.document) {
+            root.document.__ncfNotificationBridgeInstalled = true;
+        }
+        if (root.Vue.prototype.$message) {
+            root.Vue.prototype.$message = createNotificationForwarder(
+                root, root.Vue.prototype.$message, 'ncfShowAdminMessage');
+        }
+        if (root.Vue.prototype.$notify) {
+            root.Vue.prototype.$notify = createNotificationForwarder(
+                root, root.Vue.prototype.$notify, 'ncfShowAdminNotification');
+        }
+        if (root.ELEMENT) {
+            if (root.ELEMENT.Message) {
+                root.ELEMENT.Message = createNotificationForwarder(
+                    root, root.ELEMENT.Message, 'ncfShowAdminMessage');
+            }
+            if (root.ELEMENT.Notification) {
+                root.ELEMENT.Notification = createNotificationForwarder(
+                    root, root.ELEMENT.Notification, 'ncfShowAdminNotification');
+            }
+        }
+    }
+
+    function installShellNotificationBridge(root) {
+        if (root.__ncfShellNotificationBridgeInstalled) {
+            return;
+        }
+        root.__ncfShellNotificationBridgeInstalled = true;
+        root.ncfShowAdminMessage = function (options) {
+            if (typeof root.app !== 'undefined' && root.app && typeof root.app.$message === 'function') {
+                return root.app.$message(options);
+            }
+            if (root.ELEMENT && typeof root.ELEMENT.Message === 'function') {
+                return root.ELEMENT.Message(options);
+            }
+            return null;
+        };
+        root.ncfShowAdminNotification = function (options) {
+            if (typeof root.app !== 'undefined' && root.app && typeof root.app.$notify === 'function') {
+                return root.app.$notify(options);
+            }
+            if (root.ELEMENT && typeof root.ELEMENT.Notification === 'function') {
+                return root.ELEMENT.Notification(options);
+            }
+            return null;
+        };
+    }
+
     function installPageBridge() {
+        installPageNotificationBridge(root);
         root.ncfOpenAdminPage = function (url, title, menuIndex) {
             try {
                 if (root.parent && root.parent !== root && typeof root.parent.ncfOpenAdminPage === 'function') {
@@ -1230,6 +1346,7 @@
     }
 
     function installShell(locationHref) {
+        installShellNotificationBridge(root);
         var currentUrl = new URL(locationHref);
         var stored = readStorage();
         var hashPage = pageUrlFromLocationHash(currentUrl.hash);
@@ -1496,7 +1613,9 @@
         shellPageHash: shellPageHash,
         shellAddress: shellAddress,
         pageUrlFromLocationHash: pageUrlFromLocationHash,
-        rememberTabAddress: rememberTabAddress
+        rememberTabAddress: rememberTabAddress,
+        notificationOptions: notificationOptions,
+        createNotificationForwarder: createNotificationForwarder
     };
 
     root.NcfAdminTabs = api;

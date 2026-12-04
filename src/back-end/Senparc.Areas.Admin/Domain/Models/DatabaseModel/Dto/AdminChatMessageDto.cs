@@ -90,14 +90,14 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
 
             return new AdminChatMessageDto
             {
-                //Legacy comment translated to English.
+
                 Id = entity.Id,
                 AddTime = entity.AddTime,
                 LastUpdateTime = entity.LastUpdateTime,
                 TenantId = entity.TenantId,
                 Flag = entity.Flag,
 
-                //Legacy comment translated to English.
+
                 SessionId = entity.SessionId,
                 RoleType = entity.RoleType,
                 Content = entity.Content,

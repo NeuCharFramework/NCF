@@ -40,6 +40,9 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.Authentication;
@@ -212,7 +215,7 @@ namespace Senparc.Areas.Admin.Domain
                 z => z.Id != id && z.UserName.ToUpper() == userName /*z.UserName.Equals(userName, StringComparison.CurrentCultureIgnoreCase)*/) != null;
         }
 
-        ///Legacy comment translated to English.
+        /// Stores the get user info.
         ////[ApiBind]
         ////[Core.BackendJwtAuthorize]
         /// <summary>
@@ -285,7 +288,7 @@ namespace Senparc.Areas.Admin.Domain
                 IsPersistent = false,
             };
 
-            await LogoutAsync(); //Legacy comment translated to English.
+            await LogoutAsync();
             await _contextAccessor.Value.HttpContext.SignInAsync(SiteConfig.NcfAdminAuthorizeScheme, new ClaimsPrincipal(identity), authProperties);
 
             #endregion
@@ -332,7 +335,7 @@ namespace Senparc.Areas.Admin.Domain
             var failedLoginKey = $"FailedLogin:{adminUserInfo.UserName}";
             using (var cacheLock = await cache.BeginCacheLockAsync("LoginLock-Admin", adminUserInfo.UserName))
             {
-                //Legacy comment translated to English.
+
                 var lockEndTime = await cache.GetAsync<DateTime?>(lockTimeKey);
                 if (lockEndTime.HasValue && lockEndTime.Value > DateTime.Now)
                 {
@@ -341,21 +344,26 @@ namespace Senparc.Areas.Admin.Domain
 
                 if (adminUserInfo.CheckPassword(password))
                 {
-                    //Legacy comment translated to English.
+                    if (adminUserInfo.UpgradePasswordHash(password))
+                    {
+                        await SaveObjectAsync(adminUserInfo).ConfigureAwait(false);
+                    }
+
+
                     await cache.RemoveFromCacheAsync(failedLoginKey);
                     await cache.RemoveFromCacheAsync(lockTimeKey);
 
-                    //Legacy comment translated to English.
+
                     await LoginAsync(adminUserInfo, rememberMe, tenantKey);
                     return adminUserInfo;
                 }
                 else
                 {
-                    //Legacy comment translated to English.
+
                     var failedCount = await cache.GetAsync<int>(failedLoginKey);
                     failedCount++;
 
-                    //Legacy comment translated to English.
+
                     DateTime? lockTime = null;
                     if (failedCount >= 20)
                     {
@@ -374,7 +382,7 @@ namespace Senparc.Areas.Admin.Domain
                         lockTime = DateTime.Now.AddMinutes(5);
                     }
 
-                    //Legacy comment translated to English.
+
                     await cache.SetAsync(failedLoginKey, failedCount, TimeSpan.FromHours(24));
                     if (lockTime.HasValue)
                     {
@@ -541,10 +549,10 @@ namespace Senparc.Areas.Admin.Domain
             AccountLoginResultDto result = new AccountLoginResultDto();
             string token;
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
+
+
             Senparc.Xncf.Tenant.Domain.DataBaseModel.TenantInfo tenantInfo = null;
             if (SiteConfig.SenparcCoreSetting.EnableMultiTenant && !string.IsNullOrWhiteSpace(loginDto.TenantKey))
             {
@@ -554,7 +562,7 @@ namespace Senparc.Areas.Admin.Domain
                     : await tenantInfoService.GetObjectAsync(z => z.Enable && z.TenantKey.ToUpper() == loginDto.TenantKey.ToUpper());
                 if (tenantInfo == null)
                 {
-                    //Legacy comment translated to English.
+
                     throw new NcfExceptionBase($"用户名不存在或密码不正确：{loginDto.UserName}！");
                 }
                 SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
@@ -590,7 +598,7 @@ namespace Senparc.Areas.Admin.Domain
             }
             catch (LoginLockException)
             {
-                throw; //Legacy comment translated to English.
+                throw;
             }
 
             return result;
@@ -647,8 +655,8 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
+        /// Stores the generate token for desktop handoff.
+
         /// </summary>
         public async Task<(string Token, DateTimeOffset ExpiresUtc)> GenerateTokenForDesktopHandoffAsync(
             int memberId,
@@ -734,7 +742,7 @@ namespace Senparc.Areas.Admin.Domain
             }
             if (!string.IsNullOrWhiteSpace(tenantKey))
             {
-                //Legacy comment translated to English.
+
                 claims.Add(new Claim("TenantKey", tenantKey, ClaimValueTypes.String));
             }
 

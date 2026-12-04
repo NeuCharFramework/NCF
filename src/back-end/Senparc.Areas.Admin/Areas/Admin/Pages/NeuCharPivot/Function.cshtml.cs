@@ -73,7 +73,7 @@ public class FunctionModel(
 
         var descriptor = resolution.Descriptor;
 
-        //Legacy comment translated to English.
+
         object policyDto = null;
         var policy = _accessPolicyService.GetPolicy(
             descriptor.ModuleUid,

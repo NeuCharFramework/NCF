@@ -124,7 +124,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             await Task.CompletedTask;
             //            if (uid.IsNullOrEmpty())
             //            {
-            //Legacy comment translated to English.
+
             //            }
 
 
@@ -132,7 +132,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
             //            if (XncfModule == null)
             //            {
-            //Legacy comment translated to English.
+
             //            }
 
             //            if (!XncfModule.UpdateLog.IsNullOrEmpty())
@@ -149,21 +149,21 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             //            XncfRegister = Senparc.Ncf.XncfBase.Register.RegisterList.FirstOrDefault(z => z.Uid == uid);
             //            if (XncfRegister == null)
             //            {
-            //Legacy comment translated to English.
+
             //            }
 
             //            try
             //            {
             //                foreach (var functionType in XncfRegister.Functions)
             //                {
-            //Legacy comment translated to English.
+
             //                    FunctionParameterInfoCollection[function] = await function.GetFunctionParameterInfoAsync(_serviceProvider, true);
             //                }
             //            }
             //            catch (Exception ex)
             //            {
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             //                MustUpdate = true;
             //            }
 
@@ -708,20 +708,20 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 {
                     //delete the menu
                     await _sysMenuService.DeleteObjectAsync(menu).ConfigureAwait(false);
-                    //Legacy comment translated to English.
+
                     await sysPermissionService.DeleteAllAsync(_ => _.PermissionId == menu.Id);
-                    //Legacy comment translated to English.
+
                     await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
                 }
                 await _xncfModuleService.DeleteObjectAsync(module).ConfigureAwait(false);
             };
 
 
-            //Legacy comment translated to English.
+
             var register = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == module.Uid);
             if (register == null)
             {
-                //Legacy comment translated to English.
+
                 await uninstall().ConfigureAwait(false);
             }
             else
@@ -798,7 +798,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             {
                 if (Senparc.Ncf.XncfBase.Register.FunctionRenderCollection.TryGetValue(xncfRegister.GetType(), out var functionGroup))
                 {
-                    //Legacy comment translated to English.
+
                     foreach (var functionBag in functionGroup.Values)
                     {
                         try
@@ -821,7 +821,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 SenparcTrace.SendCustomLog("模块读取失败", @$"模块：{XncfModule?.Name} / {XncfModule?.MenuName} / {XncfModule?.Uid}
 请尝试更新此模块后刷新页面！\r\n{ex.Message}\r\n{ex.StackTrace}");
                 mustUpdate = true;
-                //Legacy comment translated to English.
+
             }
 
             IEnumerable<KeyValuePair<ThreadInfo, Thread>> registeredThreadInfo = xncfRegister.RegisteredThreadInfo;

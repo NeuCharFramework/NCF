@@ -19,9 +19,13 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.DataProtection;
+using Senparc.Ncf.Core.Security;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,22 +35,28 @@ using System.Text.Json.Nodes;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Char Parameter Protector.
 /// </summary>
 public sealed class NeuCharParameterProtector
 {
     private const string ProtectedPrefix = "ncp:v1:";
+    private const string ProtectionPurpose = "Senparc.Areas.Admin.NeuCharPivot.FunctionParameters.v1";
     private readonly IDataProtector _protector;
+    private readonly PostQuantumSecretProtector _postQuantumProtector;
 
     /// <summary>
     /// Initializes the versioned Data Protection purpose used for NeuCharPivot
     /// function-parameter secret values.
     /// </summary>
     /// <param name="provider">The application Data Protection provider.</param>
-    public NeuCharParameterProtector(IDataProtectionProvider provider)
+    public NeuCharParameterProtector(
+        IDataProtectionProvider provider,
+        IPostQuantumKeyProvider postQuantumKeys = null)
     {
-        _protector = provider.CreateProtector(
-            "Senparc.Areas.Admin.NeuCharPivot.FunctionParameters.v1");
+        _protector = provider.CreateProtector(ProtectionPurpose);
+        _postQuantumProtector = postQuantumKeys == null
+            ? null
+            : new PostQuantumSecretProtector(postQuantumKeys);
     }
 
     /// <summary>
@@ -68,7 +78,7 @@ public sealed class NeuCharParameterProtector
             {
                 continue;
             }
-            parameters[key] = ProtectedPrefix + _protector.Protect(plainText);
+            parameters[key] = ProtectValue(plainText);
         }
         return parameters.ToJsonString();
     }
@@ -86,9 +96,9 @@ public sealed class NeuCharParameterProtector
         {
             if (property.Value is JsonValue value &&
                 value.TryGetValue<string>(out var storedValue) &&
-                storedValue.StartsWith(ProtectedPrefix, StringComparison.Ordinal))
+                IsProtected(storedValue))
             {
-                parameters[property.Key] = _protector.Unprotect(storedValue[ProtectedPrefix.Length..]);
+                parameters[property.Key] = UnprotectValue(storedValue);
             }
         }
         return parameters.ToJsonString();
@@ -123,9 +133,9 @@ public sealed class NeuCharParameterProtector
             };
             if (!hasSubmittedValue && existing[existingKey] is JsonValue existingValue &&
                 existingValue.TryGetValue<string>(out var storedValue) &&
-                storedValue.StartsWith(ProtectedPrefix, StringComparison.Ordinal))
+                IsProtected(storedValue))
             {
-                submitted[submittedKey] = _protector.Unprotect(storedValue[ProtectedPrefix.Length..]);
+                submitted[submittedKey] = UnprotectValue(storedValue);
             }
         }
         return submitted.ToJsonString();
@@ -165,6 +175,7 @@ public sealed class NeuCharParameterProtector
         {
             return new JsonObject();
         }
+
         try
         {
             return JsonNode.Parse(json) as JsonObject
@@ -175,6 +186,25 @@ public sealed class NeuCharParameterProtector
             throw new InvalidOperationException("参数不是有效的 JSON 对象。");
         }
     }
+
+    private string ProtectValue(string plainText)
+        => _postQuantumProtector?.Protect(plainText, ProtectionPurpose)
+           ?? ProtectedPrefix + _protector.Protect(plainText);
+
+    private string UnprotectValue(string storedValue)
+    {
+        if (storedValue.StartsWith(PostQuantumSecretProtector.Prefix, StringComparison.Ordinal))
+        {
+            return _postQuantumProtector?.Unprotect(storedValue, ProtectionPurpose)
+                   ?? throw new InvalidOperationException("缺少后量子密钥提供程序，无法解密 pqc:v2: 数据。");
+        }
+
+        return _protector.Unprotect(storedValue[ProtectedPrefix.Length..]);
+    }
+
+    private static bool IsProtected(string storedValue)
+        => storedValue.StartsWith(ProtectedPrefix, StringComparison.Ordinal)
+           || storedValue.StartsWith(PostQuantumSecretProtector.Prefix, StringComparison.Ordinal);
 
     /// <summary>
     /// Resolves an existing property key case-insensitively or returns the requested name.

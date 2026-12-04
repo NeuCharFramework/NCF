@@ -1,4 +1,18 @@
-﻿using Microsoft.EntityFrameworkCore;
+/*----------------------------------------------------------------
+
+    Copyright (C) 2026 Senparc
+
+    File name: AccountConfigurationMapping.cs
+    File description: Senparc.Xncf.Accounts.Domain.Models related implementation
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+----------------------------------------------------------------*/
+
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Senparc.Ncf.Core.Enums;
 using Senparc.Ncf.Core.Models.DataBaseModel;
@@ -23,7 +37,7 @@ namespace Senparc.Xncf.Accounts.Domain.Models
                 .IsRequired()
                 .HasMaxLength(50);
 
-            builder.Property(e => e.Password).HasMaxLength(100);
+            builder.Property(e => e.Password).HasMaxLength(512);
 
             builder.Property(e => e.PasswordSalt)
                 .HasMaxLength(100)

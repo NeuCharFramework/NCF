@@ -27,7 +27,7 @@ const stylePath = path.resolve(
     __dirname,
     '../../../../../src/Extensions/Senparc.Xncf.AgentsManager/wwwroot/css/AgentsManager/index.css');
 const scriptDir = path.dirname(scriptPath);
-//Legacy comment translated to English.
+
 const scriptFiles = [
     'studio-state.js',
     'agents-app-utils.js',

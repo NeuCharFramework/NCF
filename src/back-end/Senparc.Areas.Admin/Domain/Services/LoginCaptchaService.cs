@@ -31,21 +31,21 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Represents the Login Captcha Service.
+
+    /// Represents the Login Captcha Service.
+
     /// </summary>
     public class LoginCaptchaService
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the captcha required failed count.
         /// </summary>
         public const int CaptchaRequiredFailedCount = 2;
 
         private const string CacheKeyPrefix = "LoginCaptcha:";
         private static readonly TimeSpan CaptchaLifeTime = TimeSpan.FromMinutes(2);
-        //Legacy comment translated to English.
+
         private const string CodeChars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
         private const int CodeLength = 6;
 
@@ -53,28 +53,28 @@ namespace Senparc.Areas.Admin.Domain.Services
 
         public LoginCaptchaService()
         {
-            //Legacy comment translated to English.
+
             _cache = CO2NET.Cache.CacheStrategyFactory.GetObjectCacheStrategyInstance();
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Captcha Model.
         /// </summary>
         public class CaptchaModel
         {
             /// <summary>
-            ///Legacy comment translated to English.
+            /// Gets or sets the token.
             /// </summary>
             public string Token { get; set; }
 
             /// <summary>
-            ///Legacy comment translated to English.
+            /// Gets or sets the image.
             /// </summary>
             public string Image { get; set; }
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the create.
         /// </summary>
         public async Task<CaptchaModel> CreateAsync()
         {
@@ -91,10 +91,10 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the validate.
         /// </summary>
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
+
+        /// Stores the validate.
         public async Task<bool> ValidateAsync(string token, string input)
         {
             if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(input))
@@ -111,7 +111,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                 return false;
             }
 
-            //Legacy comment translated to English.
+
             return string.Equals(code, input.Trim().ToUpperInvariant(), StringComparison.Ordinal);
         }
 
@@ -133,9 +133,9 @@ namespace Senparc.Areas.Admin.Domain.Services
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Represents the Svg Captcha Generator.
+
+    /// Represents the Svg Captcha Generator.
     /// </summary>
     public static class SvgCaptchaGenerator
     {
@@ -164,10 +164,10 @@ namespace Senparc.Areas.Admin.Domain.Services
               .Append("\" height=\"").Append(height)
               .Append("\" viewBox=\"0 0 ").Append(width).Append(' ').Append(height).Append("\">");
 
-            //Legacy comment translated to English.
+
             sb.Append("<rect width=\"").Append(width).Append("\" height=\"").Append(height).Append("\" fill=\"#f5f7fa\"/>");
 
-            //Legacy comment translated to English.
+
             for (int i = 0; i < 3; i++)
             {
                 int x0 = Random.Shared.Next(0, width);
@@ -185,7 +185,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                   .Append("\" fill=\"none\" opacity=\"0.7\"/>");
             }
 
-            //Legacy comment translated to English.
+
             double charStep = (width - 24) / (double)code.Length;
             for (int i = 0; i < code.Length; i++)
             {
@@ -210,7 +210,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                   .Append("</text>");
             }
 
-            //Legacy comment translated to English.
+
             for (int i = 0; i < 35; i++)
             {
                 double x = Random.Shared.NextDouble() * width;

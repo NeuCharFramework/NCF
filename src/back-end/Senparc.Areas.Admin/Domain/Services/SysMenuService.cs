@@ -32,7 +32,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Sys Menu Service.
     /// </summary>
     public class SysMenuService : BaseClientService<SysMenu>
     {
@@ -57,7 +57,7 @@ namespace Senparc.Areas.Admin.Domain.Services
             var items = new List<SysMenuTreeItemDto>();
             foreach (var menu in iteration)
             {
-                //Legacy comment translated to English.
+
                 var parentNode = new SysMenuTreeItemDto()
                 {
                     Icon = menu.Icon,

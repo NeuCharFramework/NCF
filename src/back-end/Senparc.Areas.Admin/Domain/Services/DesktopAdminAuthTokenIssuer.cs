@@ -74,8 +74,8 @@ public sealed class DesktopAdminAuthTokenIssuer : IDesktopAdminAuthTokenIssuer
                 ErrorMessage: "管理员账号不存在或已失效。");
         }
 
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         if (adminUser.TenantId > 0)
         {
             return new DesktopAdminAuthTokenIssueResult(

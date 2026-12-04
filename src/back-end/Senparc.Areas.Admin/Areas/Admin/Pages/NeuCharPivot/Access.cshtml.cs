@@ -4,9 +4,9 @@
 
     File name: Access.cshtml.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
     Change description: v0.9.1 Updated module behavior and related support.
 
     Created by: Senparc - 20260917
@@ -25,6 +25,15 @@
 
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+    Modified by: Senparc - 20261202
+    Change description: v1.0.0-preview.2 Expose Function method names in access-control catalog rows
+
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 
@@ -106,11 +115,12 @@ public class AccessModel(
                 codeAllowGlobalPivot: descriptor.AllowGlobalPivot,
                 codeRoleCodes: descriptor.GlobalPivotRoleCodes,
                 codePermissionCodes: descriptor.GlobalPivotPermissionCodes,
+                methodName: descriptor.MethodName,
                 policy: policy,
                 orphan: false));
         }
 
-        //Legacy comment translated to English.
+
         var orphans = policies
             .Where(z => string.IsNullOrWhiteSpace(moduleUid) ||
                 string.Equals(z.ModuleUid, moduleUid, StringComparison.OrdinalIgnoreCase))
@@ -132,6 +142,7 @@ public class AccessModel(
                 codeAllowGlobalPivot: null,
                 codeRoleCodes: null,
                 codePermissionCodes: null,
+                methodName: null,
                 policy: orphan,
                 orphan: true));
         }
@@ -272,7 +283,7 @@ public class AccessModel(
                             ModuleUid = z.ModuleUid,
                             FunctionKey = z.FunctionKey,
                             AccessMode = mode,
-                            //Legacy comment translated to English.
+
                             AllowedRoleCodes = mode == NeuCharFunctionProvitAccess.AccessModeRestricted
                                 ? request.AllowedRoleCodes ?? new List<string>()
                                 : new List<string>(),
@@ -367,6 +378,7 @@ public class AccessModel(
     /// <param name="codeAllowGlobalPivot">The source-code global exposure flag.</param>
     /// <param name="codeRoleCodes">The source-code role restrictions.</param>
     /// <param name="codePermissionCodes">The source-code permission restrictions.</param>
+    /// <param name="methodName">The reflected method name backing the function entry.</param>
     /// <param name="policy">The persisted override, if any.</param>
     /// <param name="orphan">Whether the policy has no matching catalog function.</param>
     /// <returns>The JSON-ready policy row.</returns>
@@ -381,10 +393,11 @@ public class AccessModel(
         bool? codeAllowGlobalPivot,
         IReadOnlyList<string> codeRoleCodes,
         IReadOnlyList<string> codePermissionCodes,
+        string methodName,
         NeuCharFunctionProvitAccess policy,
         bool orphan)
     {
-        //Legacy comment translated to English.
+
         var dbActive = policy != null &&
             policy.AccessMode != NeuCharFunctionProvitAccess.AccessModeInherit;
         var exposureAllowed = NeuCharPivotGlobalAccessService.ResolveExposureAllowed(
@@ -394,7 +407,7 @@ public class AccessModel(
         string effectiveSource;
         if (orphan)
         {
-            //Legacy comment translated to English.
+
             effectiveMode = "pending";
             effectiveSource = "db";
         }
@@ -428,6 +441,7 @@ public class AccessModel(
             functionKey,
             functionName,
             functionDescription,
+            methodName,
             orphan,
             code = new
             {

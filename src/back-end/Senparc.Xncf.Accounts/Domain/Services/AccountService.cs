@@ -15,29 +15,40 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 Improve source documentation, headers, and module metadata consistency.
 
+    Modified by: Senparc - 20261204
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 /* Note:
 
- * Legacy comment translated to English.
 
- * Legacy comment translated to English.
+
+
 
  */
 
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json;
 using Senparc.CO2NET;
+using Senparc.CO2NET.Extensions;
+using Senparc.CO2NET.HttpUtility;
+using Senparc.Ncf.Core.Config;
 using Senparc.Ncf.Core.Extensions;
+using Senparc.Ncf.Core.Security;
 using Senparc.Ncf.Core.Utility;
 using Senparc.Ncf.Log;
 using Senparc.Ncf.Service;
 using Senparc.Service.ACL;
+using Senparc.Weixin.MP.AdvancedAPIs.OAuth;
+using Senparc.Weixin.MP.AdvancedAPIs.User;
 using Senparc.Xncf.Accounts.Domain.Cache;
 using Senparc.Xncf.Accounts.Domain.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Security.Claims;
 //using System.IdentityModel.Tokens.Jwt;
 //using Microsoft.IdentityModel.Tokens;
@@ -99,7 +110,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         {
             var user = GetObject(z => z.Id == id);
             var salt = GetSalt;
-            user.Password = GetPassword(password, salt);
+            user.Password = NcfPasswordHasher.HashPassword(password);
             user.PasswordSalt = salt;
             SaveObject(user);
             return true;
@@ -197,8 +208,8 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                 _httpContextAccessor.Value.HttpContext.SignOutAsync(
                     UserAuthorizeAttribute.AuthenticationScheme);
 
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
             }
             catch (Exception ex)
             {
@@ -255,12 +266,12 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                     // redirect response value.
                 };
 
-                Logout();//Legacy comment translated to English.
+                Logout();
                 httpContext.SignInAsync(UserAuthorizeAttribute.AuthenticationScheme, new ClaimsPrincipal(identity), authProperties);
 
                 #endregion
 
-                //Legacy comment translated to English.
+
 
                 using (var wrap = this.InstanceAutoDetectChangeContextWrap())
                 {
@@ -268,7 +279,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                     if (account != null)
                     {
                         account.ThisLoginTime = DateTime.Now;
-                        this.SaveObject(account); //Legacy comment translated to English.
+                        this.SaveObject(account);
                     }
                 }
             }
@@ -298,7 +309,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                 PasswordSalt = salt,
                 Email = email,
                 WeixinOpenId = openId,
-                Password = GetPassword(password, salt, true),
+                Password = NcfPasswordHasher.HashPassword(password),
                 AddTime = DateTime.Now,
                 Sex = (int)Sex.Unset,
                 ThisLoginTime = DateTime.Now,
@@ -368,17 +379,33 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             {
                 return null;
             }
-            var codedPassword = this.GetPassword(password, account.PasswordSalt, true);
-            return account.Password == codedPassword ? account : null;
+            var isCurrentFormat = NcfPasswordHasher.IsCurrentFormat(account.Password);
+            var passwordMatches = isCurrentFormat
+                ? NcfPasswordHasher.Verify(password, account.Password)
+                : account.Password == GetPassword(password, account.PasswordSalt, true);
+
+            if (!passwordMatches)
+            {
+                return null;
+            }
+
+            if (!isCurrentFormat || NcfPasswordHasher.NeedsRehash(account.Password))
+            {
+                account.Password = NcfPasswordHasher.HashPassword(password);
+                account.PasswordSalt = GetSalt;
+                SaveObject(account);
+            }
+
+            return account;
         }
 
-        /* Legacy comment translated to English.
+
 
 
 
         /// <summary>
 
-        Legacy comment translated to English.
+
 
         /// </summary>
 
@@ -414,13 +441,13 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
             {
 
-                Legacy comment translated to English.
+
 
             }
 
 
 
-            Legacy comment translated to English.
+
 
             {
 
@@ -500,7 +527,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
 
 
-                Legacy comment translated to English.
+
 
                 DownLoadPic(_serviceProvider,userInfo.headimgurl, fileName);
 
@@ -586,21 +613,21 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
                 account.Sex = (byte)userInfo.sex;
 
-                Legacy comment translated to English.
+
 
                 SaveObject(account);
 
 
 
-                Legacy comment translated to English.
 
 
 
-                Legacy comment translated to English.
+
+
 
                 var operationQueue = new OperationQueue.OperationQueue();
 
-                Legacy comment translated to English.
+
 
 
 
@@ -630,21 +657,21 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
             account.Sex = (byte)userInfo.sex;
 
-            Legacy comment translated to English.
+
 
             SaveObject(account);
 
 
 
-            Legacy comment translated to English.
 
 
 
-            Legacy comment translated to English.
+
+
 
             var operationQueue = new OperationQueue.OperationQueue();
 
-            Legacy comment translated to English.
+
 
 
 
@@ -658,7 +685,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
         {
 
-            Legacy comment translated to English.
+
 
             if (!account.PicUrl.IsNullOrEmpty())
 
@@ -676,10 +703,6 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
         }
 
-
-
-        */
-
         /// <inheritdoc />
         public override void SaveObject(Account obj)
         {
@@ -693,7 +716,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
 
             //clear the cache
             var fullUserCache = _serviceProvider.GetService<FullAccountCache>();
-            //Legacy comment translated to English.
+
             using (fullUserCache.Cache.BeginCacheLock(FullAccountCache.CACHE_KEY, obj.Id.ToString()))
             {
                 fullUserCache.RemoveObject(obj.UserName);

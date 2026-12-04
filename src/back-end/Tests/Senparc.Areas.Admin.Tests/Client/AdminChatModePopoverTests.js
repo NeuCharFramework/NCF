@@ -4,18 +4,18 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-const adminPath = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
+const adminPath = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
 const template = fs.readFileSync(
-    path.join(adminPath, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'),
+    path.join(adminPath, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'),
     'utf8');
 const script = fs.readFileSync(
-    path.join(adminPath, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'),
+    path.join(adminPath, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js'),
     'utf8');
 const launcher = fs.readFileSync(
-    path.join(adminPath, 'wwwroot/js/Admin/Pages/AdminChat/ChatLauncherMixin.js'),
+    path.join(adminPath, 'wwwroot/js/Admin/Pages/NeuCharChat/ChatLauncherMixin.js'),
     'utf8');
 const styles = fs.readFileSync(
-    path.join(adminPath, 'wwwroot/css/Admin/Pages/AdminChat/Chat.css'),
+    path.join(adminPath, 'wwwroot/css/Admin/Pages/NeuCharChat/Chat.css'),
     'utf8');
 
 assert.strictEqual(

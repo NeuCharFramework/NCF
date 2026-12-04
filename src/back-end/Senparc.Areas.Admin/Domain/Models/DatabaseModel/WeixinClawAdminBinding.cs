@@ -34,8 +34,8 @@ using System.Text.Json;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Weixin Claw Admin Binding.
+
 /// </summary>
 [Table(Register.DATABASE_PREFIX + nameof(WeixinClawAdminBinding))]
 [Serializable]

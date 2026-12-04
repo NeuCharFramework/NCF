@@ -6,7 +6,7 @@
             paginationQuery: {
                 total: 5
             },
-            //Legacy comment translated to English.
+
             listQuery: {
                 pageIndex: 1,
                 pageSize: 20,

@@ -4,7 +4,7 @@
 
     File name: ResourceMonitorModels.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
     Change description: v0.12.0 Updated module behavior and related support.
 
     Created by: Senparc - 20260926
@@ -22,36 +22,36 @@ using System.Collections.Generic;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Resource Monitor Point.
     /// </summary>
     public sealed class ResourceMonitorPoint
     {
-        ///Legacy comment translated to English.
+        /// Gets or sets the t.
         public long T { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the cpu.
         public double? Cpu { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the pcpu.
         public double? Pcpu { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the mem.
         public double? Mem { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the pmem.
         public double? Pmem { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the rx.
         public double? Rx { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the tx.
         public double? Tx { get; set; }
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Resource Monitor Window.
     /// </summary>
     public sealed class ResourceMonitorWindow
     {
-        ///Legacy comment translated to English.
+        /// Gets or sets the key.
         public string Key { get; set; } = string.Empty;
-        ///Legacy comment translated to English.
+        /// Gets or sets the resolution seconds.
         public int ResolutionSeconds { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the points.
         public List<ResourceMonitorPoint> Points { get; set; } = new();
     }
 
@@ -60,11 +60,11 @@ namespace Senparc.Areas.Admin.Domain.Services
     /// </summary>
     public sealed class ResourceMonitorData
     {
-        ///Legacy comment translated to English.
+        /// Gets or sets the now.
         public long Now { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the sample interval seconds.
         public int SampleIntervalSeconds { get; set; }
-        ///Legacy comment translated to English.
+        /// Gets or sets the windows.
         public List<ResourceMonitorWindow> Windows { get; set; } = new();
     }
 }

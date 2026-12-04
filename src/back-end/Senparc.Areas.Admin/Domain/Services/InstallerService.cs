@@ -79,20 +79,20 @@ namespace Senparc.Areas.Admin.Domain.Services
             Senparc.Xncf.Menu.Register menuRegister = new Senparc.Xncf.Menu.Register();
 
             {
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 await InstallAndOpenModuleAsync(systemPermissionRegister, serviceProvider, tenantInfo, installNow: false, addMenu: false);
 
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 await InstallAndOpenModuleAsync(menuRegister, serviceProvider, tenantInfo, installNow: false, addMenu: false);
 
                 try
                 {
-                    //Legacy comment translated to English.
+
 
                     NcfSysMenuService _sysMenuService = serviceProvider.GetService<NcfSysMenuService>();
-                    //Legacy comment translated to English.
+
                     _sysMenuService.SetTenantInfoForAllServices(tenantInfoService.GetRequestTenantInfo(tenantInfo));
 
                     await _sysMenuService.InitAsync(tenantInfoService.GetRequestTenantInfo(tenantInfo), adminUserInfoId);
@@ -104,36 +104,35 @@ namespace Senparc.Areas.Admin.Domain.Services
                     throw;
                 }
 
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 await InstallAndOpenModuleAsync(xncfModuleManagerRegister, serviceProvider, tenantInfo);
 
-                //Legacy comment translated to English.
+
                 await InstallAndOpenModuleAsync(systemCoreRegister, serviceProvider, tenantInfo);
 
-                //Legacy comment translated to English.
+
                 await InstallAndOpenModuleAsync(systemManagerRegister, serviceProvider, tenantInfo);
 
-                //Legacy comment translated to English.
+
                 await InstallAndOpenModuleAsync(areasBaseRegister, serviceProvider, tenantInfo);
 
-                ///Legacy comment translated to English.
                 //await InstallAndOpenModuleAsync(installerRegister, serviceProvider);
 
-                //Legacy comment translated to English.
+
                 //if (Senparc.Ncf.Core.Config.SiteConfig.SenparcCoreSetting.EnableMultiTenant)
                 //{
                 //    await InstallAndOpenModuleAsync(tenantRegister, serviceProvider, tenantInfo);
                 //}
 
-                //Legacy comment translated to English.
+
                 await InstallAndOpenModuleAsync(systemPermissionRegister, serviceProvider, tenantInfo, true, true);
 
-                //Legacy comment translated to English.
+
                 await InstallAndOpenModuleAsync(menuRegister, serviceProvider, tenantInfo, true, true);
             }
 
-            //Legacy comment translated to English.
+
             {
                 List<string> installedList = new List<string> { "00000000-0000-0000-0001-000000000001", "00000000-0000-0000-0001-000000000002", "00000000-0000-0000-0001-000000000003", "00000000-0000-0000-0001-000000000004"
                 , "00000000-0000-0000-0001-000000000005", "00000000-0000-0000-0001-000000000006", "00000000-0000-0000-0001-000000000007"
@@ -152,10 +151,10 @@ namespace Senparc.Areas.Admin.Domain.Services
                 //                await _xncfModuleService.InstallModuleAsync(needModelId);
                 //                docModule = await _xncfModuleService.GetObjectAsync(z => z.Uid == needModelId);
                 //            }
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 //            {
-                //Legacy comment translated to English.
+
                 //                await _xncfModuleService.SaveObjectAsync(docModule);
                 //            }
                 //        }
@@ -168,18 +167,18 @@ namespace Senparc.Areas.Admin.Domain.Services
                 var _xncfModuleService = xncfModuleServiceExtension;
                 _xncfModuleService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
 
-                //Legacy comment translated to English.
+
                 Senparc.Areas.Admin.Register adminRegister = new Senparc.Areas.Admin.Register();
                 var adminModule = await InstallAndOpenModuleAsync(adminRegister, serviceProvider, tenantInfo);
-                //Legacy comment translated to English.
+
                 adminModule ??= await _xncfModuleService.GetObjectAsync(z => z.Uid == adminRegister.Uid);
 
-                //Legacy comment translated to English.
+
                 await _xncfModuleService.SaveObjectAsync(adminModule).ConfigureAwait(false);
 
                 var _systemConfigService = serviceProvider.GetService<SystemConfigService>();
                 _systemConfigService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
-                _systemConfigService.Init(systemName);//Legacy comment translated to English.
+                _systemConfigService.Init(systemName);
 
                 var _adminAuthConfigService = serviceProvider.GetService<AdminAuthConfigService>();
                 _adminAuthConfigService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
@@ -197,7 +196,7 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
 
             {
-                //Legacy comment translated to English.
+
 
             }
         }
@@ -231,12 +230,12 @@ namespace Senparc.Areas.Admin.Domain.Services
 
             XncfModule xncfModule = null;
 
-            //Legacy comment translated to English.
+
             if (installNow)
             {
                 var _xncfModuleService = xncfModuleServiceExtension;// serviceProvider.GetService<XncfModuleServiceExtension>();
 
-                //Legacy comment translated to English.
+
                 _xncfModuleService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
 
                 xncfModule = _xncfModuleService.GetObject(z => z.Uid == register.Uid);
@@ -255,14 +254,14 @@ namespace Senparc.Areas.Admin.Domain.Services
                     }
                 }
 
-                //Legacy comment translated to English.
+
                 //xncfModule = await _xncfModuleService.GetObjectAsync(z => z.Uid == register.Uid);
                 xncfModule.UpdateState(Ncf.Core.Enums.XncfModules_State.开放);
             }
 
             //if (addMenu)
             //{
-            //Legacy comment translated to English.
+
             //    await _xncfModuleService.InstallMenuAsync(register, Ncf.Core.Enums.InstallOrUpdate.Install);
             //}
 

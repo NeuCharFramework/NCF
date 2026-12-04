@@ -4,10 +4,10 @@
 
     File name: NeuBellWebHookModels.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
+
 
     Created by: Senparc - 20260906
 
@@ -73,7 +73,7 @@ public class NeuBellWebHook : EntityBase<int>
     public string ProviderFilter { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the secret.
     /// </summary>
     [MaxLength(300)]
     public string Secret { get; private set; }
@@ -90,12 +90,12 @@ public class NeuBellWebHook : EntityBase<int>
     public string BodyTemplate { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the notify on add.
     /// </summary>
     public bool NotifyOnAdd { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the notify on remove.
     /// </summary>
     public bool NotifyOnRemove { get; private set; }
 
@@ -288,8 +288,8 @@ public class NeuBellWebHook : EntityBase<int>
 }
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Log.
+
 /// </summary>
 [Table(Register.DATABASE_PREFIX + nameof(NeuBellWebHookLog))]
 [Serializable]
@@ -300,37 +300,37 @@ public class NeuBellWebHookLog : EntityBase<int>
     public const string StatusFailed = "failed";
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the event kind.
     /// </summary>
     [Required, MaxLength(50)]
     public string EventKind { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the http method.
     /// </summary>
     [MaxLength(10)]
     public string HttpMethod { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the web hook url.
     /// </summary>
     [Required, MaxLength(1000)]
     public string WebHookUrl { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the provider id.
     /// </summary>
     [MaxLength(200)]
     public string ProviderId { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the title.
     /// </summary>
     [MaxLength(500)]
     public string Title { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the payload.
     /// </summary>
     public string Payload { get; private set; }
 
@@ -341,28 +341,28 @@ public class NeuBellWebHookLog : EntityBase<int>
     public string Status { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the result.
     /// </summary>
     [MaxLength(2000)]
     public string Result { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the status code.
     /// </summary>
     public int? StatusCode { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the elapsed milliseconds.
     /// </summary>
     public long ElapsedMilliseconds { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the finish time.
     /// </summary>
     public DateTime? FinishTime { get; private set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the admin user id.
     /// </summary>
     public int AdminUserId { get; private set; }
 

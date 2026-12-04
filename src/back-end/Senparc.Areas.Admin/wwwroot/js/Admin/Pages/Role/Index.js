@@ -28,23 +28,23 @@
                 },
                 updateLoading: false
             },
-            //Legacy comment translated to English.
+
             defaultProps: {
                 children: 'children',
                 label: 'menuName'
             },
-            //Legacy comment translated to English.
+
             au: {
                 title: '',
                 visible: false,
                 updateLoading: false,
                 temp: {}
             },
-            allMenu: [],//Legacy comment translated to English.
-            currMenu: [],//Legacy comment translated to English.
-            defaultExpandedKeys: [], //Legacy comment translated to English.
-            defaultCheckedKeys: [], //Legacy comment translated to English.
-            parentArr: [] //Legacy comment translated to English.
+            allMenu: [],
+            currMenu: [],
+            defaultExpandedKeys: [],
+            defaultCheckedKeys: [],
+            parentArr: []
         };
     },
     created: function () {
@@ -71,15 +71,15 @@
         }
     },
     methods: {
-        //Legacy comment translated to English.
+
         async handleRole(index, row) {
-            //Legacy comment translated to English.
+
             this.au = {
                 title: row.roleName,
                 visible: true,
                 temp: row
             };
-            //Legacy comment translated to English.
+
             const c = await service.get(`/Admin/Role/Permission?handler=RolePermission&roleId=${row.id}`);
             this.currMenu = c.data.data;
             let defaultCheckedKeys = [];
@@ -90,11 +90,11 @@
             const a = await service.get('/Admin/Menu/Edit?handler=menu');
             const b = a.data.data;
             let allMenu = [];
-            //Legacy comment translated to English.
+
             let parentMenuNodes = [];
             this.ddd(b, null, allMenu, parentMenuNodes);
             this.allMenu = allMenu
-            //Legacy comment translated to English.
+
             const e = [];
             parentMenuNodes.map((res) => {
                 defaultCheckedKeys.map((ele) => {
@@ -117,7 +117,7 @@
                 }
             }
         },
-        //Legacy comment translated to English.
+
         async  auUpdateData() {
             this.au.updateLoading = true;
             const checkNodes = this.$refs.tree.getCheckedNodes(false, true);

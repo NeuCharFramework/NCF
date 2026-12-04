@@ -4,9 +4,9 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-const adminRoot = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
-const pagePath = path.join(adminRoot, 'Areas/Admin/Pages/AdminChat/Chat.cshtml');
-const scriptPath = path.join(adminRoot, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js');
+const adminRoot = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
+const pagePath = path.join(adminRoot, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml');
+const scriptPath = path.join(adminRoot, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js');
 const page = fs.readFileSync(pagePath, 'utf8');
 const script = fs.readFileSync(scriptPath, 'utf8');
 const shottingServicePath = path.resolve(

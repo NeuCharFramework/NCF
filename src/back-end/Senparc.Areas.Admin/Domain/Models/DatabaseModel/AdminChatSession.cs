@@ -38,32 +38,32 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Admin Chat Session.
     /// </summary>
     [Table(Register.DATABASE_PREFIX + nameof(AdminChatSession))] //a prefix is required to prevent system-wide conflicts
     [Serializable]
     public class AdminChatSession : EntityBase<int>
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the title.
         /// </summary>
         [Required, MaxLength(150)]
         public string Title { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the user id.
         /// </summary>
         [Required]
         public int UserId { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the status.
         /// </summary>
         [Required]
         public ChatSessionStatus Status { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the last message time.
         /// </summary>
         public DateTime LastMessageTime { get; private set; }
 
@@ -77,7 +77,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         public int? SortOrder { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the has unread.
         /// </summary>
         public bool HasUnread { get; private set; }
 
@@ -93,7 +93,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Initializes an empty chat session for persistence.
         /// </summary>
         private AdminChatSession() { }
 
@@ -144,7 +144,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the set unread.
         /// </summary>
         public void SetUnread(bool unread)
         {
@@ -154,7 +154,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the archive.
         /// </summary>
         public void Archive()
         {
@@ -164,7 +164,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the delete.
         /// </summary>
         public void Delete()
         {
@@ -174,7 +174,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the restore.
         /// </summary>
         public void Restore()
         {
@@ -184,20 +184,20 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Defines the available Chat Session Status values.
     /// </summary>
     public enum ChatSessionStatus
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Active value.
         /// </summary>
         Active = 0,
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Archived value.
         /// </summary>
         Archived = 1,
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Represents the Deleted value.
         /// </summary>
         Deleted = 2
     }

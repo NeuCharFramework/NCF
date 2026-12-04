@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const admin = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
+const admin = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
 let options;
 const sandbox = {
     Vue: function(value) { options = value; },
@@ -14,7 +14,7 @@ const sandbox = {
     AbortController, TextDecoder, Uint8Array,
     service: {}
 };
-vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'), 'utf8'), sandbox);
+vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js'), 'utf8'), sandbox);
 const deferred = () => {
     let resolve, reject;
     const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
@@ -269,8 +269,8 @@ function sessionAddress() {
     sandbox.URL = URL;
     sandbox.URLSearchParams = URLSearchParams;
     sandbox.window.location = {
-        href: 'http://test/Admin/AdminChat/Chat?embedded=1',
-        pathname: '/Admin/AdminChat/Chat',
+        href: 'http://test/Admin/NeuCharChat/Chat?embedded=1',
+        pathname: '/Admin/NeuCharChat/Chat',
         search: '?embedded=1',
         hash: ''
     };
@@ -294,13 +294,13 @@ function sessionAddress() {
     app.currentSessionId = 15;
     app.chatMode = 'simple';
     app.syncAdminChatLocation();
-    assert.strictEqual(addresses[0], '/Admin/AdminChat/Chat?embedded=1&sessionId=15&mode=0#session-15');
+    assert.strictEqual(addresses[0], '/Admin/NeuCharChat/Chat?embedded=1&sessionId=15&mode=0#session-15');
     sandbox.window.location.search = '?embedded=1&sessionId=15&mode=0';
     sandbox.window.location.hash = '#session-15';
     sandbox.window.location.href = 'http://test' + addresses[0];
     app.currentSessionId = 0;
     app.syncAdminChatLocation();
-    assert.strictEqual(addresses[1], '/Admin/AdminChat/Chat?embedded=1&mode=0');
+    assert.strictEqual(addresses[1], '/Admin/NeuCharChat/Chat?embedded=1&mode=0');
 }
 
 async function concurrentSessions() {
@@ -458,11 +458,11 @@ async function run() {
     await newConversationInheritsSessionSettings();
     await createdSessionKeepsPromptReference();
     sessionAddress();
-    const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
+    const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
     assert.ok(page.includes('v-if="isAIResponding && isCurrentSessionRunning"'));
     assert.ok(page.includes('v-if="isCurrentSessionRunning"'));
     assert.ok(page.includes(':disabled="!currentSessionId || isCurrentSessionRunning"'));
-    const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/AdminChat/Chat.css'), 'utf8');
+    const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/NeuCharChat/Chat.css'), 'utf8');
     assert.match(css, /\.admin-chat-container \.message-input\.ncf-prompt-selector-input \{\s*padding-top: 0;/);
     console.log('AdminChat session isolation tests passed.');
 }

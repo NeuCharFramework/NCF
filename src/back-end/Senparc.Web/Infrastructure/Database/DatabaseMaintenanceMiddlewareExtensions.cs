@@ -41,7 +41,7 @@ public static class DatabaseMaintenanceMiddlewareExtensions
             var state = context.RequestServices.GetRequiredService<DatabaseRuntimeStateStore>().Current;
             if (state.Status is DatabaseRuntimeStatus.Ready or DatabaseRuntimeStatus.Uninitialized
                 || context.Request.Path.StartsWithSegments(MaintenancePath)
-                //Legacy comment translated to English.
+
                 || context.Request.Path.StartsWithSegments("/alive"))
             {
                 await next().ConfigureAwait(false);

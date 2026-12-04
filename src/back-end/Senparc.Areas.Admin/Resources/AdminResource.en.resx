@@ -868,7 +868,7 @@
   <data name="Admin.Home.AgentsActive" xml:space="preserve"><value>Active</value></data>
   <data name="Admin.Home.AgentsGroups" xml:space="preserve"><value>Collaboration groups</value></data>
   <data name="Admin.Home.AgentsChatting" xml:space="preserve"><value>Chatting</value></data>
-  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>Active tasks</value></data>
+  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>Active</value></data>
   <data name="Admin.Home.AgentsWaitingOrPaused" xml:space="preserve"><value>Waiting / paused</value></data>
   <data name="Admin.Home.AiQuickDescription" xml:space="preserve"><value>Use the Footer AI quick chat to open the full conversation and context selector when needed.</value></data>
   <data name="Admin.Home.AiQuickDialog" xml:space="preserve"><value>Open quick chat</value></data>
@@ -1647,4 +1647,47 @@
   <data name="AdminChat.Action.PreviewAsyncTask" xml:space="preserve"><value>Preview {0}: {1} #{2}</value></data>
   <data name="AdminChat.Action.OpenAsyncTask" xml:space="preserve"><value>Open {0}: {1}</value></data>
   <data name="AdminChat.Action.AsyncTaskPreviewTitle" xml:space="preserve"><value>{0} live preview: {1} #{2}</value></data>
+  <data name="Admin.PivotPage.Invalid" xml:space="preserve"><value>The page DSL did not pass security validation.</value></data>
+  <data name="Admin.PivotPage.NotFound" xml:space="preserve"><value>The page was not found or is not owned by the current administrator.</value></data>
+  <data name="Admin.PivotPage.ScopeDenied" xml:space="preserve"><value>The page tenant or owner does not match the current context.</value></data>
+  <data name="Admin.PivotPage.DraftCreated" xml:space="preserve"><value>The page draft was created and has not been published.</value></data>
+  <data name="UserPivot.Title" xml:space="preserve"><value>My pages</value></data>
+  <data name="UserPivot.Description" xml:space="preserve"><value>Create a safe page draft, preview it, then submit it for approval.</value></data>
+  <data name="UserPivot.PageKey" xml:space="preserve"><value>Page key</value></data>
+  <data name="UserPivot.PageKeyPlaceholder" xml:space="preserve"><value>For example: my-home</value></data>
+  <data name="UserPivot.PageTitle" xml:space="preserve"><value>Page title</value></data>
+  <data name="UserPivot.TextContent" xml:space="preserve"><value>Text content</value></data>
+  <data name="UserPivot.TextPlaceholder" xml:space="preserve"><value>Enter the content to display</value></data>
+  <data name="UserPivot.SaveDraft" xml:space="preserve"><value>Save draft</value></data>
+  <data name="UserPivot.Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="UserPivot.Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="UserPivot.PreviewTitle" xml:space="preserve"><value>Static preview</value></data>
+  <data name="UserPivot.PreviewEmpty" xml:space="preserve"><value>This page has no content yet</value></data>
+  <data name="UserPivot.DraftRequired" xml:space="preserve"><value>Page key and title are required.</value></data>
+  <data name="UserPivot.PreviewRequired" xml:space="preserve"><value>Save a draft first.</value></data>
+  <data name="UserPivot.Drafts" xml:space="preserve"><value>My pages</value></data>
+  <data name="UserPivot.NoDrafts" xml:space="preserve"><value>No page drafts yet</value></data>
+  <data name="UserPivot.Revision" xml:space="preserve"><value>Revision</value></data>
+  <data name="UserPivot.Published" xml:space="preserve"><value>Published</value></data>
+  <data name="UserPivot.Unpublished" xml:space="preserve"><value>Unpublished</value></data>
+  <data name="UserPivot.Loaded" xml:space="preserve"><value>Page draft loaded</value></data>
+  <data name="Reviewer.Title" xml:space="preserve"><value>ChangeSet review</value></data>
+  <data name="Reviewer.Description" xml:space="preserve"><value>Review pending safe changes for the current tenant.</value></data>
+  <data name="Reviewer.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Reviewer.Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Reviewer.Risk" xml:space="preserve"><value>Risk</value></data>
+  <data name="Reviewer.Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Reviewer.Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Reviewer.Empty" xml:space="preserve"><value>No pending changes</value></data>
+  <data name="UserPivot.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="UserPivot.FunctionPlaceholder" xml:space="preserve"><value>Select an authorized Function</value></data>
+  <data name="UserPivot.AddFunction" xml:space="preserve"><value>Add Function</value></data>
+  <data name="UserPivot.FunctionHelp" xml:space="preserve"><value>Only authorized tenant-scoped Functions without required parameters are shown.</value></data>
+  <data name="UserPivot.SubmitForReview" xml:space="preserve"><value>Submit for review</value></data>
+  <data name="UserPivot.SubmitRequired" xml:space="preserve"><value>Save a draft first.</value></data>
+  <data name="UserPivot.SubmittedForReview" xml:space="preserve"><value>Submitted for independent review.</value></data>
+  <data name="UserPivot.SubmitStateInvalid" xml:space="preserve"><value>Only a draft or planned page ChangeSet can be submitted for review.</value></data>
+  <data name="UserPivot.PublishApproved" xml:space="preserve"><value>Publish approved version</value></data>
+  <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>Independent approval is required before publishing.</value></data>
+  <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>Published after independent review.</value></data>
 </root>

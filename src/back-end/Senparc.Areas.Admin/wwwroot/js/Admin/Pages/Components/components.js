@@ -47,7 +47,7 @@
         }
     }
 });
-//Legacy comment translated to English.
+
 //https://panjiachen.github.io/vue-element-admin-site/zh/feature/component/pagination.html#%E4%BD%BF%E7%94%A8%E6%96%B9%E5%BC%8F
 Vue.component('pagination', {
     template: `
@@ -103,7 +103,7 @@ Vue.component('pagination', {
         }
     },
     computed: {
-        //Legacy comment translated to English.
+
         currentPage: {
             get() {
                 return this.page;

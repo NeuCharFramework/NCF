@@ -65,7 +65,7 @@ namespace Senparc.Xncf.Accounts.Domain.OperationQueue
             lock (FlushCacheLock)
             {
                 var mq = new OperationQueue();
-                var key = mq.GetCurrentKey(); //Legacy comment translated to English.
+                var key = mq.GetCurrentKey();
                 var serviceProvider = SenparcDI.GetServiceProvider();
                 while (!string.IsNullOrEmpty(key))
                 {
@@ -73,9 +73,9 @@ namespace Senparc.Xncf.Accounts.Domain.OperationQueue
                     {
 
                         var operationQueueService = serviceProvider.GetService<OperationQueueService>();
-                        var mqItem = mq.GetItem(key); //Legacy comment translated to English.
+                        var mqItem = mq.GetItem(key);
 
-                        //Legacy comment translated to English.
+
                         switch (mqItem.OperationQueueType)
                         {
                             case OperationQueueType.更新用户头像:
@@ -91,8 +91,8 @@ namespace Senparc.Xncf.Accounts.Domain.OperationQueue
                         LogUtility.OperationQueue.ErrorFormat($"OperationQueue列队操作失败，已经跳过：{ex.Message}", ex);
                     }
 
-                    mq.Remove(key); //Legacy comment translated to English.
-                    key = mq.GetCurrentKey(); //Legacy comment translated to English.
+                    mq.Remove(key);
+                    key = mq.GetCurrentKey();
                 }
             }
         }
@@ -138,7 +138,7 @@ namespace Senparc.Xncf.Accounts.Domain.OperationQueue
                 //else
                 //{
                 //    MessageQueueList.Remove(key);
-                //Legacy comment translated to English.
+
                 //}
 
                 var mqItem = new OperationQueueItem(key, operationQueueType, data, description);

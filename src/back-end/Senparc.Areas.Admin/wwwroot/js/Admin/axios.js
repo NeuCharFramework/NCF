@@ -1,8 +1,8 @@
 ﻿/**
- * Legacy comment translated to English.
- * Legacy comment translated to English.
+ * Configures the Axios client used by this frontend module.
+
  */
-//Legacy comment translated to English.
+
 var service = axios.create({
     timeout: 1000000 // request timeout
 });
@@ -19,7 +19,7 @@ function showErrorMessage(options) {
     console.error(options.message);
 }
 
-//Legacy comment translated to English.
+
 service.interceptors.request.use(
     config => {
         if ((config.method || '').toUpperCase() === 'POST') {
@@ -39,15 +39,15 @@ service.interceptors.request.use(
         return Promise.reject(error);
     }
 );
-//Legacy comment translated to English.
+
 service.interceptors.response.use(
     response => {
         if (response.status === 200) {
             if (response.data.success) {
                 return Promise.resolve(response);
             } else {
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
                 if (response.config.url.includes('HideManager') || response.config.url.includes('ChangeState')) {
                     return;
                 }

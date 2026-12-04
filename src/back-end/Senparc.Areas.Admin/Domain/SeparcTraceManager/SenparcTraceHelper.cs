@@ -40,7 +40,7 @@ using System.Globalization;
 namespace Senparc.Areas.Admin.SenparcTraceManager
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Senparc Trace Log Scan Result.
     /// </summary>
     public class SenparcTraceLogScanResult
     {
@@ -75,7 +75,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         private const string DayStatCacheKeyPrefix = "Admin:SenparcTrace:Scan:";
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the get log date.
         /// </summary>
         /// <summary>
         /// Lists valid yyyyMMdd log dates found in the configured trace directory,
@@ -133,7 +133,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the get log scan result.
         /// </summary>
         /// <summary>
         /// Scans one dated log file for totals/type counts, using a cache when requested.
@@ -171,7 +171,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
 
             if (useCache && cache != null)
             {
-                //Legacy comment translated to English.
+
                 var ttl = string.Equals(date, today, StringComparison.Ordinal)
                     ? TimeSpan.FromSeconds(30)
                     : TimeSpan.FromHours(6);
@@ -182,7 +182,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the get all logs.
         /// </summary>
         /// <summary>
         /// Parses all entries from one dated trace file and returns them newest first.
@@ -588,7 +588,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the scan log file.
         /// </summary>
         private static async Task<SenparcTraceLogScanResult> ScanLogFileAsync(string logFile)
         {
@@ -691,7 +691,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the open log reader.
         /// </summary>
         private static async Task<LogReaderOwner> OpenLogReaderAsync(string logFile)
         {
@@ -709,7 +709,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
             }
             catch (IOException)
             {
-                //Legacy comment translated to English.
+
                 var bakFilename = logFile + ".bak";
                 await Task.Run(() =>
                 {
@@ -783,7 +783,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
 
                 try
                 {
-                    //Legacy comment translated to English.
+
                     if (File.Exists(_bakFilePath))
                     {
                         File.Delete(_bakFilePath);
@@ -791,7 +791,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
                 }
                 catch
                 {
-                    //Legacy comment translated to English.
+
                 }
             }
         }

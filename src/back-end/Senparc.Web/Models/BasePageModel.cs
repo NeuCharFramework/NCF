@@ -23,7 +23,7 @@ namespace Senparc.Web.Models.VD
     { }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Base Page Model.
     /// </summary>
     public class BasePageModel : PageModelBase, IBasePageModel
     {

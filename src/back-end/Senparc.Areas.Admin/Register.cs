@@ -76,17 +76,23 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 /*
 
- * Legacy comment translated to English.
 
- * Legacy comment translated to English.
 
- * Legacy comment translated to English.
 
- * Legacy comment translated to English.
+
+
+
+
 
  */
 
@@ -121,6 +127,7 @@ using Senparc.CO2NET.RegisterServices;
 using Senparc.CO2NET.Trace;
 using Senparc.Ncf.AreaBase.Admin.Filters;
 using Senparc.Ncf.AreaBase.Admin;
+using Senparc.Ncf.Shared.Abstractions.Looping;
 using Senparc.Ncf.Core.Authorization;
 using Senparc.Ncf.Core.Config;
 using Senparc.Ncf.Core.Localization;
@@ -150,10 +157,10 @@ namespace Senparc.Areas.Admin
     [XncfRegister]
     [XncfOrder(5996)]
     public partial class Register : XncfRegisterBase,
-        IXncfRegister, //Legacy comment translated to English.
+        IXncfRegister,
         IAreaRegister, //register the XNCF page interface (optional)
         IXncfDatabase  //register the XNCF module database (optional)
-                       //Legacy comment translated to English.
+
     {
         private static readonly XncfRegisterText RegisterText =
             XncfRegisterText.Create<AdminResource>(
@@ -187,7 +194,7 @@ namespace Senparc.Areas.Admin
             //updatedatabase
             await XncfDatabaseDbContext.MigrateOnInstallAsync(serviceProvider, this);
 
-            //Legacy comment translated to English.
+
             var adminAuthConfigService = serviceProvider.GetService<AdminAuthConfigService>();
             if (adminAuthConfigService != null)
             {
@@ -211,8 +218,8 @@ namespace Senparc.Areas.Admin
             //var adminModule = xncfModuleServiceExtension.GetObject(z => z.Uid == this.Uid);
             //if (adminModule == null)
             //{
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             //    await xncfModuleServiceExtension.InstallModuleAsync(this.Uid).ConfigureAwait(false);
             //}
 
@@ -226,7 +233,7 @@ namespace Senparc.Areas.Admin
         /// </remarks>
         public override async Task UninstallAsync(IServiceProvider serviceProvider, Func<Task> unsinstallFunc)
         {
-            //Legacy comment translated to English.
+
 
             #region Legacy section
 
@@ -256,7 +263,7 @@ namespace Senparc.Areas.Admin
             services.AddScoped<AuthenticationResultFilterAttribute>();
             //services.AddScoped(typeof(AuthenticationAsyncPageFilterAttribute));
 
-            services.Configure<JwtSettings>(JwtSettings.Position_Backend, configuration.GetSection(JwtSettings.Position_Backend));//Legacy comment translated to English.
+            services.Configure<JwtSettings>(JwtSettings.Position_Backend, configuration.GetSection(JwtSettings.Position_Backend));
             services.Configure<FunctionFileStoreOptions>(
                 configuration.GetSection(FunctionFileStoreOptions.SectionName));
             services.Configure<WeixinClawAdminIntegrationOptions>(
@@ -285,10 +292,10 @@ namespace Senparc.Areas.Admin
             services.AddScoped<IAdminAuthConfigRepository, AdminAuthConfigRepository>();
             services.AddScoped<InstallerService>();
             services.AddScoped<AdminAuthConfigService>();
-            services.AddScoped<Senparc.Xncf.NeuChar.Domain.Services.INeuCharUserDirectory,
+            services.AddScoped<Senparc.Xncf.NeuCharChat.Domain.Services.INeuCharChatUserDirectory,
                 AdminNeuCharUserDirectory>();
             services.AddScoped<AdminMenuLocalizationService>();
-            //Legacy comment translated to English.
+
             services.AddScoped<LoginCaptchaService>();
             services.AddScoped<IDesktopAdminAuthTokenIssuer, DesktopAdminAuthTokenIssuer>();
 
@@ -298,22 +305,36 @@ namespace Senparc.Areas.Admin
             services.AddScoped<Senparc.Xncf.WeixinManager.WeixinClaw.IWeixinClawMessageHandler>(
                 serviceProvider => serviceProvider.GetRequiredService<AdminWeixinClawMessageHandler>());
 
-            //Legacy comment translated to English.
+
             services.AddScoped<INeuCharPivotConfigurationRepository, NeuCharPivotConfigurationRepository>();
             services.AddScoped<INeuCharPivotFunctionRepository, NeuCharPivotFunctionRepository>();
             services.AddScoped<INeuCharPivotLoopTaskRepository, NeuCharPivotLoopTaskRepository>();
             services.AddScoped<INeuCharExecutionLogRepository, NeuCharExecutionLogRepository>();
             services.AddScoped<INeuCharPivotBoardRepository, NeuCharPivotBoardRepository>();
+            services.AddScoped<INeuCharPivotPageRepository, NeuCharPivotPageRepository>();
+            services.AddScoped<INeuCharPivotPageRevisionRepository, NeuCharPivotPageRevisionRepository>();
             services.AddScoped<NeuCharPivotConfigurationService>();
             services.AddScoped<NeuCharPivotFunctionService>();
             services.AddScoped<NeuCharPivotLoopTaskService>();
             services.AddScoped<NeuCharExecutionLogService>();
             services.AddScoped<NeuCharPivotBoardService>();
+            services.AddScoped<NeuCharPivotPageRevisionService>();
+            services.AddScoped<NeuCharPivotPageService>();
+            services.AddScoped<NeuCharPivotPublishedPageAppService>();
+            services.AddScoped<NeuCharPivotUserPageAppService>();
+            services.AddScoped<NeuCharPivotPublishedFunctionPolicyService>();
+            services.AddScoped<NeuCharPivotPublishedFunctionUserAuthorizationService>();
+            services.AddScoped<NeuCharPivotPublishedFunctionExecutionService>();
+            services.AddScoped<NeuCharPivotPageChangeSetTargetHandler>();
+            services.AddScoped<IChangeSetTargetHandler>(serviceProvider =>
+                serviceProvider.GetRequiredService<NeuCharPivotPageChangeSetTargetHandler>());
+            services.AddScoped<IChangeSetTargetPromoter>(serviceProvider =>
+                serviceProvider.GetRequiredService<NeuCharPivotPageChangeSetTargetHandler>());
             services.AddScoped<NeuCharFunctionService>();
             services.AddScoped<NeuCharPivotService>();
             services.AddScoped<NeuCharPivotGlobalAccessService>();
             services.AddScoped<NeuCharPivotGlobalFunctionService>();
-            //Legacy comment translated to English.
+
             services.AddScoped<INeuCharFunctionProvitAccessRepository, NeuCharFunctionProvitAccessRepository>();
             services.AddScoped<FullNeuCharFunctionProvitAccessCache>();
             services.AddScoped<NeuCharFunctionProvitAccessService>();
@@ -322,16 +343,16 @@ namespace Senparc.Areas.Admin
             services.AddScoped<ChatAgentNeuCharPivotComposer>();
             services.AddHostedService<NeuCharPivotLoopTaskHostedService>();
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             services.AddSingleton<HostMetricsCollector>();
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             services.AddHostedService<ResourceMonitorRecorder>();
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             services.AddSingleton<NeuBellChangeNotifier>();
             services.AddSingleton<Senparc.Ncf.Shared.Abstractions.NeuBell.INeuBellPublisher>(
                 serviceProvider => serviceProvider.GetRequiredService<NeuBellChangeNotifier>());
@@ -345,7 +366,7 @@ namespace Senparc.Areas.Admin
             services.AddSingleton<Senparc.Ncf.Shared.Abstractions.NeuBell.INeuBellProvider>(
                 serviceProvider => serviceProvider.GetRequiredService<NeuCharPivotNeuBellProvider>());
 
-            //Legacy comment translated to English.
+
             services.AddScoped<INeuBellWebHookRepository, NeuBellWebHookRepository>();
             services.AddScoped<INeuBellWebHookService, NeuBellWebHookService>();
             services.AddScoped<NeuBellWebHookService>();
@@ -452,7 +473,7 @@ namespace Senparc.Areas.Admin
             new AreaPageMenuItem(GetAreaUrl("/Admin/Menu/Index"), ResourceStringLocalizer.Get(typeof(AdminResource), "Admin.Area.MenuManagement", "菜单管理"),"fa fa-bug"),
             new AreaPageMenuItem(GetAreaUrl("/Admin/SenparcTrace/Index"), ResourceStringLocalizer.Get(typeof(AdminResource), "Admin.Area.TraceLog", "SenparcTrace 日志"),"fa fa-calendar-o"),
             new AreaPageMenuItem(GetAreaUrl("/Admin/WeixinClaw/Index"), "个人微信集成", "fa fa-wechat"),
-        };//Legacy comment translated to English.
+        };
 
 
         /// <summary>
@@ -466,10 +487,10 @@ namespace Senparc.Areas.Admin
         {
             Console.WriteLine("[IAreaRegister - Admin] AuthorizeConfig - AdminArea");
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
+
+
             builder.Services
                 .AddAuthentication(options =>
                 {
@@ -496,7 +517,7 @@ namespace Senparc.Areas.Admin
                     {
                         OnCheckSlidingExpiration = context =>
                         {
-                            //Legacy comment translated to English.
+
                             if (context.Request.Path.StartsWithSegments("/Admin/Session"))
                             {
                                 context.ShouldRenew = false;
@@ -505,7 +526,7 @@ namespace Senparc.Areas.Admin
                         },
                         OnValidatePrincipal = async context =>
                         {
-                            //Legacy comment translated to English.
+
                             if (context.Principal?.Identity?.IsAuthenticated != true)
                             {
                                 return;
@@ -520,7 +541,7 @@ namespace Senparc.Areas.Admin
                         },
                         OnRedirectToAccessDenied = context =>
                         {
-                            //Legacy comment translated to English.
+
                             var principal = context.HttpContext.User;
                             var isAdmin = principal?.Identity?.IsAuthenticated == true
                                 && principal.HasClaim(claim =>
@@ -534,7 +555,7 @@ namespace Senparc.Areas.Admin
                                 return Task.CompletedTask;
                             }
 
-                            //Legacy comment translated to English.
+
                             if (string.Equals(
                                     context.Request.Headers.XRequestedWith,
                                     "XMLHttpRequest",
@@ -576,9 +597,9 @@ namespace Senparc.Areas.Admin
                 //    model.Filters.Add(new AdminAuthorizeAttribute());
                 //});
 
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
-                //Legacy comment translated to English.
+
+
+
 
                 //options.Conventions.AddAreaFolderRouteModelConvention("Admin","/Admin/", model =>
                 //{
@@ -595,12 +616,12 @@ namespace Senparc.Areas.Admin
                 //});
 
 
-                options.Conventions.AuthorizePage("/", NcfAuthorizationPolicyNames.AdminOnly);//Legacy comment translated to English.
+                options.Conventions.AuthorizePage("/", NcfAuthorizationPolicyNames.AdminOnly);
                 options.Conventions.AuthorizePage("/NeuCharPivot/Aggregate", NcfAuthorizationPolicyNames.AdminOnly);
                 options.Conventions.AuthorizePage("/NeuCharPivot/Access", NcfAuthorizationPolicyNames.AdminOnly);
-                options.Conventions.AllowAnonymousToPage("/Login");//Legacy comment translated to English.
+                options.Conventions.AllowAnonymousToPage("/Login");
 
-                //Legacy comment translated to English.
+
             });
 
             SenparcTrace.SendCustomLog("系统启动", "完成 Area:Admin 注册");
@@ -617,7 +638,7 @@ namespace Senparc.Areas.Admin
         #region Legacy section
 
         public const string DATABASE_PREFIX = "ADMIN_";
-        //Legacy comment translated to English.
+
         public string DatabaseUniquePrefix => DATABASE_PREFIX;
 
         public Type TryGetXncfDatabaseDbContextType => MultipleDatabasePool.Instance.GetXncfDbContextType(this);
@@ -649,27 +670,27 @@ namespace Senparc.Areas.Admin
 
         //public void OnModelCreating(ModelBuilder modelBuilder)
         //{
-        //Legacy comment translated to English.
+
 
         //}
 
         //public void AddXncfDatabaseModule(IServiceCollection services)
         //{
         //    #region Legacy section
-        //Legacy comment translated to English.
+
         //     *      errorinformation：
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         //     *                InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure()' to the 'UseSqlServer' call.
-        //Legacy comment translated to English.
+
         //     */
 
-        //Legacy comment translated to English.
+
         //     *      errorinformation：
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         //     *                InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure()' to the 'UseSqlServer' call.
-        //Legacy comment translated to English.
+
         //     */
         //    #endregion
 
@@ -690,7 +711,7 @@ namespace Senparc.Areas.Admin
         //    services.AddScoped(typeof(AuthenticationResultFilterAttribute));
         //    services.AddScoped(typeof(AuthenticationAsyncPageFilterAttribute));
 
-        //Legacy comment translated to English.
+
         //    EntitySetKeys.TryLoadSetInfo(typeof(SenparcEntities));
 
         //    //AutoMap mapping
@@ -717,7 +738,7 @@ namespace Senparc.Areas.Admin
             }
             catch (Exception ex)
             {
-                //Legacy comment translated to English.
+
                 _ = new NcfExceptionBase(ex.Message, ex);
             }
 

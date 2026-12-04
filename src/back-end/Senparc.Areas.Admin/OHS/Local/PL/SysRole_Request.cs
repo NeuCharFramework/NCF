@@ -65,7 +65,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Sys Role Add Permission Request.
     /// </summary>
     public class SysRole_AddPermissionRequest
     {

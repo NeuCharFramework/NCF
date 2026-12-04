@@ -35,7 +35,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Bell Provider Catalog.
 /// </summary>
 public sealed class NeuBellProviderCatalog
 {
@@ -70,7 +70,7 @@ public sealed class NeuBellProviderCatalog
         var declaredProviders = _providers
             .Where(provider => !string.IsNullOrWhiteSpace(provider.ModuleUid))
             .ToArray();
-        //Legacy comment translated to English.
+
         foreach (var provider in _providers.Except(declaredProviders))
         {
             _logger.LogDebug(
@@ -100,7 +100,7 @@ public sealed class NeuBellProviderCatalog
         }
         catch (Exception ex)
         {
-            //Legacy comment translated to English.
+
             _logger.LogWarning(ex, "读取 XNCF 模块开放状态失败，纽铃 Provider 将按安全方式全部禁用。");
             return Array.Empty<INeuBellProvider>();
         }

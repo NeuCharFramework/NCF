@@ -90,7 +90,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 var dates = SenparcTraceHelper.GetLogDate().Take(14).OrderBy(z => z).ToList();
                 foreach (var date in dates)
                 {
-                    //Legacy comment translated to English.
+
                     var scan = await SenparcTraceHelper.GetLogScanResultAsync(base.ServiceProvider, date);
                     result.Logs.Add(new Stat_GetLogsResponse_Item()
                     {

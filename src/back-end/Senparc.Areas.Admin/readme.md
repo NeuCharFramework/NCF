@@ -268,25 +268,27 @@ Agent Skills、Hosted Web Search 默认关闭。
 设置会在下一轮请求发送时由服务端再次归一化，不能通过手写命令绕过 1–64 迭代、
 256–8000 输出 Token 和安全默认值。
 
-这里的 Plan/Execute 不是 AdminChat 自己实现的两个循环。MAF Harness 默认启用
-`AgentModeProvider`、Todo、上下文压缩和工具调用；AdminChat 通过 `ModeProvider.SetModeAsync`
+这里的 Plan/Execute 不是 NeuCharChat 自己实现的两个循环。MAF Harness 默认启用
+`AgentModeProvider`、Todo、上下文压缩和工具调用；NeuCharChat 通过 `ModeProvider.SetModeAsync`
 设置会话模式，并仍使用现有 Trajectory、审批和 Resume 机制。文件记忆、Skills、Hosted Web Search
-仍按 AdminChat 的最小权限配置关闭。
+仍按 NeuCharChat 的最小权限配置关闭。
 
 关键实现：
 
-- `AdminChatAiService.GenerateNativeHarnessResponseAsync(...)`：通过 `Senparc.AI.AgentKernel.BuildHarnessAgentAsync(...)` 构建原生 MAF Harness，并注入会话模块 FunctionRender 与 Workflow 工具。
-- `AdminChatTrajectory` / `AdminChatTrajectoryEvent`：以追加事件方式保存 request、assistant、tool、approval、resume、fork、error 等轨迹。
-- `AdminChatMessage.TrajectoryId` / `TrajectorySequence`：将 assistant 消息与轨迹持久关联，刷新后仍可执行轨迹操作。
-- `AdminChatStreamController`：Simple 与 Harness 共用 SSE；Harness 会实时推送 assistant 文本、工具调用、工具结果和审批状态。
+- `NeuCharChatAiService.GenerateNativeHarnessResponseAsync(...)`：通过 `Senparc.AI.AgentKernel.BuildHarnessAgentAsync(...)` 构建原生 MAF Harness，并注入会话模块 FunctionRender 与 Workflow 工具。
+- `NeuCharChatTrajectory` / `NeuCharChatTrajectoryEvent`：以追加事件方式保存 request、assistant、tool、approval、resume、fork、error 等轨迹。
+- `NeuCharChatMessage.TrajectoryId` / `TrajectorySequence`：将 assistant 消息与轨迹持久关联，刷新后仍可执行轨迹操作。
+- `NeuCharChatStreamController`：Simple 与 Harness 共用 SSE；Harness 会实时推送 assistant 文本、工具调用、工具结果和审批状态。
 - `GetTrajectoryAsync`、`ResumeTrajectoryAsync`、`ForkTrajectoryAsync`、`SearchTrajectoriesAsync`：提供回放、恢复、分叉和检索能力。
 - `ChatMessageInputDto.Mode`（`Simple/Plan/Execute`，`Harness` 作为旧客户端别名）：请求级模式开关；页面默认选择 Plan。
 - `ChatMessageInputDto.HarnessOptions`：当前请求的最大迭代、输出 Token 以及 Todo、Compaction、
   FileMemory、Skills、Hosted Web Search 选项；FileMemory/Skills/Web Search 仍需用户显式开启。
 
-前端在 `Areas/Admin/Pages/AdminChat/Chat.cshtml` 提供模式切换、轨迹抽屉、事件回放、恢复、分叉和工具审批按钮。数据库迁移名为 `Add_AdminChatHarnessTrajectory`，覆盖 SQLite、SQL Server、MySQL、Oracle、PostgreSQL 和 DM。
+前端在 `src/Extensions/Senparc.Xncf.NeuCharChat/Areas/Admin/Pages/NeuCharChat/Chat.cshtml` 提供模式切换、轨迹抽屉、事件回放、恢复、分叉和工具审批按钮。数据库迁移归属于 NeuCharChat 的 `Add_NeuCharChat_Initial`，覆盖 SQLite、SQL Server、MySQL、Oracle、PostgreSQL 和 DM。
 
-详细发布和真实包安装说明见 `docs/Admin-Chat-Harness-Trajectory.md` 与 Senparc.AI 仓库的 `docs/AgentKernel-Harness-Release.md`。
+For maintained AdminChat and Harness documentation, see the `NcfDocs`
+project at <https://doc.ncf.pub>. This source repository no longer keeps a
+second copy of the completed AdminChat trajectory release note.
 
 ## PromptRange 可复用提示词选择器
 
@@ -305,7 +307,7 @@ Agent Skills、Hosted Web Search 默认关闭。
 </div>
 ```
 
-- AdminChat 的新建会话、已有会话以及 Footer 内嵌聊天使用同一组件。
+- NeuCharChat 的新建会话、已有会话以及 Footer 内嵌聊天使用同一组件。
 - 支持靶场、靶道联动筛选；关键词搜索名称、正文、靶场别名和完整版本号；分页加载并按需预览完整正文。
 - 默认按当前分数从高到低排序，未评分项置后，同分时较新记录优先；可切换为 PromptCode 字符串升序。
   排序作用于全部搜索结果后再分页，切换排序回到第一页。列表和预览均显示当前分数（保留一位小数），

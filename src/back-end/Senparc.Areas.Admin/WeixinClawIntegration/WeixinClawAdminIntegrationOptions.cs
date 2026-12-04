@@ -23,7 +23,7 @@ using System;
 namespace Senparc.Areas.Admin.WeixinClawIntegration;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Weixin Claw Admin Integration Options.
 /// </summary>
 public sealed class WeixinClawAdminIntegrationOptions
 {

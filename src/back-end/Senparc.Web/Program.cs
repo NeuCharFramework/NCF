@@ -45,12 +45,12 @@
 
 ----------------------------------------------------------------*/
 
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-//Legacy comment translated to English.
-//Legacy comment translated to English.
+
+
+
+
+
+
 
 using Senparc.CO2NET;
 using Senparc.CO2NET.HttpUtility;
@@ -68,7 +68,7 @@ using Senparc.Web.Infrastructure.Security;
 var databaseUpgradeOptions = DatabaseUpgradeCommandLineOptions.Parse(args);
 void ReportDatabaseUpgradeProgress(string message)
 {
-    //Legacy comment translated to English.
+
     if (databaseUpgradeOptions.Enabled)
     {
         Console.WriteLine($"数据库升级：{message}");
@@ -79,14 +79,14 @@ ReportDatabaseUpgradeProgress("正在创建应用宿主……");
 var builder = WebApplication.CreateBuilder(databaseUpgradeOptions.HostArguments);
 ReportDatabaseUpgradeProgress("应用构建器创建完成，正在注册 NCF 服务……");
 
-//Legacy comment translated to English.
+
 builder.AddNcf();
 ReportDatabaseUpgradeProgress("NCF 服务注册完成，正在注册基础服务……");
 
-//Legacy comment translated to English.
+
 builder.AddServiceDefaults();
 
-//Legacy comment translated to English.
+
 builder.Services.Configure<CloudflareProtectOptions>(builder.Configuration.GetSection(CloudflareProtectOptions.SectionName));
 builder.Services.AddSingleton<FixedWindowRateLimiter>();
 ReportDatabaseUpgradeProgress("基础服务注册完成，正在注册 Dapr……");
@@ -95,7 +95,7 @@ ReportDatabaseUpgradeProgress("基础服务注册完成，正在注册 Dapr…�
 // accepts every certificate would make all outbound HTTPS requests vulnerable
 // to man-in-the-middle attacks.
 
-//Legacy comment translated to English.
+
 builder.Services.AddDaprClient();
 ReportDatabaseUpgradeProgress("服务注册完成，正在生成应用宿主……");
 
@@ -132,41 +132,12 @@ var localizationOptions = new RequestLocalizationOptions()
 
 app.UseRequestLocalization(localizationOptions);
 
-//Legacy comment translated to English.
+
 app.UseNcf<BySettingDatabaseConfiguration>(startBackgroundThreads: false);
 
-//Legacy comment translated to English.
+
 app.UseCloudflareProtect();
 ReportDatabaseUpgradeProgress("XNCF 模块注册完成，正在检查数据库状态……");
-/*  Legacy comment translated to English.
-
- *                
-
- *                  method                            |         description
-
- * -------------------------------------------------|-------------------------
-
- *  Legacy comment translated to English.
-
- *  UseNcf<SqlServerDatabaseConfiguration>()        |  use SQLServer database
-
- *  UseNcf<SqliteMemoryDatabaseConfiguration>()     |  use SQLite database
-
- *  UseNcf<MySqlDatabaseConfiguration>()            |  use MySQL database
-
- *  UseNcf<PostgreSQLDatabaseConfiguration>()       |  use PostgreSQL database
-
- *  UseNcf<OracleDatabaseConfiguration>()           |  use Oracle database（V12+）
-
- *  UseNcf<OracleDatabaseConfigurationForV11>()     |  use Oracle database（V11+）
-
- *  Legacy comment translated to English.
-
- *  Legacy comment translated to English.
-
- *  
-
- */
 
 var databaseUpgradeCoordinator = app.Services.GetRequiredService<DatabaseUpgradeCoordinator>();
 var databaseRuntimeState = await databaseUpgradeCoordinator.InspectAsync();
@@ -206,9 +177,9 @@ else
 
 //app.UseHttpsRedirection();
 app.UseStaticFiles();
-app.UseFileServer();//Legacy comment translated to English.
+app.UseFileServer();
 
-//Legacy comment translated to English.
+
 app.UseDatabaseMaintenanceMode();
 
 app.UseCookiePolicy();
@@ -223,7 +194,7 @@ app.MapDefaultEndpoints();
 
 if (databaseRuntimeState.Status == DatabaseRuntimeStatus.Ready)
 {
-    app.ShowSuccessTip();//Legacy comment translated to English.
+    app.ShowSuccessTip();
 }
 
 string GetNcfApiClientPath(string xncfName, string appServiceName, string methodName, string showStaticApiState = null)

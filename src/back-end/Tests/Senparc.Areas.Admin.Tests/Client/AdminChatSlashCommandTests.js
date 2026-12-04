@@ -7,7 +7,7 @@ const vm = require('vm');
 
 const scriptPath = path.resolve(
     __dirname,
-    '../../../Senparc.Areas.Admin/wwwroot/js/Admin/Pages/AdminChat/Chat.js');
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js');
 let options;
 let openedAdminPage = '';
 const sandbox = {
@@ -131,11 +131,11 @@ assert.ok(app.chatCommandPopoverMaxHeight <= 162, 'Popover height must respect t
 
 const page = fs.readFileSync(path.resolve(
     __dirname,
-    '../../../Senparc.Areas.Admin/Areas/Admin/Pages/AdminChat/Chat.cshtml'),
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/Areas/Admin/Pages/NeuCharChat/Chat.cshtml'),
 'utf8');
 const styles = fs.readFileSync(path.resolve(
     __dirname,
-    '../../../Senparc.Areas.Admin/wwwroot/css/Admin/Pages/AdminChat/ChatLauncher.css'),
+    '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat/wwwroot/css/Admin/Pages/NeuCharChat/ChatLauncher.css'),
 'utf8');
 assert.ok(page.includes(":class=\"{ 'is-below': chatCommandPopoverBelow }\""));
 assert.ok(styles.includes('overflow: visible;'), 'The launcher card must not clip the adaptive popover.');

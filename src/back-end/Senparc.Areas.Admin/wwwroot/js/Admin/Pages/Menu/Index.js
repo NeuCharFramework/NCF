@@ -13,9 +13,9 @@ var app = new Vue({
             }
         };
         return {
-            //Legacy comment translated to English.
+
             tableData: [],
-            //Legacy comment translated to English.
+
             configMode: false,
             configMenus: [],
             dragId: null,
@@ -37,7 +37,7 @@ var app = new Vue({
                 },
                 updateLoading: false,
                 disabled: false,
-                checkStrictly: true //Legacy comment translated to English.
+                checkStrictly: true
             },
             dialogIcon: {
                 visible: false,
@@ -692,20 +692,20 @@ var app = new Vue({
         }
     },
     methods: {
-        //Legacy comment translated to English.
+
         pickIcon(item) {
             this.dialogIcon.visible = false;
             this.dialog.data.icon = item;
         },
-        //Legacy comment translated to English.
+
         toggleConfigMode() {
             this.configMode = !this.configMode;
             if (this.configMode) {
                 this.buildConfigMenus();
             }
         },
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         buildConfigMenus() {
             var rows = [];
             var walk = function (nodes, level) {
@@ -739,7 +739,7 @@ var app = new Vue({
             walk(this.tableData || [], 0);
             this.configMenus = rows;
         },
-        //Legacy comment translated to English.
+
         findConfigRow(id) {
             for (var i = 0; i < this.configMenus.length; i++) {
                 if (this.configMenus[i].id === id) {
@@ -748,7 +748,7 @@ var app = new Vue({
             }
             return null;
         },
-        //Legacy comment translated to English.
+
         subtreeEndIndex(rows, startIndex) {
             if (startIndex >= rows.length) {
                 return startIndex;
@@ -782,7 +782,7 @@ var app = new Vue({
             }
             return end;
         },
-        //Legacy comment translated to English.
+
         moveTo(dragId, targetId, position) {
             var rows = this.configMenus.slice();
             var dragIdx = -1;
@@ -801,7 +801,7 @@ var app = new Vue({
             var dragRow = rows[dragIdx];
             var targetRow = rows[targetIdx];
             if ((dragRow.parentId || null) !== (targetRow.parentId || null)) {
-                return; //Legacy comment translated to English.
+                return;
             }
             var blockEnd = this.subtreeEndIndex(rows, dragIdx);
             var block = rows.slice(dragIdx, blockEnd + 1);
@@ -821,7 +821,7 @@ var app = new Vue({
             this.configMenus = remaining.slice(0, insertAt).concat(block).concat(remaining.slice(insertAt));
             this.renumberGroup(dragRow.parentId || null);
         },
-        //Legacy comment translated to English.
+
         renumberGroup(parentId) {
             var key = parentId || null;
             var group = [];
@@ -835,7 +835,7 @@ var app = new Vue({
                 group[j].sort = (total - j) * 10;
             }
         },
-        //Legacy comment translated to English.
+
         canDropTo(dragId, targetId) {
             if (!dragId || dragId === targetId) {
                 return false;
@@ -847,7 +847,7 @@ var app = new Vue({
             }
             return (dragRow.parentId || null) === (targetRow.parentId || null);
         },
-        //Legacy comment translated to English.
+
         onConfigDragStart(id, ev) {
             if (ev && ev.target) {
                 var t = ev.target;
@@ -860,7 +860,7 @@ var app = new Vue({
             this.dragId = id;
             this.dragOverId = null;
         },
-        //Legacy comment translated to English.
+
         onConfigDragOver(id) {
             if (this.canDropTo(this.dragId, id)) {
                 this.dragOverId = id;
@@ -868,7 +868,7 @@ var app = new Vue({
                 this.dragOverId = null;
             }
         },
-        //Legacy comment translated to English.
+
         onConfigDrop(id) {
             if (!this.canDropTo(this.dragId, id)) {
                 this.onConfigDragEnd();
@@ -891,7 +891,7 @@ var app = new Vue({
             this.dragId = null;
             this.dragOverId = null;
         },
-        //Legacy comment translated to English.
+
         siblingRows(row) {
             var key = (row.parentId || null);
             var list = [];
@@ -910,7 +910,7 @@ var app = new Vue({
             var idx = list.indexOf(row);
             return idx >= 0 && idx < list.length - 1;
         },
-        //Legacy comment translated to English.
+
         moveConfigItem(row, delta) {
             if (!row) {
                 return;
@@ -923,7 +923,7 @@ var app = new Vue({
             }
             this.moveTo(row.id, siblings[to].id, delta > 0 ? 'after' : 'before');
         },
-        //Legacy comment translated to English.
+
         applyNumber(id) {
             var row = this.findConfigRow(id);
             if (!row) {
@@ -962,8 +962,8 @@ var app = new Vue({
             }
             this.moveTo(id, target.id, position);
         },
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
         saveConfigOrder() {
             if (!this.configMenus.length) {
                 this.$message.warning(ncfT('Menu.ConfigEmpty'));
@@ -989,7 +989,7 @@ var app = new Vue({
                 self.configSaving = false;
             });
         },
-        //Legacy comment translated to English.
+
         async  auUpdateData() {
             this.au.updateLoading = true;
             const checkNodes = this.$refs.tree.getCheckedNodes(false, true);
@@ -1015,7 +1015,7 @@ var app = new Vue({
                 this.au.updateLoading = false;
             }
         },
-        //Legacy comment translated to English.
+
         async  getList() {
             const a = await service.get('/Admin/Menu/Edit?handler=Menu');
             const b = a.data.data;
@@ -1023,7 +1023,7 @@ var app = new Vue({
             this.ddd(b, null, allMenu);
             this.tableData = allMenu;
             
-            //Legacy comment translated to English.
+
             this.$nextTick(() => {
                 this.initStickyParents();
             });
@@ -1038,7 +1038,7 @@ var app = new Vue({
                 this.ddd(source, ele.id, ele.children);
             }
         },
-        //Legacy comment translated to English.
+
         handleEdit(index, row, flag) {
             this.dialog.visible = true;
             if (flag === 'add') {
@@ -1053,7 +1053,7 @@ var app = new Vue({
                 id, menuName, parentId: [parentId], url, icon, sort, visible,
                 resourceCode, isLocked, menuType
             };
-            //Legacy comment translated to English.
+
             let x = [];
             this.recursionFunc(row, this.tableData, x);
             this.dialog.data.parentId = x;
@@ -1071,7 +1071,7 @@ var app = new Vue({
                 this.dialog.data.parentId.push(row.id);
             }
         },
-        //Legacy comment translated to English.
+
         recursionFunc(row, source, dest) {
             if (row.parentId === null) {
                 return;
@@ -1134,7 +1134,7 @@ var app = new Vue({
                 }
             });
         },
-        //Legacy comment translated to English.
+
         initStickyParents() {
             const rows = document.querySelectorAll('.el-table__row');
             const table = document.querySelector('.el-table');
@@ -1144,12 +1144,12 @@ var app = new Vue({
                 if (expandIcon && !expandIcon.classList.contains('el-table__expand-icon--leaf')) {
                     row.classList.add('sticky-parent');
                     
-                    //Legacy comment translated to English.
+
                     const clone = row.cloneNode(true);
                     clone.classList.add('sticky-clone');
                     clone.style.display = 'none';
                     
-                    //Legacy comment translated to English.
+
                     const originalCells = row.querySelectorAll('td');
                     const cloneCells = clone.querySelectorAll('td');
                     originalCells.forEach((cell, index) => {
@@ -1159,14 +1159,14 @@ var app = new Vue({
                         cloneCells[index].style.maxWidth = width;
                     });
                     
-                    //Legacy comment translated to English.
+
                     clone.style.width = window.getComputedStyle(row).width;
                     
                     row.parentNode.insertBefore(clone, row.nextSibling);
                 }
             });
         },
-        //Legacy comment translated to English.
+
         handleScroll() {
             const stickyRows = document.querySelectorAll('.sticky-parent');
             const headerHeight = document.querySelector('.el-table__header-wrapper').offsetHeight;
@@ -1185,7 +1185,7 @@ var app = new Vue({
                     clone.style.top = `${headerHeight}px`;
                     clone.style.left = `${tableRect.left}px`;
                     
-                    //Legacy comment translated to English.
+
                     const originalCells = row.querySelectorAll('td');
                     const cloneCells = clone.querySelectorAll('td');
                     originalCells.forEach((cell, index) => {
@@ -1197,7 +1197,7 @@ var app = new Vue({
                 }
             });
         },
-        //Legacy comment translated to English.
+
         handleResize() {
             this.initStickyParents();
         }

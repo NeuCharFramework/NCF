@@ -1,31 +1,31 @@
-﻿//Legacy comment translated to English.
+﻿
 Vue.prototype.loginout = function () {
     window.location.href = '/Admin/Login?handler=Logout&ReturnUrl=' + escape(window.location.pathname + window.location.search);
 };
 
-//Legacy comment translated to English.
+
 function formaTableTime(value) {
     return value ? value.replace('T', '  ').substr(0, 17) : ncfT('Admin.Common.NoTime');
 }
 
 /**
- * Legacy comment translated to English.
- * English documentation comment. 
- * English documentation comment.
+ * Copies text into the browser clipboard and displays a confirmation toast.
+
+
  */
 function copyToClipboard(value, toastText) {
     $('#clipboardContainer').val(value);
     $('#clipboardContainer').select();
     toastText = toastText || ncfT('Admin.Common.CopySuccess');
     try {
-        document.execCommand("copy"); //Legacy comment translated to English.
+        document.execCommand("copy");
         base.swal.toast(toastText);
     } finally {
         //Execute Finally
     }
 }
 
-//Legacy comment translated to English.
+
 function resizeUrl() {
     let url = window.location.href;
     let obj = {};
@@ -44,11 +44,11 @@ function resizeUrl() {
 
 /**
 
- * Legacy comment translated to English.
+ * Formats a numeric value as a comma-separated currency amount.
 
- * English documentation comment.
 
- * English documentation comment.
+
+
 
  */
 function formatCurrency(num) {
@@ -229,7 +229,7 @@ function formatCurrency(num) {
             return;
         }
 
-        //Legacy comment translated to English.
+
         if (window.top !== window || document.body.classList.contains('ncf-admin-embedded')) {
             return;
         }

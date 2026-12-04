@@ -4,10 +4,10 @@
 
     File name: NeuBellWebHookTemplate.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
+
 
     Created by: Senparc - 20260914
 
@@ -39,10 +39,10 @@ using System.Text.Json;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Template.
+
+/// Represents the Neu Bell Web Hook Template.
+
 /// </summary>
 public static class NeuBellWebHookTemplate
 {
@@ -52,7 +52,7 @@ public static class NeuBellWebHookTemplate
     };
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the token payload.
     /// </summary>
     public const string TokenPayload = "payload";
     public const string TokenOperation = "operation";
@@ -69,12 +69,12 @@ public static class NeuBellWebHookTemplate
     };
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the known token list.
     /// </summary>
     public static IReadOnlyList<string> KnownTokenList => KnownTokens;
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the mask tokens.
     /// </summary>
     /// <summary>
     /// Replaces recognized template tokens with a neutral marker without exposing
@@ -92,8 +92,8 @@ public static class NeuBellWebHookTemplate
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Stores the render url.
+
     /// </summary>
     /// <summary>
     /// Replaces recognized tokens in a URL template and URI-escapes each value.
@@ -115,11 +115,11 @@ public static class NeuBellWebHookTemplate
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Stores the render body.
+
+    /// Stores the render body.
+
+    /// Stores the render body.
     /// </summary>
     /// <summary>
     /// Renders a webhook body and selects JSON or UTF-8 text content type based
@@ -144,7 +144,7 @@ public static class NeuBellWebHookTemplate
             var value = Lookup(tokens, name) ?? string.Empty;
             if (jsonMode && name != TokenPayload)
             {
-                //Legacy comment translated to English.
+
                 return JsonSerializer.Serialize(value, JsonStringOptions)[1..^1];
             }
             return value;
@@ -152,7 +152,7 @@ public static class NeuBellWebHookTemplate
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the is json template.
     /// </summary>
     /// <summary>
     /// Determines whether a body template is intended to be JSON based on its first

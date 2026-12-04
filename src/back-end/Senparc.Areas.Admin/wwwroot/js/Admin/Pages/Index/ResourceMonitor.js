@@ -1,7 +1,7 @@
 /*----------------------------------------------------------------
  * ResourceMonitor.js
- * Legacy comment translated to English.
- * Legacy comment translated to English.
+ * Renders the administration resource-monitoring chart and its time controls.
+
  *
  * Modified by: Senparc - 20261102
  * Change description: v0.12.7 Updated module behavior and related support.

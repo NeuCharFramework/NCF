@@ -912,7 +912,7 @@
   <data name="Admin.Home.AgentsActive" xml:space="preserve"><value>活跃</value></data>
   <data name="Admin.Home.AgentsGroups" xml:space="preserve"><value>协作群组</value></data>
   <data name="Admin.Home.AgentsChatting" xml:space="preserve"><value>对话中</value></data>
-  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>活跃任务</value></data>
+  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>活动</value></data>
   <data name="Admin.Home.AgentsWaitingOrPaused" xml:space="preserve"><value>等待 / 暂停</value></data>
   <data name="Admin.Home.AiQuickDescription" xml:space="preserve"><value>使用页脚 AI 快捷对话，随时展开完整会话与上下文选择。</value></data>
   <data name="Admin.Home.AiQuickDialog" xml:space="preserve"><value>打开快捷对话</value></data>
@@ -1690,4 +1690,47 @@
   <data name="AdminChat.Action.PreviewAsyncTask" xml:space="preserve"><value>预览{0}：{1} #{2}</value></data>
   <data name="AdminChat.Action.OpenAsyncTask" xml:space="preserve"><value>在独立页面打开{0}：{1}</value></data>
   <data name="AdminChat.Action.AsyncTaskPreviewTitle" xml:space="preserve"><value>{0}实时预览：{1} #{2}</value></data>
+  <data name="Admin.PivotPage.Invalid" xml:space="preserve"><value>页面 DSL 未通过安全校验。</value></data>
+  <data name="Admin.PivotPage.NotFound" xml:space="preserve"><value>页面不存在或不属于当前管理员。</value></data>
+  <data name="Admin.PivotPage.ScopeDenied" xml:space="preserve"><value>页面 tenant 或 owner 与当前上下文不一致。</value></data>
+  <data name="Admin.PivotPage.DraftCreated" xml:space="preserve"><value>页面草稿已创建，尚未发布。</value></data>
+  <data name="UserPivot.Title" xml:space="preserve"><value>我的页面</value></data>
+  <data name="UserPivot.Description" xml:space="preserve"><value>创建安全页面草稿，预览后提交审批。</value></data>
+  <data name="UserPivot.PageKey" xml:space="preserve"><value>页面标识</value></data>
+  <data name="UserPivot.PageKeyPlaceholder" xml:space="preserve"><value>例如：my-home</value></data>
+  <data name="UserPivot.PageTitle" xml:space="preserve"><value>页面标题</value></data>
+  <data name="UserPivot.TextContent" xml:space="preserve"><value>文本内容</value></data>
+  <data name="UserPivot.TextPlaceholder" xml:space="preserve"><value>输入要显示的内容</value></data>
+  <data name="UserPivot.SaveDraft" xml:space="preserve"><value>保存草稿</value></data>
+  <data name="UserPivot.Preview" xml:space="preserve"><value>预览</value></data>
+  <data name="UserPivot.Clear" xml:space="preserve"><value>清空</value></data>
+  <data name="UserPivot.PreviewTitle" xml:space="preserve"><value>静态预览</value></data>
+  <data name="UserPivot.PreviewEmpty" xml:space="preserve"><value>页面暂无内容</value></data>
+  <data name="UserPivot.DraftRequired" xml:space="preserve"><value>页面标识和标题不能为空。</value></data>
+  <data name="UserPivot.PreviewRequired" xml:space="preserve"><value>请先保存草稿。</value></data>
+  <data name="UserPivot.Drafts" xml:space="preserve"><value>我的页面</value></data>
+  <data name="UserPivot.NoDrafts" xml:space="preserve"><value>还没有页面草稿</value></data>
+  <data name="UserPivot.Revision" xml:space="preserve"><value>Revision</value></data>
+  <data name="UserPivot.Published" xml:space="preserve"><value>已发布</value></data>
+  <data name="UserPivot.Unpublished" xml:space="preserve"><value>未发布</value></data>
+  <data name="UserPivot.Loaded" xml:space="preserve"><value>页面草稿已加载</value></data>
+  <data name="Reviewer.Title" xml:space="preserve"><value>ChangeSet 审批</value></data>
+  <data name="Reviewer.Description" xml:space="preserve"><value>审核当前租户中等待批准的安全变更。</value></data>
+  <data name="Reviewer.Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Reviewer.Owner" xml:space="preserve"><value>提交人</value></data>
+  <data name="Reviewer.Risk" xml:space="preserve"><value>风险</value></data>
+  <data name="Reviewer.Approve" xml:space="preserve"><value>批准</value></data>
+  <data name="Reviewer.Approved" xml:space="preserve"><value>已批准</value></data>
+  <data name="Reviewer.Empty" xml:space="preserve"><value>暂无待审批变更</value></data>
+  <data name="UserPivot.Function" xml:space="preserve"><value>Function</value></data>
+  <data name="UserPivot.FunctionPlaceholder" xml:space="preserve"><value>选择已授权的 Function</value></data>
+  <data name="UserPivot.AddFunction" xml:space="preserve"><value>添加 Function</value></data>
+  <data name="UserPivot.FunctionHelp" xml:space="preserve"><value>仅显示当前用户有权限且无需必填参数的 tenant-scoped Function。</value></data>
+  <data name="UserPivot.SubmitForReview" xml:space="preserve"><value>提交审批</value></data>
+  <data name="UserPivot.SubmitRequired" xml:space="preserve"><value>请先保存草稿。</value></data>
+  <data name="UserPivot.SubmittedForReview" xml:space="preserve"><value>已提交独立审批。</value></data>
+  <data name="UserPivot.SubmitStateInvalid" xml:space="preserve"><value>只有草稿或计划中的页面 ChangeSet 可以提交审批。</value></data>
+  <data name="UserPivot.PublishApproved" xml:space="preserve"><value>发布已批准版本</value></data>
+  <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>必须先经过独立审批才能发布。</value></data>
+  <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>已在独立审批后发布。</value></data>
 </root>

@@ -79,7 +79,7 @@ namespace Senparc.Xncf.Accounts.Domain.Models
         public bool CheckCodePassed { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the online img.
         /// </summary>
         public string OnlineImg => $"/Content/Images/{(IsLogined ? "online" : "offline")}.png";
 

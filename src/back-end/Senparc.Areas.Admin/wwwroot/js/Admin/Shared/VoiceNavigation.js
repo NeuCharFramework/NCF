@@ -1,7 +1,7 @@
 (function (window) {
     'use strict';
 
-    //Legacy comment translated to English.
+
     const leadingPhrases = byLength([
         '请帮我', '请帮忙', '帮我', '帮忙', '我想要', '我想', '我要', '给我', '请你', '请',
         '打开', '进入', '跳转到', '跳转至', '跳转', '前往', '切换到', '切换至', '切换', '访问', '浏览', '去到',

@@ -12,8 +12,8 @@ $(function(){
 
     $('.start-btn').addClass('normal');
 
-    //Legacy comment translated to English.
-    //Legacy comment translated to English.
+
+
     $(document).on('click.ncfEmbeddedWebView', 'a[target="_blank"]', function (event) {
         if (!isNcfMacEmbeddedWebView()) {
             return;
@@ -174,6 +174,6 @@ function start(docOpened, xncfName) {
         }
     });
 
-    //Legacy comment translated to English.
+
     return false;
 }

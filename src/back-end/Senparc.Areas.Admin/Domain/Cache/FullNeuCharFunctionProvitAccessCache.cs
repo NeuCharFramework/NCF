@@ -4,11 +4,11 @@
 
     File name: FullNeuCharFunctionProvitAccessCache.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
+
+
     Change description: v0.9.1 Updated module behavior and related support.
 
     Created by: Senparc - 20260917
@@ -36,29 +36,29 @@ using Senparc.Ncf.Log;
 namespace Senparc.Areas.Admin.Domain.Cache;
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Full Neu Char Function Provit Access.
+
 /// </summary>
 public class FullNeuCharFunctionProvitAccess
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the updated at utc.
     /// </summary>
     public DateTime UpdatedAtUtc { get; set; }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the items.
     /// </summary>
     public List<NeuCharFunctionProvitAccess> Items { get; set; } = new();
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Gets or sets the index.
     /// </summary>
     public Dictionary<string, NeuCharFunctionProvitAccess> Index { get; set; } =
         new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the find.
     /// </summary>
     public NeuCharFunctionProvitAccess Find(string moduleUid, string functionKey)
     {
@@ -73,7 +73,7 @@ public class FullNeuCharFunctionProvitAccess
 }
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Full Neu Char Function Provit Access Cache.
 /// </summary>
 public class FullNeuCharFunctionProvitAccessCache : BaseCache<FullNeuCharFunctionProvitAccess>
 {
@@ -84,7 +84,7 @@ public class FullNeuCharFunctionProvitAccessCache : BaseCache<FullNeuCharFunctio
     public FullNeuCharFunctionProvitAccessCache(INcfDbData db)
         : base(CACHE_KEY, db)
     {
-        //Legacy comment translated to English.
+
         base.TimeOut = 30;
     }
 
@@ -102,8 +102,8 @@ public class FullNeuCharFunctionProvitAccessCache : BaseCache<FullNeuCharFunctio
         }
         catch (Exception ex)
         {
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             var msg = $"FullNeuCharFunctionProvitAccessCache 访问数据库异常，降级为空策略集（回退代码属性基线）。\n{ex.Message}";
             LogUtility.SystemLogger.Debug(msg, ex);
         }
@@ -120,8 +120,8 @@ public class FullNeuCharFunctionProvitAccessCache : BaseCache<FullNeuCharFunctio
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Stores the build index.
+
     /// </summary>
     private static Dictionary<string, NeuCharFunctionProvitAccess> BuildIndex(
         List<NeuCharFunctionProvitAccess> items)

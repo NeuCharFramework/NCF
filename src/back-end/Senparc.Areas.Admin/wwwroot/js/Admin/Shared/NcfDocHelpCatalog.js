@@ -55,6 +55,7 @@
             'mcp.home': xncf('mcp-manager', 'mcp-manager'),
             'mcp.connections': xncf('mcp-manager', 'mcp-connections'),
             'connectors.manage': xncf('connectors', 'connectors'),
+            'connectors.microsoft365': xncf('connectors', 'microsoft365'),
             'ai.models': xncf('aikernel-admin', 'ai-models'),
             'ai.vectors': xncf('aikernel-admin', 'ai-vectors'),
             'ai.tokens': xncf('aikernel-admin', 'ai-tokens'),

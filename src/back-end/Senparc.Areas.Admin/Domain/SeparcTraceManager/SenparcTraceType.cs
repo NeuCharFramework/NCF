@@ -20,7 +20,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.SenparcTraceManager
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Defines the available Senparc Trace Type values.
     /// </summary>
     public enum SenparcTraceType
     {

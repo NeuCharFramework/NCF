@@ -50,7 +50,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         private readonly SysMenuService _sysMenuService;
         private readonly IStringLocalizer<AdminResource> _localizer;
 
-        //Legacy comment translated to English.
+
         private readonly Lazy<SystemConfigService> _systemConfigService;
 
         public XncfModuleIndexModel(IServiceProvider serviceProvider, XncfModuleServiceExtension xncfModuleServiceEx,
@@ -71,7 +71,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         public int PageIndex { get; set; } = 1;
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the xncf modules.
         /// </summary>
         public PagedList<XncfModule> XncfModules { get; set; }
         public List<IXncfRegister> NewXncfRegisters { get; set; }
@@ -88,7 +88,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>A task that completes after the page model collections are populated.</returns>
         public async Task OnGetAsync()
         {
-            //Legacy comment translated to English.
+
             await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
             XncfModules = await _xncfModuleServiceEx.GetObjectListAsync(PageIndex, 10, _ => true, _ => _.AddTime, Ncf.Core.Enums.OrderingType.Descending);
             LoadNewXncfRegisters(XncfModules);
@@ -106,7 +106,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             base.SetMessager(Ncf.Core.Enums.MessageType.info, result.Item2, true);
 
             //if (backpage=="Start")
-            return RedirectToPage("Start", new { uid = uid });//Legacy comment translated to English.
+            return RedirectToPage("Start", new { uid = uid });
             //return RedirectToPage("Index");
         }
 
@@ -117,7 +117,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>A redirect to the page selected by the resulting visibility state.</returns>
         public async Task<IActionResult> OnPostHideManagerAsync()
         {
-            //Legacy comment translated to English.
+
             var systemConfig = _systemConfigService.Value.GetObject(z => true);
             systemConfig.Update(systemConfig.SystemName, systemConfig.MchId, systemConfig.MchKey, systemConfig.TenPayAppId,
                 systemConfig.HideModuleManager.HasValue && systemConfig.HideModuleManager.Value == true ? false : true);
@@ -138,7 +138,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>An <see cref="OkObjectResult"/> containing the resulting visibility value.</returns>
         public async Task<IActionResult> OnPostHideManagerAjaxAsync()
         {
-            //Legacy comment translated to English.
+
             var systemConfig = _systemConfigService.Value.GetObject(z => true);
             systemConfig.Update(systemConfig.SystemName, systemConfig.MchId, systemConfig.MchKey, systemConfig.TenPayAppId,
                             systemConfig.HideModuleManager.HasValue && systemConfig.HideModuleManager.Value == true ? false : true); await _systemConfigService.Value.SaveObjectAsync(systemConfig);
@@ -161,7 +161,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>An <see cref="OkObjectResult"/> containing module data and visibility state.</returns>
         public async Task<IActionResult> OnGetMofulesAsync(int pageIndex = 0, int pageSize = 0)
         {
-            //Legacy comment translated to English.
+
             await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
             PagedList<XncfModule> xncfModules = await _xncfModuleServiceEx.GetObjectListAsync(pageIndex, pageSize, _ => true, _ => _.AddTime, Ncf.Core.Enums.OrderingType.Descending);
             //xncfModules.FirstOrDefault().
@@ -184,9 +184,9 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>An <see cref="OkObjectResult"/> containing install candidates.</returns>
         public async Task<IActionResult> OnGetUnMofulesAsync()
         {
-            //Legacy comment translated to English.
+
             var oldXncfModules = await _xncfModuleServiceEx.GetObjectListAsync(0, 0, z => true, z => z.AddTime, Ncf.Core.Enums.OrderingType.Descending);
-            //Legacy comment translated to English.
+
             //var newXncfRegisters = _xncfModuleServiceEx.GetUnInstallXncfModule(oldXncfModules);
             var newXncfRegisters = _xncfModuleServiceEx.GetOnlyUnInstallXncfModule(oldXncfModules);
 
@@ -206,9 +206,9 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>An <see cref="OkObjectResult"/> containing update candidates.</returns>
         public async Task<IActionResult> OnGetUpdatedMofulesAsync()
         {
-            //Legacy comment translated to English.
+
             var oldXncfModules = await _xncfModuleServiceEx.GetObjectListAsync(0, 0, z => true, z => z.AddTime, Ncf.Core.Enums.OrderingType.Descending);
-            //Legacy comment translated to English.
+
             var newXncfRegisters = _xncfModuleServiceEx.GetUpdatedInstallXncfModule(oldXncfModules);
 
             return Ok(newXncfRegisters.Select(z => new
@@ -236,7 +236,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Stores the on post batch update and enable.
         /// handler=BatchUpdateAndEnable
         /// </summary>
         public async Task<IActionResult> OnPostBatchUpdateAndEnableAsync([FromBody] BatchUpdateAndEnableXncfModulesRequest request)
@@ -418,14 +418,14 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 {
                     try
                     {
-                        //Legacy comment translated to English.
+
                         var docModule = await _xncfModuleServiceEx.GetObjectAsync(z => z.Uid == docRegister.Uid);
                         if (docModule == null)
                         {
                             await _xncfModuleServiceEx.InstallModuleAsync(docRegister.Uid, true);
                             docModule = await _xncfModuleServiceEx.GetObjectAsync(z => z.Uid == docRegister.Uid);
                         }
-                        //Legacy comment translated to English.
+
                         if (docModule.State != Ncf.Core.Enums.XncfModules_State.开放)
                         {
                             docModule.UpdateState(Ncf.Core.Enums.XncfModules_State.开放);

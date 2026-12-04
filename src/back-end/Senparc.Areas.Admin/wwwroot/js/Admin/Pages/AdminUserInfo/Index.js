@@ -11,9 +11,9 @@
         //};
         //const validatePass2 = (rule, value, callback) => {
         //    if (value === '') {
-        //Legacy comment translated to English.
+
         //    } else if (value !== this.dialog.data.password) {
-        //Legacy comment translated to English.
+
         //    } else {
         //        callback();
         //    }
@@ -51,14 +51,14 @@
                 },
                 updateLoading: false,
                 visibleSet: false, // settingsroledialog
-                updateLoadingSet: false, //Legacy comment translated to English.
+                updateLoadingSet: false,
                 dialogSetData: [],
-                dialogSetSelected: [], //Legacy comment translated to English.
+                dialogSetSelected: [],
                 setId: '',
                 setTitle: '',
                 passwordError:'',
                 password2Error: '',
-                isVerTrue:false //Legacy comment translated to English.
+                isVerTrue:false
             }
         };
     },
@@ -66,7 +66,7 @@
         this.getList();
     },
     computed: {
-        //Legacy comment translated to English.
+
         isVerPass() {
             if (this.dialog.title === ncfT('AdminUserInfo.AddTitle')) {
                 return true;
@@ -104,7 +104,7 @@
         }
     },
     methods: {
-        //Legacy comment translated to English.
+
         checkPass() {
             if (this.isVerPass) {
                 if (this.dialog.data.password === '') {
@@ -162,9 +162,9 @@
             this.$refs['dataForm'].validate(valid => {
                 // single-table validation
                 if (valid) {
-                    //Legacy comment translated to English.
+
                     if (this.isVerPass) {
-                        //Legacy comment translated to English.
+
                         if (!this.dialog.isVerTrue) {
                             console.log('不通过');
                             return false;
@@ -226,7 +226,7 @@
             if (a.data.success) {
                 this.dialog.dialogSetData = a.data.data;
             }
-            //Legacy comment translated to English.
+
             const b = await service.get(`/Admin/AdminUserInfo/AuthorizationPage?Handler=Detail&accountId=${this.setId}`);
             if (b.data.success) {
                 b.data.data.map(res => {

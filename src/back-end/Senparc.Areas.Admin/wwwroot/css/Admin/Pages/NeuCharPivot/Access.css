@@ -4,6 +4,9 @@
 
     创建标识：Senparc - 20260917
     修改描述：v0.9.1 新增 Function 全局 Provit 数据库访问策略映射
+
+    修改标识：Senparc - 20261202
+    修改描述：v1.0.0-preview.2 增加 Function 方法名标识样式
 ----------------------------------------------------------------*/
 
 .access-header-actions { display: flex; align-items: center; gap: 8px; }
@@ -40,6 +43,21 @@
     white-space: nowrap;
 }
 .access-module-removed, .access-function-removed { color: #f56c6c; }
+.access-function-method {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 4px;
+    padding: 1px 5px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #f4f4f5;
+    color: #606266;
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    white-space: nowrap;
+}
 .access-module-tags, .access-chips { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
 .access-chip .fa { margin-right: 3px; }
 .access-function-desc { margin-top: 3px; color: #909399; }

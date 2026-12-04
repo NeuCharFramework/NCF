@@ -1,5 +1,5 @@
 async page => {
-    const admin = 'tools/NcfWebAdminBaseline/Senparc.Areas.Admin';
+    const admin = 'src/Extensions/Senparc.Xncf.NeuCharChat';
     const web = 'tools/NcfWebAdminBaseline/Senparc.Web/wwwroot';
     const origin = 'http://ncf-sidebar.test';
     const failures = [];
@@ -8,7 +8,7 @@ async page => {
     await page.route(origin + '/**', async route => {
         const pathname = route.request().url().slice(origin.length).split('?')[0];
         if (pathname === '/template') {
-            await route.fulfill({ path: admin + '/Areas/Admin/Pages/AdminChat/Chat.cshtml', contentType: 'text/plain' });
+            await route.fulfill({ path: admin + '/Areas/Admin/Pages/NeuCharChat/Chat.cshtml', contentType: 'text/plain' });
         } else if (pathname.startsWith('/fonts/')) {
             await route.fulfill({ path: web + '/lib/element-ui_2.13.2' + pathname });
         } else {
@@ -29,7 +29,7 @@ async page => {
             ${aside}<el-main class="chat-content">${livePanel}</el-main>
         </el-container></div></div>`);
     await page.addStyleTag({ path: web + '/lib/element-ui_2.13.2/element.css' });
-    await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/AdminChat/Chat.css' });
+    await page.addStyleTag({ path: admin + '/wwwroot/css/Admin/Pages/NeuCharChat/Chat.css' });
     await page.addScriptTag({ path: web + '/lib/vue/vue.js' });
     await page.addScriptTag({ path: web + '/lib/element-ui_2.13.2/element.js' });
     await page.evaluate(() => {
@@ -39,7 +39,7 @@ async page => {
         Vue.prototype.ncfT = window.ncfT;
         window.Vue = function(options) { window.sidebarOptions = options; };
     });
-    await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/AdminChat/Chat.js' });
+    await page.addScriptTag({ path: admin + '/wwwroot/js/Admin/Pages/NeuCharChat/Chat.js' });
     await page.evaluate(() => {
         window.Vue = window.NativeVue;
         window.sidebarRequests = [];
@@ -149,7 +149,7 @@ async page => {
     check((await running.evaluate(el => getComputedStyle(el, '::before').backgroundImage)).includes('rgb(255, 61, 138)'), 'Running rail uses a distinct neon color');
     check((await running.evaluate(el => getComputedStyle(el, '::before').boxShadow)) !== 'none', 'Running rail keeps a visible glow');
     await running.locator('.session-actions').click();
-    check((await page.locator('.el-dropdown-menu__item:visible').filter({ hasText: 'AdminChat.Archive.Action' }).getAttribute('class')).includes('is-disabled'), 'Running session cannot be archived from the menu');
+    check((await page.locator('.el-dropdown-menu__item:visible').filter({ hasText: 'NeuCharChat.Archive.Action' }).getAttribute('class')).includes('is-disabled'), 'Running session cannot be archived from the menu');
     await page.keyboard.press('Escape');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     check(await running.evaluate(el => getComputedStyle(el, '::before').animationName) === 'none', 'Respect reduced motion');
@@ -175,7 +175,7 @@ async page => {
     const unread = group.locator('.session-item.is-unread');
     check(await unread.count() === 1, 'Only a background session becomes unread');
     check((await unread.locator('.session-title').textContent()) === 'Alpha third', 'Unread marker stays on the finished session');
-    check((await unread.locator('.session-unread-status').textContent()).trim() === 'AdminChat.Sidebar.Unread', 'Unread session shows a readable label');
+    check((await unread.locator('.session-unread-status').textContent()).trim() === 'NeuCharChat.Sidebar.Unread', 'Unread session shows a readable label');
     check(await unread.evaluate(el => getComputedStyle(el, '::before').animationName) === 'chat-session-unread', 'Unread rail breathes');
     check((await unread.evaluate(el => getComputedStyle(el, '::before').backgroundColor)).includes('34, 197, 94'), 'Unread rail is green');
     check(await page.evaluate(() => sidebarRequests.some(item => item.sessionId === 3 && item.unread === true)
@@ -202,7 +202,7 @@ async page => {
     check(await page.locator('.session-archive-button').count() === 0, 'Archive is kept inside the session menu');
     check(await beta.locator('.el-dropdown').count() === 1, 'Active sessions keep the original menu');
     await beta.locator('.session-actions').click();
-    await page.locator('.el-dropdown-menu__item:visible').filter({ hasText: 'AdminChat.Archive.Action' }).click();
+    await page.locator('.el-dropdown-menu__item:visible').filter({ hasText: 'NeuCharChat.Archive.Action' }).click();
     check(await page.locator('.session-title', { hasText: 'Beta first' }).count() === 0, 'Archived session leaves the sidebar');
     check(await page.evaluate(() => sidebarTestApp.archivedSessionList.some(session => session.title === 'Beta first' && session.status === 1)), 'Archived session stays available in the sidebar menu');
     await page.locator('.sidebar-tools-trigger').click();

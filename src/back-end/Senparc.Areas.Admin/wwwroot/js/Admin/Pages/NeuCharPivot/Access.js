@@ -2,10 +2,13 @@
 
     File name: Access.js
     File description: Related implementation.
-    Legacy comment translated to English.
+
     Change description: v0.9.1 Updated module behavior and related support.
 
     Created by: Senparc - 20260917
+
+    Modified by: Senparc - 20261202
+    Change description: v1.0.0-preview.2 Search access rows by reflected method name
 
 ----------------------------------------------------------------*/
 new Vue({
@@ -36,7 +39,7 @@ new Vue({
                 return this.items;
             }
             return this.items.filter(item =>
-                [item.moduleUid, item.moduleName, item.functionKey, item.functionName]
+                [item.moduleUid, item.moduleName, item.functionKey, item.functionName, item.methodName]
                     .some(value => String(value || '').toLowerCase().includes(keyword)));
         }
     },
@@ -159,6 +162,7 @@ new Vue({
                 }
             } catch (error) {
                 console.warn('savePolicy failed:', error);
+                this.$message.error(this.requestErrorMessage(error, '保存失败'));
             } finally {
                 this.saving = false;
             }
@@ -186,6 +190,7 @@ new Vue({
                 }
             } catch (error) {
                 console.warn('clearPolicy failed:', error);
+                this.$message.error(this.requestErrorMessage(error, '清除失败'));
             }
         },
         openBatchRestrict() {
@@ -245,9 +250,17 @@ new Vue({
                 }
             } catch (error) {
                 console.warn('batchApply failed:', error);
+                this.$message.error(this.requestErrorMessage(error, '批量操作失败'));
             } finally {
                 this.batchSaving = false;
             }
+        },
+        requestErrorMessage(error, fallback) {
+            if (error && error.response && error.response.status === 403) {
+                return ncfT('Admin.Session.AccessDenied');
+            }
+            const body = error && error.response && error.response.data;
+            return (body && (body.msg || body.errorMessage || body.exception)) || fallback;
         }
     }
 });

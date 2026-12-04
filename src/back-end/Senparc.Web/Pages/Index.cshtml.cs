@@ -82,7 +82,7 @@ namespace Senparc.Web.Pages
         /// <returns>The home page or installation transition result.</returns>
         public Task<IActionResult> OnGetAsync(string forceUpdateModule)
         {
-            //Legacy comment translated to English.
+
             if (base.FullSystemConfig == null)
             {
                 return Task.FromResult<IActionResult>(BuildInstallRedirectPage());

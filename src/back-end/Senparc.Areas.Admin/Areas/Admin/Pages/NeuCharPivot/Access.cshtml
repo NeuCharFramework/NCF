@@ -64,6 +64,7 @@
                 <div class="access-function">
                     <strong v-if="!scope.row.orphan">{{scope.row.functionName || scope.row.functionKey}}</strong>
                     <strong v-else class="access-function-removed">{{scope.row.functionKey}}</strong>
+                    <code v-if="scope.row.methodName" class="access-function-method">{{scope.row.methodName}}</code>
                     <small>{{scope.row.functionKey}}</small>
                     <small v-if="scope.row.functionDescription" class="access-function-desc">{{scope.row.functionDescription}}</small>
                 </div>

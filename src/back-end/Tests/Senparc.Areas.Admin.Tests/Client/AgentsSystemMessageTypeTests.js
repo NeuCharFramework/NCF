@@ -12,7 +12,7 @@ const pagePath = path.resolve(
     __dirname,
     '../../../../../src/Extensions/Senparc.Xncf.AgentsManager/Areas/Admin/Pages/AgentsManager/Index.cshtml');
 const scriptDir = path.dirname(scriptPath);
-//Legacy comment translated to English.
+
 const scriptFiles = [
     'studio-state.js',
     'agents-app-utils.js',

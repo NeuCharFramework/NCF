@@ -220,7 +220,7 @@
     </el-tabs>
 
     <span slot="footer" class="dialog-footer">
-        <el-button @@click="moduleSelectorVisible = false">@AR["Common.取消"]</el-button>
-        <el-button type="primary" @@click="applyModuleSelection">@AR["AdminChat.ConfirmAdd"]</el-button>
+        <el-button @@click="moduleSelectorVisible = false" :disabled="savingModuleSelection">@AR["Common.取消"]</el-button>
+        <el-button type="primary" @@click="applyModuleSelection" :loading="savingModuleSelection">@AR["AdminChat.ConfirmAdd"]</el-button>
     </span>
 </el-dialog>

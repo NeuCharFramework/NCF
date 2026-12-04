@@ -4,7 +4,7 @@
 
     File name: Board.cshtml.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
     Created by: Senparc - 20260901
 
@@ -66,7 +66,9 @@ public class BoardModel(
     public async Task<IActionResult> OnGetBoardsAsync()
     {
         var boards = await _boardService.GetFullListAsync(
-            z => true, z => z.Id, OrderingType.Ascending).ConfigureAwait(false);
+            z => z.AdminUserId == _adminWorkContextProvider.GetAdminWorkContext().AdminUserId,
+            z => z.Id,
+            OrderingType.Ascending).ConfigureAwait(false);
         return Ok(boards.Select(board => ToBoardDto(board)));
     }
 
@@ -78,7 +80,9 @@ public class BoardModel(
     /// <returns>The board DTO, or a JSON null value when no enabled board exists.</returns>
     public async Task<IActionResult> OnGetByPageKeyAsync([FromQuery] string pageKey)
     {
-        var board = await _boardService.GetEnabledBoardByPageKeyAsync(pageKey).ConfigureAwait(false);
+        var board = await _boardService.GetEnabledBoardByPageKeyAsync(
+            pageKey,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId).ConfigureAwait(false);
         if (board == null)
         {
             return Ok(null);
@@ -117,9 +121,15 @@ public class BoardModel(
         var board = await _boardService.CreateBoardAsync(
             request.Name, request.PageKey, request.Description, request.Columns, adminUserId)
             .ConfigureAwait(false);
-        //Legacy comment translated to English.
+
         board = await _boardService.UpdateBoardAsync(
-            board.Id, board.Name, null, board.Description, board.Columns, request.IsEnabled)
+            board.Id,
+            board.Name,
+            null,
+            board.Description,
+            board.Columns,
+            request.IsEnabled,
+            adminUserId)
             .ConfigureAwait(false);
         if (board == null)
         {
@@ -141,7 +151,13 @@ public class BoardModel(
         }
 
         var board = await _boardService.UpdateBoardAsync(
-            request.Id, request.Name, request.PageKey, request.Description, request.Columns, request.IsEnabled)
+            request.Id,
+            request.Name,
+            request.PageKey,
+            request.Description,
+            request.Columns,
+            request.IsEnabled,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId)
             .ConfigureAwait(false);
         if (board == null)
         {
@@ -161,7 +177,9 @@ public class BoardModel(
         {
             return Ok(false, "面板 Id 无效");
         }
-        await _boardService.DeleteObjectAsync(z => z.Id == request.Id).ConfigureAwait(false);
+        await _boardService.DeleteOwnedAsync(
+            request.Id,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId).ConfigureAwait(false);
         return Ok(true);
     }
 
@@ -177,7 +195,10 @@ public class BoardModel(
             return Ok(false, "面板 Id 无效");
         }
 
-        var (success, message, board) = await _boardService.SetBlocksAsync(request.BoardId, request.Blocks)
+        var (success, message, board) = await _boardService.SetBlocksAsync(
+            request.BoardId,
+            request.Blocks,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId)
             .ConfigureAwait(false);
         if (!success)
         {
@@ -204,7 +225,7 @@ public class BoardModel(
             request.BoardId, request.Instruction, adminUserId, HttpContext.RequestAborted).ConfigureAwait(false);
         if (!success)
         {
-            //Legacy comment translated to English.
+
             return Ok(new { aiReply = aiReply ?? string.Empty }, false, message);
         }
         return Ok(new { aiReply = aiReply ?? string.Empty, board = ToBoardDto(board) });

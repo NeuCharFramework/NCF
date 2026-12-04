@@ -78,14 +78,14 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
 
             return new AdminChatSessionModuleDto
             {
-                //Legacy comment translated to English.
+
                 Id = entity.Id,
                 AddTime = entity.AddTime,
                 LastUpdateTime = entity.LastUpdateTime,
                 TenantId = entity.TenantId,
                 Flag = entity.Flag,
 
-                //Legacy comment translated to English.
+
                 SessionId = entity.SessionId,
                 XncfModuleUid = entity.XncfModuleUid,
                 ModuleName = entity.ModuleName,

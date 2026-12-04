@@ -18,7 +18,7 @@ const servicePath = path.resolve(
     __dirname,
     '../../../../../src/Extensions/Senparc.Xncf.AgentsManager/Application/AppService/ChatGroupAppService.cs');
 const scriptDir = path.dirname(scriptPath);
-//Legacy comment translated to English.
+
 const scriptFiles = [
     'studio-state.js',
     'agents-app-utils.js',

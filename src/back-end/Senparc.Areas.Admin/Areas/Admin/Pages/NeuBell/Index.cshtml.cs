@@ -4,7 +4,7 @@
 
     File name: Index.cshtml.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
     Created by: Senparc - 20260906
 
@@ -65,7 +65,7 @@ public class IndexModel(
     private readonly IAdminWorkContextProvider _adminWorkContextProvider = adminWorkContextProvider;
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on get.
     /// </summary>
     public IActionResult OnGet()
     {
@@ -73,7 +73,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on get list.
     /// </summary>
     public async Task<IActionResult> OnGetListAsync()
     {
@@ -83,7 +83,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on get providers.
     /// </summary>
     public async Task<IActionResult> OnGetProvidersAsync()
     {
@@ -169,7 +169,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on post test.
     /// </summary>
     public async Task<IActionResult> OnPostTestAsync([FromBody] WebHookIdRequest request)
     {
@@ -191,7 +191,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on get log list.
     /// </summary>
     public async Task<IActionResult> OnGetLogListAsync(int take = 200)
     {
@@ -205,7 +205,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on get log payload.
     /// </summary>
     public async Task<IActionResult> OnGetLogPayloadAsync(int id)
     {
@@ -222,7 +222,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on post delete log.
     /// </summary>
     public async Task<IActionResult> OnPostDeleteLogAsync([FromBody] WebHookIdRequest request)
     {
@@ -235,7 +235,7 @@ public class IndexModel(
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the on post clear logs.
     /// </summary>
     public async Task<IActionResult> OnPostClearLogsAsync([FromBody] WebHookKeepRequest request)
     {

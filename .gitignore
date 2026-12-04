@@ -83,3 +83,7 @@ src/back-end/Senparc.Web/App_Data/WorkspaceAssetShares/*
 src/back-end/Senparc.Areas.Admin/.playwright-cli/*
 src/back-end/Senparc.Web/App_Data/DataProtection-Keys/*
 src/back-end/Senparc.Web/App_Data/Senparc.Xncf.AIKernel/*
+src/back-end/Senparc.Web/App_Data/AIWorkspaceVersions/*
+__pycache__/
+*.py[cod]
+*$py.class

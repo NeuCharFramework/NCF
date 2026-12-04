@@ -4,8 +4,8 @@
 
     File name: NeuBellWebHookMonitorService.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
 
     Created by: Senparc - 20260906
 
@@ -39,8 +39,8 @@ using Senparc.Ncf.Shared.Abstractions.NeuBell;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Monitor Service.
+
 /// </summary>
 public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
 {
@@ -106,7 +106,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
             }
             catch (OperationCanceledException)
             {
-                //Legacy comment translated to English.
+
             }
         }
     }
@@ -127,7 +127,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {
-            //Legacy comment translated to English.
+
         }
         catch (Exception ex)
         {
@@ -136,7 +136,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Stores the wait next trigger.
     /// </summary>
     /// <summary>
     /// Waits for either the configured polling interval or a provider-change notification.
@@ -195,7 +195,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
             var catalog = scope.ServiceProvider.GetRequiredService<NeuBellProviderCatalog>();
             var snapshotService = scope.ServiceProvider.GetRequiredService<NeuBellSnapshotService>();
 
-            //Legacy comment translated to English.
+
             var context = new NeuBellRequestContext("neubell-webhook-monitor");
             var availableProviders = await catalog.GetAvailableProvidersAsync(cancellationToken).ConfigureAwait(false);
             var expectedProviderIds = availableProviders
@@ -211,7 +211,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
         }
         catch (Exception ex)
         {
-            //Legacy comment translated to English.
+
             _logger.LogWarning(ex, "NeuBell WebHook 监测轮询失败。");
         }
     }

@@ -21,7 +21,7 @@ namespace Senparc.Xncf.Accounts.Models
             {
                 if (_rootDictionaryPath == null)
                 {
-                    var projectPath = Path.GetFullPath($"..{Path.DirectorySeparatorChar}..{Path.DirectorySeparatorChar}..{Path.DirectorySeparatorChar}", AppContext.BaseDirectory);//Legacy comment translated to English.
+                    var projectPath = Path.GetFullPath($"..{Path.DirectorySeparatorChar}..{Path.DirectorySeparatorChar}..{Path.DirectorySeparatorChar}", AppContext.BaseDirectory);
 
                     var webPath = Path.GetFullPath($"..{Path.DirectorySeparatorChar}Senparc.Web",/*find the Web directory to obtain the unified database connection-string configuration*/
                                                    projectPath);

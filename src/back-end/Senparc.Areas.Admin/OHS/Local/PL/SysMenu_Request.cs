@@ -26,7 +26,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Sys Menu Create Or Update Request.
     /// </summary>
     public class SysMenu_CreateOrUpdateRequest
     {
@@ -38,7 +38,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
         public string MenuName { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the parent id.
         /// </summary>
         [MaxLength(50)]
         public string ParentId { get; set; }
@@ -58,7 +58,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
         public int Sort { get; set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the visible.
         /// </summary>
         public bool Visible { get; set; }
 

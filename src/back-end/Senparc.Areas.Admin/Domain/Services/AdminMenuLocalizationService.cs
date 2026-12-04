@@ -19,6 +19,12 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Localization;
@@ -124,12 +130,6 @@ public sealed class AdminMenuLocalizationService
         }
 
         var candidate = id.Trim();
-        var separator = candidate.LastIndexOf('-');
-        if (separator >= 0 && separator < candidate.Length - 1)
-        {
-            candidate = candidate[(separator + 1)..];
-        }
-
         return BuiltInResourceKeys.ContainsKey(candidate) ? candidate : null;
     }
 }

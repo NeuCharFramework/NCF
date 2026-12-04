@@ -24,11 +24,11 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
     public class SenparcTraceItem
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the title.
         /// </summary>
         public string Title { get; set; }
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the date time.
         /// </summary>
         public string DateTime { get; set; }
         /// <summary>
@@ -36,15 +36,15 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         /// </summary>
         public int ThreadId { get; set; }
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the line.
         /// </summary>
         public int Line { get; set; }
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the senparc trace type.
         /// </summary>
         public SenparcTraceType SenparcTraceType { get; set; } = SenparcTraceType.Normal;
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets a value indicating whether this trace represents an exception.
         /// </summary>
         public bool IsException { get; set; }
         /// <summary>
@@ -61,7 +61,7 @@ namespace Senparc.Areas.Admin.SenparcTraceManager
         public string AccessTokenOrAppId { get; set; }
         public string Url { get; set; }
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the result.
         /// </summary>
         public string Result { get; set; }
         public string PostData { get; set; }

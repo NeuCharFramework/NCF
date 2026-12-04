@@ -23,28 +23,22 @@
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <Content Include="appsettings.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-    </Content>
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup />
   <ItemGroup>
     <ProjectReference Include="..\..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0-preview-23577-04" />
     <PackageReference Include="Moq" Version="4.20.72" />
-    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.6.1" />
     <PackageReference Include="MSTest.TestFramework" Version="3.6.1" />
     <PackageReference Include="Senparc.CO2NET" Version="4.2.0" />
     <PackageReference Include="Senparc.CO2NET.AspNet" Version="2.1.4" />
     <PackageReference Include="Senparc.CO2NET.WebApi" Version="2.1.9-preview" />
-    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.1.1-preview12" />
-    <PackageReference Include="Senparc.Ncf.UnitTestExtension" Version="0.3.29.1" />
-    <PackageReference Include="Senparc.Xncf.MCP" Version="1.0.0-preview.1" />
-    <PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="1.0.0-preview.1" />
-    <PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.14.1" />
+    <PackageReference Include="Senparc.Ncf.Core" Version="1.0.0-preview.2" />
+    <PackageReference Include="Senparc.Ncf.UnitTestExtension" Version="1.0.1-preview.2" />
+    <PackageReference Include="Senparc.Xncf.MCP" Version="1.0.1-preview.3" />
+    <PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="1.0.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.SystemCore" Version="1.0.1-preview.2" />
   </ItemGroup>
 </Project>

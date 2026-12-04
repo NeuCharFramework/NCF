@@ -23,8 +23,8 @@ namespace Senparc.Areas.Admin.Domain.Models
     /// <summary>
     /// design-time DbContext creation (used only to create Code-First database migrations during development; not executed in production)
     /// <para>1、switch to Debug mode</para>
-    ///Legacy comment translated to English.
-    ///Legacy comment translated to English.
+    /// Represents the Senparc Db Context Factory Oracle.
+
     /// <para>4、run：PM> add-migration [updatename] -Context AdminSenparcEntities_Oracle -o SystemEntities/Migrations/Migrations.Oracle.SystemEntities</para>
     /// </summary> 
     public class SenparcDbContextFactory_Oracle : SenparcDesignTimeDbContextFactoryBase<AdminSenparcEntities_Oracle, Register>

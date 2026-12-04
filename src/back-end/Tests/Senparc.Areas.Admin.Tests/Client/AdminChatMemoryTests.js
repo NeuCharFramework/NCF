@@ -4,16 +4,16 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const admin = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
+const admin = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
 let options;
 const requests = [];
 const errors = [];
 const labels = {
-    'AdminChat.Memory.UpdateSaved': 'Saved: global {0}, workspace {1}',
-    'AdminChat.Memory.UpdateReason.no-candidates': 'No candidates; not saved',
-    'AdminChat.Memory.UpdateReason.intent-deferred': 'Waiting for content; not saved',
-    'AdminChat.Memory.UpdateReason.no-save-intent': 'No current save intent; not saved',
-    'AdminChat.Memory.UpdateReason.update-failed': 'Update failed'
+    'NeuCharChat.Memory.UpdateSaved': 'Saved: global {0}, workspace {1}',
+    'NeuCharChat.Memory.UpdateReason.no-candidates': 'No candidates; not saved',
+    'NeuCharChat.Memory.UpdateReason.intent-deferred': 'Waiting for content; not saved',
+    'NeuCharChat.Memory.UpdateReason.no-save-intent': 'No current save intent; not saved',
+    'NeuCharChat.Memory.UpdateReason.update-failed': 'Update failed'
 };
 const sandbox = {
     window: { ChatLauncherMixin: {} },
@@ -36,7 +36,7 @@ const sandbox = {
         }
     }
 };
-vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'), 'utf8'), sandbox);
+vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js'), 'utf8'), sandbox);
 const app = options.data();
 for (const [key, value] of Object.entries(options.methods)) app[key] = value.bind(app);
 app.$message = { error: message => errors.push(message), success() {}, warning: message => errors.push(message) };
@@ -94,7 +94,7 @@ async function run() {
     assert.strictEqual(app.memoryReady, false, 'A login page is not a successful Memory load.');
     assert.strictEqual(app.memoryBusy, false);
 
-    const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
+    const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
     assert.ok(page.includes('v-html="formatMemoryContent(memoryMarkdown)"'), 'Preview must use the resource-blocking sanitizing renderer.');
     assert.ok(page.includes(':disabled="memoryBusy || isCurrentSessionRunning || !memoryReady"'));
     assert.ok(page.includes('handleMemoryCommand($event, true)'));
@@ -102,19 +102,19 @@ async function run() {
     assert.ok(page.includes('memoryModeLabel(memoryMode)'));
     assert.ok(page.includes('@@on-confirm="saveMemoryEntry(true)"'), 'Use the installed Element UI confirmation event.');
     assert.ok(page.includes('memoryUpdateText(memoryUpdateResult)'), 'Show the server save result independently of the answer.');
-    assert.ok(page.includes('AdminChat.Memory.StorageNotice'), 'Explain database storage versus Workspace files.');
-    const dialog = page.slice(page.indexOf('<el-dialog :title="ncfT(\'AdminChat.Memory.Settings\')'));
+    assert.ok(page.includes('NeuCharChat.Memory.StorageNotice'), 'Explain database storage versus Workspace files.');
+    const dialog = page.slice(page.indexOf('<el-dialog :title="ncfT(\'NeuCharChat.Memory.Settings\')'));
     assert.ok(dialog.includes('slot="title" class="chat-memory-heading"'), 'Keep the dialog title and subtitle structured.');
     assert.ok(dialog.includes('<details class="chat-memory-help">'), 'Keep long guidance collapsed and keyboard-accessible.');
     assert.ok(!dialog.includes('<details class="chat-memory-help" open'), 'Guidance should not crowd the default view.');
     assert.ok(dialog.includes('class="chat-memory-footer"'), 'Group dialog-level actions in a separate footer.');
     assert.ok(dialog.includes('@@click="memoryEntryDraft = null"'), 'Entry drafts must have a cancel action.');
-    assert.ok(dialog.includes('AdminChat.Memory.SaveEntry'), 'Distinguish entry saves from dialog settings saves.');
-    assert.ok(dialog.includes('AdminChat.Memory.EmptyLoaded'), 'Explain the absence of a loading report.');
-    const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/AdminChat/Chat.css'), 'utf8');
+    assert.ok(dialog.includes('NeuCharChat.Memory.SaveEntry'), 'Distinguish entry saves from dialog settings saves.');
+    assert.ok(dialog.includes('NeuCharChat.Memory.EmptyLoaded'), 'Explain the absence of a loading report.');
+    const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/NeuCharChat/Chat.css'), 'utf8');
     assert.ok(css.includes('.chat-memory-dialog .el-dialog__footer'), 'The appended dialog must have independently scoped styles.');
     assert.ok(css.includes('grid-template-columns: repeat(2, minmax(0, 1fr))'), 'Keep narrow-screen footer actions aligned.');
-    vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/AdminChat/ChatLauncherMixin.js'), 'utf8'), sandbox);
+    vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/NeuCharChat/ChatLauncherMixin.js'), 'utf8'), sandbox);
     const mixin = sandbox.window.ChatLauncherMixin;
     const launcher = Object.assign(mixin.data(), {
         normalizeAiModelId: id => Number(id || 0), isSuperAdmin: false
@@ -138,7 +138,7 @@ async function run() {
     for (const reason of ['intent-deferred', 'no-save-intent']) {
         app.reportMemoryUpdate('unchanged', null, 42,
             { status: 'unchanged', reason, requested: true, globalChanges: 0, workspaceChanges: 0 });
-        assert.strictEqual(app.memoryUpdateText(app.memoryUpdateResult), labels['AdminChat.Memory.UpdateReason.' + reason]);
+        assert.strictEqual(app.memoryUpdateText(app.memoryUpdateResult), labels['NeuCharChat.Memory.UpdateReason.' + reason]);
         assert.ok(!errors.some(error => error.includes('UpdateWarning')));
     }
     assert.ok(page.includes("['intent-deferred', 'no-save-intent'].includes(memoryUpdateResult.reason) ? 'info'"),
@@ -196,7 +196,7 @@ async function run() {
     app.memoryDialogVisible = false;
     await app.reviewMemoryProposal(second);
     assert.strictEqual(app.memoryEntryDraft, null, 'A stale candidate cannot overwrite a newer revision.');
-    assert.ok(errors.includes('AdminChat.Memory.UpdateReason.revision-conflict'));
+    assert.ok(errors.includes('NeuCharChat.Memory.UpdateReason.revision-conflict'));
 
     app.memoryDialogVisible = false;
     propose([second]);
@@ -225,11 +225,11 @@ async function run() {
     assert.strictEqual(app.memoryUpdateResult.proposals.length, 0);
 
     for (const locale of ['', '.zh-CN', '.en', '.ja', '.fr', '.es', '.ru']) {
-        const resource = fs.readFileSync(path.join(admin, 'Resources/AdminResource' + locale + '.resx'), 'utf8');
+        const resource = fs.readFileSync(path.join(admin, 'Resources/NeuCharChatResource' + locale + '.resx'), 'utf8');
         for (const key of ['ReviewCandidate', 'ReviewNotice', 'ReviewClose', 'CandidateEvidence',
             'UpdateReason.pending-review', 'UpdateReason.unresolved-reference', 'UpdateReason.review-complete',
             'UpdateReason.intent-deferred', 'UpdateReason.no-save-intent']) {
-            assert.strictEqual(resource.split('name="AdminChat.Memory.' + key + '"').length - 1, 1);
+            assert.strictEqual(resource.split('name="NeuCharChat.Memory.' + key + '"').length - 1, 1);
         }
     }
     console.log('AdminChat Memory client tests passed.');

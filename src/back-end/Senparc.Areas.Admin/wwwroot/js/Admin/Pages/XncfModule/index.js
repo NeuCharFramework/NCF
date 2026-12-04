@@ -2,12 +2,12 @@
   el: "#app",
   data() {
     return {
-      newTableData: [], //Legacy comment translated to English.
-      oldTableData: [], //Legacy comment translated to English.
-      updatedTableData: [], //Legacy comment translated to English.
+      newTableData: [],
+      oldTableData: [],
+      updatedTableData: [],
       activeTab: 'new',
       selectedUpdatedModules: [],
-      isExtend: false, //Legacy comment translated to English.
+      isExtend: false,
       handlerText: "",
       handlerTips: "",
       newData: {},
@@ -62,7 +62,7 @@
         service.get('/Admin/XncfModule/Index?handler=UpdatedMofules')
       ]);
       this.oldTableData = oldTableData.data.data.result;
-      //Legacy comment translated to English.
+
       this.isExtend = oldTableData.data.data.hideModuleManager;
       this.newTableData = newTableData.data.data;
       this.updatedTableData = updatedTableData.data.data;
@@ -81,18 +81,18 @@
       url.searchParams.set('tab', tabName);
       window.history.replaceState(null, '', url.pathname + url.search + url.hash);
     },
-    //Legacy comment translated to English.
+
     async handleSwitch() {
       await service.post('/Admin/XncfModule/Index?handler=HideManager');
       this.isExtend = !this.isExtend;
       window.location.href = "/Admin/Index";
     },
-    //Legacy comment translated to English.
+
     async handleInstall(index, row) {
       await service.get(`/Admin/XncfModule/Index?handler=ScanAjax&uid=${row.uid}`);
       window.sessionStorage.setItem('setNavMenuActive', row.menuName);
       getNavMenu();
-      //Legacy comment translated to English.
+
       setTimeout(function () {
         window.location.href = `/Admin/XncfModule/Start/?uid=${row.uid}`;
       }, 100);
@@ -159,11 +159,11 @@
         this.batchUpdate.loading = false;
       }
     },
-    //Legacy comment translated to English.
+
     handleHandle(index, row) {
       window.location.href = "/Admin/XncfModule/Start/?uid=" + row.xncfRegister.uid;
     },
-    //Legacy comment translated to English.
+
     handleIndex(index, row) {
       window.location.href = row.xncfRegister.homeUrl;
     }

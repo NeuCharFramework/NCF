@@ -39,9 +39,9 @@ var app = new Vue({
       agentsOverviewUnavailable: false,
       agentsOverviewTimer: null,
       agentsOverviewUpdatedAt: null,
-      //Legacy comment translated to English.
+
       pivotBoard: null,
-      //Legacy comment translated to English.
+
       shakeAllModules: false,
       glowUpgradeableModules: false
     };
@@ -58,7 +58,7 @@ var app = new Vue({
     this.fetchAgentsOverview();
     this.startAgentsOverviewPolling();
     this.loadPivotBoard();
-    //Legacy comment translated to English.
+
     this.initializeHoverEffects();
   },
   beforeDestroy() {
@@ -108,7 +108,7 @@ var app = new Vue({
         this.agentsOverview = Object.assign({ available: true }, payload.data);
         this.agentsOverviewUpdatedAt = new Date();
       } catch (_) {
-        //Legacy comment translated to English.
+
         this.agentsOverviewUnavailable = true;
         this.agentsOverview = { available: false };
       } finally {
@@ -142,8 +142,8 @@ var app = new Vue({
     navigateToAgentsManager() {
       openAdminPage('/Admin/XncfModule/Start/?uid=D858D7FA-775A-4690-9023-CFB0B3B84994');
     },
-    //Legacy comment translated to English.
-    //Legacy comment translated to English.
+
+
     async loadPivotBoard() {
       try {
         const headers = { 'x-requested-with': 'XMLHttpRequest' };
@@ -245,7 +245,7 @@ var app = new Vue({
         }
       }
     },
-    //Legacy comment translated to English.
+
     computeProcessMemoryPercent(metrics) {
       const processBytes = this.toNullableNumber(metrics.processWorkingSetBytes);
       const totalBytes = this.toNullableNumber(metrics.memoryTotalBytes);
@@ -258,7 +258,7 @@ var app = new Vue({
       if (this.resourceMonitorTimer) {
         window.clearInterval(this.resourceMonitorTimer);
       }
-      //Legacy comment translated to English.
+
       this.resourceMonitorTimer = window.setInterval(() => this.fetchResourceMonitor(), 10000);
     },
     ensureResourceMonitorChart() {
@@ -418,13 +418,13 @@ var app = new Vue({
         console.error('Error fetching chart data:', error);
       }
     },
-    async fetchTodayLogData() { //Legacy comment translated to English.
+    async fetchTodayLogData() {
       try {
         let response = await service.get('/api/Senparc.Areas.Admin/StatAppService/Areas.Admin_StatAppService.GetTodayLog');
         if (response.data && response.data.data && response.data.data.items) {
           this.todayLogData = response.data.data.items;
           this.todayDate = response.data.data.date;
-          this.initChart(); //Legacy comment translated to English.
+          this.initChart();
         } else {
           console.error('Invalid API response:', response);
         }
@@ -463,7 +463,7 @@ var app = new Vue({
             name: ncfT('Admin.Home.NormalLogs'),
             type: 'line',
             stack: '总量',
-            areaStyle: { color: '#91c7ae' }, //Legacy comment translated to English.
+            areaStyle: { color: '#91c7ae' },
             data: this.chartData.map(item => item.normalLogCount),
             color: '#91c7ae'
           },
@@ -471,7 +471,7 @@ var app = new Vue({
             name: ncfT('Admin.Home.ErrorLogs'),
             type: 'line',
             stack: '总量',
-            areaStyle: { color: '#d48265' }, //Legacy comment translated to English.
+            areaStyle: { color: '#d48265' },
             data: this.chartData.map(item => item.exceptionLogCount),
             color: '#d48265'
           }
@@ -480,7 +480,7 @@ var app = new Vue({
       let chartInstance1 = echarts.init(chart1);
       chartInstance1.setOption(chartOption1);
 
-      //Legacy comment translated to English.
+
       chartInstance1.on('click', params => {
         if (params.componentType === 'series') {
           let date = params.name;
@@ -488,7 +488,7 @@ var app = new Vue({
         }
       });
 
-      //Legacy comment translated to English.
+
       let todayLogData = this.todayLogData.map(item => ({
         name: item.senparcTraceType,
         value: item.count
@@ -508,7 +508,7 @@ var app = new Vue({
         legend: {
           orient: 'vertical',
           left: 'left',
-          data: this.todayLogData.map(item => item.senparcTraceType) //Legacy comment translated to English.
+          data: this.todayLogData.map(item => item.senparcTraceType)
         },
         series: [{
           name: ncfT('Admin.Home.LogType'),
@@ -526,7 +526,7 @@ var app = new Vue({
       };
       let chartInstance2 = echarts.init(chart2);
       chartInstance2.setOption(chartOption2);
-      //Legacy comment translated to English.
+
       chartInstance2.on('click', params => {
         if (params.componentType === 'series') {
           openAdminPage(`/Admin/SenparcTrace/DateLog?date=${this.todayDate}`);
@@ -539,13 +539,13 @@ var app = new Vue({
       let xncfStatData = await service.get('/Admin/Index?handler=XncfStat');
       this.xncfStat = xncfStatData.data.data;
     },
-    //Legacy comment translated to English.
+
     async getXncfOpening() {
       let xncfOpeningList = await service.get('/Admin/Index?handler=XncfOpening');
       const data = xncfOpeningList && xncfOpeningList.data && xncfOpeningList.data.data;
       this.xncfOpeningList = Array.isArray(data) ? data : [];
     },
-    //Legacy comment translated to English.
+
     navigateTo(uid) {
       openAdminPage('/Admin/XncfModule/Start/?uid=' + uid);
     },
@@ -555,20 +555,20 @@ var app = new Vue({
       var menuInfo = menus[rowIndex]
       openAdminPage(menuInfo.url)
     },
-    //Legacy comment translated to English.
+
     initializeHoverEffects() {
-      //Legacy comment translated to English.
+
       const installedModulesStat = document.querySelector('.xncf-stat-item');
       const updateModulesStat = document.querySelectorAll('.xncf-stat-item')[1];
 
-      //Legacy comment translated to English.
+
       if (installedModulesStat) {
         installedModulesStat.addEventListener('mouseenter', () => {
           this.triggerShakeAnimation();
         });
       }
 
-      //Legacy comment translated to English.
+
       if (updateModulesStat) {
         updateModulesStat.addEventListener('mouseenter', () => {
           this.triggerGlowAnimation();
@@ -576,52 +576,52 @@ var app = new Vue({
       }
     },
 
-    //Legacy comment translated to English.
+
     triggerShakeAnimation() {
       const moduleCards = document.querySelectorAll('#xncf-modules-area .box-card');
       moduleCards.forEach(card => {
-        //Legacy comment translated to English.
-        const delay = Math.random() * 200; //Legacy comment translated to English.
+
+        const delay = Math.random() * 200;
         setTimeout(() => {
           card.classList.add('shake-animation');
-          //Legacy comment translated to English.
+
           setTimeout(() => {
             card.classList.remove('shake-animation');
-          }, 800); //Legacy comment translated to English.
+          }, 800);
         }, delay);
       });
     },
 
-    //Legacy comment translated to English.
+
     triggerGlowAnimation() {
       const allCards = document.querySelectorAll('#xncf-modules-area .box-card');
       const upgradeableVersions = document.querySelectorAll('#xncf-modules-area .version-upgradeable');
 
-      //Legacy comment translated to English.
+
       upgradeableVersions.forEach(version => {
         const card = version.closest('.box-card');
         if (card) {
-          //Legacy comment translated to English.
+
           const delay = Math.random() * 200;
           setTimeout(() => {
             card.classList.add('glow-animation');
             setTimeout(() => {
               card.classList.remove('glow-animation');
-            }, 1200); //Legacy comment translated to English.
+            }, 1200);
           }, delay);
         }
       });
 
-      //Legacy comment translated to English.
+
       allCards.forEach(card => {
         if (!card.querySelector('.version-upgradeable')) {
-          //Legacy comment translated to English.
+
           const delay = Math.random() * 200;
           setTimeout(() => {
             card.classList.add('fade-animation');
             setTimeout(() => {
               card.classList.remove('fade-animation');
-            }, 1200); //Legacy comment translated to English.
+            }, 1200);
           }, delay);
         }
       });

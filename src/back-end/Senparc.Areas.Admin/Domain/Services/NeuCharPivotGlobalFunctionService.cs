@@ -4,7 +4,7 @@
 
     File name: NeuCharPivotGlobalFunctionService.cs
     File description: Related implementation.
-    Legacy comment translated to English.
+
 
     Created by: Senparc - 20260829
 
@@ -35,6 +35,7 @@ using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Ncf.Core.Authorization;
 using Senparc.Ncf.Core.WorkContext;
 using Senparc.Ncf.Core.WorkContext.Provider;
+using Senparc.Ncf.Shared.Abstractions.Pivot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -249,12 +250,24 @@ public sealed class NeuCharPivotGlobalFunctionService
             .ConfigureAwait(false))
             .FirstOrDefault(item => MatchesFunctionKey(item, functionKey));
 
+        return await ResolveDescriptorAsync(descriptor).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Resolves one already catalogued Function through the same exposure and
+    /// administrator policy checks used by the normal global Pivot route.
+    /// </summary>
+    /// <param name="descriptor">The catalogued Function descriptor.</param>
+    /// <returns>A successful resolution or a denial reason.</returns>
+    public async Task<NeuCharGlobalFunctionResolution> ResolveDescriptorAsync(
+        NeuCharFunctionDescriptor descriptor)
+    {
         if (descriptor == null)
         {
             return Denied("Function 不存在、未加载或已在模块更新后移除。");
         }
 
-        //Legacy comment translated to English.
+
         var policy = _accessPolicyService.GetPolicy(
             descriptor.ModuleUid,
             descriptor.FunctionKey);
@@ -272,6 +285,46 @@ public sealed class NeuCharPivotGlobalFunctionService
             ? new NeuCharGlobalFunctionResolution(descriptor, null)
             : Denied(accessError);
     }
+
+    /// <summary>
+    /// Builds a server-side allow-list for the safe Pivot page DSL.
+    /// A Function must be available, globally exposed by policy, and explicitly
+    /// declare tenant scope. No request-supplied Function list is trusted.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to cancel catalog loading.</param>
+    /// <returns>Canonical <c>moduleUid|functionKey</c> capability keys.</returns>
+    public async Task<IReadOnlySet<string>> GetAllowedPageFunctionKeysAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var catalog = await _functionService.GetCatalogAsync(
+                moduleUid: null,
+                loadParameterOptions: false,
+                cancellationToken)
+            .ConfigureAwait(false);
+        var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var descriptor in catalog)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!descriptor.ModuleAvailable ||
+                !descriptor.PivotPageScope.HasFlag(PivotPageScope.Tenant))
+            {
+                continue;
+            }
+
+            var resolution = await ResolveDescriptorAsync(descriptor).ConfigureAwait(false);
+            if (resolution.Success)
+            {
+                allowed.Add($"{descriptor.ModuleUid.Trim()}|{descriptor.FunctionKey.Trim()}");
+            }
+        }
+        return allowed;
+    }
+
+    /// <summary>
+    /// Determines whether a descriptor explicitly opts into tenant-scoped page use.
+    /// </summary>
+    public static bool IsTenantScopedPageFunction(NeuCharFunctionDescriptor descriptor) =>
+        descriptor?.PivotPageScope.HasFlag(PivotPageScope.Tenant) == true;
 
     /// <summary>
     /// Resolves and executes a globally callable function using the supplied JSON parameters.

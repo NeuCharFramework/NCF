@@ -33,7 +33,7 @@ using System.Runtime.InteropServices;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Host Metrics Snapshot.
     /// </summary>
     public sealed class HostMetricsSnapshot
     {
@@ -51,7 +51,7 @@ namespace Senparc.Areas.Admin.Domain.Services
         public long NetworkSendTotalBytes { get; set; }
         public int NetworkInterfaceCount { get; set; }
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the process cpu usage percent.
         /// </summary>
         public double? ProcessCpuUsagePercent { get; set; }
         public long ProcessWorkingSetBytes { get; set; }
@@ -60,7 +60,7 @@ namespace Senparc.Areas.Admin.Domain.Services
     }
 
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Host Metrics Collector.
     /// </summary>
     public sealed class HostMetricsCollector
     {
@@ -508,7 +508,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                 }
                 catch (NetworkInformationException)
                 {
-                    //Legacy comment translated to English.
+
                 }
             }
 

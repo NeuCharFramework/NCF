@@ -83,13 +83,13 @@ namespace Senparc.Xncf.Accounts.Domain.OperationQueue
 
                 var fileName = $@"/Upload/User/headimgurl.{DateTime.Now.Ticks + Guid.NewGuid().ToString("n").Substring(0, 8)}.jpg";
 
-                //Legacy comment translated to English.
+
                 var t3 = DateTime.Now;
                 await DownLoadPicAsync(headImgUrl, fileName);
                 var t4 = DateTime.Now;
-                LogUtility.Account.Debug($"更新用户头像（ID：{accountId}，UserName：{account.UserName}），下载图片耗时：{(t4 - t3).TotalMilliseconds}ms");//Legacy comment translated to English.
+                LogUtility.Account.Debug($"更新用户头像（ID：{accountId}，UserName：{account.UserName}），下载图片耗时：{(t4 - t3).TotalMilliseconds}ms");
 
-                account.PicUrl = fileName;//Legacy comment translated to English.
+                account.PicUrl = fileName;
                 accountService.SaveObject(account);
                 return account;
             }

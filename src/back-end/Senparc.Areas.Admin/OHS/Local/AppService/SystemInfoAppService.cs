@@ -393,7 +393,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 var index = 0;
                 logger.Append($"缓存锁测试开始");
 
-                //Legacy comment translated to English.
+
                 await _cacheStrategy.RemoveFromCacheAsync("NcfLockTest");
 
                 Parallel.For(0, 10, async i =>
@@ -419,7 +419,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 var cacheObjects = await _cacheStrategy.GetAsync<List<LockCacheTest>>("NcfLockTest");
                 logger.Append($"缓存锁测试结束，lastLockCache:{cacheObjects.ToJson(true)}");
 
-                //Legacy comment translated to English.
+
                 for (int i = 0; i < 10; i++)
                 {
                     var cacheKey = $"NcfLockTestLevels:{i}";

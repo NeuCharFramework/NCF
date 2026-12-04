@@ -19,60 +19,56 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     /// <summary>
-    ///Legacy comment translated to English.
+    /// Represents the Admin Chat Session Module.
     /// </summary>
     [Table(Register.DATABASE_PREFIX + nameof(AdminChatSessionModule))]
     [Serializable]
     public class AdminChatSessionModule : EntityBase<int>
     {
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the session id.
         /// </summary>
         [Required]
         public int SessionId { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the xncf module uid.
         /// </summary>
         [Required, MaxLength(200)]
         public string XncfModuleUid { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the module name.
         /// </summary>
         [Required, MaxLength(200)]
         public string ModuleName { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the module version.
         /// </summary>
         [MaxLength(50)]
         public string ModuleVersion { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the added time.
         /// </summary>
         [Required]
         public DateTime AddedTime { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Gets or sets the session.
         /// </summary>
         [ForeignKey(nameof(SessionId))]
         public virtual AdminChatSession Session { get; private set; }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Initializes an empty session-module association for persistence.
         /// </summary>
         private AdminChatSessionModule() { }
 
         /// <summary>
-        ///Legacy comment translated to English.
+        /// Initializes the module association for a chat session.
         /// </summary>
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
-        ///Legacy comment translated to English.
         public AdminChatSessionModule(int sessionId, string xncfModuleUid, string moduleName, string moduleVersion)
         {
             SessionId = sessionId;

@@ -127,7 +127,7 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
             catch
             {
-                //Legacy comment translated to English.
+
                 return GetDefaultSettings("fallback-on-exception");
             }
         }

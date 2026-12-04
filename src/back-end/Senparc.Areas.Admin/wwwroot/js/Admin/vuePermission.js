@@ -10,9 +10,9 @@
     }
     return false;
 }
-//Legacy comment translated to English.
+
 Vue.directive('has', {
-    //Legacy comment translated to English.
+
     inserted: function (el, binding) {
         if (!permissionJudge(binding.value)) {
             el.parentNode.removeChild(el);

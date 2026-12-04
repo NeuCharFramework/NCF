@@ -4,9 +4,9 @@
 
     File name: NeuBellWebHookDispatcher.cs
     File description: Related implementation.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
-    Legacy comment translated to English.
+
+
+
 
     Created by: Senparc - 20260906
 
@@ -57,7 +57,7 @@ using Senparc.Ncf.Shared.Abstractions.NeuBell;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Change.
 /// </summary>
 public sealed class NeuBellWebHookChange
 {
@@ -74,7 +74,7 @@ public sealed class NeuBellWebHookChange
 }
 
 /// <summary>
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Operation.
 /// </summary>
 public sealed record NeuBellWebHookOperation
 {
@@ -92,10 +92,10 @@ public sealed record NeuBellWebHookOperation
 }
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Neu Bell Web Hook Dispatcher.
+
+/// Represents the Neu Bell Web Hook Dispatcher.
+
 /// </summary>
 public sealed class NeuBellWebHookDispatcher
 {
@@ -116,10 +116,10 @@ public sealed class NeuBellWebHookDispatcher
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<NeuBellWebHookDispatcher> _logger;
 
-    //Legacy comment translated to English.
+
     private readonly string _linkBaseUrl;
 
-    //Legacy comment translated to English.
+
     private readonly SemaphoreSlim _outboundGate = new(4, 4);
 
     public NeuBellWebHookDispatcher(
@@ -177,7 +177,7 @@ public sealed class NeuBellWebHookDispatcher
             var observation = _observations.GetOrAdd(snapshot.ProviderId, _ => new ProviderObservation());
             var (added, removed) = observation.Diff(itemIndex);
 
-            //Legacy comment translated to English.
+
             if (!observation.HasBaseline)
             {
                 observation.SetBaseline(itemIndex);
@@ -205,10 +205,10 @@ public sealed class NeuBellWebHookDispatcher
             _ = DispatchAsync(change, cancellationToken);
         }
 
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
-        //Legacy comment translated to English.
+
+
+
+
         if (expectedProviderIds != null)
         {
             var expected = new HashSet<string>(expectedProviderIds, StringComparer.OrdinalIgnoreCase);
@@ -366,7 +366,7 @@ public sealed class NeuBellWebHookDispatcher
                     var method = NeuBellWebHook.NormalizeHttpMethod(webHook.HttpMethod);
                     var renderedUrl = NeuBellWebHookTemplate.RenderUrl(webHook.WebHookUrl, tokens);
 
-                    //Legacy comment translated to English.
+
                     if (!NeuBellWebHook.TryValidateUrl(renderedUrl, out var urlError))
                     {
                         logId = await CreatePendingLogAsync(
@@ -409,7 +409,7 @@ public sealed class NeuBellWebHookDispatcher
                 }
                 finally
                 {
-                    //Legacy comment translated to English.
+
                     if (logId != null && !completed)
                     {
                         await CompleteLogAsync(logId.Value, false, "请求未完成", null, 0).ConfigureAwait(false);
@@ -449,7 +449,7 @@ public sealed class NeuBellWebHookDispatcher
             if (hasBody)
             {
                 request.Content = new StringContent(body, Encoding.UTF8, contentType ?? "application/json");
-                //Legacy comment translated to English.
+
                 if (!string.IsNullOrWhiteSpace(secret))
                 {
                     request.Headers.TryAddWithoutValidation("X-NeuBell-Signature", SignPayload(secret, body));
@@ -613,7 +613,7 @@ public sealed class NeuBellWebHookDispatcher
                 ? BuildItemCreatedPayload(operation)
                 : BuildOperationPayload(operation with { EventKind = eventKind });
 
-            //Legacy comment translated to English.
+
             if (!NeuBellWebHook.TryValidateUrlTemplate(urlTemplate, out var templateError))
             {
                 var failedLogId = await CreatePendingLogAsync(
@@ -629,7 +629,7 @@ public sealed class NeuBellWebHookDispatcher
             var tokens = BuildOperationTokens(operation with { EventKind = eventKind }, payload);
             var renderedUrl = NeuBellWebHookTemplate.RenderUrl(urlTemplate, tokens);
 
-            //Legacy comment translated to English.
+
             if (!NeuBellWebHook.TryValidateUrl(renderedUrl, out var urlError))
             {
                 var (failedBody, _) = BuildRequestBody(method, bodyTemplate, tokens, payload);

@@ -29,6 +29,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Ncf.Core.Enums;
+using Senparc.Ncf.Core.MultiTenant;
 using Senparc.Ncf.Shared.Abstractions.NeuBell;
 using Senparc.Xncf.NeuCharWorkflow.Abstractions.Workflow;
 using System;
@@ -109,14 +110,14 @@ public sealed class NeuCharPivotNeuBellProvider : INeuBellProvider
 public sealed class NeuCharPivotLoopTaskHostedService : BackgroundService
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(15);
-    private readonly IServiceScopeFactory _scopeFactory;
+    private readonly IBackgroundTenantScopeFactory _tenantScopeFactory;
     private readonly ILogger<NeuCharPivotLoopTaskHostedService> _logger;
 
     public NeuCharPivotLoopTaskHostedService(
-        IServiceScopeFactory scopeFactory,
+        IBackgroundTenantScopeFactory tenantScopeFactory,
         ILogger<NeuCharPivotLoopTaskHostedService> logger)
     {
-        _scopeFactory = scopeFactory;
+        _tenantScopeFactory = tenantScopeFactory;
         _logger = logger;
     }
 
@@ -152,15 +153,24 @@ public sealed class NeuCharPivotLoopTaskHostedService : BackgroundService
     /// <param name="cancellationToken">Token used to cancel the polling cycle.</param>
     private async Task RunDueTasksAsync(CancellationToken cancellationToken)
     {
-        using var scope = _scopeFactory.CreateScope();
-        var loopTaskService = scope.ServiceProvider.GetRequiredService<NeuCharPivotLoopTaskService>();
-        var functionEntityService = scope.ServiceProvider.GetRequiredService<NeuCharPivotFunctionService>();
-        var functionService = scope.ServiceProvider.GetRequiredService<NeuCharFunctionService>();
-        var logService = scope.ServiceProvider.GetRequiredService<NeuCharExecutionLogService>();
-        var parameterProtector = scope.ServiceProvider.GetRequiredService<NeuCharParameterProtector>();
-        var neuBellProvider = scope.ServiceProvider.GetRequiredService<NeuCharPivotNeuBellProvider>();
-        var neuBellPublisher = scope.ServiceProvider.GetService<INeuBellPublisher>();
-        var workflowProvider = scope.ServiceProvider.GetService<IWorkflowFunctionCallingProvider>();
+        await _tenantScopeFactory.ForEachEnabledTenantAsync(
+            RunDueTasksInTenantScopeAsync,
+            cancellationToken).ConfigureAwait(false);
+    }
+
+    private async Task RunDueTasksInTenantScopeAsync(
+        IServiceProvider serviceProvider,
+        CancellationToken cancellationToken)
+    {
+        var loopTaskService = serviceProvider.GetRequiredService<NeuCharPivotLoopTaskService>();
+        var functionEntityService = serviceProvider.GetRequiredService<NeuCharPivotFunctionService>();
+        var pivotConfigurationService = serviceProvider.GetRequiredService<NeuCharPivotConfigurationService>();
+        var functionService = serviceProvider.GetRequiredService<NeuCharFunctionService>();
+        var logService = serviceProvider.GetRequiredService<NeuCharExecutionLogService>();
+        var parameterProtector = serviceProvider.GetRequiredService<NeuCharParameterProtector>();
+        var neuBellProvider = serviceProvider.GetRequiredService<NeuCharPivotNeuBellProvider>();
+        var neuBellPublisher = serviceProvider.GetService<INeuBellPublisher>();
+        var workflowProvider = serviceProvider.GetService<IWorkflowFunctionCallingProvider>();
         var now = DateTime.UtcNow;
         var dueTasks = await loopTaskService.GetFullListAsync(
             z => z.Enabled && z.NextRunAt != null && z.NextRunAt <= now,
@@ -200,7 +210,28 @@ public sealed class NeuCharPivotLoopTaskHostedService : BackgroundService
                 continue;
             }
 
-            //Legacy comment translated to English.
+            var pivotConfiguration = await pivotConfigurationService.GetObjectAsync(
+                    z => z.Id == function.PivotId && z.AdminUserId == task.AdminUserId)
+                .ConfigureAwait(false);
+            if (pivotConfiguration == null)
+            {
+                const string error = "关联的 NeuCharPivot 配置不属于当前 Loop Task 所有者，Loop Task 已自动停用。";
+                task.MarkStarted();
+                task.DisableForError(error);
+                await loopTaskService.SaveObjectAsync(task).ConfigureAwait(false);
+                var ownerLog = new NeuCharExecutionLog(
+                    "loop-task",
+                    task.Id,
+                    function.ModuleUid,
+                    function.FunctionKey,
+                    function.FunctionName,
+                    $"loop-{task.Id}-{Guid.NewGuid():N}");
+                ownerLog.Complete(false, null, error);
+                await logService.SaveObjectAsync(ownerLog).ConfigureAwait(false);
+                continue;
+            }
+
+
             task.MarkStarted();
             await loopTaskService.SaveObjectAsync(task).ConfigureAwait(false);
 

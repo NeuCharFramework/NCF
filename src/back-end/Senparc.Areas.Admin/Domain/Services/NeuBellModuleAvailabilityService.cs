@@ -35,8 +35,8 @@ public interface INeuBellModuleAvailabilityService
 }
 
 /// <summary>
-///Legacy comment translated to English.
-///Legacy comment translated to English.
+/// Represents the Neu Bell Module Availability Service.
+
 /// </summary>
 public sealed class NeuBellModuleAvailabilityService : INeuBellModuleAvailabilityService
 {
@@ -61,7 +61,7 @@ public sealed class NeuBellModuleAvailabilityService : INeuBellModuleAvailabilit
         }
 
         var requestedUidSet = requestedUids.ToHashSet(StringComparer.OrdinalIgnoreCase);
-        //Legacy comment translated to English.
+
         var registeredModules = XncfRegisterManager.RegisterList
             .Where(register => requestedUidSet.Contains(register.Uid))
             .ToArray();
@@ -69,7 +69,7 @@ public sealed class NeuBellModuleAvailabilityService : INeuBellModuleAvailabilit
         foreach (var register in registeredModules)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            //Legacy comment translated to English.
+
             if (await _xncfRegisterManager.CheckXncfAvailable(register).ConfigureAwait(false))
             {
                 openModuleUids.Add(register.Uid);

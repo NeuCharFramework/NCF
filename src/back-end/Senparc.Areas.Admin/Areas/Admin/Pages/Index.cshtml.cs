@@ -31,6 +31,12 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.Mvc;
@@ -65,7 +71,7 @@ namespace Senparc.Areas.Admin.Pages
         private readonly AdminMenuLocalizationService _menuLocalization = menuLocalization;
         private readonly IStringLocalizer<AdminResource> _localizer = localizer;
 
-        //Legacy comment translated to English.
+
         private readonly XncfModuleServiceExtension _xncfModuleServiceEx = xncfModuleServiceEx;
 
         /// <summary>
@@ -91,17 +97,17 @@ namespace Senparc.Areas.Admin.Pages
         /// <returns>An <see cref="JsonResult"/> containing the calculated module counters.</returns>
         public async Task<IActionResult> OnGetXncfStatAsync()
         {
-            //Legacy comment translated to English.
+
             var installedXncfModules = await _xncfModuleServiceEx.GetFullListAsync(z => true);
-            //Legacy comment translated to English.
+
             var updateXncfRegisters = _xncfModuleServiceEx.GetUnInstallXncfModule(installedXncfModules);
-            //Legacy comment translated to English.
+
             var newVersions = updateXncfRegisters.Select(z => _xncfModuleServiceEx.GetVersionDisplayName(installedXncfModules, z));
-            //Legacy comment translated to English.
+
             var newXncfCount = newVersions.Count(z => !z.Contains("->"));
-            //Legacy comment translated to English.
+
             var updateVersionXncfCount = newVersions.Count() - newXncfCount;
-            //Legacy comment translated to English.
+
             var xncfRegisterManager = new XncfRegisterManager(_serviceProvider);
             var missingXncfCount = installedXncfModules.Count(z => !XncfRegisterManager.RegisterList.Exists(r => r.Uid == z.Uid));
 
@@ -126,34 +132,34 @@ namespace Senparc.Areas.Admin.Pages
         /// <returns>An <see cref="JsonResult"/> containing the localized module display models.</returns>
         public async Task<IActionResult> OnGetXncfOpeningAsync()
         {
-            //Legacy comment translated to English.
+
             var installedXncfModules = await _xncfModuleServiceEx.GetObjectListAsync(0, 0, 
                 z => z.State == Ncf.Core.Enums.XncfModules_State.开放, 
                 z => z.Id, 
                 Ncf.Core.Enums.OrderingType.Descending);
 
-            //Legacy comment translated to English.
+
             var updateXncfRegisters = _xncfModuleServiceEx.GetUnInstallXncfModule(installedXncfModules);
 
             var xncfModuleDtos = installedXncfModules.Select(z =>
             {
                 var data = _xncfModuleServiceEx.Mapper.Map<XncfModuleDisplayDto>(z);
 
-                //Legacy comment translated to English.
+
                 IXncfRegister xncfRegister = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == data.Uid);
                 if (xncfRegister != null)
                 {
-                    //Legacy comment translated to English.
-                    //Legacy comment translated to English.
+
+
                     data.ApplyLocalizedMetadata(xncfRegister.MenuName, xncfRegister.Description);
                 }
                 // if (xncfRegister == null)
                 // {
-                //Legacy comment translated to English.
+
                 // }
                 data.Menus = (xncfRegister as Ncf.Core.Areas.IAreaRegister)?.AreaPageMenuItems ?? new List<Ncf.Core.Areas.AreaPageMenuItem>();
 
-                //Legacy comment translated to English.
+
                 if (xncfRegister != null)
                 {
                     var registerType = xncfRegister.GetType();
@@ -172,7 +178,7 @@ namespace Senparc.Areas.Admin.Pages
                     }
                 }
 
-                //Legacy comment translated to English.
+
                 var register = updateXncfRegisters.FirstOrDefault(r => r.Uid == z.Uid);
                 if (register != null)
                 {
@@ -235,24 +241,24 @@ namespace Senparc.Areas.Admin.Pages
         /// <returns>The recursively constructed menu tree.</returns>
         private async Task<IEnumerable<SysMenuTreeItemDto>> GetSysMenuTreesMainRecursiveAsync(IEnumerable<SysMenuDto> sysMenuTreeItems)
         {
-            bool hideModuleManager = FullSystemConfig.HideModuleManager == true;//Legacy comment translated to English.
+            bool hideModuleManager = FullSystemConfig.HideModuleManager == true;
             List<SysMenuTreeItemDto> sysMenuTrees = new List<SysMenuTreeItemDto>();
             List<SysMenuDto> dest = new List<SysMenuDto>();
             int index = 60000;
 
             XncfRegisterManager xncfRegisterManager = new XncfRegisterManager(_serviceProvider);
 
-            //Legacy comment translated to English.
+
             foreach (var item in sysMenuTreeItems)
             {
-                //Legacy comment translated to English.
+
                 IXncfRegister xncfRegister = XncfRegisterList
                     .FirstOrDefault(z => !string.IsNullOrEmpty(item.Url) &&
-                                         item.Url.Contains($"uid={z.Uid}", StringComparison.OrdinalIgnoreCase)); //Legacy comment translated to English.
+                                         item.Url.Contains($"uid={z.Uid}", StringComparison.OrdinalIgnoreCase));
 
                 var isStoredXncf = !string.IsNullOrEmpty(item.Url) &&
-                                    item.Url.Contains("uid=", StringComparison.OrdinalIgnoreCase);//Legacy comment translated to English.
-                var xncfMissing = isStoredXncf && xncfRegister == null;//Legacy comment translated to English.
+                                    item.Url.Contains("uid=", StringComparison.OrdinalIgnoreCase);
+                var xncfMissing = isStoredXncf && xncfRegister == null;
 
                 if (xncfRegister != null &&
                     xncfRegister is Senparc.Ncf.Core.Areas.IAreaRegister xncfAreapage &&
@@ -286,7 +292,7 @@ namespace Senparc.Areas.Admin.Pages
                     }));
                     item.Url = string.Empty;
                 }
-                else if (!string.IsNullOrEmpty(item.Url) && item.Url.Contains("uid=") && hideModuleManager)//Legacy comment translated to English.
+                else if (!string.IsNullOrEmpty(item.Url) && item.Url.Contains("uid=") && hideModuleManager)
                 {
                     item.ParentId = null;
                     item.Id = (index++).ToString();
@@ -294,15 +300,15 @@ namespace Senparc.Areas.Admin.Pages
 
                 if (hideModuleManager && item.Id == "4")
                 {
-                    continue;//Legacy comment translated to English.
+                    continue;
                 }
 
-                //Legacy comment translated to English.
+
                 if (isStoredXncf)
                 {
                     if (xncfMissing)
                     {
-                        //Legacy comment translated to English.
+
                         item.MenuName = $"!! {item.MenuName} !!";
                     }
                     else
@@ -312,12 +318,12 @@ namespace Senparc.Areas.Admin.Pages
                         {
                             if (hideModuleManager)
                             {
-                                //Legacy comment translated to English.
+
                                 continue;
                             }
                             else
                             {
-                                //Legacy comment translated to English.
+
                                 item.MenuName = $"~~ {item.MenuName} ~~";
                             }
                         }
@@ -336,22 +342,22 @@ namespace Senparc.Areas.Admin.Pages
                     dest.Any(child => child.ParentId == z.Id && string.Equals(child.MenuName, "管理员管理", StringComparison.OrdinalIgnoreCase)));
 
             var adminChatParentId = systemManagementMenu?.Id;
-            var hasNeuCharMenu = dest.Any(z => string.Equals(z.Url, "/Admin/NeuChar/Chat", StringComparison.OrdinalIgnoreCase));
+            var hasNeuCharMenu = dest.Any(z => string.Equals(z.Url, "/Admin/NeuCharChat/Chat", StringComparison.OrdinalIgnoreCase));
 
             if (!hasNeuCharMenu)
             {
                 dest.Insert(0,new SysMenuDto()
                 {
                     MenuName = "AI 智能助手",
-                    Url = "/Admin/NeuChar/Chat",
+                    Url = "/Admin/NeuCharChat/Chat",
                     Icon = "fa fa-comments-o",
                     Id = (index++).ToString(),
                     ParentId = adminChatParentId
                 });
             }
 
-            //Legacy comment translated to English.
-            //Legacy comment translated to English.
+
+
             var pivotMenu = dest.FirstOrDefault(z =>
                 string.Equals(z.MenuName, "NeuCharPivot", StringComparison.OrdinalIgnoreCase));
             if (pivotMenu == null)
@@ -365,7 +371,7 @@ namespace Senparc.Areas.Admin.Pages
                     ParentId = adminChatParentId
                 };
                 var neuCharIndex = dest.FindIndex(z =>
-                    string.Equals(z.Url, "/Admin/NeuChar/Chat", StringComparison.OrdinalIgnoreCase));
+                    string.Equals(z.Url, "/Admin/NeuCharChat/Chat", StringComparison.OrdinalIgnoreCase));
                 dest.Insert(neuCharIndex >= 0 ? neuCharIndex + 1 : 0, pivotMenu);
             }
 
