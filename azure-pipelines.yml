@@ -579,16 +579,15 @@ jobs:
     # 🟢 缓存 NuGet 工具
     - task: Cache@2
       inputs:
-        key: 'nuget-tool | "$(Agent.OS)"'
+        key: 'nuget-tool-7.6.0 | "$(Agent.OS)"'
         path: 'C:\ProgramData\nuget'
-        restoreKeys: 'nuget-tool'
       displayName: 'Cache NuGet Tool'
 
-    # ✅ 使用缓存的 NuGet 版本
+    # ✅ NuGet 7.6+ required by external service connections using API key authentication
     - task: NuGetToolInstaller@1
-      displayName: 'Use Cached NuGet 6.3.0'
+      displayName: 'Use Cached NuGet 7.6.0'
       inputs:
-        versionSpec: '6.3.0'
+        versionSpec: '7.6.0'
 
     - script: |
         nuget sources remove -name nuget.org

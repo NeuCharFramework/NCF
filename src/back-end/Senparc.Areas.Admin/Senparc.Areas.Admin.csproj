@@ -62,7 +62,7 @@
     <PackageReference Include="Senparc.Ncf.Core" Version="1.0.0-preview.2" />
     <PackageReference Include="Senparc.Ncf.Log" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Ncf.Service" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Ncf.Shared.Abstractions" Version="1.0.0-preview.1" />
+    <PackageReference Include="Senparc.Ncf.Shared.Abstractions" Version="1.0.0-preview.2" />
     <PackageReference Include="Senparc.Ncf.Utility" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Ncf.XncfBase" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.AreasBase" Version="1.0.1-preview.2" />

@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <PackageType>Template</PackageType>
-    <PackageVersion>1.0.0-preview.1</PackageVersion>
+    <PackageVersion>1.0.0-preview.2</PackageVersion>
     <PackageId>Senparc.NCF.Template</PackageId>
     <Title>NCF Template</Title>
     <Authors>JeffreySu</Authors>
@@ -118,6 +118,7 @@
 			v0.41.0 Add Harness mode for Admin Chat
 			v0.42.0 Update Admin backend, support Connector
 			v1.0.0-preview.1 Update Admin backend, support Quantum-resistant encryption
+			v1.0.0-preview.2 Update shared Pivot authorization contracts and package references
 		</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/NeuCharFramework/NCF</RepositoryUrl>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
