@@ -558,6 +558,22 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>New Modules</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>Installed Modules</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>Modules Pending Update</value></data>
+  <data name="Xncf.ChatManage" xml:space="preserve"><value>Manage with Chat</value></data>
+  <data name="Xncf.StatusFilter" xml:space="preserve"><value>Filter by status</value></data>
+  <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>Update available</value></data>
+  <data name="Xncf.StatusPendingReview" xml:space="preserve"><value>Pending review</value></data>
+  <data name="Xncf.StatusAbnormal" xml:space="preserve"><value>Abnormal</value></data>
+  <data name="Xncf.BatchEnable" xml:space="preserve"><value>Enable selected</value></data>
+  <data name="Xncf.BatchDisable" xml:space="preserve"><value>Disable selected</value></data>
+  <data name="Xncf.BatchState.SelectedCount" xml:space="preserve"><value>{0} modules selected</value></data>
+  <data name="Xncf.BatchState.SelectAtLeastOne" xml:space="preserve"><value>Select at least one installed module.</value></data>
+  <data name="Xncf.BatchState.EnableConfirm" xml:space="preserve"><value>Enable the {0} selected modules?</value></data>
+  <data name="Xncf.BatchState.DisableConfirm" xml:space="preserve"><value>Disable the {0} selected modules?</value></data>
+  <data name="Xncf.BatchState.Title" xml:space="preserve"><value>Batch module state change</value></data>
+  <data name="Xncf.BatchState.Result" xml:space="preserve"><value>Batch enable/disable result</value></data>
+  <data name="Xncf.BatchState.Summary" xml:space="preserve"><value>Processed {0} modules: {1} succeeded and {2} failed.</value></data>
+  <data name="Xncf.BatchState.NoResult" xml:space="preserve"><value>No batch state result was returned.</value></data>
+  <data name="Xncf.BatchState.RequestFailed" xml:space="preserve"><value>The batch state request failed.</value></data>
   <data name="Xncf.BatchUpdateAndEnable" xml:space="preserve"><value>Update and enable selected</value></data>
   <data name="Xncf.BatchUpdate.SelectedCount" xml:space="preserve"><value>{0} modules selected</value></data>
   <data name="Xncf.BatchUpdate.SelectAtLeastOne" xml:space="preserve"><value>Select at least one module pending update.</value></data>

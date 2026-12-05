@@ -556,6 +556,22 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>新しいモジュール</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>インストール済みモジュール</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>更新待ちモジュール</value></data>
+  <data name="Xncf.ChatManage" xml:space="preserve"><value>Chat で管理</value></data>
+  <data name="Xncf.StatusFilter" xml:space="preserve"><value>状態で絞り込む</value></data>
+  <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>更新可能</value></data>
+  <data name="Xncf.StatusPendingReview" xml:space="preserve"><value>レビュー待ち</value></data>
+  <data name="Xncf.StatusAbnormal" xml:space="preserve"><value>異常</value></data>
+  <data name="Xncf.BatchEnable" xml:space="preserve"><value>選択項目を有効化</value></data>
+  <data name="Xncf.BatchDisable" xml:space="preserve"><value>選択項目を無効化</value></data>
+  <data name="Xncf.BatchState.SelectedCount" xml:space="preserve"><value>{0} 個のモジュールを選択中</value></data>
+  <data name="Xncf.BatchState.SelectAtLeastOne" xml:space="preserve"><value>インストール済みモジュールを 1 つ以上選択してください。</value></data>
+  <data name="Xncf.BatchState.EnableConfirm" xml:space="preserve"><value>選択した {0} 個のモジュールを有効化しますか？</value></data>
+  <data name="Xncf.BatchState.DisableConfirm" xml:space="preserve"><value>選択した {0} 個のモジュールを無効化しますか？</value></data>
+  <data name="Xncf.BatchState.Title" xml:space="preserve"><value>モジュールの一括状態変更</value></data>
+  <data name="Xncf.BatchState.Result" xml:space="preserve"><value>一括有効化/無効化の結果</value></data>
+  <data name="Xncf.BatchState.Summary" xml:space="preserve"><value>{0} 個を処理しました：成功 {1}、失敗 {2}。</value></data>
+  <data name="Xncf.BatchState.NoResult" xml:space="preserve"><value>一括状態変更の結果が返されませんでした。</value></data>
+  <data name="Xncf.BatchState.RequestFailed" xml:space="preserve"><value>一括状態変更の要求に失敗しました。</value></data>
   <data name="Xncf.BatchUpdateAndEnable" xml:space="preserve"><value>選択項目を更新して有効化</value></data>
   <data name="Xncf.BatchUpdate.SelectedCount" xml:space="preserve"><value>{0} 個のモジュールを選択中</value></data>
   <data name="Xncf.BatchUpdate.SelectAtLeastOne" xml:space="preserve"><value>更新待ちのモジュールを 1 つ以上選択してください。</value></data>

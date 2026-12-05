@@ -22,6 +22,9 @@
     Modified by: Senparc - 20261129
     Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
+    Modified by: Senparc - 20261205
+    Change description: v1.1.0-preview.4 Add batch XNCF module management to the administration UI
+
 ----------------------------------------------------------------*/
 using Microsoft.AspNetCore.Mvc;
 using Senparc.CO2NET.Trace;
@@ -47,6 +50,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     {
         private readonly IServiceProvider _serviceProvider;
         private readonly XncfModuleServiceExtension _xncfModuleServiceEx;
+        private readonly XncfModuleOperationService _xncfModuleOperationService;
         private readonly SysMenuService _sysMenuService;
         private readonly IStringLocalizer<AdminResource> _localizer;
 
@@ -54,6 +58,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         private readonly Lazy<SystemConfigService> _systemConfigService;
 
         public XncfModuleIndexModel(IServiceProvider serviceProvider, XncfModuleServiceExtension xncfModuleServiceEx,
+            XncfModuleOperationService xncfModuleOperationService,
             SysMenuService sysMenuService, Lazy<SystemConfigService> systemConfigService,
             IStringLocalizer<AdminResource> localizer)
             : base(serviceProvider)
@@ -62,6 +67,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
             this._serviceProvider = serviceProvider;
             this._xncfModuleServiceEx = xncfModuleServiceEx;
+            this._xncfModuleOperationService = xncfModuleOperationService;
             this._sysMenuService = sysMenuService;
             this._systemConfigService = systemConfigService;
             this._localizer = localizer;
@@ -161,21 +167,77 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         /// <returns>An <see cref="OkObjectResult"/> containing module data and visibility state.</returns>
         public async Task<IActionResult> OnGetMofulesAsync(int pageIndex = 0, int pageSize = 0)
         {
-
             await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
-            PagedList<XncfModule> xncfModules = await _xncfModuleServiceEx.GetObjectListAsync(pageIndex, pageSize, _ => true, _ => _.AddTime, Ncf.Core.Enums.OrderingType.Descending);
-            //xncfModules.FirstOrDefault().
-            var xncfRegisterList = XncfRegisterList.Select(_ => new { _.Uid, homeUrl = _.GetAreaHomeUrl(), _.Icon });
-            var result = from xncfModule in xncfModules
-                         join xncfRegister in xncfRegisterList on xncfModule.Uid equals xncfRegister.Uid
-                         into xncfRegister_left
-                         from xncfRegister in xncfRegister_left.DefaultIfEmpty()
-                         select new
-                         {
-                             xncfModule,
-                             xncfRegister
-                         };
+            var inventory = await _xncfModuleOperationService.GetInstalledInventoryAsync().ConfigureAwait(false);
+            var result = inventory.Select(item => new
+            {
+                item.XncfModule,
+                XncfRegister = item.IsRegistered
+                    ? new
+                    {
+                        item.Uid,
+                        HomeUrl = item.HomeUrl,
+                        item.Icon
+                    }
+                    : null,
+                item.StatusCode,
+                item.RegistrationError,
+                item.HasUpdate,
+                item.AvailableVersion
+            });
             return Ok(new { result, FullSystemConfig.HideModuleManager });
+        }
+
+        /// <summary>
+        /// Enables or disables a batch of installed XNCF modules.
+        /// </summary>
+        public async Task<IActionResult> OnPostBatchSetStateAsync(
+            [FromBody] BatchSetXncfModuleStateRequest request)
+        {
+            var uids = request?.Uids?
+                .Where(uid => !string.IsNullOrWhiteSpace(uid))
+                .Select(uid => uid.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList() ?? new List<string>();
+            if (uids.Count == 0)
+            {
+                return Ok(new
+                {
+                    Success = false,
+                    TotalCount = 0,
+                    SuccessCount = 0,
+                    FailureCount = 0,
+                    Message = _localizer["Xncf.BatchState.SelectAtLeastOne"],
+                    Items = Array.Empty<XncfModuleOperationResult>()
+                });
+            }
+
+            var targetState = request.Enabled
+                ? Ncf.Core.Enums.XncfModules_State.开放
+                : Ncf.Core.Enums.XncfModules_State.关闭;
+            var results = await _xncfModuleOperationService
+                .SetStateAsync(uids, targetState)
+                .ConfigureAwait(false);
+            var successCount = results.Count(item => item.Success);
+
+            try
+            {
+                await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                SenparcTrace.SendCustomLog("批量模块启停后的菜单缓存刷新失败", ex.ToString());
+            }
+
+            return Ok(new
+            {
+                Success = successCount == results.Count,
+                TotalCount = results.Count,
+                SuccessCount = successCount,
+                FailureCount = results.Count - successCount,
+                Message = (string)null,
+                Items = results
+            });
         }
 
         /// <summary>
@@ -450,6 +512,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     public class BatchUpdateAndEnableXncfModulesRequest
     {
         public List<string> Uids { get; set; } = new List<string>();
+    }
+
+    public class BatchSetXncfModuleStateRequest
+    {
+        public List<string> Uids { get; set; } = new List<string>();
+        public bool Enabled { get; set; }
     }
 
     public class BatchUpdateAndEnableXncfModuleResult

@@ -17,6 +17,10 @@
     <el-container>
         <el-header height="50px">
             <div class="filter-container" style="text-align: right; margin-top:10px">
+                <el-button size="mini"
+                           type="primary"
+                           icon="el-icon-chat-dot-round"
+                           @@click="openModuleManagementChat">@AR["Xncf.ChatManage"]</el-button>
                 <el-popconfirm placement="top" :title="handlerTips" @@on-confirm="handleSwitch">
                     <el-button size="mini" type="danger" slot="reference">{{handlerText}}</el-button>
                 </el-popconfirm>
@@ -77,9 +81,48 @@
                     </el-table>
                 </el-tab-pane>
                 <el-tab-pane name="installed" label="@AR["Xncf.InstalledModules"]">
-                    <el-table :data="oldTableData.filter(data => !oldTableSearch || data.xncfModule.name.includes(oldTableSearch))"
+                    <div class="filter-container" style="display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:12px;">
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <el-select v-model="oldTableStatusFilter"
+                                         size="mini"
+                                         clearable
+                                         placeholder="@AR["Xncf.StatusFilter"]"
+                                         style="width:180px;">
+                                  <el-option value="enabled" label="@AR["Xncf.Open"]"></el-option>
+                                  <el-option value="disabled" label="@AR["Xncf.Close"]"></el-option>
+                                  <el-option value="update-available" label="@AR["Xncf.StatusUpdateAvailable"]"></el-option>
+                                  <el-option value="pending-review" label="@AR["Xncf.StatusPendingReview"]"></el-option>
+                                  <el-option value="abnormal" label="@AR["Xncf.StatusAbnormal"]"></el-option>
+                            </el-select>
+                            <span style="color:#606266;">{{ncfT('Xncf.BatchState.SelectedCount', selectedInstalledModules.length)}}</span>
+                        </div>
+                        <div>
+                            <el-button type="success"
+                                         icon="el-icon-open"
+                                         :loading="batchState.loading"
+                                         :disabled="selectedInstalledModules.length === 0 || batchState.loading"
+                                         @@click="confirmBatchState(true)">
+                                  @AR["Xncf.BatchEnable"]
+                            </el-button>
+                            <el-button type="warning"
+                                         icon="el-icon-turn-off"
+                                         :loading="batchState.loading"
+                                         :disabled="selectedInstalledModules.length === 0 || batchState.loading"
+                                         @@click="confirmBatchState(false)">
+                                  @AR["Xncf.BatchDisable"]
+                            </el-button>
+                        </div>
+                    </div>
+                    <el-table ref="installedModulesTable"
+                                :data="filteredOldTableData"
                                 v-if="oldTableData.length>0"
+                                :row-key="row => row.xncfModule.uid"
+                                @@selection-change="handleInstalledSelectionChange"
                                 style="width: 100%;margin-bottom: 20px;">
+                        <el-table-column type="selection"
+                                           width="48"
+                                           reserve-selection
+                                           :selectable="isModuleSelectable"></el-table-column>
                         <el-table-column align="left" label="@AR["Xncf.MenuAndVersion"]">
                             <template slot-scope="scope">
                                 <div>
@@ -106,7 +149,15 @@
                         </el-table-column>
                         <el-table-column align="center" label="@AR["Xncf.Status"]">
                             <template slot-scope="scope">
-                                {{oldData.state[scope.row.xncfModule.state]}}
+                                <el-tag size="mini" :type="moduleStatusTagType(scope.row.statusCode)">
+                                    {{moduleStatusLabel(scope.row.statusCode)}}
+                                </el-tag>
+                                <div v-if="scope.row.hasUpdate" style="margin-top:4px;color:#e6a23c;">
+                                    v{{scope.row.xncfModule.version}} → v{{scope.row.availableVersion}}
+                                </div>
+                                <div v-if="scope.row.registrationError" style="margin-top:4px;color:#f56c6c;">
+                                    {{scope.row.registrationError}}
+                                </div>
                             </template>
                         </el-table-column>
                         <el-table-column align="center" label="@AR["Common.添加时间"]">
@@ -132,7 +183,9 @@
                                             type="primary"
                                             @@click="handleIndex(scope.$index, scope.row)">@AR["Xncf.Home"]</el-button>
                                 <div v-if="scope.row.xncfRegister===null">
-                                    <span>@AR["Xncf.Missing"]</span>
+                                    <el-tooltip :content="scope.row.registrationError || '@AR["Xncf.Missing"]'" placement="top">
+                                        <span class="text-danger">@AR["Xncf.StatusAbnormal"]</span>
+                                    </el-tooltip>
                                     @*  <span>
                                 <el-button size="mini"
                                             icon="el-icon-s-home"
@@ -259,6 +312,32 @@
         </template>
         <span slot="footer" class="dialog-footer">
             <el-button type="primary" @@click="batchUpdate.resultVisible = false">@AR["Xncf.CloseDialog"]</el-button>
+        </span>
+    </el-dialog>
+
+    <el-dialog title="@AR["Xncf.BatchState.Result"]"
+               :visible.sync="batchState.resultVisible"
+               :close-on-click-modal="false"
+               width="720px">
+        <template v-if="batchState.result">
+            <el-alert :title="ncfT('Xncf.BatchState.Summary', batchState.result.totalCount, batchState.result.successCount, batchState.result.failureCount)"
+                      :type="batchState.result.failureCount === 0 ? 'success' : 'warning'"
+                      :closable="false"
+                      show-icon></el-alert>
+            <el-table :data="batchState.result.items" style="width:100%;margin-top:16px;">
+                <el-table-column prop="moduleName" label="@AR["Xncf.ModuleName"]"></el-table-column>
+                <el-table-column label="@AR["Xncf.Status"]" width="120" align="center">
+                    <template slot-scope="scope">
+                        <el-tag :type="scope.row.success ? 'success' : 'danger'" size="mini">
+                            {{scope.row.success ? ncfT('Xncf.BatchUpdate.Success') : ncfT('Xncf.BatchUpdate.Failed')}}
+                        </el-tag>
+                    </template>
+                </el-table-column>
+                <el-table-column prop="message" label="@AR["Xncf.BatchUpdate.Details"]"></el-table-column>
+            </el-table>
+        </template>
+        <span slot="footer">
+            <el-button type="primary" @@click="batchState.resultVisible=false">@AR["Xncf.CloseDialog"]</el-button>
         </span>
     </el-dialog>
 </div>

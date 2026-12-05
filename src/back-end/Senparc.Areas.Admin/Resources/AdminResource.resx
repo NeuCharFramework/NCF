@@ -558,6 +558,22 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>新模块</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>已安装模块</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>待更新模块</value></data>
+  <data name="Xncf.ChatManage" xml:space="preserve"><value>使用 Chat 管理</value></data>
+  <data name="Xncf.StatusFilter" xml:space="preserve"><value>按状态筛选</value></data>
+  <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>待更新</value></data>
+  <data name="Xncf.StatusPendingReview" xml:space="preserve"><value>待审核</value></data>
+  <data name="Xncf.StatusAbnormal" xml:space="preserve"><value>异常</value></data>
+  <data name="Xncf.BatchEnable" xml:space="preserve"><value>批量启用</value></data>
+  <data name="Xncf.BatchDisable" xml:space="preserve"><value>批量关闭</value></data>
+  <data name="Xncf.BatchState.SelectedCount" xml:space="preserve"><value>已选择 {0} 个模块</value></data>
+  <data name="Xncf.BatchState.SelectAtLeastOne" xml:space="preserve"><value>请至少选择一个已安装模块。</value></data>
+  <data name="Xncf.BatchState.EnableConfirm" xml:space="preserve"><value>确定要启用选中的 {0} 个模块吗？</value></data>
+  <data name="Xncf.BatchState.DisableConfirm" xml:space="preserve"><value>确定要关闭选中的 {0} 个模块吗？</value></data>
+  <data name="Xncf.BatchState.Title" xml:space="preserve"><value>批量切换模块状态</value></data>
+  <data name="Xncf.BatchState.Result" xml:space="preserve"><value>批量启停结果</value></data>
+  <data name="Xncf.BatchState.Summary" xml:space="preserve"><value>共处理 {0} 个模块：成功 {1} 个，失败 {2} 个。</value></data>
+  <data name="Xncf.BatchState.NoResult" xml:space="preserve"><value>未获取到批量启停结果。</value></data>
+  <data name="Xncf.BatchState.RequestFailed" xml:space="preserve"><value>批量启停请求失败。</value></data>
   <data name="Xncf.BatchUpdateAndEnable" xml:space="preserve"><value>批量更新并启用</value></data>
   <data name="Xncf.BatchUpdate.SelectedCount" xml:space="preserve"><value>已选择 {0} 个模块</value></data>
   <data name="Xncf.BatchUpdate.SelectAtLeastOne" xml:space="preserve"><value>请至少选择一个待更新模块。</value></data>

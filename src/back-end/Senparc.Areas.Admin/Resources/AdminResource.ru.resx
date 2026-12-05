@@ -556,6 +556,22 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>Новые модули</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>Установленные модули</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>Модули, ожидающие обновления</value></data>
+  <data name="Xncf.ChatManage" xml:space="preserve"><value>Управление через чат</value></data>
+  <data name="Xncf.StatusFilter" xml:space="preserve"><value>Фильтр по состоянию</value></data>
+  <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>Доступно обновление</value></data>
+  <data name="Xncf.StatusPendingReview" xml:space="preserve"><value>Ожидает проверки</value></data>
+  <data name="Xncf.StatusAbnormal" xml:space="preserve"><value>Аномальное</value></data>
+  <data name="Xncf.BatchEnable" xml:space="preserve"><value>Включить выбранные</value></data>
+  <data name="Xncf.BatchDisable" xml:space="preserve"><value>Отключить выбранные</value></data>
+  <data name="Xncf.BatchState.SelectedCount" xml:space="preserve"><value>Выбрано модулей: {0}</value></data>
+  <data name="Xncf.BatchState.SelectAtLeastOne" xml:space="preserve"><value>Выберите хотя бы один установленный модуль.</value></data>
+  <data name="Xncf.BatchState.EnableConfirm" xml:space="preserve"><value>Включить выбранные модули ({0})?</value></data>
+  <data name="Xncf.BatchState.DisableConfirm" xml:space="preserve"><value>Отключить выбранные модули ({0})?</value></data>
+  <data name="Xncf.BatchState.Title" xml:space="preserve"><value>Пакетное изменение состояния модулей</value></data>
+  <data name="Xncf.BatchState.Result" xml:space="preserve"><value>Результат пакетного включения/отключения</value></data>
+  <data name="Xncf.BatchState.Summary" xml:space="preserve"><value>Обработано модулей: {0}; успешно: {1}; с ошибкой: {2}.</value></data>
+  <data name="Xncf.BatchState.NoResult" xml:space="preserve"><value>Результат пакетной операции не получен.</value></data>
+  <data name="Xncf.BatchState.RequestFailed" xml:space="preserve"><value>Не удалось выполнить запрос на пакетное изменение состояния.</value></data>
   <data name="Xncf.BatchUpdateAndEnable" xml:space="preserve"><value>Обновить и включить выбранные</value></data>
   <data name="Xncf.BatchUpdate.SelectedCount" xml:space="preserve"><value>Выбрано модулей: {0}</value></data>
   <data name="Xncf.BatchUpdate.SelectAtLeastOne" xml:space="preserve"><value>Выберите хотя бы один модуль, ожидающий обновления.</value></data>

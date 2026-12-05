@@ -556,6 +556,22 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>Módulos nuevos</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>Módulos instalados</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>Módulos pendientes de actualización</value></data>
+  <data name="Xncf.ChatManage" xml:space="preserve"><value>Gestionar con Chat</value></data>
+  <data name="Xncf.StatusFilter" xml:space="preserve"><value>Filtrar por estado</value></data>
+  <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>Actualización disponible</value></data>
+  <data name="Xncf.StatusPendingReview" xml:space="preserve"><value>Pendiente de revisión</value></data>
+  <data name="Xncf.StatusAbnormal" xml:space="preserve"><value>Anómalo</value></data>
+  <data name="Xncf.BatchEnable" xml:space="preserve"><value>Habilitar seleccionados</value></data>
+  <data name="Xncf.BatchDisable" xml:space="preserve"><value>Deshabilitar seleccionados</value></data>
+  <data name="Xncf.BatchState.SelectedCount" xml:space="preserve"><value>{0} módulos seleccionados</value></data>
+  <data name="Xncf.BatchState.SelectAtLeastOne" xml:space="preserve"><value>Seleccione al menos un módulo instalado.</value></data>
+  <data name="Xncf.BatchState.EnableConfirm" xml:space="preserve"><value>¿Habilitar los {0} módulos seleccionados?</value></data>
+  <data name="Xncf.BatchState.DisableConfirm" xml:space="preserve"><value>¿Deshabilitar los {0} módulos seleccionados?</value></data>
+  <data name="Xncf.BatchState.Title" xml:space="preserve"><value>Cambio de estado por lotes</value></data>
+  <data name="Xncf.BatchState.Result" xml:space="preserve"><value>Resultado de habilitación/deshabilitación por lotes</value></data>
+  <data name="Xncf.BatchState.Summary" xml:space="preserve"><value>Se procesaron {0} módulos: {1} correctos y {2} fallidos.</value></data>
+  <data name="Xncf.BatchState.NoResult" xml:space="preserve"><value>No se obtuvo ningún resultado de la operación por lotes.</value></data>
+  <data name="Xncf.BatchState.RequestFailed" xml:space="preserve"><value>La solicitud de cambio de estado por lotes falló.</value></data>
   <data name="Xncf.BatchUpdateAndEnable" xml:space="preserve"><value>Actualizar y habilitar seleccionados</value></data>
   <data name="Xncf.BatchUpdate.SelectedCount" xml:space="preserve"><value>{0} módulos seleccionados</value></data>
   <data name="Xncf.BatchUpdate.SelectAtLeastOne" xml:space="preserve"><value>Seleccione al menos un módulo pendiente de actualización.</value></data>

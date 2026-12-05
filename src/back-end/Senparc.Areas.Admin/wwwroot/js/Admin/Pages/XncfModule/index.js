@@ -7,6 +7,7 @@
       updatedTableData: [],
       activeTab: 'new',
       selectedUpdatedModules: [],
+      selectedInstalledModules: [],
       isExtend: false,
       handlerText: "",
       handlerTips: "",
@@ -16,12 +17,18 @@
           0: ncfT('Xncf.Close'),
           1: ncfT('Xncf.Open'),
           2: ncfT('Xncf.NewModules'),
-          3: ncfT('Xncf.PendingUpdates')
+          3: ncfT('Xncf.StatusPendingReview')
         }
       },
       newTableSearch: '',
       oldTableSearch: '',
+      oldTableStatusFilter: '',
       updatedTableSearch: '',
+      batchState: {
+        loading: false,
+        resultVisible: false,
+        result: null
+      },
       batchUpdate: {
         loading: false,
         resultVisible: false,
@@ -30,6 +37,23 @@
     };
   },
   computed: {
+    filteredOldTableData() {
+      const keyword = this.oldTableSearch.trim().toLocaleLowerCase();
+      return this.oldTableData.filter(item => {
+        const matchesKeyword = !keyword || [
+          item.xncfModule && item.xncfModule.name,
+          item.xncfModule && item.xncfModule.menuName,
+          item.xncfModule && item.xncfModule.uid,
+          item.xncfModule && item.xncfModule.version,
+          item.availableVersion
+        ].some(value => String(value || '').toLocaleLowerCase().includes(keyword));
+        const matchesStatus = !this.oldTableStatusFilter ||
+          (this.oldTableStatusFilter === 'update-available'
+            ? item.hasUpdate
+            : item.statusCode === this.oldTableStatusFilter);
+        return matchesKeyword && matchesStatus;
+      });
+    },
     filteredUpdatedTableData() {
       const keyword = this.updatedTableSearch.trim().toLocaleLowerCase();
       if (!keyword) {
@@ -67,8 +91,12 @@
       this.newTableData = newTableData.data.data;
       this.updatedTableData = updatedTableData.data.data;
       this.selectedUpdatedModules = [];
+      this.selectedInstalledModules = [];
       if (this.$refs.updatedModulesTable) {
         this.$refs.updatedModulesTable.clearSelection();
+      }
+      if (this.$refs.installedModulesTable) {
+        this.$refs.installedModulesTable.clearSelection();
       }
     },
     getRequestedTab() {
@@ -99,6 +127,92 @@
     },
     handleUpdatedSelectionChange(selection) {
       this.selectedUpdatedModules = selection;
+    },
+    handleInstalledSelectionChange(selection) {
+      this.selectedInstalledModules = selection;
+    },
+    isModuleSelectable(row) {
+      return !!(row && row.xncfRegister);
+    },
+    moduleStatusLabel(statusCode) {
+      const labels = {
+        enabled: 'Xncf.Open',
+        disabled: 'Xncf.Close',
+        'update-available': 'Xncf.StatusUpdateAvailable',
+        'pending-review': 'Xncf.StatusPendingReview',
+        abnormal: 'Xncf.StatusAbnormal'
+      };
+      return ncfT(labels[statusCode] || 'Xncf.StatusAbnormal');
+    },
+    moduleStatusTagType(statusCode) {
+      const types = {
+        enabled: 'success',
+        disabled: 'info',
+        'update-available': 'warning',
+        'pending-review': 'warning',
+        abnormal: 'danger'
+      };
+      return types[statusCode] || 'danger';
+    },
+    async confirmBatchState(enabled) {
+      if (this.selectedInstalledModules.length === 0) {
+        this.$message.warning(ncfT('Xncf.BatchState.SelectAtLeastOne'));
+        return;
+      }
+
+      try {
+        await this.$confirm(
+          ncfT(
+            enabled ? 'Xncf.BatchState.EnableConfirm' : 'Xncf.BatchState.DisableConfirm',
+            this.selectedInstalledModules.length),
+          ncfT('Xncf.BatchState.Title'),
+          {
+            confirmButtonText: ncfT('Common.确认'),
+            cancelButtonText: ncfT('Common.取消'),
+            type: 'warning'
+          });
+      } catch (error) {
+        return;
+      }
+
+      await this.handleBatchState(enabled);
+    },
+    async handleBatchState(enabled) {
+      this.batchState.loading = true;
+      try {
+        const response = await service.post(
+          '/Admin/XncfModule/Index?handler=BatchSetState',
+          {
+            uids: this.selectedInstalledModules.map(item => item.xncfModule.uid),
+            enabled: enabled
+          },
+          { customAlert: true }
+        );
+        const result = response && response.data ? response.data.data : null;
+        if (!result || !Array.isArray(result.items)) {
+          throw new Error(ncfT('Xncf.BatchState.NoResult'));
+        }
+
+        this.batchState.result = result;
+        this.batchState.resultVisible = true;
+        try {
+          await this.getList();
+          getNavMenu();
+        } catch (refreshError) {
+          console.error(ncfT('Xncf.BatchUpdate.RefreshFailed'), refreshError);
+          this.$message.warning(ncfT('Xncf.BatchUpdate.RefreshFailed'));
+        }
+      } catch (error) {
+        console.error(ncfT('Xncf.BatchState.RequestFailed'), error);
+        this.$message.error(error.message || ncfT('Xncf.BatchState.RequestFailed'));
+      } finally {
+        this.batchState.loading = false;
+      }
+    },
+    openModuleManagementChat() {
+      const initialMessage = '/manage-modules ';
+      window.location.href =
+        `/Admin/NeuCharChat/Chat?initialMessage=${encodeURIComponent(initialMessage)}&typeInitialMessage=1`;
     },
     async handleSingleUpdate(row) {
       this.selectedUpdatedModules = [row];
