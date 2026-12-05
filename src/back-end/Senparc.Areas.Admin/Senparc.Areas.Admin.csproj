@@ -73,16 +73,16 @@
     <PackageReference Include="Senparc.Xncf.Menu" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.0.2-preview.5" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow.Abstractions" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.0-preview.1" />
+    <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.PromptRange.Abstractions" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.SystemCore" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.SystemManager" Version="1.0.0-preview.2" />
     <PackageReference Include="Senparc.Xncf.SystemPermission" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Tenant" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.Workspace" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.Workspace.Abstractions" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.WorkspaceAgent" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="1.0.1-preview.2" />
+    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.2-preview.3" />
+    <PackageReference Include="Senparc.Xncf.Workspace" Version="1.1.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.Workspace.Abstractions" Version="1.1.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.WorkspaceAgent" Version="1.1.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="1.1.0-preview.3" />
   </ItemGroup>
 </Project>
