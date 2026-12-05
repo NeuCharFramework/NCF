@@ -24,6 +24,7 @@
     <Content Remove="Areas\Admin\Pages\Dto\**" />
     <EmbeddedResource Remove="Areas\Admin\Pages\Dto\**" />
     <None Remove="Areas\Admin\Pages\Dto\**" />
+    <EmbeddedResource Include="wwwroot\**\*" />
   </ItemGroup>
   <ItemGroup>
     <!--<FrameworkReference Include="Microsoft.AspNetCore.App" />-->
@@ -70,7 +71,7 @@
     <PackageReference Include="Senparc.Xncf.DynamicData" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.FileManager" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Menu" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.0.2-preview.4" />
+    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.0.2-preview.5" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow.Abstractions" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Xncf.PromptRange.Abstractions" Version="1.0.1-preview.2" />

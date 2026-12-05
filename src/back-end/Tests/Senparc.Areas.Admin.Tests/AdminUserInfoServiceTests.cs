@@ -7,6 +7,7 @@ using Senparc.Areas.Admin.Domain.Models;
 using Senparc.CO2NET.Extensions;
 using Senparc.Ncf.Core.Models;
 using Senparc.Ncf.Repository;
+using Senparc.Ncf.Core.Security;
 using Senparc.Ncf.Service;
 using Senparc.Ncf.UnitTestExtension;
 using Senparc.Ncf.UnitTestExtension.Entities;
@@ -43,8 +44,8 @@ namespace Senparc.Areas.Admin.Tests
             Assert.IsNotNull(obj);
             Assert.AreEqual(adminUserInfoDto.UserName, obj.UserName);
 
-            var storedPassword = obj.GetSHA512Password(adminUserInfoDto.Password, obj.PasswordSalt);
-            Assert.AreEqual(storedPassword, obj.Password);
+            Assert.IsTrue(NcfPasswordHasher.IsCurrentFormat(obj.Password));
+            Assert.IsTrue(NcfPasswordHasher.Verify(adminUserInfoDto.Password, obj.Password));
 
             Assert.IsTrue(obj.Id > 0);
             Console.WriteLine("OBJ ID:" + obj.Id);
