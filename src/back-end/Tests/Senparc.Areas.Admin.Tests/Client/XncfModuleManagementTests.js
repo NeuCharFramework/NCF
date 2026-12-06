@@ -34,6 +34,60 @@ const updatedModules = [{
     icon: 'fa fa-cube'
 }];
 
+const newModules = [{
+    uid: 'module-c',
+    name: 'Module.C',
+    menuName: 'Module C',
+    version: '1.0.0',
+    icon: 'fa fa-cube'
+}, {
+    uid: 'module-d',
+    name: 'Module.D',
+    menuName: 'Module D',
+    version: '2.0.0',
+    icon: 'fa fa-cube'
+}];
+
+const installedModules = [{
+    xncfModule: {
+        uid: 'module-a',
+        name: 'Module.A',
+        menuName: 'Module A',
+        version: '2.0.0',
+        state: 1,
+        addTime: '2026-12-05'
+    },
+    xncfRegister: { uid: 'module-a', homeUrl: '/module-a', icon: 'fa fa-cube' },
+    statusCode: 'enabled',
+    hasUpdate: false
+}, {
+    xncfModule: {
+        uid: 'module-b',
+        name: 'Module.B',
+        menuName: 'Module B',
+        version: '1.0.0',
+        state: 0,
+        addTime: '2026-12-04'
+    },
+    xncfRegister: { uid: 'module-b', homeUrl: '/module-b', icon: 'fa fa-cube' },
+    statusCode: 'disabled',
+    hasUpdate: true,
+    availableVersion: '3.0.0'
+}, {
+    xncfModule: {
+        uid: 'module-missing',
+        name: 'Missing.Module',
+        menuName: 'Missing',
+        version: '1.0.0',
+        state: 0,
+        addTime: '2026-12-03'
+    },
+    xncfRegister: null,
+    statusCode: 'abnormal',
+    registrationError: 'Register missing',
+    hasUpdate: false
+}];
+
 const window = {
     location: {
         search: '?tab=updates',
@@ -61,12 +115,12 @@ const service = {
             return { data: { data: updatedModules.slice() } };
         }
         if (url.includes('UnMofules')) {
-            return { data: { data: [] } };
+            return { data: { data: newModules.slice() } };
         }
         return {
             data: {
                 data: {
-                    result: [],
+                    result: installedModules.slice(),
                     hideModuleManager: false
                 }
             }
@@ -74,6 +128,44 @@ const service = {
     },
     async post(url, body) {
         postedRequest = { url, body };
+        if (url.includes('BatchSetState')) {
+            return {
+                data: {
+                    data: {
+                        success: true,
+                        totalCount: 2,
+                        successCount: 2,
+                        failureCount: 0,
+                        items: body.uids.map(uid => ({
+                            uid,
+                            moduleName: uid,
+                            success: true,
+                            finalState: body.enabled ? 1 : 0,
+                            message: 'ok'
+                        }))
+                    }
+                }
+            };
+        }
+        if (url.includes('BatchInstallAndEnable')) {
+            return {
+                data: {
+                    data: {
+                        success: true,
+                        totalCount: 2,
+                        successCount: 2,
+                        failureCount: 0,
+                        items: body.uids.map(uid => ({
+                            uid,
+                            moduleName: uid,
+                            success: true,
+                            finalState: 1,
+                            message: 'installed'
+                        }))
+                    }
+                }
+            };
+        }
         return {
             data: {
                 data: {
@@ -124,7 +216,11 @@ function createViewModel() {
         toggleRowSelection(row) { this.toggledRow = row; }
     };
     const viewModel = Object.assign({
-        $refs: { updatedModulesTable: table },
+        $refs: {
+            newModulesTable: table,
+            updatedModulesTable: table,
+            installedModulesTable: table
+        },
         $message: {
             warning() { },
             error() { }
@@ -164,10 +260,37 @@ async function run() {
         '/Admin/XncfModule/Index?handler=UpdatedMofules'
     ]);
     assert.strictEqual(viewModel.updatedTableData.length, 2);
+    assert.strictEqual(viewModel.oldTableData.length, 3);
+    assert.strictEqual(viewModel.newTableData.length, 2);
+
+    viewModel.newTableSearch = 'module.d';
+    assert.deepStrictEqual(viewModel.filteredNewTableData.map(item => item.uid), ['module-d']);
+    viewModel.newTableSearch = '';
+    viewModel.handleNewSelectionChange(newModules.slice());
+    await viewModel.confirmBatchInstall();
+    assert.strictEqual(postedRequest.url, '/Admin/XncfModule/Index?handler=BatchInstallAndEnable');
+    assert.deepStrictEqual(Array.from(postedRequest.body.uids), ['module-c', 'module-d']);
+    assert.strictEqual(viewModel.batchInstall.resultVisible, true);
+    assert.strictEqual(navRefreshCount, 1);
 
     viewModel.updatedTableSearch = 'module.b';
     assert.strictEqual(viewModel.filteredUpdatedTableData.length, 1);
     assert.strictEqual(viewModel.filteredUpdatedTableData[0].uid, 'module-b');
+
+    viewModel.oldTableStatusFilter = 'update-available';
+    assert.deepStrictEqual(viewModel.filteredOldTableData.map(item => item.xncfModule.uid), ['module-b']);
+    viewModel.oldTableStatusFilter = 'disabled';
+    assert.deepStrictEqual(viewModel.filteredOldTableData.map(item => item.xncfModule.uid), ['module-b']);
+    viewModel.oldTableStatusFilter = 'abnormal';
+    assert.strictEqual(viewModel.isModuleSelectable(viewModel.filteredOldTableData[0]), false);
+    viewModel.oldTableStatusFilter = '';
+    viewModel.handleInstalledSelectionChange(installedModules.slice(0, 2));
+    await viewModel.confirmBatchState(false);
+    assert.strictEqual(postedRequest.url, '/Admin/XncfModule/Index?handler=BatchSetState');
+    assert.deepStrictEqual(Array.from(postedRequest.body.uids), ['module-a', 'module-b']);
+    assert.strictEqual(postedRequest.body.enabled, false);
+    assert.strictEqual(viewModel.batchState.resultVisible, true);
+    assert.strictEqual(navRefreshCount, 2);
 
     viewModel.handleUpdatedSelectionChange(updatedModules.slice());
     await viewModel.confirmBatchUpdate();
@@ -175,7 +298,7 @@ async function run() {
     assert.deepStrictEqual(Array.from(postedRequest.body.uids), ['module-a', 'module-b']);
     assert.strictEqual(viewModel.batchUpdate.resultVisible, true);
     assert.strictEqual(viewModel.batchUpdate.result.successCount, 2);
-    assert.strictEqual(navRefreshCount, 1);
+    assert.strictEqual(navRefreshCount, 3);
 
     process.stdout.write('XNCF module management tests passed.\n');
 }

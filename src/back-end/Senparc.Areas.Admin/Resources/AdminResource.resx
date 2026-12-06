@@ -558,6 +558,16 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>新模块</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>已安装模块</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>待更新模块</value></data>
+  <data name="Xncf.InstallAndEnable" xml:space="preserve"><value>安装并启用</value></data>
+  <data name="Xncf.BatchInstallAndEnable" xml:space="preserve"><value>批量安装并启用</value></data>
+  <data name="Xncf.BatchInstall.SelectedCount" xml:space="preserve"><value>已选择 {0} 个模块</value></data>
+  <data name="Xncf.BatchInstall.SelectAtLeastOne" xml:space="preserve"><value>请至少选择一个新模块。</value></data>
+  <data name="Xncf.BatchInstall.Confirm" xml:space="preserve"><value>确定要安装并启用选中的 {0} 个模块吗？</value></data>
+  <data name="Xncf.BatchInstall.Title" xml:space="preserve"><value>批量安装模块</value></data>
+  <data name="Xncf.BatchInstall.Result" xml:space="preserve"><value>批量安装结果</value></data>
+  <data name="Xncf.BatchInstall.Summary" xml:space="preserve"><value>共处理 {0} 个模块：成功 {1} 个，失败 {2} 个。</value></data>
+  <data name="Xncf.BatchInstall.NoResult" xml:space="preserve"><value>未获取到批量安装结果。</value></data>
+  <data name="Xncf.BatchInstall.RequestFailed" xml:space="preserve"><value>批量安装并启用请求失败。</value></data>
   <data name="Xncf.ChatManage" xml:space="preserve"><value>使用 Chat 管理</value></data>
   <data name="Xncf.StatusFilter" xml:space="preserve"><value>按状态筛选</value></data>
   <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>待更新</value></data>

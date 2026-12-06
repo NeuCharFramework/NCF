@@ -98,7 +98,7 @@
     <PackageReference Include="Senparc.Xncf.Terminal" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.2-preview.3" />
     <PackageReference Include="Senparc.Xncf.XncfBuilder" Version="1.0.2-preview.3" />
-    <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="1.1.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="1.1.0-preview.5" />
     <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
   </ItemGroup>
   <!-- configurationpublishoutput, local machinesecret/connection -->

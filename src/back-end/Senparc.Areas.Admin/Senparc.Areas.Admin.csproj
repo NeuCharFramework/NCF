@@ -83,6 +83,6 @@
     <PackageReference Include="Senparc.Xncf.Workspace" Version="1.1.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.Workspace.Abstractions" Version="1.1.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.WorkspaceAgent" Version="1.1.0-preview.3" />
-    <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="1.1.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.XncfModuleManager" Version="1.1.0-preview.5" />
   </ItemGroup>
 </Project>

@@ -6,6 +6,7 @@
       oldTableData: [],
       updatedTableData: [],
       activeTab: 'new',
+      selectedNewModules: [],
       selectedUpdatedModules: [],
       selectedInstalledModules: [],
       isExtend: false,
@@ -24,6 +25,11 @@
       oldTableSearch: '',
       oldTableStatusFilter: '',
       updatedTableSearch: '',
+      batchInstall: {
+        loading: false,
+        resultVisible: false,
+        result: null
+      },
       batchState: {
         loading: false,
         resultVisible: false,
@@ -37,6 +43,13 @@
     };
   },
   computed: {
+    filteredNewTableData() {
+      const keyword = this.newTableSearch.trim().toLocaleLowerCase();
+      return this.newTableData.filter(item =>
+        !keyword ||
+        [item.name, item.menuName, item.uid, item.version]
+          .some(value => String(value || '').toLocaleLowerCase().includes(keyword)));
+    },
     filteredOldTableData() {
       const keyword = this.oldTableSearch.trim().toLocaleLowerCase();
       return this.oldTableData.filter(item => {
@@ -90,10 +103,14 @@
       this.isExtend = oldTableData.data.data.hideModuleManager;
       this.newTableData = newTableData.data.data;
       this.updatedTableData = updatedTableData.data.data;
+      this.selectedNewModules = [];
       this.selectedUpdatedModules = [];
       this.selectedInstalledModules = [];
       if (this.$refs.updatedModulesTable) {
         this.$refs.updatedModulesTable.clearSelection();
+      }
+      if (this.$refs.newModulesTable) {
+        this.$refs.newModulesTable.clearSelection();
       }
       if (this.$refs.installedModulesTable) {
         this.$refs.installedModulesTable.clearSelection();
@@ -117,13 +134,65 @@
     },
 
     async handleInstall(index, row) {
-      await service.get(`/Admin/XncfModule/Index?handler=ScanAjax&uid=${row.uid}`);
-      window.sessionStorage.setItem('setNavMenuActive', row.menuName);
-      getNavMenu();
+      this.selectedNewModules = [row];
+      if (this.$refs.newModulesTable) {
+        this.$refs.newModulesTable.clearSelection();
+        this.$refs.newModulesTable.toggleRowSelection(row, true);
+      }
+      await this.confirmBatchInstall();
+    },
+    handleNewSelectionChange(selection) {
+      this.selectedNewModules = selection;
+    },
+    async confirmBatchInstall() {
+      if (this.selectedNewModules.length === 0) {
+        this.$message.warning(ncfT('Xncf.BatchInstall.SelectAtLeastOne'));
+        return;
+      }
 
-      setTimeout(function () {
-        window.location.href = `/Admin/XncfModule/Start/?uid=${row.uid}`;
-      }, 100);
+      try {
+        await this.$confirm(
+          ncfT('Xncf.BatchInstall.Confirm', this.selectedNewModules.length),
+          ncfT('Xncf.BatchInstall.Title'),
+          {
+            confirmButtonText: ncfT('Common.确认'),
+            cancelButtonText: ncfT('Common.取消'),
+            type: 'warning'
+          });
+      } catch (error) {
+        return;
+      }
+
+      await this.handleBatchInstallAndEnable();
+    },
+    async handleBatchInstallAndEnable() {
+      this.batchInstall.loading = true;
+      try {
+        const response = await service.post(
+          '/Admin/XncfModule/Index?handler=BatchInstallAndEnable',
+          { uids: this.selectedNewModules.map(item => item.uid) },
+          { customAlert: true }
+        );
+        const result = response && response.data ? response.data.data : null;
+        if (!result || !Array.isArray(result.items)) {
+          throw new Error(ncfT('Xncf.BatchInstall.NoResult'));
+        }
+
+        this.batchInstall.result = result;
+        this.batchInstall.resultVisible = true;
+        try {
+          await this.getList();
+          getNavMenu();
+        } catch (refreshError) {
+          console.error(ncfT('Xncf.BatchUpdate.RefreshFailed'), refreshError);
+          this.$message.warning(ncfT('Xncf.BatchUpdate.RefreshFailed'));
+        }
+      } catch (error) {
+        console.error(ncfT('Xncf.BatchInstall.RequestFailed'), error);
+        this.$message.error(error.message || ncfT('Xncf.BatchInstall.RequestFailed'));
+      } finally {
+        this.batchInstall.loading = false;
+      }
     },
     handleUpdatedSelectionChange(selection) {
       this.selectedUpdatedModules = selection;

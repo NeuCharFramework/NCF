@@ -241,6 +241,55 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
+        /// Installs and enables a batch of registered, previously uninstalled modules.
+        /// </summary>
+        public async Task<IActionResult> OnPostBatchInstallAndEnableAsync(
+            [FromBody] BatchUpdateAndEnableXncfModulesRequest request)
+        {
+            var uids = request?.Uids?
+                .Where(uid => !string.IsNullOrWhiteSpace(uid))
+                .Select(uid => uid.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList() ?? new List<string>();
+            if (uids.Count == 0)
+            {
+                return Ok(new
+                {
+                    Success = false,
+                    TotalCount = 0,
+                    SuccessCount = 0,
+                    FailureCount = 0,
+                    Message = _localizer["Xncf.BatchInstall.SelectAtLeastOne"],
+                    Items = Array.Empty<XncfModuleOperationResult>()
+                });
+            }
+
+            var results = await _xncfModuleOperationService
+                .InstallAndEnableAsync(uids)
+                .ConfigureAwait(false);
+            var successCount = results.Count(item => item.Success);
+
+            try
+            {
+                await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                SenparcTrace.SendCustomLog("批量安装并启用后的菜单缓存刷新失败", ex.ToString());
+            }
+
+            return Ok(new
+            {
+                Success = successCount == results.Count,
+                TotalCount = results.Count,
+                SuccessCount = successCount,
+                FailureCount = results.Count - successCount,
+                Message = (string)null,
+                Items = results
+            });
+        }
+
+        /// <summary>
         /// Returns registered modules that are not installed in the current database.
         /// </summary>
         /// <returns>An <see cref="OkObjectResult"/> containing install candidates.</returns>

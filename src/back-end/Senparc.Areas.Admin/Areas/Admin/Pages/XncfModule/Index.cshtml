@@ -38,8 +38,22 @@
                             <el-button size="mini" type="danger" slot="reference">{{handlerText}}</el-button>
                         </el-popconfirm>
                     </template>
-                    <el-table :data="newTableData.filter(data => !newTableSearch || data.name.includes(newTableSearch))"
+                    <div class="filter-container" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                        <span style="color:#606266;">{{ncfT('Xncf.BatchInstall.SelectedCount', selectedNewModules.length)}}</span>
+                        <el-button type="primary"
+                                   icon="el-icon-circle-plus"
+                                   :loading="batchInstall.loading"
+                                   :disabled="selectedNewModules.length === 0 || batchInstall.loading"
+                                   @@click="confirmBatchInstall">
+                            @AR["Xncf.BatchInstallAndEnable"]
+                        </el-button>
+                    </div>
+                    <el-table ref="newModulesTable"
+                              :data="filteredNewTableData"
+                              row-key="uid"
+                              @@selection-change="handleNewSelectionChange"
                                 style="width: 100%;margin-bottom: 20px;">
+                        <el-table-column type="selection" width="48" reserve-selection></el-table-column>
                         <el-table-column align="left" label="@AR["Xncf.ModuleName"]">
                             <template slot-scope="scope">
                                 <i class="fa fa-cubes"></i>
@@ -75,7 +89,7 @@
                                 <el-button size="mini"
                                             type="primary"
                                             icon="el-icon-circle-plus"
-                                            @@click="handleInstall(scope.$index, scope.row)">@AR["Xncf.Install"]</el-button>
+                                            @@click="handleInstall(scope.$index, scope.row)">@AR["Xncf.InstallAndEnable"]</el-button>
                             </template>
                         </el-table-column>
                     </el-table>
@@ -338,6 +352,32 @@
         </template>
         <span slot="footer">
             <el-button type="primary" @@click="batchState.resultVisible=false">@AR["Xncf.CloseDialog"]</el-button>
+        </span>
+    </el-dialog>
+
+    <el-dialog title="@AR["Xncf.BatchInstall.Result"]"
+               :visible.sync="batchInstall.resultVisible"
+               :close-on-click-modal="false"
+               width="720px">
+        <template v-if="batchInstall.result">
+            <el-alert :title="ncfT('Xncf.BatchInstall.Summary', batchInstall.result.totalCount, batchInstall.result.successCount, batchInstall.result.failureCount)"
+                      :type="batchInstall.result.failureCount === 0 ? 'success' : 'warning'"
+                      :closable="false"
+                      show-icon></el-alert>
+            <el-table :data="batchInstall.result.items" style="width:100%;margin-top:16px;">
+                <el-table-column prop="moduleName" label="@AR["Xncf.ModuleName"]"></el-table-column>
+                <el-table-column label="@AR["Xncf.Status"]" width="120" align="center">
+                    <template slot-scope="scope">
+                        <el-tag :type="scope.row.success ? 'success' : 'danger'" size="mini">
+                            {{scope.row.success ? ncfT('Xncf.BatchUpdate.Success') : ncfT('Xncf.BatchUpdate.Failed')}}
+                        </el-tag>
+                    </template>
+                </el-table-column>
+                <el-table-column prop="message" label="@AR["Xncf.BatchUpdate.Details"]"></el-table-column>
+            </el-table>
+        </template>
+        <span slot="footer">
+            <el-button type="primary" @@click="batchInstall.resultVisible=false">@AR["Xncf.CloseDialog"]</el-button>
         </span>
     </el-dialog>
 </div>
