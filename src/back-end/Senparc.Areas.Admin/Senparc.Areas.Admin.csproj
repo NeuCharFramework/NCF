@@ -71,7 +71,7 @@
     <PackageReference Include="Senparc.Xncf.DynamicData" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.FileManager" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Menu" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.0.2-preview.5" />
+    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.1.0-preview.6" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow.Abstractions" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.PromptRange.Abstractions" Version="1.0.1-preview.2" />

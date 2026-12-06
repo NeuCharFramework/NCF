@@ -86,7 +86,7 @@
     <PackageReference Include="Senparc.Xncf.KnowledgeBase" Version="1.0.2-preview.3" />
     <PackageReference Include="Senparc.Xncf.MCP" Version="1.0.2-preview.4" />
     <PackageReference Include="Senparc.Xncf.Menu" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.0.2-preview.5" />
+    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.1.0-preview.6" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="1.0.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Sandbox" Version="1.0.1-preview.2" />

@@ -25,6 +25,9 @@
     Modified by: Senparc - 20261205
     Change description: v1.1.0-preview.4 Add batch XNCF module management to the administration UI
 
+    Modified by: Senparc - 20261206
+    Change description: v1.1.0-preview.6 chore: update package versions and release notes across multiple projects
+
 ----------------------------------------------------------------*/
 using Microsoft.AspNetCore.Mvc;
 using Senparc.CO2NET.Trace;

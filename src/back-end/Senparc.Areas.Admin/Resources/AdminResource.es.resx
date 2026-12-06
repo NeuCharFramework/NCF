@@ -1704,4 +1704,14 @@
   <data name="UserPivot.PublishApproved" xml:space="preserve"><value>Publicar versión aprobada</value></data>
   <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>Se requiere aprobación independiente antes de publicar.</value></data>
   <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>Publicado después de la revisión independiente.</value></data>
+  <data name="Xncf.InstallAndEnable" xml:space="preserve"><value>Instalar y habilitar</value></data>
+  <data name="Xncf.BatchInstallAndEnable" xml:space="preserve"><value>Instalar y habilitar seleccionados</value></data>
+  <data name="Xncf.BatchInstall.SelectedCount" xml:space="preserve"><value>{0} módulos seleccionados</value></data>
+  <data name="Xncf.BatchInstall.SelectAtLeastOne" xml:space="preserve"><value>Seleccione al menos un módulo nuevo.</value></data>
+  <data name="Xncf.BatchInstall.Confirm" xml:space="preserve"><value>¿Instalar y habilitar los {0} módulos seleccionados?</value></data>
+  <data name="Xncf.BatchInstall.Title" xml:space="preserve"><value>Instalar módulos por lotes</value></data>
+  <data name="Xncf.BatchInstall.Result" xml:space="preserve"><value>Resultado de la instalación por lotes</value></data>
+  <data name="Xncf.BatchInstall.Summary" xml:space="preserve"><value>Se procesaron {0} módulos: {1} correctos y {2} fallidos.</value></data>
+  <data name="Xncf.BatchInstall.NoResult" xml:space="preserve"><value>No se devolvió ningún resultado de instalación por lotes.</value></data>
+  <data name="Xncf.BatchInstall.RequestFailed" xml:space="preserve"><value>La solicitud de instalación y habilitación por lotes falló.</value></data>
 </root>

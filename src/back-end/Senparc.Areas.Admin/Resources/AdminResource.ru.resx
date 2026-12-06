@@ -1704,4 +1704,14 @@
   <data name="UserPivot.PublishApproved" xml:space="preserve"><value>Опубликовать утверждённую версию</value></data>
   <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>Перед публикацией требуется независимое утверждение.</value></data>
   <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>Опубликовано после независимой проверки.</value></data>
+  <data name="Xncf.InstallAndEnable" xml:space="preserve"><value>Установить и включить</value></data>
+  <data name="Xncf.BatchInstallAndEnable" xml:space="preserve"><value>Установить и включить выбранные модули</value></data>
+  <data name="Xncf.BatchInstall.SelectedCount" xml:space="preserve"><value>Выбрано модулей: {0}</value></data>
+  <data name="Xncf.BatchInstall.SelectAtLeastOne" xml:space="preserve"><value>Выберите хотя бы один новый модуль.</value></data>
+  <data name="Xncf.BatchInstall.Confirm" xml:space="preserve"><value>Установить и включить выбранные модули ({0} шт.)?</value></data>
+  <data name="Xncf.BatchInstall.Title" xml:space="preserve"><value>Пакетная установка модулей</value></data>
+  <data name="Xncf.BatchInstall.Result" xml:space="preserve"><value>Результат пакетной установки</value></data>
+  <data name="Xncf.BatchInstall.Summary" xml:space="preserve"><value>Обработано модулей: {0}; успешно: {1}, с ошибками: {2}.</value></data>
+  <data name="Xncf.BatchInstall.NoResult" xml:space="preserve"><value>Результат пакетной установки не получен.</value></data>
+  <data name="Xncf.BatchInstall.RequestFailed" xml:space="preserve"><value>Запрос пакетной установки и включения завершился ошибкой.</value></data>
 </root>
