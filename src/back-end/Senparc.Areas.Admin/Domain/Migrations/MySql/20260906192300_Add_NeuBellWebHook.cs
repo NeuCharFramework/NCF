@@ -1,15 +1,14 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: 20260906192300_Add_NeuBellWebHook.cs
-    File description: database migration and model snapshot
-    Change description: v0.7.1 Updated module behavior and related support.
+    文件名：20260906192300_Add_NeuBellWebHook.cs
+    文件功能描述：数据库迁移与模型快照
 
-    Created by: Senparc - 20260906
+    创建标识：Senparc - 20260906
+    修改描述：v0.7.1 新增 NeuBell WebHook（WebAPI）通知设置迁移
 
-    Modified by: Senparc - 20260915
-    Change description: v0.8.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260915
+    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
 ----------------------------------------------------------------*/
 

@@ -1,17 +1,14 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: AdminChatMemoryState.cs
-    File description: AdminChatMemoryState related definitions and implementation
+    文件名：AdminChatMemoryState.cs
+    文件功能描述：AdminChatMemoryState 相关定义与实现
 
-    Created by: Senparc - 20261103
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
+    创建标识：Senparc - 20261103
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 完善聊天记忆的存储、检索与上下文处理
 
 ----------------------------------------------------------------*/
 

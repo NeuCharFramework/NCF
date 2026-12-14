@@ -1,6 +1,6 @@
 // Run from the repository root with playwright-cli run-code --filename=<this file>.
 async page => {
-    const root = 'tools/NcfWebAdminBaseline';
+    const root = 'tools/NcfSimulatedSite';
     const errors = [];
     await page.setViewportSize({ width: 1280, height: 900 });
     page.on('pageerror', error => errors.push(error.message));

@@ -1,10 +1,8 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuCharWorkflowEngineTests.cs
-    File description: Related implementation.
-
+    文件名：NeuCharWorkflowEngineTests.cs
+    文件功能描述：NeuChar Workflow 声明式图安全校验测试
 ----------------------------------------------------------------*/
 
 using Senparc.Ncf.Core.AppServices;
@@ -13,7 +11,6 @@ using Senparc.Ncf.XncfBase.Functions;
 using Microsoft.Extensions.DependencyInjection;
 using Senparc.Xncf.NeuCharWorkflow.Abstractions.Workflow;
 using Senparc.Xncf.NeuCharWorkflow.Domain.Services;
-using Senparc.Xncf.NeuCharWorkflow.Domain.Models.DatabaseModel;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Nodes;
@@ -23,40 +20,6 @@ namespace Senparc.Areas.Admin.Tests.Domain.Services;
 [TestClass]
 public class NeuCharWorkflowEngineTests
 {
-    [TestMethod]
-    public void WorkflowVersionRestore_CreatesANewRevisionFromThePersistedSnapshot()
-    {
-        var workflow = new NeuCharWorkflow("rollback-test", 42);
-        workflow.Update(
-            "rollback-test",
-            null,
-            """{"nodes":["v1"],"edges":[]}""",
-            enabled: false,
-            triggerType: "manual",
-            triggerConfigJson: "{}",
-            nextRunAt: null,
-            autoSaveMinutes: 3);
-        var snapshot = new NeuCharWorkflowVersion(workflow, 42, "manual");
-        var snapshotRevision = snapshot.Revision;
-
-        workflow.Update(
-            "rollback-test",
-            null,
-            """{"nodes":["v2"],"edges":[]}""",
-            enabled: false,
-            triggerType: "manual",
-            triggerConfigJson: "{}",
-            nextRunAt: null,
-            autoSaveMinutes: 3);
-        var beforeRestoreRevision = workflow.Revision;
-
-        workflow.RestoreFromVersion(snapshot);
-
-        Assert.AreEqual(snapshot.GraphJson, workflow.GraphJson);
-        Assert.AreEqual(snapshotRevision + 2, workflow.Revision);
-        Assert.IsTrue(workflow.Revision > beforeRestoreRevision);
-    }
-
     [TestMethod]
     public void ParseAndValidateGraph_HumanInputNode_ShouldNormalizeExternalResumeSettings()
     {

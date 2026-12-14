@@ -146,7 +146,7 @@
   <data name="AdminChat.Memory.Failed" xml:space="preserve"><value>Memory の操作に失敗しました。再試行する前に再読み込みしてください。</value></data>
   <data name="AdminChat.Memory.UpdateWarning" xml:space="preserve"><value>このターンでは Memory は更新されず、既存の記憶は保持されています。PromptRange を確認するか、Memory の設定を開き直してください。</value></data>
   <data name="Admin.Title" xml:space="preserve">
-    <value>System Admin Panel</value>
+    <value>NCF 管理パネル</value>
   </data>
   <data name="Admin.Nav.Home" xml:space="preserve">
     <value>ホーム</value>
@@ -160,8 +160,6 @@
   <data name="Admin.Tabs.Untitled" xml:space="preserve">
     <value>無題のページ</value>
   </data>
-  <data name="Admin.Tabs.BackToSource" xml:space="preserve"><value>元のページへ戻る：</value></data>
-  <data name="Admin.Tabs.CurrentPage" xml:space="preserve"><value>現在のページ</value></data>
   <data name="Admin.Tabs.ScrollLeft" xml:space="preserve">
     <value>タブを左へ</value>
   </data>
@@ -312,7 +310,7 @@
   <data name="Xncf.Install.ModuleNotFound" xml:space="preserve"><value>対象モジュールが存在しないため、インストールできません！</value></data>
   <data name="Xncf.Install.Success" xml:space="preserve"><value>インストールに成功しました！</value></data>
   <data name="Xncf.Install.Failed" xml:space="preserve"><value>インストール失敗：{0}</value></data>
-  <data name="Admin.Register.MenuName" xml:space="preserve"><value>System Admin Panel</value></data>
+  <data name="Admin.Register.MenuName" xml:space="preserve"><value>NCF システム管理バックエンド</value></data>
   <data name="Admin.Register.Description" xml:space="preserve"><value>これは NCF システム管理バックエンドの自己管理用モジュールです。このモジュールを削除しないでください。どうしても削除する場合は、必ず事前にデータをバックアップしてください。</value></data>
   <data name="Admin.Area.MenuManagement" xml:space="preserve"><value>メニュー管理</value></data>
   <data name="Admin.Area.TraceLog" xml:space="preserve"><value>SenparcTrace ログ</value></data>
@@ -450,10 +448,6 @@
   <data name="AdminChat.Done" xml:space="preserve"><value>完了</value></data>
   <data name="AdminChat.MenuHierarchy" xml:space="preserve"><value>メニュー階層</value></data>
   <data name="AdminChat.NoPreview" xml:space="preserve"><value>プレビューできる詳細はありません</value></data>
-  <data name="AdminChat.ReferenceWorkflowEnabled" xml:space="preserve"><value>有効な Workflow</value></data>
-  <data name="AdminChat.WorkflowParameters" xml:space="preserve"><value>Workflow パラメーター</value></data>
-  <data name="AdminChat.WorkflowNoParameters" xml:space="preserve"><value>この Workflow には入力パラメーターがありません</value></data>
-  <data name="AdminChat.OptionalParameter" xml:space="preserve"><value>任意のパラメーター</value></data>
   <data name="AdminChat.SelectedCount" xml:space="preserve"><value>{0} 件選択</value></data>
   <data name="AdminChat.Copy" xml:space="preserve"><value>コピー</value></data>
   <data name="AdminChat.ClearSelection" xml:space="preserve"><value>選択をクリア</value></data>
@@ -556,22 +550,6 @@
   <data name="Xncf.NewModules" xml:space="preserve"><value>新しいモジュール</value></data>
   <data name="Xncf.InstalledModules" xml:space="preserve"><value>インストール済みモジュール</value></data>
   <data name="Xncf.PendingUpdates" xml:space="preserve"><value>更新待ちモジュール</value></data>
-  <data name="Xncf.ChatManage" xml:space="preserve"><value>Chat で管理</value></data>
-  <data name="Xncf.StatusFilter" xml:space="preserve"><value>状態で絞り込む</value></data>
-  <data name="Xncf.StatusUpdateAvailable" xml:space="preserve"><value>更新可能</value></data>
-  <data name="Xncf.StatusPendingReview" xml:space="preserve"><value>レビュー待ち</value></data>
-  <data name="Xncf.StatusAbnormal" xml:space="preserve"><value>異常</value></data>
-  <data name="Xncf.BatchEnable" xml:space="preserve"><value>選択項目を有効化</value></data>
-  <data name="Xncf.BatchDisable" xml:space="preserve"><value>選択項目を無効化</value></data>
-  <data name="Xncf.BatchState.SelectedCount" xml:space="preserve"><value>{0} 個のモジュールを選択中</value></data>
-  <data name="Xncf.BatchState.SelectAtLeastOne" xml:space="preserve"><value>インストール済みモジュールを 1 つ以上選択してください。</value></data>
-  <data name="Xncf.BatchState.EnableConfirm" xml:space="preserve"><value>選択した {0} 個のモジュールを有効化しますか？</value></data>
-  <data name="Xncf.BatchState.DisableConfirm" xml:space="preserve"><value>選択した {0} 個のモジュールを無効化しますか？</value></data>
-  <data name="Xncf.BatchState.Title" xml:space="preserve"><value>モジュールの一括状態変更</value></data>
-  <data name="Xncf.BatchState.Result" xml:space="preserve"><value>一括有効化/無効化の結果</value></data>
-  <data name="Xncf.BatchState.Summary" xml:space="preserve"><value>{0} 個を処理しました：成功 {1}、失敗 {2}。</value></data>
-  <data name="Xncf.BatchState.NoResult" xml:space="preserve"><value>一括状態変更の結果が返されませんでした。</value></data>
-  <data name="Xncf.BatchState.RequestFailed" xml:space="preserve"><value>一括状態変更の要求に失敗しました。</value></data>
   <data name="Xncf.BatchUpdateAndEnable" xml:space="preserve"><value>選択項目を更新して有効化</value></data>
   <data name="Xncf.BatchUpdate.SelectedCount" xml:space="preserve"><value>{0} 個のモジュールを選択中</value></data>
   <data name="Xncf.BatchUpdate.SelectAtLeastOne" xml:space="preserve"><value>更新待ちのモジュールを 1 つ以上選択してください。</value></data>
@@ -723,35 +701,6 @@
   <data name="Trace.Content" xml:space="preserve"><value>コンテンツ</value></data>
   <data name="Trace.ReturnResult" xml:space="preserve"><value>戻り値</value></data>
   <data name="Trace.PostData" xml:space="preserve"><value>POST データ</value></data>
-  <data name="Trace.TotalRecords" xml:space="preserve"><value>総レコード数</value></data>
-  <data name="Trace.FileSize" xml:space="preserve"><value>ファイルサイズ</value></data>
-  <data name="Trace.LastUpdated" xml:space="preserve"><value>最終更新</value></data>
-  <data name="Trace.Preview" xml:space="preserve"><value>プレビュー</value></data>
-  <data name="Trace.Details" xml:space="preserve"><value>詳細</value></data>
-  <data name="Trace.Refresh" xml:space="preserve"><value>更新</value></data>
-  <data name="Trace.Reset" xml:space="preserve"><value>リセット</value></data>
-  <data name="Trace.Loading" xml:space="preserve"><value>ログを読み込み中</value></data>
-  <data name="Trace.LoadFailed" xml:space="preserve"><value>ログを読み込めませんでした。もう一度お試しください。</value></data>
-  <data name="Trace.NoData" xml:space="preserve"><value>一致するログがありません</value></data>
-  <data name="Trace.RedactedNotice" xml:space="preserve"><value>トークン、パスワード、Cookie、認証情報などの機密値はマスク表示されます。</value></data>
-  <data name="Trace.Copy" xml:space="preserve"><value>コピー</value></data>
-  <data name="Trace.Copied" xml:space="preserve"><value>コピーしました</value></data>
-  <data name="Trace.CopyFailed" xml:space="preserve"><value>コピーに失敗しました。ブラウザーの権限を確認してください。</value></data>
-  <data name="Trace.ExceptionStackTrace" xml:space="preserve"><value>スタックトレース</value></data>
-  <data name="Trace.TypeNormal" xml:space="preserve"><value>通常</value></data>
-  <data name="Trace.TypeAPI" xml:space="preserve"><value>API</value></data>
-  <data name="Trace.TypePostRequest" xml:space="preserve"><value>POST リクエスト</value></data>
-  <data name="Trace.TypeGetRequest" xml:space="preserve"><value>GET リクエスト</value></data>
-  <data name="Trace.TypeException" xml:space="preserve"><value>例外</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogs" xml:space="preserve"><value>システムログを分析</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogsHint" xml:space="preserve"><value>--date=yyyyMMdd を指定し、分析したい内容を入力してください</value></data>
-  <data name="AdminChat.Command.HelpSummary" xml:space="preserve"><value>/mode simple|plan|execute · /maxiterations 1-64 · /harness &lt;機能&gt; on|off · /maxtoken 256-8000</value></data>
-  <data name="Trace.AI.OverviewName" xml:space="preserve"><value>システムログ概要を取得</value></data>
-  <data name="Trace.AI.OverviewDescription" xml:space="preserve"><value>マスク済みの件数、種類、例外集計、期間を返します。分析の最初に使用します。</value></data>
-  <data name="Trace.AI.SearchName" xml:space="preserve"><value>システムログを検索</value></data>
-  <data name="Trace.AI.SearchDescription" xml:space="preserve"><value>日付、キーワード、種類、例外状態、スレッドでマスク済み概要を検索し、最大 30 件返します。</value></data>
-  <data name="Trace.AI.EvidenceName" xml:space="preserve"><value>ログ証拠を読み取る</value></data>
-  <data name="Trace.AI.EvidenceDescription" xml:space="preserve"><value>日付と行番号でマスク済みの単一証拠を読み取り、8000 文字以内に制限します。</value></data>
   <data name="AdminChat.AddReferenceModule" xml:space="preserve"><value>参照モジュールを追加</value></data>
   <data name="AdminChat.SearchModulePlaceholder" xml:space="preserve"><value>モジュール名 / 説明 / UID を検索</value></data>
   <data name="AdminChat.SelectFiltered" xml:space="preserve"><value>絞り込み結果をすべて選択</value></data>
@@ -761,114 +710,114 @@
   <data name="AdminChat.NoMenuOrFunctions" xml:space="preserve"><value>このモジュールには利用可能なメニューまたは機能がありません。</value></data>
   <data name="AdminChat.NoMatchingModules" xml:space="preserve"><value>一致するモジュールはありません</value></data>
   <data name="AdminChat.ConfirmAdd" xml:space="preserve"><value>追加を確定</value></data>
-  <data name="Frontend.Admin.ExtensionModules" xml:space="preserve"><value>拡張モジュール</value></data>
-  <data name="Frontend.Admin.Home" xml:space="preserve"><value>ホーム</value></data>
-  <data name="Frontend.Admin.DatabaseSample" xml:space="preserve"><value>データベース操作例</value></data>
-  <data name="Frontend.Admin.Add" xml:space="preserve"><value>Add</value></data>
-  <data name="Frontend.Admin.AddAlternate" xml:space="preserve"><value>Add</value></data>
-  <data name="Frontend.Admin.Edit" xml:space="preserve"><value>Edit</value></data>
-  <data name="Frontend.Admin.Delete" xml:space="preserve"><value>Delete</value></data>
-  <data name="Frontend.Admin.Cancel" xml:space="preserve"><value>キャンセル</value></data>
-  <data name="Frontend.Admin.Confirm" xml:space="preserve"><value>Confirm</value></data>
-  <data name="Frontend.Admin.ConfirmAlternate" xml:space="preserve"><value>Confirm</value></data>
-  <data name="Frontend.Admin.Save" xml:space="preserve"><value>保存する</value></data>
-  <data name="Frontend.Admin.Close" xml:space="preserve"><value>閉じる</value></data>
-  <data name="Frontend.Admin.Back" xml:space="preserve"><value>戻る</value></data>
-  <data name="Frontend.Admin.Search" xml:space="preserve"><value>Search</value></data>
-  <data name="Frontend.Admin.SearchAlternate" xml:space="preserve"><value>Search</value></data>
-  <data name="Frontend.Admin.Reset" xml:space="preserve"><value>リセット</value></data>
-  <data name="Frontend.Admin.Refresh" xml:space="preserve"><value>Refresh</value></data>
-  <data name="Frontend.Admin.Actions" xml:space="preserve"><value>アクション</value></data>
-  <data name="Frontend.Admin.Name" xml:space="preserve"><value>Name</value></data>
-  <data name="Frontend.Admin.Kind" xml:space="preserve"><value>Kind</value></data>
-  <data name="Frontend.Admin.Status" xml:space="preserve"><value>ステータス</value></data>
-  <data name="Frontend.Admin.Notes" xml:space="preserve"><value>メモ</value></data>
-  <data name="Frontend.Admin.Description" xml:space="preserve"><value>Description</value></data>
-  <data name="Frontend.Admin.Details" xml:space="preserve"><value>Details</value></data>
-  <data name="Frontend.Admin.Configure" xml:space="preserve"><value>Configure</value></data>
-  <data name="Frontend.Admin.Manage" xml:space="preserve"><value>管理する</value></data>
-  <data name="Frontend.Admin.List" xml:space="preserve"><value>リスト</value></data>
-  <data name="Frontend.Admin.Upload" xml:space="preserve"><value>アップロード</value></data>
-  <data name="Frontend.Admin.Download" xml:space="preserve"><value>ダウンロード</value></data>
-  <data name="Frontend.Admin.Import" xml:space="preserve"><value>インポート</value></data>
-  <data name="Frontend.Admin.Export" xml:space="preserve"><value>エクスポート</value></data>
-  <data name="Frontend.Admin.Enabled" xml:space="preserve"><value>Enabled</value></data>
-  <data name="Frontend.Admin.Disabled" xml:space="preserve"><value>Disabled</value></data>
-  <data name="Frontend.Admin.All" xml:space="preserve"><value>すべて</value></data>
-  <data name="Frontend.Admin.NoData" xml:space="preserve"><value>データなし</value></data>
-  <data name="Frontend.Admin.NoContent" xml:space="preserve"><value>コンテンツなし</value></data>
-  <data name="Frontend.Admin.Select" xml:space="preserve"><value>選択してください</value></data>
-  <data name="Frontend.Admin.PleaseFillIn" xml:space="preserve"><value>記入してください</value></data>
-  <data name="Frontend.Admin.PleaseEnter" xml:space="preserve"><value>入力してください</value></data>
-  <data name="Frontend.Admin.AddedTime" xml:space="preserve"><value>Added time</value></data>
-  <data name="Frontend.Admin.Started" xml:space="preserve"><value>Started</value></data>
-  <data name="Frontend.Admin.Finished" xml:space="preserve"><value>Finished</value></data>
-  <data name="Frontend.Admin.Created" xml:space="preserve"><value>Created</value></data>
-  <data name="Frontend.Admin.UpdatedAt" xml:space="preserve"><value>Updated at</value></data>
-  <data name="Frontend.Admin.FileName" xml:space="preserve"><value>ファイル名</value></data>
-  <data name="Frontend.Admin.FileSize" xml:space="preserve"><value>ファイルサイズ</value></data>
-  <data name="Frontend.Admin.UploadTime" xml:space="preserve"><value>アップロード日時</value></data>
-  <data name="Frontend.Admin.DeleteSelected" xml:space="preserve"><value>選択を削除</value></data>
-  <data name="Frontend.Admin.AddFile" xml:space="preserve"><value>ファイルを追加</value></data>
-  <data name="Frontend.Admin.SelectFile" xml:space="preserve"><value>ファイルを選択</value></data>
-  <data name="Frontend.Admin.Previous" xml:space="preserve"><value>前へ</value></data>
-  <data name="Frontend.Admin.Next" xml:space="preserve"><value>次へ</value></data>
-  <data name="Frontend.Admin.Success" xml:space="preserve"><value>成功しました</value></data>
-  <data name="Frontend.Admin.Failed" xml:space="preserve"><value>Failed</value></data>
-  <data name="Frontend.Admin.SuccessAlternate" xml:space="preserve"><value>Success</value></data>
-  <data name="Frontend.Admin.OperationFailed" xml:space="preserve"><value>エラー</value></data>
-  <data name="Frontend.Admin.FailedToLoad" xml:space="preserve"><value>読み込み失敗</value></data>
-  <data name="Frontend.Admin.ModulesAddedSuccessfully" xml:space="preserve"><value>追加に成功しました</value></data>
-  <data name="Frontend.Admin.AddFailed" xml:space="preserve"><value>追加に失敗しました</value></data>
-  <data name="Frontend.Admin.UpdatedSuccessfully" xml:space="preserve"><value>Updated successfully</value></data>
-  <data name="Frontend.Admin.UpdateFailed" xml:space="preserve"><value>編集に失敗しました</value></data>
-  <data name="Frontend.Admin.DeletedSuccessfully" xml:space="preserve"><value>削除しました</value></data>
-  <data name="Frontend.Admin.DeleteFailed" xml:space="preserve"><value>削除に失敗しました</value></data>
-  <data name="Frontend.Admin.UploadedSuccessfully" xml:space="preserve"><value>アップロード完了</value></data>
-  <data name="Frontend.Admin.UploadFailed" xml:space="preserve"><value>アップロード失敗</value></data>
-  <data name="Frontend.Admin.CopiedSuccessfully" xml:space="preserve"><value>コピーしました</value></data>
-  <data name="Frontend.Admin.CopyFailed" xml:space="preserve"><value>コピー失敗</value></data>
-  <data name="Frontend.Admin.Notice" xml:space="preserve"><value>Notice</value></data>
-  <data name="Frontend.Admin.Warning" xml:space="preserve"><value>Warning</value></data>
-  <data name="Frontend.Admin.Error" xml:space="preserve"><value>エラー</value></data>
-  <data name="Frontend.Admin.Yes" xml:space="preserve"><value>はい</value></data>
-  <data name="Frontend.Admin.No" xml:space="preserve"><value>いいえ</value></data>
-  <data name="Frontend.Admin.EnabledAlternate" xml:space="preserve"><value>Enabled</value></data>
-  <data name="Frontend.Admin.Unknown" xml:space="preserve"><value>Unknown</value></data>
-  <data name="Frontend.Admin.NotSet" xml:space="preserve"><value>Not set</value></data>
-  <data name="Frontend.Admin.NoRecords" xml:space="preserve"><value>記録なし</value></data>
-  <data name="Frontend.Admin.EnterAKeyword" xml:space="preserve"><value>キーワードを入力してください</value></data>
-  <data name="Frontend.Admin.SelectAType" xml:space="preserve"><value>種類を選択</value></data>
-  <data name="Frontend.Admin.SelectStatus" xml:space="preserve"><value>ステータスを選択</value></data>
-  <data name="Frontend.Admin.Create" xml:space="preserve"><value>Create</value></data>
-  <data name="Frontend.Admin.Submit" xml:space="preserve"><value>Submit</value></data>
-  <data name="Frontend.Admin.View" xml:space="preserve"><value>View</value></data>
-  <data name="Frontend.Admin.SetAsDefault" xml:space="preserve"><value>デフォルトに設定</value></data>
-  <data name="Frontend.Admin.Test" xml:space="preserve"><value>テスト</value></data>
-  <data name="Frontend.Admin.ConnectedSuccessfully" xml:space="preserve"><value>接続しました</value></data>
-  <data name="Frontend.Admin.ConnectionFailed" xml:space="preserve"><value>Connection failed</value></data>
-  <data name="Frontend.Admin.PasswordIsRequired" xml:space="preserve"><value>パスワードは必須です！</value></data>
-  <data name="Frontend.Admin.ValueIsDuplicated" xml:space="preserve"><value>{0} は重複しています。</value></data>
-  <data name="Frontend.Admin.AdministratorsCannotDeleteThemselves" xml:space="preserve"><value>管理者は自分自身を削除できません！</value></data>
-  <data name="Frontend.Admin.AdministratorDoesNotExist" xml:space="preserve"><value>管理者が存在しません！</value></data>
-  <data name="Frontend.Admin.DeletedSuccessfullyEmphasis" xml:space="preserve"><value>削除しました！</value></data>
-  <data name="Frontend.Admin.WeChatLogFileDoesNotExist" xml:space="preserve"><value>WeChatログファイルが存在しません：</value></data>
-  <data name="Frontend.Admin.ValueMustBeLongerThan16Characters" xml:space="preserve"><value>{0} は 16 文字より長くする必要があります！</value></data>
-  <data name="Frontend.Admin.TheCurrentSessionIsNotLinkedToAnyXNCFModule" xml:space="preserve"><value>現在のセッションには、XNCF モジュールが関連付けられていません。</value></data>
-  <data name="Frontend.Admin.NoMatchingModuleWasFoundValueCallGetSessionModuleListFirstToConfirmThe" xml:space="preserve"><value>一致するモジュールが見つかりません：「{0}」。先に GetSessionModuleList を呼び出し、現在のセッションのモジュール一覧を確認してください。</value></data>
-  <data name="Frontend.Admin.ModuleNotFoundValueCallGetSessionModuleListFirstToConfirmTheAvailableModules" xml:space="preserve"><value>モジュールが見つかりません：「{0}」。先に GetSessionModuleList を呼び出し、利用できるモジュールを確認してください。</value></data>
-  <data name="Frontend.Admin.RuntimeRegistrationForModuleValueWasNotFoundSoDatabaseInformationCannot" xml:space="preserve"><value>モジュール {0} の実行時登録が見つからないため、データベース情報を読み取れません。</value></data>
-  <data name="Frontend.Admin.NoModuleIsRegisteredInTheSystem" xml:space="preserve"><value>システムに登録済みのモジュールはありません。</value></data>
-  <data name="Frontend.Admin.SenparcAiSettingWasNotLoadedCheckTheAppsettingsJsonConfiguration" xml:space="preserve"><value>SenparcAiSetting を読み取れませんでした。appsettings.json の設定を確認してください。</value></data>
-  <data name="Frontend.Admin.SenparcAiSettingAiPlatformIsStillUnSetSetAnAvailablePlatformInAppsettingsJson" xml:space="preserve"><value>SenparcAiSetting.AiPlatform はまだ UnSet です。先に appsettings.json で利用できるプラットフォームを設定してください。</value></data>
-  <data name="Frontend.Admin.TheAIKernelModuleIsNotInstalledOrNotEnabledSoTheSystem" xml:space="preserve"><value>このシステムでは AIKernel モジュールが未インストール、または無効のため、指定した AI モデルへ切り替えられません。</value></data>
-  <data name="Frontend.Admin.AIModelServiceCouldNotBeResolvedSoTheSpecifiedAIModelCannotBe" xml:space="preserve"><value>AIModelService を解決できなかったため、指定した AI モデルを読み込めません。</value></data>
-  <data name="Frontend.Admin.TheSelectedAIModelDoesNotExistValue" xml:space="preserve"><value>選択した AI モデルは存在しません: {0}</value></data>
-  <data name="Frontend.Admin.TheSelectedAIModelIsNotAChatTypeValue" xml:space="preserve"><value>選択中の AI モデルは Chat タイプではありません：{0}</value></data>
-  <data name="Frontend.Admin.TheCurrentUserIsNotSignedInSoRenewalIsNotPossible" xml:space="preserve"><value>現在のユーザーはログインしていないため、更新できません。</value></data>
-  <data name="Frontend.Admin.UserInformationDoesNotExist" xml:space="preserve"><value>ユーザー情報が存在しません！</value></data>
-  <data name="Frontend.Admin.TheUsernameDoesNotExistOrThePasswordIsIncorrectValue" xml:space="preserve"><value>ユーザー名が存在しないか、パスワードが正しくありません：{0}！</value></data>
-  <data name="Frontend.Admin.TheUsernameDoesNotExistOrThePasswordIsIncorrect" xml:space="preserve"><value>ユーザー名が存在しないか、パスワードが正しくありません！</value></data>
+  <data name="Frontend.001" xml:space="preserve"><value>拡張モジュール||拡張モジュール</value></data>
+  <data name="Frontend.002" xml:space="preserve"><value>ホーム||ホーム</value></data>
+  <data name="Frontend.003" xml:space="preserve"><value>データベース操作例||データベース操作例</value></data>
+  <data name="Frontend.004" xml:space="preserve"><value>追加||追加</value></data>
+  <data name="Frontend.005" xml:space="preserve"><value>追加||追加</value></data>
+  <data name="Frontend.006" xml:space="preserve"><value>編集||編集</value></data>
+  <data name="Frontend.007" xml:space="preserve"><value>削除||削除</value></data>
+  <data name="Frontend.008" xml:space="preserve"><value>キャンセル||キャンセル</value></data>
+  <data name="Frontend.009" xml:space="preserve"><value>確認||確認</value></data>
+  <data name="Frontend.010" xml:space="preserve"><value>確認||確認</value></data>
+  <data name="Frontend.011" xml:space="preserve"><value>保存する||保存する</value></data>
+  <data name="Frontend.012" xml:space="preserve"><value>閉じる||閉じる</value></data>
+  <data name="Frontend.013" xml:space="preserve"><value>戻る||戻る</value></data>
+  <data name="Frontend.014" xml:space="preserve"><value>検索||検索</value></data>
+  <data name="Frontend.015" xml:space="preserve"><value>検索||検索</value></data>
+  <data name="Frontend.016" xml:space="preserve"><value>リセット||リセット</value></data>
+  <data name="Frontend.017" xml:space="preserve"><value>更新||更新</value></data>
+  <data name="Frontend.018" xml:space="preserve"><value>アクション||アクション</value></data>
+  <data name="Frontend.019" xml:space="preserve"><value>名前||名前</value></data>
+  <data name="Frontend.020" xml:space="preserve"><value>種類||種類</value></data>
+  <data name="Frontend.021" xml:space="preserve"><value>ステータス||ステータス</value></data>
+  <data name="Frontend.022" xml:space="preserve"><value>メモ||メモ</value></data>
+  <data name="Frontend.023" xml:space="preserve"><value>説明||説明</value></data>
+  <data name="Frontend.024" xml:space="preserve"><value>詳細||詳細</value></data>
+  <data name="Frontend.025" xml:space="preserve"><value>構成||構成</value></data>
+  <data name="Frontend.026" xml:space="preserve"><value>管理する||管理する</value></data>
+  <data name="Frontend.027" xml:space="preserve"><value>リスト||リスト</value></data>
+  <data name="Frontend.028" xml:space="preserve"><value>アップロード||アップロード</value></data>
+  <data name="Frontend.029" xml:space="preserve"><value>ダウンロード||ダウンロード</value></data>
+  <data name="Frontend.030" xml:space="preserve"><value>インポート||インポート</value></data>
+  <data name="Frontend.031" xml:space="preserve"><value>エクスポート||エクスポート</value></data>
+  <data name="Frontend.032" xml:space="preserve"><value>有効||有効</value></data>
+  <data name="Frontend.033" xml:space="preserve"><value>無効||無効</value></data>
+  <data name="Frontend.034" xml:space="preserve"><value>すべて||すべて</value></data>
+  <data name="Frontend.035" xml:space="preserve"><value>データなし||データなし</value></data>
+  <data name="Frontend.036" xml:space="preserve"><value>コンテンツなし||コンテンツなし</value></data>
+  <data name="Frontend.037" xml:space="preserve"><value>選択してください||選択してください</value></data>
+  <data name="Frontend.038" xml:space="preserve"><value>記入してください||記入してください</value></data>
+  <data name="Frontend.039" xml:space="preserve"><value>入力してください||入力してください</value></data>
+  <data name="Frontend.040" xml:space="preserve"><value>追加日時||追加日時</value></data>
+  <data name="Frontend.041" xml:space="preserve"><value>開始時刻||開始時刻</value></data>
+  <data name="Frontend.042" xml:space="preserve"><value>終了時刻||終了時刻</value></data>
+  <data name="Frontend.043" xml:space="preserve"><value>作成||作成</value></data>
+  <data name="Frontend.044" xml:space="preserve"><value>更新日時||更新日時</value></data>
+  <data name="Frontend.045" xml:space="preserve"><value>ファイル名||ファイル名</value></data>
+  <data name="Frontend.046" xml:space="preserve"><value>ファイルサイズ||ファイルサイズ</value></data>
+  <data name="Frontend.047" xml:space="preserve"><value>アップロード日時||アップロード日時</value></data>
+  <data name="Frontend.048" xml:space="preserve"><value>選択を削除||選択を削除</value></data>
+  <data name="Frontend.049" xml:space="preserve"><value>ファイルを追加||ファイルを追加</value></data>
+  <data name="Frontend.050" xml:space="preserve"><value>ファイルを選択||ファイルを選択</value></data>
+  <data name="Frontend.051" xml:space="preserve"><value>前へ||前へ</value></data>
+  <data name="Frontend.052" xml:space="preserve"><value>次へ||次へ</value></data>
+  <data name="Frontend.053" xml:space="preserve"><value>成功しました||成功しました</value></data>
+  <data name="Frontend.054" xml:space="preserve"><value>失敗||失敗</value></data>
+  <data name="Frontend.055" xml:space="preserve"><value>成功||成功</value></data>
+  <data name="Frontend.056" xml:space="preserve"><value>エラー||エラー</value></data>
+  <data name="Frontend.057" xml:space="preserve"><value>読み込み失敗||読み込み失敗</value></data>
+  <data name="Frontend.058" xml:space="preserve"><value>追加に成功しました||追加に成功しました</value></data>
+  <data name="Frontend.059" xml:space="preserve"><value>追加に失敗しました||追加に失敗しました</value></data>
+  <data name="Frontend.060" xml:space="preserve"><value>更新成功||更新成功</value></data>
+  <data name="Frontend.061" xml:space="preserve"><value>編集に失敗しました||編集に失敗しました</value></data>
+  <data name="Frontend.062" xml:space="preserve"><value>削除しました||削除しました</value></data>
+  <data name="Frontend.063" xml:space="preserve"><value>削除に失敗しました||削除に失敗しました</value></data>
+  <data name="Frontend.064" xml:space="preserve"><value>アップロード完了||アップロード完了</value></data>
+  <data name="Frontend.065" xml:space="preserve"><value>アップロード失敗||アップロード失敗</value></data>
+  <data name="Frontend.066" xml:space="preserve"><value>コピーしました||コピーしました</value></data>
+  <data name="Frontend.067" xml:space="preserve"><value>コピー失敗||コピー失敗</value></data>
+  <data name="Frontend.068" xml:space="preserve"><value>通知||通知</value></data>
+  <data name="Frontend.069" xml:space="preserve"><value>警告||警告</value></data>
+  <data name="Frontend.070" xml:space="preserve"><value>エラー||エラー</value></data>
+  <data name="Frontend.071" xml:space="preserve"><value>はい||はい</value></data>
+  <data name="Frontend.072" xml:space="preserve"><value>いいえ||いいえ</value></data>
+  <data name="Frontend.073" xml:space="preserve"><value>有効||有効</value></data>
+  <data name="Frontend.074" xml:space="preserve"><value>不明||不明</value></data>
+  <data name="Frontend.075" xml:space="preserve"><value>未設定||未設定</value></data>
+  <data name="Frontend.076" xml:space="preserve"><value>記録なし||記録なし</value></data>
+  <data name="Frontend.077" xml:space="preserve"><value>キーワードを入力してください||キーワードを入力してください</value></data>
+  <data name="Frontend.078" xml:space="preserve"><value>種類を選択||種類を選択</value></data>
+  <data name="Frontend.079" xml:space="preserve"><value>ステータスを選択||ステータスを選択</value></data>
+  <data name="Frontend.080" xml:space="preserve"><value>作成||作成</value></data>
+  <data name="Frontend.081" xml:space="preserve"><value>送信||送信</value></data>
+  <data name="Frontend.082" xml:space="preserve"><value>表示||表示</value></data>
+  <data name="Frontend.083" xml:space="preserve"><value>デフォルトに設定||デフォルトに設定</value></data>
+  <data name="Frontend.084" xml:space="preserve"><value>テスト||テスト</value></data>
+  <data name="Frontend.085" xml:space="preserve"><value>接続しました||接続しました</value></data>
+  <data name="Frontend.086" xml:space="preserve"><value>接続失敗||接続失敗</value></data>
+  <data name="Frontend.087" xml:space="preserve"><value>パスワードは必須です！||パスワードは必須です！</value></data>
+  <data name="Frontend.088" xml:space="preserve"><value>{0} は重複しています。||{0} は重複しています。</value></data>
+  <data name="Frontend.089" xml:space="preserve"><value>管理者は自分自身を削除できません！||管理者は自分自身を削除できません！</value></data>
+  <data name="Frontend.090" xml:space="preserve"><value>管理者が存在しません！||管理者が存在しません！</value></data>
+  <data name="Frontend.091" xml:space="preserve"><value>削除しました！||削除しました！</value></data>
+  <data name="Frontend.092" xml:space="preserve"><value>WeChatログファイルが存在しません：||WeChatログファイルが存在しません：</value></data>
+  <data name="Frontend.093" xml:space="preserve"><value>{0} は 16 文字より長くする必要があります！||{0} は 16 文字より長くする必要があります！</value></data>
+  <data name="Frontend.094" xml:space="preserve"><value>現在のセッションには、XNCF モジュールが関連付けられていません。||現在のセッションには、XNCF モジュールが関連付けられていません。</value></data>
+  <data name="Frontend.095" xml:space="preserve"><value>一致するモジュールが見つかりません：「{0}」。先に GetSessionModuleList を呼び出し、現在のセッションのモジュール一覧を確認してください。||一致するモジュールが見つかりません：「{0}」。先に GetSessionModuleList を呼び出し、現在のセッションのモジュール一覧を確認してください。</value></data>
+  <data name="Frontend.096" xml:space="preserve"><value>モジュールが見つかりません：「{0}」。先に GetSessionModuleList を呼び出し、利用できるモジュールを確認してください。||モジュールが見つかりません：「{0}」。先に GetSessionModuleList を呼び出し、利用できるモジュールを確認してください。</value></data>
+  <data name="Frontend.097" xml:space="preserve"><value>モジュール {0} の実行時登録が見つからないため、データベース情報を読み取れません。||モジュール {0} の実行時登録が見つからないため、データベース情報を読み取れません。</value></data>
+  <data name="Frontend.098" xml:space="preserve"><value>システムに登録済みのモジュールはありません。||システムに登録済みのモジュールはありません。</value></data>
+  <data name="Frontend.099" xml:space="preserve"><value>SenparcAiSetting を読み取れませんでした。appsettings.json の設定を確認してください。||SenparcAiSetting を読み取れませんでした。appsettings.json の設定を確認してください。</value></data>
+  <data name="Frontend.100" xml:space="preserve"><value>SenparcAiSetting.AiPlatform はまだ UnSet です。先に appsettings.json で利用できるプラットフォームを設定してください。||SenparcAiSetting.AiPlatform はまだ UnSet です。先に appsettings.json で利用できるプラットフォームを設定してください。</value></data>
+  <data name="Frontend.101" xml:space="preserve"><value>このシステムでは AIKernel モジュールが未インストール、または無効のため、指定した AI モデルへ切り替えられません。||このシステムでは AIKernel モジュールが未インストール、または無効のため、指定した AI モデルへ切り替えられません。</value></data>
+  <data name="Frontend.102" xml:space="preserve"><value>AIModelService を解決できなかったため、指定した AI モデルを読み込めません。||AIModelService を解決できなかったため、指定した AI モデルを読み込めません。</value></data>
+  <data name="Frontend.103" xml:space="preserve"><value>選択した AI モデルは存在しません: {0}||選択した AI モデルは存在しません: {0}</value></data>
+  <data name="Frontend.104" xml:space="preserve"><value>選択中の AI モデルは Chat タイプではありません：{0}||選択中の AI モデルは Chat タイプではありません：{0}</value></data>
+  <data name="Frontend.105" xml:space="preserve"><value>現在のユーザーはログインしていないため、更新できません。||現在のユーザーはログインしていないため、更新できません。</value></data>
+  <data name="Frontend.106" xml:space="preserve"><value>ユーザー情報が存在しません！||ユーザー情報が存在しません！</value></data>
+  <data name="Frontend.107" xml:space="preserve"><value>ユーザー名が存在しないか、パスワードが正しくありません：{0}！||ユーザー名が存在しないか、パスワードが正しくありません：{0}！</value></data>
+  <data name="Frontend.108" xml:space="preserve"><value>ユーザー名が存在しないか、パスワードが正しくありません！||ユーザー名が存在しないか、パスワードが正しくありません！</value></data>
   <data name="Admin.Home.AgentsOverview" xml:space="preserve"><value>Agents 運用概要</value></data>
   <data name="Admin.Home.AgentsOverviewLive" xml:space="preserve"><value>リアルタイム</value></data>
   <data name="Admin.Home.AgentsManage" xml:space="preserve"><value>Agents を管理</value></data>
@@ -882,7 +831,7 @@
   <data name="Admin.Home.AgentsActive" xml:space="preserve"><value>アクティブ</value></data>
   <data name="Admin.Home.AgentsGroups" xml:space="preserve"><value>協働グループ</value></data>
   <data name="Admin.Home.AgentsChatting" xml:space="preserve"><value>対話中</value></data>
-  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>アクティブ</value></data>
+  <data name="Admin.Home.AgentsActiveTasks" xml:space="preserve"><value>アクティブなタスク</value></data>
   <data name="Admin.Home.AgentsWaitingOrPaused" xml:space="preserve"><value>待機 / 一時停止</value></data>
   <data name="Admin.Home.AiQuickDescription" xml:space="preserve"><value>Footer の AI クイックチャットから、必要なときに完全な会話とコンテキスト選択を開けます。</value></data>
   <data name="Admin.Home.AiQuickDialog" xml:space="preserve"><value>クイックチャットを開く</value></data>
@@ -921,797 +870,4 @@
   <data name="SystemMenu.TenantInfo" xml:space="preserve"><value>Tenant information</value></data>
   <data name="SystemMenu.ExtensionModules" xml:space="preserve"><value>Extension modules</value></data>
   <data name="SystemMenu.ModuleManagement" xml:space="preserve"><value>Module management</value></data>
-  <data name="Xncf.ModuleFunctionCatalog" xml:space="preserve"><value>モジュール Function 一覧と実行エントリ</value></data>
-  <data name="Xncf.ModuleFunctionAccessControl" xml:space="preserve"><value>NeuCharPivot の iframe タブでアクセス制御を管理</value></data>
-  <data name="Xncf.Capabilities" xml:space="preserve"><value>機能</value></data>
-  <data name="Xncf.ModuleCapabilities" xml:space="preserve"><value>モジュール機能</value></data>
-  <data name="Xncf.Refresh" xml:space="preserve"><value>更新</value></data>
-  <data name="Xncf.NoAdditionalInterfaces" xml:space="preserve"><value>追加のインターフェースは宣言されていません</value></data>
-  <data name="Xncf.RuntimeDataCapabilities" xml:space="preserve"><value>実行時およびデータ機能</value></data>
-  <data name="Xncf.RegisteredThreads" xml:space="preserve"><value>登録済みスレッド</value></data>
-  <data name="Xncf.DedicatedDatabase" xml:space="preserve"><value>専用データベース</value></data>
-  <data name="Xncf.DatabasePrefix" xml:space="preserve"><value>データベース接頭辞</value></data>
-  <data name="Xncf.DatabaseContext" xml:space="preserve"><value>データベースコンテキスト</value></data>
-  <data name="Xncf.DataTables" xml:space="preserve"><value>データテーブル</value></data>
-  <data name="Xncf.DataTablesAndMigrations" xml:space="preserve"><value>データテーブルとマイグレーション</value></data>
-  <data name="Xncf.DatabaseReauthenticationRequired" xml:space="preserve"><value>この領域にはデータベースのスキーマと統計情報が含まれます。続行するには現在の管理者パスワードを再入力してください。</value></data>
-  <data name="Xncf.CurrentAdministratorPassword" xml:space="preserve"><value>現在の管理者パスワード</value></data>
-  <data name="Xncf.VerifyAndView" xml:space="preserve"><value>認証して表示</value></data>
-  <data name="Xncf.EntityCount" xml:space="preserve"><value>エンティティ数</value></data>
-  <data name="Xncf.TablePrefix" xml:space="preserve"><value>テーブル接頭辞</value></data>
-  <data name="Xncf.AppliedMigrations" xml:space="preserve"><value>適用済みマイグレーション</value></data>
-  <data name="Xncf.PendingMigrations" xml:space="preserve"><value>保留中のマイグレーション</value></data>
-  <data name="Xncf.Table" xml:space="preserve"><value>テーブル</value></data>
-  <data name="Xncf.Entity" xml:space="preserve"><value>エンティティ</value></data>
-  <data name="Xncf.CurrentRowCount" xml:space="preserve"><value>現在の行数</value></data>
-  <data name="Xncf.Columns" xml:space="preserve"><value>列</value></data>
-  <data name="Xncf.MigrationHistory" xml:space="preserve"><value>マイグレーション履歴</value></data>
-  <data name="Xncf.LoadCapabilitiesFailed" xml:space="preserve"><value>モジュール機能の読み込みに失敗しました。</value></data>
-  <data name="Xncf.EnterCurrentAdministratorPassword" xml:space="preserve"><value>現在の管理者パスワードを入力してください。</value></data>
-  <data name="Xncf.PasswordVerificationFailed" xml:space="preserve"><value>パスワードの認証に失敗しました。</value></data>
-  <data name="Xncf.LoadDataTablesFailed" xml:space="preserve"><value>データテーブル情報の読み込みに失敗しました。</value></data>
-  <data name="Xncf.NeuCharPivotAccessControl" xml:space="preserve"><value>NeuCharPivot - アクセス制御</value></data>
-  <data name="Xncf.ModuleNotLoaded" xml:space="preserve"><value>モジュールが読み込まれていません。</value></data>
-  <data name="Xncf.PasswordRequired" xml:space="preserve"><value>パスワードを入力してください。</value></data>
-  <data name="Xncf.Function" xml:space="preserve"><value>Function</value></data>
-  <data name="Xncf.Key" xml:space="preserve"><value>キー</value></data>
-  <data name="Xncf.NeuCharPivot" xml:space="preserve"><value>NeuCharPivot</value></data>
-  <data name="Admin.Pagination.Goto" xml:space="preserve"><value>移動</value></data>
-  <data name="Admin.Pagination.PageSize" xml:space="preserve"><value>件/ページ</value></data>
-  <data name="Admin.Pagination.Total" xml:space="preserve"><value>合計 {total} 件</value></data>
-  <data name="Admin.Pagination.Page" xml:space="preserve"><value>ページ</value></data>
-
-  <data name="AdminChat.Settings.Title" xml:space="preserve"><value>Chat settings</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.ModeLabel" xml:space="preserve"><value>Mode</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.ModeTitle" xml:space="preserve"><value>Choose execution mode</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.ModeCaption" xml:space="preserve"><value>Strategy used by the next request in this conversation.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.LauncherModeCaption" xml:space="preserve"><value>This mode applies only to the next request; Plan and Execute use MAF Harness.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.HarnessAdvanced" xml:space="preserve"><value>Harness advanced settings</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.MaxIterations" xml:space="preserve"><value>Max iterations</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.MaxOutputTokens" xml:space="preserve"><value>Max output tokens</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.CapabilityNotice" xml:space="preserve"><value>FileMemory can only be changed with /harness file-memory on|off; Agent Skills and Hosted Web Search are off by default. Enabling them changes privacy, tool, and external-access boundaries.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.Close" xml:space="preserve"><value>Close chat settings</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Settings.Stop" xml:space="preserve"><value>Stop</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Mode.Simple" xml:space="preserve"><value>Chat</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Mode.SimpleDescription" xml:space="preserve"><value>One response without the MAF long-running task loop.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Mode.Plan" xml:space="preserve"><value>Plan</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Mode.PlanDescription" xml:space="preserve"><value>Plan first, then call tools as needed and wait for approval.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Mode.Execute" xml:space="preserve"><value>Execute</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Mode.ExecuteDescription" xml:space="preserve"><value>Enter MAF execution mode directly for well-defined tasks.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Command.Mode" xml:space="preserve"><value>Switch execution mode</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Command.Help" xml:space="preserve"><value>Show available commands</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Command.MaxToken" xml:space="preserve"><value>Set output limit</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Command.MaxIterations" xml:space="preserve"><value>Set Harness max iterations</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Command.Harness" xml:space="preserve"><value>Set Harness capabilities</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.Command.Loading" xml:space="preserve"><value>コマンドを読み込んでいます…</value></data>
-  <data name="AdminChat.Command.LoadFailed" xml:space="preserve"><value>コマンドを読み込めませんでした。もう一度お試しください。</value></data>
-  <data name="AdminChat.UserStats" xml:space="preserve"><value>Usage Stats</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsTitle" xml:space="preserve"><value>User Usage Statistics (AdminChat)</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsTip" xml:space="preserve"><value>Only the per-account session/message counts are shown. No session or message content is exposed.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.User" xml:space="preserve"><value>Account</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.Total" xml:space="preserve"><value>Sessions</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.Active" xml:space="preserve"><value>Active</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.Archived" xml:space="preserve"><value>Archived</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.Deleted" xml:space="preserve"><value>Deleted</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.Messages" xml:space="preserve"><value>Messages</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsCol.LastActive" xml:space="preserve"><value>Last Active</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.UserStatsLoadFailed" xml:space="preserve"><value>Failed to load user usage statistics</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="AdminChat.SuperAdminOnly" xml:space="preserve"><value>Only super administrators can view per-account usage statistics</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="Tenant.AdminUserCount" xml:space="preserve"><value>Admins</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="Tenant.DeleteCurrentTenantNotAllowed" xml:space="preserve"><value>You cannot delete the tenant currently in use!</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="Tenant.DeleteLastTenantNotAllowed" xml:space="preserve"><value>The system must keep at least one enabled tenant; the last tenant cannot be deleted!</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="Tenant.DeleteHasAdminUsers" xml:space="preserve"><value>Tenant {0} still has {1} admin account(s). Reassign or delete them before deleting the tenant!</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="Tenant.DeleteNotFound" xml:space="preserve"><value>Tenant not found!</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Title" xml:space="preserve"><value>PromptRange · Select a prompt</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Range" xml:space="preserve"><value>All ranges</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Tactic" xml:space="preserve"><value>All lanes</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Keyword" xml:space="preserve"><value>Search name, content, range or version</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Search" xml:space="preserve"><value>Search</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Retry" xml:space="preserve"><value>Reload</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Empty" xml:space="preserve"><value>No matching prompts. Try different filters.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Draft" xml:space="preserve"><value>Draft</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Preview" xml:space="preserve"><value>Prompt preview</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.SelectHint" xml:space="preserve"><value>Select a prompt on the left to preview its full content.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.InsertHint" xml:space="preserve"><value>Insert at the cursor (replace selected text), without sending or executing.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Cancel" xml:space="preserve"><value>Cancel</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Insert" xml:space="preserve"><value>Insert prompt</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.LoadFailed" xml:space="preserve"><value>Unable to load prompts. Please retry.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.AccessDenied" xml:space="preserve"><value>Your session expired or access was denied. Sign in again or contact an administrator.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Unavailable" xml:space="preserve"><value>PromptRange selector is unavailable. Check that the module is installed, enabled and updated.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.TargetChanged" xml:space="preserve"><value>The input changed or is no longer editable. Close the picker and select again.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.TooLong" xml:space="preserve"><value>The inserted content would exceed the input length limit. Shorten it first.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Sort" xml:space="preserve"><value>Sort by</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.SortScore" xml:space="preserve"><value>Score (current, high to low)</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.SortPromptCode" xml:space="preserve"><value>PromptCode (ascending)</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.AverageScore" xml:space="preserve"><value>Average score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.MaxScore" xml:space="preserve"><value>Highest score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.Unrated" xml:space="preserve"><value>Not rated</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptSelector.CurrentScore" xml:space="preserve"><value>Current score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Score" xml:space="preserve"><value>Rate (0–10)</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.View" xml:space="preserve"><value>View prompt</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Locate" xml:space="preserve"><value>Locate referenced text</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Remove" xml:space="preserve"><value>Remove reference (keep text)</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Unrated" xml:space="preserve"><value>Not rated</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Unavailable" xml:space="preserve"><value>PromptRange is unavailable or the request failed. Please retry.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.InvalidReference" xml:space="preserve"><value>The prompt reference is invalid. Insert the prompt again.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.InvalidScore" xml:space="preserve"><value>Enter a score from 0 to 10 with at most one decimal place.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.LastScoreWins" xml:space="preserve"><value>The last successful rating wins, whether manual or AI. All references share the current score.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.AIConfirm" xml:space="preserve"><value>Evaluate this input and reply against the PromptCode benchmark using AI? Model charges may apply. A successful rating replaces the current score.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.AIScore" xml:space="preserve"><value>Rate with AI</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.AIUnavailable" xml:space="preserve"><value>AI rating requires a benchmark and a corresponding completed reply.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Cancel" xml:space="preserve"><value>Cancel</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Save" xml:space="preserve"><value>Save manual score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.TooMany" xml:space="preserve"><value>At most 32 prompt references are allowed per message. Remove unused references first.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.RangeScores" xml:space="preserve"><value>Range score overview</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.ScoringTarget" xml:space="preserve"><value>Rating this PromptCode</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.LocateTarget" xml:space="preserve"><value>Locate rating target</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.DraftHint" xml:space="preserve"><value>Dragging only previews the score and green bar height. Changes take effect after saving the manual score.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.ChartHint" xml:space="preserve"><value>Green marks the rating target; a blue outline marks the preview. Clicking only previews a version and never changes the rating target. Scroll horizontally to browse all versions.</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.PreviewOnly" xml:space="preserve"><value>Read-only preview · does not affect your rating</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.CurrentScore" xml:space="preserve"><value>Current saved score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.HumanScore" xml:space="preserve"><value>Manual score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.RobotScore" xml:space="preserve"><value>AI score</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="PromptReference.Retry" xml:space="preserve"><value>Retry</value><comment>Auto-completed for locale parity from the English resource.</comment></data>
-  <data name="Frontend.Admin.GETNoBodyDataIsPassedThroughURLPlaceholders" xml:space="preserve"><value>GET (no body; data is passed through URL placeholders)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuBellWebHookSettings" xml:space="preserve"><value>NeuBell WebHook settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.POSTDefaultWithAJSONBody" xml:space="preserve"><value>POST (default, with a JSON body)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PUTWithARequestBody" xml:space="preserve"><value>PUT (with a request body)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ProviderFilter" xml:space="preserve"><value>Provider filter</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WebHookURL" xml:space="preserve"><value>WebHook URL</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WebHookSettings" xml:space="preserve"><value>WebHook settings</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WebHookRequestPayload" xml:space="preserve"><value>WebHook request payload</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ForExampleOperationsDutyBot" xml:space="preserve"><value>For example: operations duty bot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ThisRecordsRequestDataAndResultsForParameterTriggeredNeuBellNotificationsSettings" xml:space="preserve"><value>This records request data and results for parameter-triggered NeuBell notifications, settings-page tests, and monitored change notifications.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ActionValue" xml:space="preserve"><value>Action value ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Placeholders" xml:space="preserve"><value>Placeholders</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CompleteDefaultJSONPayload" xml:space="preserve"><value>Complete default JSON payload</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Configured" xml:space="preserve"><value>Configured</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Payload" xml:space="preserve"><value>Payload</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchNameURLOrProvider" xml:space="preserve"><value>Search name, URL, or Provider</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Count" xml:space="preserve"><value>Count ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AddWebHook" xml:space="preserve"><value>Add WebHook</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NotifyOnAdded" xml:space="preserve"><value>Notify on added</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Method" xml:space="preserve"><value>Method</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Time" xml:space="preserve"><value>Time</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoRequestLogsYet" xml:space="preserve"><value>No request logs yet.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TitlesAddedRemovedInThisEventJoinedWith" xml:space="preserve"><value>Titles added/removed in this event (joined with 、)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ItemID" xml:space="preserve"><value>Item ID ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ItemUpdatedAt" xml:space="preserve"><value>Item updated at</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ItemTitle" xml:space="preserve"><value>Item title ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ItemLinkAbsoluteWhenASiteRootIsConfigured" xml:space="preserve"><value>Item link (absolute when a site root is configured) ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Template" xml:space="preserve"><value>Template</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ClearKeep50" xml:space="preserve"><value>Clear (keep 50)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ChooseAddWebHookInTheUpperRightToConfigureAnExternalWebAPI" xml:space="preserve"><value>Choose Add WebHook in the upper right to configure an external WebAPI notification endpoint.</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LeaveEmptyToUseTheDefaultJSONPayloadValuesStartingWithOr" xml:space="preserve"><value>Leave empty to use the default JSON payload; values starting with { or [ are treated as JSON. For example: {</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LeaveEmptyForAllProviders" xml:space="preserve"><value>Leave empty for all Providers</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TenantIdentifierEmptyWithoutATenant" xml:space="preserve"><value>Tenant identifier (empty without a tenant)</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Removed" xml:space="preserve"><value>Removed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NotifyOnRemoved" xml:space="preserve"><value>Notify on removed</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Signature" xml:space="preserve"><value>Signature</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SigningSecret" xml:space="preserve"><value>Signing secret</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Result" xml:space="preserve"><value>Result</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Duration" xml:space="preserve"><value>Duration</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RequestBodyTemplate" xml:space="preserve"><value>Request body template</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RequestMethod" xml:space="preserve"><value>Request method</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RequestLogs" xml:space="preserve"><value>リクエストログ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoWebHooksYet" xml:space="preserve"><value>WebHookはまだありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NotificationTimeISO8601" xml:space="preserve"><value>通知時刻（ISO 8601）·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ConfiguredRequestsIncludeXNeuBellSignatureHMACSHA256" xml:space="preserve"><value>設定後のリクエストにはX-NeuBell-Signature（HMAC-SHA256）が付与されます</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SameFormatAsWorkflowTextTemplates" xml:space="preserve"><value>（Workflowテキストテンプレートと同じ形式、</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuCharPivotPanel" xml:space="preserve"><value>NeuCharPivotパネル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ProvitBlockListDragToReorder" xml:space="preserve"><value>Provit Block一覧（ドラッグで並べ替え）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AdminHomeAdminHome" xml:space="preserve"><value>admin-home（管理ホーム）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OneLineDescription" xml:space="preserve"><value>一行の説明</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ThemeColor" xml:space="preserve"><value>テーマカラー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ForExampleAdminHomeOperationsPanel" xml:space="preserve"><value>例：管理ホームの運用パネル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ColumnCount" xml:space="preserve"><value>列数</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CreatePanel" xml:space="preserve"><value>パネルを作成</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Send" xml:space="preserve"><value>送信</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BlockTitle" xml:space="preserve"><value>ブロックタイトル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BindAPanelProvitPanelToAPageSuchAsAdminHome" xml:space="preserve"><value>パネル（Provit Panel）をadmin-homeなどのページにバインドし、任意のXNCFモジュールのProvit Blockを組み合わせ、AI Chatによる作成・編集に対応します。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DisabledAlternate" xml:space="preserve"><value>無効</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ReferencesPrefilledFromMissingBlocksOnTheHomePage" xml:space="preserve"><value>ホームページの不足ブロックから参照情報を事前入力しました</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchPanelNameOrPageIdentifier" xml:space="preserve"><value>パネル名またはページ識別子を検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoBlocksYetClickAddBlockToChooseFromPivotFunctionsIn" xml:space="preserve"><value>ブロックはまだありません。「ブロックを追加」をクリックし、任意のXNCFモジュールのPivot Functionから選択してください。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleUID" xml:space="preserve"><value>モジュールUID：</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Orange" xml:space="preserve"><value>オレンジ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AddProvitBlock" xml:space="preserve"><value>Provit Blockを追加</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AddBlock" xml:space="preserve"><value>ブロックを追加</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Gray" xml:space="preserve"><value>グレー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ClickCreatePanelInTheUpperRightToBindThePanelTo" xml:space="preserve"><value>右上の「パネルを作成」をクリックして、admin-homeなどのページにパネルをバインドします。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DescribeYourNeedToAIInOneSentenceForExampleAddHost" xml:space="preserve"><value>AIに要件を1文で伝えてください。例：ホスト監視とToDoの2ブロックを3列にする</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Purple" xml:space="preserve"><value>紫</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Green" xml:space="preserve"><value>緑</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Blue" xml:space="preserve"><value>青</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoPanelsYet" xml:space="preserve"><value>パネルはまだありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectFunction" xml:space="preserve"><value>Functionを選択</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ChooseAPivotFunctionFromAnyXNCFModuleAsABlockFor" xml:space="preserve"><value>任意のXNCFモジュールのPivot Functionをこのパネルのブロックとして選択します。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectModule" xml:space="preserve"><value>モジュールを選択</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Panel" xml:space="preserve"><value>パネル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PanelName" xml:space="preserve"><value>パネル名</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PageIdentifier" xml:space="preserve"><value>ページ識別子</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionStatus" xml:space="preserve"><value>Functionの状態</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionAll" xml:space="preserve"><value>Function：すべて</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionAvailable" xml:space="preserve"><value>Function：利用可能</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionRemoved" xml:space="preserve"><value>Function：削除済み</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskStatus" xml:space="preserve"><value>LoopTaskの状態</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskLastFailed" xml:space="preserve"><value>LoopTask：前回失敗</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskCountdown" xml:space="preserve"><value>LoopTask：カウントダウン</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskAll" xml:space="preserve"><value>LoopTask：すべて</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskDisabled" xml:space="preserve"><value>LoopTask：無効</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskPending" xml:space="preserve"><value>LoopTask：待機中</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskRunning" xml:space="preserve"><value>LoopTask：実行中</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoopTaskNotConfigured" xml:space="preserve"><value>LoopTask：未設定</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuCharPivotModuleNavigation" xml:space="preserve"><value>NeuCharPivotモジュールナビゲーション</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuCharPivotAggregate" xml:space="preserve"><value>NeuCharPivot集約</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PivotExecution" xml:space="preserve"><value>Pivot実行</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkflowLinks" xml:space="preserve"><value>Workflow連携</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkflowTrigger" xml:space="preserve"><value>Workflowトリガー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkflowAll" xml:space="preserve"><value>Workflow：すべて</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkflowLinked" xml:space="preserve"><value>Workflow：連携済み</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkflowUnlinked" xml:space="preserve"><value>Workflow：未連携</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LastFailed" xml:space="preserve"><value>前回失敗</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AvailableTotal" xml:space="preserve"><value>利用可能 / 合計</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EnabledConfigured" xml:space="preserve"><value>有効 / 設定済み</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RemovedInCurrentVersion" xml:space="preserve"><value>現在のバージョンで削除済み</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SuccessFailed" xml:space="preserve"><value>成功 / 失敗</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Run" xml:space="preserve"><value>実行</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RunningCountdown" xml:space="preserve"><value>実行中 / カウントダウン</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ExecutionStatus" xml:space="preserve"><value>実行状態</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchModulesFunctionsOrWorkflows" xml:space="preserve"><value>モジュール、Function、Workflowを検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Module" xml:space="preserve"><value>モジュール</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleNavigation" xml:space="preserve"><value>モジュールナビゲーション</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleClosed" xml:space="preserve"><value>モジュールは停止中</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleStatus" xml:space="preserve"><value>モジュール状態</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleStatusUnavailable" xml:space="preserve"><value>モジュール状態：利用不可</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleStatusAll" xml:space="preserve"><value>モジュール状態：すべて</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleStatusAvailable" xml:space="preserve"><value>モジュール状態：利用可能</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoMatchingNeuCharPivot" xml:space="preserve"><value>一致するNeuCharPivotがありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Aggregate" xml:space="preserve"><value>集約</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ThisModuleIsNotInstalledOrEnabledFunctionsRetainTheirConfigurationBut" xml:space="preserve"><value>このモジュールは未インストールまたは無効です。Functionの設定は保持されますが、実行できません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AdjustTheFiltersOrOpenSettingsExecuteNeuCharPivotInAnyModuleTo" xml:space="preserve"><value>フィルターを調整するか、任意のモジュールで「設定/実行 → NeuCharPivot」を開き、先に操作パネルを生成してください。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ResetFilters" xml:space="preserve"><value>フィルターをリセット</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ReviewModulePanelsParameterizedFunctionsLoopTaskCountdownsAndWorkflowsTriggeredAfterCompletion" xml:space="preserve"><value>モジュールパネル、パラメーター付きFunction、LoopTaskのカウントダウン、完了後に起動するWorkflowをまとめて確認します。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GlobalFunctionProvitAccessControl" xml:space="preserve"><value>FunctionのグローバルProvitアクセス制御</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionNoLongerExistsPolicyRetainedAsRedundant" xml:space="preserve"><value>Functionは存在しません。ポリシーは冗長な設定として保持されます</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ApplyTheRestrictedPolicyToFunctionsInRestrictedModeOnlyBoundUsers" xml:space="preserve"><value>Functionに「制限付き」ポリシーを適用します。制限モードでは、紐付けられたユーザー、ロール、権限コードだけがグローバルProvitにアクセスできます。少なくとも1つを紐付けてください。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ConfigureDatabaseAccessPoliciesForFunctionsInAnyXNCFModuleByBinding" xml:space="preserve"><value>任意のXNCFモジュールのFunctionに、ユーザー、ロール、権限コードを紐付けたデータベースアクセスポリシーを設定します。データベースポリシーはコード属性を上書きします。モジュール削除後もポリシーは冗長設定として残り、再インストール後に自動的に再び有効になります。手動で削除した場合のみ消去されます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CodeBaseline" xml:space="preserve"><value>コードの基準</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CodeBaselineFunctionRenderAttribute" xml:space="preserve"><value>コードの基準（FunctionRenderAttribute）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AnySignedInAdministrator" xml:space="preserve"><value>ログイン済みの管理者</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SavePolicy" xml:space="preserve"><value>ポリシーを保存</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AllowedPermissionCodes" xml:space="preserve"><value>許可する権限コード</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AllowedUsers" xml:space="preserve"><value>許可するユーザー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AllowedRoles" xml:space="preserve"><value>許可するロール</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Restricted" xml:space="preserve"><value>制限付き</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ApplyToSelected" xml:space="preserve"><value>選択項目に適用</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoDatabasePolicyIsConfiguredTheCodeBaselineIsCurrentlyApplied" xml:space="preserve"><value>データベースポリシーは未設定です。現在はコードの基準に従います。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ExistingBindings" xml:space="preserve"><value>既存のバインド</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Apply" xml:space="preserve"><value>適用</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Open" xml:space="preserve"><value>公開</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CurrentDatabasePolicy" xml:space="preserve"><value>現在のデータベースポリシー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BulkRestricted" xml:space="preserve"><value>一括制限</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BulkRestrictedSettings" xml:space="preserve"><value>一括制限設定</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BulkOpen" xml:space="preserve"><value>一括公開</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BulkRestoreInheritance" xml:space="preserve"><value>継承を一括復元</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BulkClear" xml:space="preserve"><value>一括クリア</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BulkDisable" xml:space="preserve"><value>一括無効化</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchModuleFunction" xml:space="preserve"><value>モジュール / Functionを検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DatabasePolicy" xml:space="preserve"><value>データベースポリシー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NotSetCodeBaseline" xml:space="preserve"><value>未設定（コードの基準）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleUnavailable" xml:space="preserve"><value>モジュール利用不可</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleCleared" xml:space="preserve"><value>モジュールをクリア済み</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleClearedTheCodeBaselineCannotBeReadSoTheDatabaseRecord" xml:space="preserve"><value>モジュールはクリア済みでコードの基準を読み取れないため、データベース記録を基準にします。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Mode" xml:space="preserve"><value>モード</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Clear" xml:space="preserve"><value>クリア</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EffectivePolicy" xml:space="preserve"><value>有効なポリシー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TargetInformation" xml:space="preserve"><value>対象情報</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DisabledSupplemental" xml:space="preserve"><value>無効</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RetainedAsRedundantAfterSavingTakesEffectAutomaticallyAfterModuleReinstall" xml:space="preserve"><value>保存後は冗長設定として保持され、モジュール再インストール後に自動で有効になります</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PolicyMode" xml:space="preserve"><value>ポリシーモード</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.InheritCode" xml:space="preserve"><value>コードを継承</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RecordTheReasonForThisPolicyChangeForLaterAuditing" xml:space="preserve"><value>後の監査のため、このポリシー変更の理由を記録します</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Settings" xml:space="preserve"><value>設定</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ConfigureGlobalProvitAccessPolicy" xml:space="preserve"><value>グローバルProvitアクセスポリシーを設定</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AccessControl" xml:space="preserve"><value>アクセス制御</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EnterPermissionResourceCodes" xml:space="preserve"><value>権限リソースコードを入力</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EnterPermissionResourceCodesForExampleSandboxExecuteAnyMatchGrantsAccess" xml:space="preserve"><value>権限リソースコードを入力（例：sandbox.execute。いずれかに一致すれば許可）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectAdminUsers" xml:space="preserve"><value>管理者ユーザーを選択</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectAdminUsersAnyMatchGrantsAccess" xml:space="preserve"><value>管理者ユーザーを選択（いずれかに一致すれば許可）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectOrEnterRoleCodes" xml:space="preserve"><value>ロールコードを選択または入力</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectOrEnterRoleCodesAnyMatchGrantsAccess" xml:space="preserve"><value>ロールコードを選択または入力（いずれかに一致すれば許可）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.None" xml:space="preserve"><value>（なし）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ChatEditing" xml:space="preserve"><value>Chat編集</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ChatAgentCurrentXNCFModule" xml:space="preserve"><value>ChatAgent · 現在のXNCFモジュール</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ChatAgentSummarizesAllFunctionsIntoADeclarativeQuickActionPanelItDoes" xml:space="preserve"><value>ChatAgentはすべてのFunctionを宣言型のクイック操作パネルにまとめます。AIが生成したスクリプトや任意の内部メソッドは実行しません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuBellNotification" xml:space="preserve"><value>NeuBell通知</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionCallingIsDisabledDuringNeuCharPivotGenerationFullAdminChatStillLoadsOnly" xml:space="preserve"><value>NeuCharPivotの生成中はFunction Callingを無効にします。完全なAdminChatでは、セッションに明示的に関連付けられたモジュールが公開登録したFunctionRenderだけを読み込みます。Pivot/Workflowの実行時にもサーバー側の許可リストとモジュール状態を再確認します。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NotLinked" xml:space="preserve"><value>未連携</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ForExamplePutFrequentActionsInTheFirstGroupAndExposeOnly" xml:space="preserve"><value>例：よく使う操作を最初のグループに置き、必要なパラメーターだけを公開する</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SendAndUpdatePivot" xml:space="preserve"><value>送信してPivotを更新</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AllRequiredParametersAreCheckedAgainBeforeEnablingNothingRunsWhenThe" xml:space="preserve"><value>有効化前にすべての必須パラメーターを再検証します。モジュールが無効またはFunctionが削除済みの場合は実行しません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TriggerWorkflowAfterCompletion" xml:space="preserve"><value>完了後にWorkflowを起動</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CurrentReference" xml:space="preserve"><value>現在の参照：</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OpenFullAdminChat" xml:space="preserve"><value>完全なAdminChatを開く</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TheModuleIsNotInstalledOrEnabledAllPivotFunctionsAndScheduled" xml:space="preserve"><value>モジュールが未インストールまたは無効のため、すべてのPivot Functionとスケジュールタスクを基盤で無効化しています。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GenerateNeuCharPivotForThisModule" xml:space="preserve"><value>このモジュールのNeuCharPivotを生成</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GenerateInterface" xml:space="preserve"><value>インターフェースを生成</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AutomaticExecution" xml:space="preserve"><value>自動実行</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectAICompute" xml:space="preserve"><value>AI計算リソースを選択</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.IntervalSeconds" xml:space="preserve"><value>間隔（秒）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkflowCapabilityIsNotEnabledTheListRemainsVisibleButMobileCommands" xml:space="preserve"><value>Workflow機能は現在有効ではありません。リストは表示されますが、モバイルコマンドは動作しません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PersonalWeChatBot" xml:space="preserve"><value>個人WeChat Bot</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PersonalWeChatIntegration" xml:space="preserve"><value>個人WeChat連携</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PersonalWeChatIntegrationIsDisabledMobileCommandsWillNotEnterAdmin" xml:space="preserve"><value>個人WeChat連携は現在無効です。モバイルコマンドはAdminに入りません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CreateBindingConfiguration" xml:space="preserve"><value>バインド設定を作成</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AvailableWorkflows" xml:space="preserve"><value>利用可能なWorkflow</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CommandPrefixModelPageDataCommandPrefixModelPageDataRequireCommandPrefixRequiredOptional" xml:space="preserve"><value>コマンドプレフィックス @Model.PageData.CommandPrefix@(Model.PageData.RequireCommandPrefix ? " · 必須" : " · 任意")</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CompleteBindingInWeChat" xml:space="preserve"><value>WeChatでバインドを完了</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Copy" xml:space="preserve"><value>コピー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CurrentAdminUserID" xml:space="preserve"><value>現在のAdminユーザーID</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoWorkflowIsAvailableForTheCurrentAdministrator" xml:space="preserve"><value>現在の管理者が利用できるWorkflowはありません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CurrentCapabilities" xml:space="preserve"><value>現在の機能</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.MobileCommands" xml:space="preserve"><value>モバイルコマンド</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OpenPersonalWeChatBot" xml:space="preserve"><value>個人WeChat Botを開く</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BindTheCurrentAdministratorToAWeChatAccountToQueryAndRun" xml:space="preserve"><value>現在の管理者をWeChatアカウントにバインドすると、スマートフォンからWorkflowを確認・実行できます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SendTheBindingCodeToTheOtherPerson" xml:space="preserve"><value>バインドコードを相手に送信</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.QueryByTheCurrentAdministratorIDModelPageDataWorkflowUserIdSendingGetWorkflow" xml:space="preserve"><value>現在の管理者ID @Model.PageData.WorkflowUserId で検索します。スマートフォンで「Workflow一覧を取得」を送ると同じ結果が返ります。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchIDOrName" xml:space="preserve"><value>IDまたは名前を検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DatabaseBindingConfiguration" xml:space="preserve"><value>データベースバインド設定</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EnabledSupplemental" xml:space="preserve"><value>有効</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TheSystemStoresOnlyAnIrreversibleHashAfterCreationOrModificationSucceeds" xml:space="preserve"><value>システムには不可逆ハッシュのみ保存されます。作成または変更に成功したら、平文のバインドコードを対応するWeChatユーザーにすぐ送信してください。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AskTheOtherPersonToSendBindWeChatAccountAfterBindingSend" xml:space="preserve"><value>相手に「WeChatアカウントをバインド」を送ってもらいます。バインド後、「Workflow一覧を取得」を送ると、このページと同じ一覧を確認できます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoEnabledBindingConfigurationExistsCreateABindingForTheWeChatAccount" xml:space="preserve"><value>有効なバインド設定がありません。まず個人WeChat BotでWeChatアカウントのバインドを作成すると、スマートフォンが管理者を識別できます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.IntegrationStatus" xml:space="preserve"><value>連携状態</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FirstBinding" xml:space="preserve"><value>初回バインド</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PivotBlockIsNotInitialized" xml:space="preserve"><value>Pivot Blockは未初期化です</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OpenModuleNeuCharPivotSettings" xml:space="preserve"><value>モジュールのNeuCharPivot設定を開く</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OpenPanelSettingsAndPrefillTheCode" xml:space="preserve"><value>パネル設定を開き、コードを事前入力</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TheFunctionReferencedByThisBlockWasNotFoundInTheDatabase" xml:space="preserve"><value>このブロックが参照するFunctionがデータベースにありません。Functionを初期化または復元してから、パネル設定に戻って再選択してください。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ManagePanels" xml:space="preserve"><value>パネルを管理</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Text" xml:space="preserve"><value>日本語</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SimplifiedChinese" xml:space="preserve"><value>簡体字中国語</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SuzhouSenparcNetworkTechnologyCoLtd" xml:space="preserve"><value>蘇州盛派ネットワークテクノロジー有限公司</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FunctionCallingParameters" xml:space="preserve"><value>Function Callingパラメーター</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.XNCFModule" xml:space="preserve"><value>XNCFモジュール</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AcceptsRegularInputParametersOnly" xml:space="preserve"><value>通常のinputパラメーターのみ受け取る</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OpenAlternate" xml:space="preserve"><value>開く</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchWorkflowNameDescriptionParameters" xml:space="preserve"><value>Workflow名 / 説明 / パラメーターを検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoEnabledWorkflowIsAvailable" xml:space="preserve"><value>利用可能な有効Workflowはありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ClearSelection" xml:space="preserve"><value>選択をクリア</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AIQuickChat" xml:space="preserve"><value>AIクイックチャット</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AdminChatQuickChat" xml:space="preserve"><value>Admin Chatクイックチャット</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuBellReminder" xml:space="preserve"><value>NeuBell通知</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ShowsOnlyBrowserLogsCapturedAfterThisPageLoadedServerStdoutIs" xml:space="preserve"><value>このページの読み込み後に取得したブラウザーログのみ表示し、サーバーstdoutは含みません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CloseAll" xml:space="preserve"><value>すべて閉じる</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SwitchToTheFullPage" xml:space="preserve"><value>正式ページに切り替え</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoModuleCurrentlyProvidesNeuBellInformation" xml:space="preserve"><value>現在、NeuBell情報を提供するモジュールはありません。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoLogs" xml:space="preserve"><value>ログはありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ServerTime" xml:space="preserve"><value>サーバー時刻</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BrowserConsole" xml:space="preserve"><value>ブラウザーConsole</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Consume" xml:space="preserve"><value>消費</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ConsumeAll" xml:space="preserve"><value>すべて消費</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ClearAlternate" xml:space="preserve"><value>クリア</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ChooseModuleRemindersToShowInTheFooterTheSettingIsSaved" xml:space="preserve"><value>Footerに表示するモジュール通知を選択します。設定はこのアカウントのブラウザーに保存されます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SupportsPlainTextAndATagsWithAbsoluteHttpHttpsLinksOther" xml:space="preserve"><value>通常のテキストと絶対http/httpsリンクを持つ&lt;a&gt;タグに対応し、それ以外のHTMLはエンコードされます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OneHour" xml:space="preserve"><value>1時間</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.24Hours" xml:space="preserve"><value>24時間</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SevenDays" xml:space="preserve"><value>7日間</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AdminChatCommand" xml:space="preserve"><value>AdminChatコマンド</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AnonymousHTMLSnapshotSharing" xml:space="preserve"><value>匿名HTMLスナップショット共有</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.HarnessTaskTrace" xml:space="preserve"><value>Harnessタスクトレース</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkspacePDFPreview" xml:space="preserve"><value>Workspace PDFプレビュー</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkspaceName" xml:space="preserve"><value>Workspace名</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkspaceFilesAndPaths" xml:space="preserve"><value>Workspaceファイルとパス</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WorkspaceAssets" xml:space="preserve"><value>Workspaceアセット</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PreviousSection" xml:space="preserve"><value>前のセクション</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.UploadMaterials" xml:space="preserve"><value>資料をアップロード</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NextSection" xml:space="preserve"><value>次のセクション</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DownloadSaveAs" xml:space="preserve"><value>ダウンロード / 名前を付けて保存</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DownloadCurrentDirectoryZip" xml:space="preserve"><value>現在のディレクトリをダウンロード（.zip）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DoNotUseWorkspace" xml:space="preserve"><value>Workspaceを使用しない</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.StartDirectlyWithoutReferencingModules" xml:space="preserve"><value>モジュールを参照せずに開始</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AddCallableModulesOrWorkflowsToTheCurrentConversation" xml:space="preserve"><value>現在の会話に呼び出し可能なモジュールまたはWorkflowを追加</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectAWorkspaceForTheCurrentConversation" xml:space="preserve"><value>現在の会話のWorkspaceを選択</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AuthorizeSendingACompressedImageToTheVisionModelForThisTurn" xml:space="preserve"><value>このターンのみ圧縮画像をビジョンモデルに送信することを許可します。追加Tokenが発生する場合があります。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.RemoveFromThisTurnAndDeleteWorkspaceFiles" xml:space="preserve"><value>このターンから削除し、Workspaceファイルも削除</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AnyoneWithTheLinkCanViewThisSnapshot" xml:space="preserve"><value>リンクを持つ全員がこのスナップショットを閲覧できます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TaskTrace" xml:space="preserve"><value>タスクトレース</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ForExampleYieldCSampleProject" xml:space="preserve"><value>例：Yield C#サンプルプロジェクト</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SaveFile" xml:space="preserve"><value>ファイルを保存</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Allow" xml:space="preserve"><value>許可</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AllowAIToWriteFiles" xml:space="preserve"><value>AIによるファイル書き込みを許可</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AllowAIToExecutePython" xml:space="preserve"><value>AIによるPython実行を許可</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CloseAssetPanel" xml:space="preserve"><value>アセットパネルを閉じる</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ShareExpiration" xml:space="preserve"><value>共有の有効期限</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CreateReadOnlySnapshotLink" xml:space="preserve"><value>読み取り専用スナップショットリンクを作成</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AnonymousSnapshotLink" xml:space="preserve"><value>匿名スナップショットリンク</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CancelEditing" xml:space="preserve"><value>編集をキャンセル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Writable" xml:space="preserve"><value>書き込み可能</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CLIExecutable" xml:space="preserve"><value>実行可能CLI</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OptionalAddANoteOrRejectionReason" xml:space="preserve"><value>任意：補足説明または拒否理由を入力</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OpenInExternalBrowserReadOnly" xml:space="preserve"><value>外部ブラウザーで開く（読み取り専用）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ExpandToTheMaximumAvailableWidth" xml:space="preserve"><value>利用可能な最大幅まで展開</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ReferencedModules" xml:space="preserve"><value>参照モジュール</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CurrentSession" xml:space="preserve"><value>現在のセッション</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CurrentDirectoryIsEmpty" xml:space="preserve"><value>現在のディレクトリは空です</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Reject" xml:space="preserve"><value>拒否</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchModels" xml:space="preserve"><value>モデルを検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Undo" xml:space="preserve"><value>元に戻す</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CreateWorkspace" xml:space="preserve"><value>Workspaceを新規作成</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoHarnessTraces" xml:space="preserve"><value>Harnessトレースはありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Unsaved" xml:space="preserve"><value>未保存</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ViewLiveExecution" xml:space="preserve"><value>リアルタイム実行を表示</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SearchTracesToolsOrResults" xml:space="preserve"><value>トレース、ツール、結果を検索</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.FindingWorkspace" xml:space="preserve"><value>Workspaceを検索中…</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TextPreviewIsNotSupportedForThisFileType" xml:space="preserve"><value>このファイル形式はテキストプレビューに対応していません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NoMatchingFilesOrPaths" xml:space="preserve"><value>一致するファイルまたはパスがありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ManageAnonymousSharing" xml:space="preserve"><value>匿名共有を管理</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EditFile" xml:space="preserve"><value>ファイルを編集</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Vision" xml:space="preserve"><value>ビジョン</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Assets" xml:space="preserve"><value>アセット</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GoTo" xml:space="preserve"><value>移動</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GoToLine" xml:space="preserve"><value>行へ移動</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TheDefaultSystemPromptIsManagedByPromptRangeTheCurrentTextContains" xml:space="preserve"><value>既定のシステムプロンプトはPromptRangeで管理されます。現在のテキストは個人またはテナントの追加設定です。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ReferenceFileOrPath" xml:space="preserve"><value>、@@でファイルまたはパスを参照</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EnterToReferenceAFileOrPath" xml:space="preserve"><value>、@@を入力してファイルまたはパスを参照</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SupportsPlainTextAndATagsWithAbsoluteHttpHttpsLinksOtherAlternate" xml:space="preserve"><value>通常のテキストと絶対http/httpsリンクを持つ&lt;a&gt;タグに対応し、それ以外のHTMLはエンコードされます。</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Fork" xml:space="preserve"><value>フォーク</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Thinking" xml:space="preserve"><value>思考中</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.WaitingForToolConfirmation" xml:space="preserve"><value>ツールの確認待ち</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ReplayEventValue" xml:space="preserve"><value>再生イベント #{0} ·</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.PressCtrlEnterOrCmdEnterToStart" xml:space="preserve"><value>Ctrl + EnterまたはCmd + Enterで開始</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-
-  <data name="Frontend.Admin.NoValidShares" xml:space="preserve"><value>有効な共有はありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ValueMoreItems" xml:space="preserve"><value>残り{0}件</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ViewPreview" xml:space="preserve"><value>プレビューを表示</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ReturnToText" xml:space="preserve"><value>テキストに戻る</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TreeView" xml:space="preserve"><value>ツリー表示</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ViewSource" xml:space="preserve"><value>ソースを表示</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.LoadingPreview" xml:space="preserve"><value>プレビューを読み込み中…</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.MissingFunction" xml:space="preserve"><value>Functionがありません：</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectAllFilteredResults" xml:space="preserve"><value>現在のフィルター結果をすべて選択</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.SelectedValueValue" xml:space="preserve"><value>選択済み {0} / {1}</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.NeuBellWebHookSettingsAlternate" xml:space="preserve"><value>NeuBell · WebHook設定</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.EditWebHook" xml:space="preserve"><value>WebHookを編集</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AddWebHookAlternate" xml:space="preserve"><value>WebHookを追加</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-
-  <data name="Frontend.Admin.NoMatchingWorkflow" xml:space="preserve"><value>一致するWorkflowはありません</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.DatabasePoliciesValue" xml:space="preserve"><value>データベースポリシー {0}件</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.OrphanPoliciesValue" xml:space="preserve"><value>孤立ポリシー {0}件</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.AvailableWorkflowsAlternate" xml:space="preserve"><value>利用可能なWorkflow</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Panels" xml:space="preserve"><value>パネル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.UpToValueFiles" xml:space="preserve"><value>最大{0}ファイル</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ShowUnavailableModulesValue" xml:space="preserve"><value>利用できないモジュールを表示（{0}）</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ModuleVersion" xml:space="preserve"><value>モジュールバージョン</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-
-  <data name="Frontend.Admin.ValueTotal" xml:space="preserve"><value>合計{0}件</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ValuePerPage" xml:space="preserve"><value>{0}件/ページ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GoToAlternate" xml:space="preserve"><value>移動</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Page" xml:space="preserve"><value>ページ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TenPerPage" xml:space="preserve"><value>10件/ページ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.20PerPage" xml:space="preserve"><value>20件/ページ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.30PerPage" xml:space="preserve"><value>30件/ページ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.40PerPage" xml:space="preserve"><value>40件/ページ</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CommandPrefixValueRequired" xml:space="preserve"><value>コマンドプレフィックス {0} · 必須</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CommandPrefixValueOptional" xml:space="preserve"><value>コマンドプレフィックス {0} · 任意</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.HarnessDisabled" xml:space="preserve"><value>Harnessは無効です</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.BindWeChatAccount" xml:space="preserve"><value>WeChatアカウントをバインド</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.GetWorkflowList" xml:space="preserve"><value>Workflow一覧を取得</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.TheCurrentCommandPrefixIs" xml:space="preserve"><value>現在のコマンドプレフィックス：</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ValueValueItems" xml:space="preserve"><value>{0} / {1}件</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.Input" xml:space="preserve"><value>入力内容</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.ValueNewMessages" xml:space="preserve"><value>新着メッセージ{0}件</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-  <data name="Frontend.Admin.CommandPrefix" xml:space="preserve"><value>コマンドプレフィックス</value><comment>Auto-completed for locale parity using the neutral fallback.</comment></data>
-
-  <data name="WeixinClaw.Workflow.IntegrationDisabled" xml:space="preserve"><value>Workflow integration is disabled or the host has not loaded the NeuCharWorkflow module.</value></data>
-  <data name="WeixinClaw.Workflow.NoAvailable" xml:space="preserve"><value>No Workflows are currently available.</value></data>
-  <data name="WeixinClaw.Workflow.ListPrompt" xml:space="preserve"><value>Available Workflows are listed below. Send /workflow &lt;WorkflowId&gt; &lt;input&gt; next time to run a specific Workflow:</value></data>
-  <data name="WeixinClaw.Workflow.NotFound" xml:space="preserve"><value>The Workflow does not exist, is disabled, or the current administrator has no access.</value></data>
-  <data name="WeixinClaw.Workflow.Completed" xml:space="preserve"><value>Workflow "{0}" completed:
-{1}</value></data>
-  <data name="WeixinClaw.Workflow.Failed" xml:space="preserve"><value>Workflow "{0}" failed: {1}</value></data>
-  <data name="WeixinClaw.Workflow.HelpList" xml:space="preserve"><value>{0}workflow - List available Workflows and Workflow IDs</value></data>
-  <data name="WeixinClaw.Workflow.HelpExecute" xml:space="preserve"><value>{0}workflow &lt;WorkflowId&gt; &lt;input&gt; - Execute the specified Workflow</value></data>
-
-  <data name="Frontend.Admin.NeuCharPivotAccessControl" xml:space="preserve"><value>NeuCharPivot · アクセス制御</value></data>
-
-
-
-
-
-  <data name="Frontend.Admin.ConfigureDatabaseAccessPoliciesForFunctionsInAnyXNCFModuleByBindingAlternate" xml:space="preserve"><value>任意のXNCFモジュールのFunctionに、ユーザー、ロール、権限コードを紐付けたデータベースアクセスポリシーを設定します。データベースポリシーはコード属性を上書きします。モジュールをクリアした後も保持され、再インストール後に再び有効になります。手動で削除した場合のみ消去されます。</value></data>
-
-
-
-  <data name="Frontend.Admin.RefreshAlternate" xml:space="preserve"><value>更新</value></data>
-
-  <data name="Frontend.Admin.ValueFunctions" xml:space="preserve"><value>Function {0}個</value></data>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <data name="Frontend.Admin.GlobalAccessAllowed" xml:space="preserve"><value>グローバルアクセスを許可</value></data>
-
-  <data name="Frontend.Admin.GlobalAccessNotDeclared" xml:space="preserve"><value>グローバルアクセス未宣言</value></data>
-
-
-
-
-
-  <data name="Frontend.Admin.SourceDatabasePolicy" xml:space="preserve"><value>出典：データベースポリシー</value></data>
-
-  <data name="Frontend.Admin.EffectiveAfterReinstall" xml:space="preserve"><value>再インストール後に有効</value></data>
-
-  <data name="Frontend.Admin.SourceCodeAttributes" xml:space="preserve"><value>出典：コード属性</value></data>
-
-
-
-  <data name="Frontend.Admin.ActionsAlternate" xml:space="preserve"><value>操作</value></data>
-
-
-
-
-
-
-
-
-
-  <data name="Frontend.Admin.UnknownVersion" xml:space="preserve"><value>不明なバージョン</value></data>
-
-  <data name="Frontend.Admin.RetainedAsAnOrphanAfterSavingBecomesEffectiveAfterModuleReinstall" xml:space="preserve"><value>保存後は孤立設定として保持され、モジュール再インストール後に有効になります</value></data>
-
-  <data name="Frontend.Admin.TheFunctionNoLongerExistsThePolicyRemainsAsAnOrphan" xml:space="preserve"><value>Functionは存在しません。ポリシーは孤立設定として保持されます</value></data>
-
-
-
-  <data name="Frontend.Admin.DescriptionAlternate" xml:space="preserve"><value>説明</value></data>
-
-
-
-  <data name="Frontend.Admin.AllowedInGlobalProvit" xml:space="preserve"><value>グローバルProvitで許可</value></data>
-
-  <data name="Frontend.Admin.NotAllowedInGlobalProvit" xml:space="preserve"><value>グローバルProvitで不許可</value></data>
-
-  <data name="Frontend.Admin.TheModuleWasClearedSoTheCodeBaselineCannotBeReadThe" xml:space="preserve"><value>モジュールはクリア済みでコードの基準を読み取れないため、データベースポリシーを基準にします。</value></data>
-
-
-
-
-
-  <data name="Frontend.Admin.CreatedAt" xml:space="preserve"><value>作成日時</value></data>
-
-
-
-  <data name="Frontend.Admin.NotesAlternate" xml:space="preserve"><value>メモ</value></data>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <data name="Frontend.Admin.EnterPermissionCodesForExampleSandboxExecuteAnyMatchGrantsAccess" xml:space="preserve"><value>権限コードを入力（例：sandbox.execute。いずれかに一致すれば許可）</value></data>
-
-
-
-
-
-
-
-
-
-
-
-
-
-  <data name="Frontend.Admin.ApplyTheRestrictedPolicyToTheValueSelectedFunctionsInRestrictedMode" xml:space="preserve"><value>選択した{0}個のFunctionに「制限付き」ポリシーを適用します。制限モードでは、紐付けられたユーザー、ロール、権限コードのいずれかだけがグローバルProvitにアクセスできます。少なくとも1つを紐付けてください。</value></data>
-
-
-
-
-
-
-
-
-
-  <data name="Frontend.Admin.UnknownAlternate" xml:space="preserve"><value>不明</value></data>
-
-  <data name="Frontend.Admin.EffectiveAfterReinstallAlternate" xml:space="preserve"><value>再インストール後に有効</value></data>
-
-  <data name="Frontend.Admin.DoNotUseDatabasePoliciesFollowCodeAttributesOnlyAllowGlobalPivotGlobalPivotRoleCodesGlobalPivotPermi" xml:space="preserve"><value>データベースポリシーを使用せず、コード属性（AllowGlobalPivot / GlobalPivotRoleCodes / GlobalPivotPermissionCodes）だけに従います。</value></data>
-
-  <data name="Frontend.Admin.AnySignedInAdminCanAccessThisFunctionThroughGlobalProvitOverrides" xml:space="preserve"><value>ログイン済みの管理者は誰でもグローバルProvit経由でこのFunctionにアクセスできます（コードの制約を上書きするため注意してください）。</value></data>
-
-  <data name="Frontend.Admin.OnlyUsersRolesOrPermissionCodesBoundBelowAnyMatchMayAccess" xml:space="preserve"><value>下記で紐付けられたユーザー、ロール、権限コードのいずれかに一致する場合のみアクセスできます。それ以外のアカウントは拒否されます。</value></data>
-
-  <data name="Frontend.Admin.ExplicitlyDenyAllGlobalProvitAccessEvenWhenCodeAttributesAllowIt" xml:space="preserve"><value>コード属性が許可していても、すべてのグローバルProvitアクセスを明示的に拒否します。</value></data>
-
-  <data name="Frontend.Admin.PolicySaved" xml:space="preserve"><value>ポリシーを保存しました</value></data>
-
-  <data name="Frontend.Admin.SaveFailed" xml:space="preserve"><value>保存に失敗しました</value></data>
-
-  <data name="Frontend.Admin.ClearTheDatabasePolicyForValueValueTheCodeBaselineWillApply" xml:space="preserve"><value>{0} / {1} のデータベースポリシーを削除しますか？削除後はコードの基準に戻ります。</value></data>
-
-  <data name="Frontend.Admin.ClearPolicy" xml:space="preserve"><value>ポリシーを削除</value></data>
-
-  <data name="Frontend.Admin.PolicyCleared" xml:space="preserve"><value>ポリシーを削除しました</value></data>
-
-  <data name="Frontend.Admin.ClearFailed" xml:space="preserve"><value>削除に失敗しました</value></data>
-
-  <data name="Frontend.Admin.OpenAllValueSelectedFunctionsAnySignedInAdministratorCanAccessThem" xml:space="preserve"><value>選択した{0}個のFunctionをすべて「公開」しますか？（ログイン済みの管理者は誰でもアクセスできます）</value></data>
-
-  <data name="Frontend.Admin.DisableAllValueSelectedFunctionsGlobalProvitAccessWillAlwaysBeDenied" xml:space="preserve"><value>選択した{0}個のFunctionをすべて「無効」にしますか？（グローバルProvitアクセスを常に拒否します）</value></data>
-
-  <data name="Frontend.Admin.RestoreValueSelectedFunctionsToInheritCodeDatabasePoliciesWillNoLonger" xml:space="preserve"><value>選択した{0}個のFunctionを「コードを継承」に戻しますか？（データベースポリシーはコードの基準を上書きしなくなります）</value></data>
-
-  <data name="Frontend.Admin.ClearDatabasePoliciesForValueSelectedFunctionsRestoreTheCodeBaselineThis" xml:space="preserve"><value>選択した{0}個のFunctionのデータベースポリシーを削除しますか？コードの基準に戻り、元に戻せません。</value></data>
-
-  <data name="Frontend.Admin.ConfirmOperation" xml:space="preserve"><value>実行しますか？</value></data>
-
-  <data name="Frontend.Admin.BulkOperation" xml:space="preserve"><value>一括操作</value></data>
-
-  <data name="Frontend.Admin.ConfirmSupplemental" xml:space="preserve"><value>確認</value></data>
-
-  <data name="Frontend.Admin.BulkOperationCompletedValuePoliciesAffected" xml:space="preserve"><value>一括操作が完了しました。影響を受けたポリシー：{0}</value></data>
-
-  <data name="Frontend.Admin.BulkOperationFailed" xml:space="preserve"><value>一括操作に失敗しました</value></data>
-
-  <data name="Frontend.Admin.ChooseWhichModuleRemindersAppearInTheFooterTheSettingIsSaved" xml:space="preserve"><value>Footerに表示するモジュール通知を選択します。設定はこのアカウントのブラウザーに保存されます。</value></data>
-
-
-
-  <data name="Frontend.Admin.NeuBellReminders" xml:space="preserve"><value>NeuBell通知</value></data>
-
-  <data name="Frontend.Admin.Collapse" xml:space="preserve"><value>折りたたむ</value></data>
-  <data name="Frontend.Admin.ValueMoreClickToExpand" xml:space="preserve"><value>残り{0}件。クリックして展開</value></data>
-  <data name="Frontend.Admin.NeuBellTestReminder" xml:space="preserve"><value>NeuBellテスト通知</value></data>
-  <data name="Frontend.Admin.SentByAFunctionConsumeThisItemInFunctionOrClearAll" xml:space="preserve"><value>Functionから送信。Functionでこの通知を消費するか、現在の購読の通知をすべて消去できます。</value></data>
-  <data name="Frontend.Admin.DesktopBridgeRemoteConnectionReview" xml:space="preserve"><value>DesktopBridgeリモート接続審査</value></data>
-  <data name="Frontend.Admin.ValueDevicePairingRequestsAreWaitingForReview" xml:space="preserve"><value>処理待ちのデバイスペアリング要求が{0}件あります。</value></data>
-  <data name="Frontend.Admin.ThereAreNoPendingDevicePairingRequests" xml:space="preserve"><value>処理待ちのデバイスペアリング要求はありません。</value></data>
-  <data name="AdminChat.WorkflowCreation.Capabilities.Description" xml:space="preserve"><value>AI による Workflow 作成で利用できる安全なトリガー、ノード、FunctionRender を一覧します。グラフ設計の前に呼び出してください。</value></data>
-  <data name="AdminChat.WorkflowCreation.Validate.Description" xml:space="preserve"><value>保存せずに安全な Workflow グラフ案を検証します。手動トリガーと終了ノードが 1 つずつ必要です。</value></data>
-  <data name="AdminChat.WorkflowCreation.Create.Description" xml:space="preserve"><value>検証済み Workflow を作成し、要求に応じて有効化します。この操作には管理者の明示的な承認が必要です。</value></data>
-  <data name="AdminChat.WorkflowCreation.Name" xml:space="preserve"><value>Workflow 名（200 文字以内）。</value></data>
-  <data name="AdminChat.WorkflowCreation.DescriptionField" xml:space="preserve"><value>任意の Workflow 説明。</value></data>
-  <data name="AdminChat.WorkflowCreation.Trigger" xml:space="preserve"><value>AI 作成 Workflow は現在、手動トリガーのみ対応します。</value></data>
-  <data name="AdminChat.WorkflowCreation.Graph" xml:space="preserve"><value>nodes と edges を含む JSON グラフ。workflow_get_creation_capabilities が返すノード種別と FunctionRender 参照を使用してください。</value></data>
-  <data name="AdminChat.WorkflowCreation.Enabled" xml:space="preserve"><value>作成後に有効化するか。手動 Workflow も管理者の実行操作が必要です。</value></data>
-  <data name="AdminChat.OllamaToolSupportRequired" xml:space="preserve"><value>Ollama モデル {0} はツール呼び出しに対応していません。シンプルチャットモードに切り替えるか、tools capability を宣言しているモデルを選択してください。</value></data>
-  <data name="AdminChat.PromptShotting" xml:space="preserve"><value>プロンプト射撃</value></data>
-  <data name="AdminChat.PromptShotting.Range" xml:space="preserve"><value>射場を選択</value></data>
-  <data name="AdminChat.PromptShotting.ExistingRange" xml:space="preserve"><value>既存の射場</value></data>
-  <data name="AdminChat.PromptShotting.NewRange" xml:space="preserve"><value>新しい射場</value></data>
-  <data name="AdminChat.PromptShotting.SelectRange" xml:space="preserve"><value>射場を選択してください</value></data>
-  <data name="AdminChat.PromptShotting.RangeNamePlaceholder" xml:space="preserve"><value>新しい射場名を入力</value></data>
-  <data name="AdminChat.PromptShotting.RangeCount" xml:space="preserve"><value>{0} 個のプロンプト</value></data>
-  <data name="AdminChat.PromptShotting.Prompt" xml:space="preserve"><value>プロンプト</value></data>
-  <data name="AdminChat.PromptShotting.Model" xml:space="preserve"><value>AI モデル</value></data>
-  <data name="AdminChat.PromptShotting.DefaultParameters" xml:space="preserve"><value>現在のセッションの AI モデルと既定値（TopP 0.5、Temperature 0.5、MaxToken 2000）を使用します。</value></data>
-  <data name="AdminChat.PromptShotting.Save" xml:space="preserve"><value>保存</value></data>
-  <data name="AdminChat.PromptShotting.SaveAndRun" xml:space="preserve"><value>保存して射撃</value></data>
-  <data name="AdminChat.PromptShotting.SaveSuccess" xml:space="preserve"><value>{0} に保存しました</value></data>
-  <data name="AdminChat.PromptShotting.ShotSuccess" xml:space="preserve"><value>{0} を完了しました</value></data>
-  <data name="AdminChat.PromptShotting.Result" xml:space="preserve"><value>{0} の実行結果</value></data>
-  <data name="AdminChat.PromptShotting.OpenTarget" xml:space="preserve"><value>ターゲットを開いて移動</value></data>
-  <data name="AdminChat.PromptShotting.Unavailable" xml:space="preserve"><value>PromptRange を利用できません。</value></data>
-  <data name="AdminChat.PromptShotting.LoadFailed" xml:space="preserve"><value>射場の読み込みに失敗しました。</value></data>
-  <data name="AdminChat.PromptShotting.SaveFailed" xml:space="preserve"><value>プロンプトの保存に失敗しました。</value></data>
-  <data name="AdminChat.PromptShotting.PromptRequired" xml:space="preserve"><value>プロンプトを入力してください。</value></data>
-  <data name="AdminChat.PromptShotting.RangeRequired" xml:space="preserve"><value>射場を選択するか、新しい射場名を入力してください。</value></data>
-  <data name="AdminChat.PromptPreview.Preview" xml:space="preserve"><value>プレビュー</value></data>
-  <data name="AdminChat.PromptPreview.Source" xml:space="preserve"><value>ソース</value></data>
-  <data name="AdminChat.PromptPreview.Download" xml:space="preserve"><value>ダウンロード</value></data>
-  <data name="AdminChat.PromptPreview.Title" xml:space="preserve"><value>{0} 安全プレビュー</value></data>
-  <data name="AdminChat.Copied" xml:space="preserve"><value>コピーしました</value></data>
-  <data name="AdminChat.WorkspaceArtifact.Preview" xml:space="preserve"><value>右側でプレビュー：{0}</value></data>
-  <data name="AdminChat.WorkspaceArtifact.Download" xml:space="preserve"><value>元ファイルをダウンロード：{0}</value></data>
-  <data name="AdminChat.Workspace3D.Loading" xml:space="preserve"><value>安全な 3D プレビューを読み込み中…</value></data>
-  <data name="AdminChat.Workspace3D.LoadError" xml:space="preserve"><value>3D プレビューの読み込みに失敗しました</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogs.Parameter.Date" xml:space="preserve"><value>ログ日付</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogs.Parameter.DateHint" xml:space="preserve"><value>任意。yyyyMMdd 形式。省略時は今日</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogs.Parameter.Question" xml:space="preserve"><value>分析内容</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogs.Parameter.QuestionHint" xml:space="preserve"><value>調査する症状や証拠を説明</value></data>
-  <data name="AdminChat.Command.AnalyzeSystemLogs.Parameter.QuestionPlaceholder" xml:space="preserve"><value>分析内容を入力</value></data>
-  <data name="AdminChat.Command.HelpHint" xml:space="preserve"><value>利用可能なコマンドを表示</value></data>
-  <data name="AdminChat.Command.MaxTokenHint" xml:space="preserve"><value>推奨範囲 256–8000</value></data>
-  <data name="AdminChat.Command.Shortcuts" xml:space="preserve"><value>↑↓ 移動 · Tab/Enter 選択 · 1–9 クイック選択</value></data>
-  <data name="AdminChat.WorkspaceArtifact.FileChanges" xml:space="preserve"><value>このターンで {0} ファイルを変更</value></data>
-  <data name="AdminChat.WorkspaceArtifact.Created" xml:space="preserve"><value>追加</value></data>
-  <data name="AdminChat.WorkspaceArtifact.Changed" xml:space="preserve"><value>変更</value></data>
-  <data name="AdminChat.WorkspaceArtifact.Deleted" xml:space="preserve"><value>削除</value></data>
-  <data name="AdminChat.Action.OpenAgentTask" xml:space="preserve"><value>Agent タスクを開く：{0} #{1}</value></data>
-  <data name="AdminChat.Action.PreviewAgentTask" xml:space="preserve"><value>ライブプレビュー：{0} #{1}</value></data>
-  <data name="AdminChat.Action.AgentTaskPreviewTitle" xml:space="preserve"><value>Agent タスク実行プレビュー：{0} #{1}</value></data>
-  <data name="AdminChat.Action.OpenInTab" xml:space="preserve"><value>別ページで開く</value></data>
-  <data name="AdminChat.Action.AgentTask" xml:space="preserve"><value>Agent タスク</value></data>
-  <data name="AdminChat.Action.WorkflowRun" xml:space="preserve"><value>Workflow 実行</value></data>
-  <data name="AdminChat.Action.PreviewAsyncTask" xml:space="preserve"><value>{0}をプレビュー：{1} #{2}</value></data>
-  <data name="AdminChat.Action.OpenAsyncTask" xml:space="preserve"><value>{0}を別ページで開く：{1}</value></data>
-  <data name="AdminChat.Action.AsyncTaskPreviewTitle" xml:space="preserve"><value>{0}ライブプレビュー：{1} #{2}</value></data>
-  <data name="Admin.PivotPage.Invalid" xml:space="preserve"><value>ページ DSL はセキュリティ検証に合格しませんでした。</value></data>
-  <data name="Admin.PivotPage.NotFound" xml:space="preserve"><value>ページが見つからないか、現在の管理者が所有していません。</value></data>
-  <data name="Admin.PivotPage.ScopeDenied" xml:space="preserve"><value>ページのテナントまたは所有者が現在のコンテキストと一致しません。</value></data>
-  <data name="Admin.PivotPage.DraftCreated" xml:space="preserve"><value>ページの下書きを作成しました。まだ公開されていません。</value></data>
-  <data name="UserPivot.Title" xml:space="preserve"><value>マイページ</value></data>
-  <data name="UserPivot.Description" xml:space="preserve"><value>安全なページの下書きを作成し、プレビューして承認に送信します。</value></data>
-  <data name="UserPivot.PageKey" xml:space="preserve"><value>ページキー</value></data>
-  <data name="UserPivot.PageKeyPlaceholder" xml:space="preserve"><value>例：my-home</value></data>
-  <data name="UserPivot.PageTitle" xml:space="preserve"><value>ページタイトル</value></data>
-  <data name="UserPivot.TextContent" xml:space="preserve"><value>テキスト内容</value></data>
-  <data name="UserPivot.TextPlaceholder" xml:space="preserve"><value>表示する内容を入力</value></data>
-  <data name="UserPivot.SaveDraft" xml:space="preserve"><value>下書きを保存</value></data>
-  <data name="UserPivot.Preview" xml:space="preserve"><value>プレビュー</value></data>
-  <data name="UserPivot.Clear" xml:space="preserve"><value>クリア</value></data>
-  <data name="UserPivot.PreviewTitle" xml:space="preserve"><value>静的プレビュー</value></data>
-  <data name="UserPivot.PreviewEmpty" xml:space="preserve"><value>ページにはまだ内容がありません</value></data>
-  <data name="UserPivot.DraftRequired" xml:space="preserve"><value>ページキーとタイトルは必須です。</value></data>
-  <data name="UserPivot.PreviewRequired" xml:space="preserve"><value>先に下書きを保存してください。</value></data>
-  <data name="UserPivot.Drafts" xml:space="preserve"><value>マイページ</value></data>
-  <data name="UserPivot.NoDrafts" xml:space="preserve"><value>ページの下書きはまだありません</value></data>
-  <data name="UserPivot.Revision" xml:space="preserve"><value>リビジョン</value></data>
-  <data name="UserPivot.Published" xml:space="preserve"><value>公開済み</value></data>
-  <data name="UserPivot.Unpublished" xml:space="preserve"><value>未公開</value></data>
-  <data name="UserPivot.Loaded" xml:space="preserve"><value>ページの下書きを読み込みました</value></data>
-  <data name="Reviewer.Title" xml:space="preserve"><value>ChangeSet 審査</value></data>
-  <data name="Reviewer.Description" xml:space="preserve"><value>現在のテナントの保留中の安全な変更を確認します。</value></data>
-  <data name="Reviewer.Refresh" xml:space="preserve"><value>更新</value></data>
-  <data name="Reviewer.Owner" xml:space="preserve"><value>所有者</value></data>
-  <data name="Reviewer.Risk" xml:space="preserve"><value>リスク</value></data>
-  <data name="Reviewer.Approve" xml:space="preserve"><value>承認</value></data>
-  <data name="Reviewer.Approved" xml:space="preserve"><value>承認済み</value></data>
-  <data name="Reviewer.Empty" xml:space="preserve"><value>保留中の変更はありません</value></data>
-  <data name="UserPivot.Function" xml:space="preserve"><value>Function</value></data>
-  <data name="UserPivot.FunctionPlaceholder" xml:space="preserve"><value>許可された Function を選択</value></data>
-  <data name="UserPivot.AddFunction" xml:space="preserve"><value>Function を追加</value></data>
-  <data name="UserPivot.FunctionHelp" xml:space="preserve"><value>必須パラメーターがない、許可済みの tenant-scoped Function のみ表示されます。</value></data>
-  <data name="UserPivot.SubmitForReview" xml:space="preserve"><value>承認に提出</value></data>
-  <data name="UserPivot.SubmitRequired" xml:space="preserve"><value>先に下書きを保存してください。</value></data>
-  <data name="UserPivot.SubmittedForReview" xml:space="preserve"><value>独立レビューに提出しました。</value></data>
-  <data name="UserPivot.SubmitStateInvalid" xml:space="preserve"><value>下書きまたは計画済みのページ ChangeSet だけをレビューに提出できます。</value></data>
-  <data name="UserPivot.PublishApproved" xml:space="preserve"><value>承認済みバージョンを公開</value></data>
-  <data name="UserPivot.PublishApprovalRequired" xml:space="preserve"><value>公開するには独立した承認が必要です。</value></data>
-  <data name="UserPivot.PublishedAfterReview" xml:space="preserve"><value>独立レビュー後に公開しました。</value></data>
-  <data name="Xncf.InstallAndEnable" xml:space="preserve"><value>インストールして有効化</value></data>
-  <data name="Xncf.BatchInstallAndEnable" xml:space="preserve"><value>選択したモジュールを一括インストールして有効化</value></data>
-  <data name="Xncf.BatchInstall.SelectedCount" xml:space="preserve"><value>{0} 個のモジュールを選択中</value></data>
-  <data name="Xncf.BatchInstall.SelectAtLeastOne" xml:space="preserve"><value>新しいモジュールを少なくとも 1 つ選択してください。</value></data>
-  <data name="Xncf.BatchInstall.Confirm" xml:space="preserve"><value>選択した {0} 個のモジュールをインストールして有効化しますか？</value></data>
-  <data name="Xncf.BatchInstall.Title" xml:space="preserve"><value>モジュールを一括インストール</value></data>
-  <data name="Xncf.BatchInstall.Result" xml:space="preserve"><value>一括インストール結果</value></data>
-  <data name="Xncf.BatchInstall.Summary" xml:space="preserve"><value>{0} 個のモジュールを処理しました：成功 {1} 個、失敗 {2} 個。</value></data>
-  <data name="Xncf.BatchInstall.NoResult" xml:space="preserve"><value>一括インストールの結果を取得できませんでした。</value></data>
-  <data name="Xncf.BatchInstall.RequestFailed" xml:space="preserve"><value>モジュールの一括インストールと有効化に失敗しました。</value></data>
 </root>

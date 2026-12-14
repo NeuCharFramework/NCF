@@ -1,32 +1,23 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：AdminChatSession.cs
+    文件功能描述：后台对话会话
+    
+    
+    创建标识：Senparc - 20260325
+    
+    修改标识：Senparc - 20261021
+    修改描述：v0.11.1 会话关联工作区
 
-    File name: AdminChatSession.cs
-    File description: Related implementation.
+    修改标识：Senparc - 20261103
+    修改描述：保存分类内会话排序
 
-    Created by: Senparc - 20260325
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 完善后台聊天会话管理与排序
 
-    Modified by: Senparc - 20261021
-    Change description: v0.11.1 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261103
-    Change description: Updated module behavior and related support.
-
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261106
-    Change description: Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261106
+    修改描述：持久化非当前会话的未读提醒
 
 ----------------------------------------------------------------*/
 
@@ -38,32 +29,32 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     /// <summary>
-    /// Represents the Admin Chat Session.
+    /// AdminChatSession：管理后台聊天会话
     /// </summary>
-    [Table(Register.DATABASE_PREFIX + nameof(AdminChatSession))] //a prefix is required to prevent system-wide conflicts
+    [Table(Register.DATABASE_PREFIX + nameof(AdminChatSession))] //必须添加前缀，防止全系统中发生冲突
     [Serializable]
     public class AdminChatSession : EntityBase<int>
     {
         /// <summary>
-        /// Gets or sets the title.
+        /// 会话标题（从首条消息自动提取，最多150字符）
         /// </summary>
         [Required, MaxLength(150)]
         public string Title { get; private set; }
 
         /// <summary>
-        /// Gets or sets the user id.
+        /// 用户ID（外键到 AdminUserInfo）
         /// </summary>
         [Required]
         public int UserId { get; private set; }
 
         /// <summary>
-        /// Gets or sets the status.
+        /// 会话状态
         /// </summary>
         [Required]
         public ChatSessionStatus Status { get; private set; }
 
         /// <summary>
-        /// Gets or sets the last message time.
+        /// 最后一条消息时间
         /// </summary>
         public DateTime LastMessageTime { get; private set; }
 
@@ -77,15 +68,10 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         public int? SortOrder { get; private set; }
 
         /// <summary>
-        /// Gets or sets the has unread.
+        /// 后台任务已在用户未打开该会话时完成，等待阅读。
         /// </summary>
         public bool HasUnread { get; private set; }
 
-        /// <summary>
-        /// Sets the non-negative display order used when sorting sessions.
-        /// </summary>
-        /// <param name="sortOrder">The display order to store.</param>
-        /// <exception cref="ArgumentOutOfRangeException">Thrown when <paramref name="sortOrder"/> is negative.</exception>
         public void SetSortOrder(int sortOrder)
         {
             if (sortOrder < 0) throw new ArgumentOutOfRangeException(nameof(sortOrder));
@@ -93,18 +79,15 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Initializes an empty chat session for persistence.
+        /// 私有构造函数（供 EF Core 使用）
         /// </summary>
         private AdminChatSession() { }
 
         /// <summary>
-        /// Initializes an active chat session with optional workspace capabilities.
+        /// 创建新的聊天会话
         /// </summary>
-        /// <param name="title">The session title, truncated to the entity limit when needed.</param>
-        /// <param name="userId">The administrator owning the session.</param>
-        /// <param name="workspaceId">The optional workspace identifier.</param>
-        /// <param name="workspaceWriteEnabled">Whether workspace writes are enabled when a workspace is present.</param>
-        /// <param name="workspaceCliEnabled">Whether workspace CLI access is enabled when a workspace is present.</param>
+        /// <param name="title">会话标题</param>
+        /// <param name="userId">用户ID</param>
         public AdminChatSession(
             string title,
             int userId,
@@ -122,9 +105,8 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Replaces the session title and records the update time when non-empty input is supplied.
+        /// 更新会话标题
         /// </summary>
-        /// <param name="title">The replacement title.</param>
         public void UpdateTitle(string title)
         {
             if (!string.IsNullOrEmpty(title))
@@ -135,7 +117,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Sets the last-message timestamp to the current local time and records the update time.
+        /// 更新最后消息时间
         /// </summary>
         public void UpdateLastMessageTime()
         {
@@ -144,7 +126,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Stores the set unread.
+        /// 记录或清除未读提醒。正在查看的会话由调用方保持为已读。
         /// </summary>
         public void SetUnread(bool unread)
         {
@@ -154,7 +136,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Stores the archive.
+        /// 归档会话
         /// </summary>
         public void Archive()
         {
@@ -164,7 +146,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Stores the delete.
+        /// 删除会话（软删除，修改状态）
         /// </summary>
         public void Delete()
         {
@@ -174,7 +156,7 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Stores the restore.
+        /// 恢复会话
         /// </summary>
         public void Restore()
         {
@@ -184,20 +166,20 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
     }
 
     /// <summary>
-    /// Defines the available Chat Session Status values.
+    /// 聊天会话状态
     /// </summary>
     public enum ChatSessionStatus
     {
         /// <summary>
-        /// Represents the Active value.
+        /// 活跃中
         /// </summary>
         Active = 0,
         /// <summary>
-        /// Represents the Archived value.
+        /// 已归档
         /// </summary>
         Archived = 1,
         /// <summary>
-        /// Represents the Deleted value.
+        /// 已删除
         /// </summary>
         Deleted = 2
     }

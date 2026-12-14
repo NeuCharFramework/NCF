@@ -1,26 +1,16 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuBellSnapshotService.cs
-    File description: Related implementation.
+    文件名：NeuBellSnapshotService.cs
+    文件功能描述：聚合 XNCF 纽铃 Provider 并使用 NCF 全局缓存策略缓存快照
 
-    Created by: Senparc - 20260803
+    创建标识：Senparc - 20260803
 
-    Modified by: Senparc - 20260804
-    Change description: v0.3.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260804
+    修改描述：v0.3.0 新增后台同步管理与可配置多语言页脚
 
-    Modified by: Senparc - 20260804
-    Change description: v0.3.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20260804
+    修改描述：v0.3.0 将后台同步功能统一更名为 NeuBell/纽铃
 
 ----------------------------------------------------------------*/
 
@@ -53,11 +43,6 @@ public sealed class NeuBellSnapshotService
         _logger = logger;
     }
 
-    /// <summary>
-    /// Checks whether at least one NeuBell provider belongs to an open XNCF module.
-    /// </summary>
-    /// <param name="cancellationToken">Token used to query module availability.</param>
-    /// <returns><see langword="true"/> when one or more providers are available.</returns>
     public async Task<bool> HasAvailableProvidersAsync(
         CancellationToken cancellationToken = default)
     {
@@ -66,13 +51,6 @@ public sealed class NeuBellSnapshotService
         return providers.Count > 0;
     }
 
-    /// <summary>
-    /// Loads provider snapshots concurrently, using revision-aware short-lived caching
-    /// and ignoring providers that fail or return mismatched module metadata.
-    /// </summary>
-    /// <param name="context">The tenant/user context passed to providers.</param>
-    /// <param name="cancellationToken">Token used to cancel snapshot loading.</param>
-    /// <returns>The successfully retrieved provider snapshots.</returns>
     public async Task<IReadOnlyList<NeuBellSnapshot>> GetSnapshotsAsync(
         NeuBellRequestContext context,
         CancellationToken cancellationToken = default)
@@ -85,7 +63,7 @@ public sealed class NeuBellSnapshotService
         }
 
         var cache = CacheStrategyFactory.GetObjectCacheStrategyInstance();
-
+        // Provider 之间没有依赖，并行读取可避免总延迟随模块数线性增长。
         var snapshotTasks = providers
             .Select(provider => GetSnapshotAsync(provider, context, cache, cancellationToken))
             .ToArray();
@@ -93,15 +71,6 @@ public sealed class NeuBellSnapshotService
         return snapshots.Where(snapshot => snapshot != null).ToArray();
     }
 
-    /// <summary>
-    /// Reads one provider snapshot from revision-keyed cache or the provider with
-    /// a bounded timeout, validating the returned module UID.
-    /// </summary>
-    /// <param name="provider">The provider to query.</param>
-    /// <param name="context">The tenant/user request context.</param>
-    /// <param name="cache">The object cache.</param>
-    /// <param name="cancellationToken">Token used to cancel the provider call.</param>
-    /// <returns>The valid snapshot, or <see langword="null"/> when unavailable.</returns>
     private async Task<NeuBellSnapshot> GetSnapshotAsync(
         INeuBellProvider provider,
         NeuBellRequestContext context,
@@ -116,7 +85,7 @@ public sealed class NeuBellSnapshotService
             var snapshot = cache.Get<NeuBellSnapshot>(cacheKey);
             if (snapshot == null)
             {
-
+                // 单个可选模块不得长时间占用 Footer 状态请求。
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
                 timeout.CancelAfter(ProviderTimeout);
                 snapshot = await provider.GetSnapshotAsync(context, timeout.Token).ConfigureAwait(false);
@@ -129,7 +98,7 @@ public sealed class NeuBellSnapshotService
             if (snapshot != null
                 && !string.Equals(snapshot.ModuleUid, provider.ModuleUid, StringComparison.OrdinalIgnoreCase))
             {
-
+                // 拒绝身份不一致的快照，防止 Provider 绕过模块开放状态筛选。
                 _logger.LogWarning(
                     "纽铃 Provider {ProviderId} 返回了不匹配的 ModuleUid {SnapshotModuleUid}，已忽略。",
                     provider.ProviderId,

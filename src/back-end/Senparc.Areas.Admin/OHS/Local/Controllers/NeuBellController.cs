@@ -1,29 +1,20 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuBellController.cs
-    File description: Related implementation.
+    文件名：NeuBellController.cs
+    文件功能描述：Admin Footer 服务器时间、纽铃快照与实时变更流
 
-    Created by: Senparc - 20260803
 
-    Modified by: Senparc - 20260804
-    Change description: v0.3.0 Updated module behavior and related support.
+    创建标识：Senparc - 20260803
 
-    Modified by: Senparc - 20260804
-    Change description: v0.3.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260804
+    修改描述：v0.3.0 新增后台同步管理与可配置多语言页脚
 
-    Modified by: Senparc - 20260813
-    Change description: v0.5.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260804
+    修改描述：v0.3.0 将后台同步功能统一更名为 NeuBell/纽铃
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20260813
+    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
 ----------------------------------------------------------------*/
 
@@ -53,12 +44,6 @@ public sealed class NeuBellController : ControllerBase
     private readonly NeuBellProviderCatalog _providerCatalog;
     private readonly NeuBellChangeNotifier _changeNotifier;
 
-    /// <summary>
-    /// Initializes the authenticated NeuBell state and event-stream controller.
-    /// </summary>
-    /// <param name="snapshotService">The provider snapshot service.</param>
-    /// <param name="providerCatalog">The available provider catalog.</param>
-    /// <param name="changeNotifier">The provider-change notifier.</param>
     public NeuBellController(
         NeuBellSnapshotService snapshotService,
         NeuBellProviderCatalog providerCatalog,
@@ -69,12 +54,6 @@ public sealed class NeuBellController : ControllerBase
         _changeNotifier = changeNotifier;
     }
 
-    /// <summary>
-    /// Returns owner/tenant-scoped NeuBell snapshots and indicates which providers
-    /// support direct consumption.
-    /// </summary>
-    /// <param name="cancellationToken">Token used to cancel provider reads.</param>
-    /// <returns>JSON provider snapshots and current server time.</returns>
     [HttpGet("state")]
     public async Task<IActionResult> GetState(CancellationToken cancellationToken)
     {
@@ -101,12 +80,9 @@ public sealed class NeuBellController : ControllerBase
     }
 
     /// <summary>
-    /// Consumes all or one item from an available consumable NeuBell provider and
-    /// publishes a change notification when consumption succeeds.
+    /// 消费当前管理员可见的纽铃。Provider 未声明消费能力时返回冲突，调用方应仅导航到业务详情，
+    /// 不能把“查看”当成“已处理”。
     /// </summary>
-    /// <param name="request">The provider/item selection and consume-all flag.</param>
-    /// <param name="cancellationToken">Token used to cancel provider access.</param>
-    /// <returns>The consumed count or a validation/provider capability error.</returns>
     [HttpPost("consume")]
     public async Task<IActionResult> Consume(
         [FromBody] NeuBellConsumeRequest request,
@@ -140,15 +116,10 @@ public sealed class NeuBellController : ControllerBase
         return Ok(new { consumedCount });
     }
 
-    /// <summary>
-    /// Streams provider-change notifications as Server-Sent Events until cancellation.
-    /// </summary>
-    /// <param name="cancellationToken">Token used to close the stream.</param>
-    /// <returns>A task representing the SSE response lifetime.</returns>
     [HttpGet("events")]
     public async Task GetEvents(CancellationToken cancellationToken)
     {
-
+        // EventSource 对 204 不会自动重连；无 Provider 时不保留长连接占用浏览器连接池。
         if (!await _snapshotService.HasAvailableProvidersAsync(cancellationToken).ConfigureAwait(false))
         {
             Response.StatusCode = StatusCodes.Status204NoContent;
@@ -175,14 +146,10 @@ public sealed class NeuBellController : ControllerBase
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
-
+            // 浏览器关闭页面时正常结束流。
         }
     }
 
-    /// <summary>
-    /// Creates a NeuBell request context from the authenticated principal identity.
-    /// </summary>
-    /// <returns>The provider request context.</returns>
     private NeuBellRequestContext CreateContext()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)

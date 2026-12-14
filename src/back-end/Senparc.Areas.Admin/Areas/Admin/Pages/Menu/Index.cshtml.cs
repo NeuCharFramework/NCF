@@ -1,23 +1,14 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: Index.cshtml.cs
-    File description: Index.cshtml related feature implementation
+    文件名：Index.cshtml.cs
+    文件功能描述：Index.cshtml 相关功能实现
 
-    Created by: Senparc - 20200724
 
-    Modified by: Senparc - 20260915
-    Change description: v0.8.0 Updated module behavior and related support.
+    创建标识：Senparc - 20200724
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20260915
+    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
 ----------------------------------------------------------------*/
 using System;
@@ -47,26 +38,19 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         public int PageIndex { get; set; } = 1;
 
         /// <summary>
-        /// Gets or sets the one-based page number used when loading the menu list.
+        /// 
         /// </summary>
         public PagedList<SysMenu> SysMenus { get; set; }
 
         /// <summary>
-        /// Loads the newest menu records for the requested page.
+        /// 
         /// </summary>
-        /// <returns>A completed task after <see cref="SysMenus"/> has been populated.</returns>
+        /// <returns></returns>
         public async Task OnGetAsync()
         {
             SysMenus = await _sysMenuService.GetObjectListAsync(PageIndex, 10, _ => true, _ => _.AddTime, Ncf.Core.Enums.OrderingType.Descending);
         }
 
-        /// <summary>
-        /// Deletes the menu records identified by the submitted identifiers and redirects
-        /// back to the menu list.
-        /// </summary>
-        /// <param name="ids">The menu identifiers to delete.</param>
-        /// <returns>A redirect to the menu index page.</returns>
-        /// <exception cref="NullReferenceException">Thrown when the request body does not provide an identifier array.</exception>
         public IActionResult OnPostDelete(string[] ids)
         {
             foreach (var id in ids)
@@ -78,12 +62,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// Reorders menus within each parent group according to the submitted identifier order,
-        /// persists changed sort values, and refreshes the cached menu DTOs.
-        /// Invalid, empty, or unknown identifier lists are returned as a failed response.
+        /// 配置模式：保存整棵树“菜单/页面”的拖拽/数字排序结果，按父级分组真实更新 Sort 数值
         /// </summary>
-        /// <param name="request">The ordered menu identifier list supplied by the client.</param>
-        /// <returns>An <see cref="OkObjectResult"/> indicating whether the reorder request was accepted.</returns>
+        /// <param name="request">按从上到下（深度优先）顺序排列的“菜单/页面”Id 列表</param>
+        /// <returns></returns>
         public async Task<IActionResult> OnPostReorderAsync([FromBody] MenuReorderRequest request)
         {
             if (request?.Ids == null || request.Ids.Count == 0)
@@ -107,12 +89,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 return Ok(false, "未找到可排序的菜单");
             }
 
-
+            // 仅处理“菜单/页面”类型（前端只提交这两类，这里做兜底），按钮类型不参与排序
             var sortableMenus = menus
                 .Where(_ => _.MenuType == MenuType.菜单 || _.MenuType == MenuType.页面)
                 .ToList();
 
-
+            // 按父级分组：同一父级下的子节点按提交顺序（从上到下）分配 Sort 数值
             var parentGroups = new Dictionary<string, List<(int Index, SysMenu Menu)>>();
             foreach (var menu in sortableMenus)
             {
@@ -133,7 +115,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 for (int i = 0; i < ordered.Count; i++)
                 {
                     var menu = ordered[i].Menu;
-
+                    // 左侧菜单按 Sort 降序渲染：位置越靠前（index 越小），Sort 数值越大
                     int newSort = (total - i) * 10;
                     if (menu.Sort != newSort)
                     {
@@ -149,7 +131,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 await _sysMenuService.SaveObjectListAsync(toUpdate);
             }
 
-
+            // 刷新菜单缓存，使左侧菜单顺序立即生效
             await _sysMenuService.GetMenuDtoByCacheAsync(true);
 
             return Ok(true);
@@ -157,13 +139,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     }
 
     /// <summary>
-    /// Represents the ordered menu identifiers submitted by the drag-and-drop menu editor.
+    /// 菜单排序请求（按深度优先顺序提交全部“菜单/页面”节点 Id）
     /// </summary>
     public class MenuReorderRequest
     {
-        /// <summary>
-        /// Gets or sets menu identifiers in their desired display order.
-        /// </summary>
         public List<string> Ids { get; set; }
     }
 }

@@ -4,7 +4,6 @@ using Senparc.Areas.Admin.Domain.Services;
 using Senparc.Ncf.Core.Authorization;
 using Senparc.Ncf.Core.WorkContext;
 using Senparc.Ncf.Core.WorkContext.Provider;
-using Senparc.Ncf.Shared.Abstractions.Pivot;
 using System;
 
 namespace Senparc.Areas.Admin.Tests.Domain.Services;
@@ -90,17 +89,8 @@ public class NeuCharPivotGlobalFunctionAccessTests
         Assert.IsFalse(NeuCharPivotGlobalFunctionService.MatchesFunctionKey(descriptor, "Unknown"));
     }
 
-    [TestMethod]
-    public void PageFunctionScope_ShouldBeExplicitlyTenantScoped()
-    {
-        Assert.IsFalse(NeuCharPivotGlobalFunctionService.IsTenantScopedPageFunction(
-            CreateDescriptor()));
-        Assert.IsTrue(NeuCharPivotGlobalFunctionService.IsTenantScopedPageFunction(
-            CreateDescriptor(pageScope: PivotPageScope.Tenant | PivotPageScope.Owner)));
-    }
 
-
-    #region Legacy section
+    #region 数据库访问策略（DB 覆盖代码属性）
 
     [TestMethod]
     public async Task OpenPolicy_ShouldOverrideCodeRestriction()
@@ -111,7 +101,7 @@ public class NeuCharPivotGlobalFunctionAccessTests
             .ReturnsAsync(false);
         var service = new NeuCharPivotGlobalAccessService(workContext.Object, permissions.Object);
 
-
+        // 代码基线要求 sandbox-admin 角色，数据库策略“开放”覆盖
         var denial = await service.GetDenialReasonAsync(
             CreateDescriptor(new[] { "sandbox-admin" }, new[] { "sandbox.execute" }),
             CreatePolicy(NeuCharFunctionProvitAccess.AccessModeOpen));
@@ -129,7 +119,7 @@ public class NeuCharPivotGlobalFunctionAccessTests
         var permissions = new Mock<ICheckPermission>();
         var service = new NeuCharPivotGlobalAccessService(workContext.Object, permissions.Object);
 
-
+        // 代码基线完全允许，数据库策略“禁用”覆盖
         var denial = await service.GetDenialReasonAsync(
             CreateDescriptor(),
             CreatePolicy(NeuCharFunctionProvitAccess.AccessModeDeny));
@@ -203,7 +193,7 @@ public class NeuCharPivotGlobalFunctionAccessTests
             new Mock<ICheckPermission>().Object);
         var inheritPolicy = CreatePolicy(NeuCharFunctionProvitAccess.AccessModeInherit);
 
-
+        // 继承策略（及 null 策略）都回退到代码属性：viewer 不匹配 sandbox-admin
         var denial = await service.GetDenialReasonAsync(
             CreateDescriptor(new[] { "sandbox-admin" }),
             inheritPolicy);
@@ -217,14 +207,14 @@ public class NeuCharPivotGlobalFunctionAccessTests
     [TestMethod]
     public void ResolveExposureAllowed_ShouldApplyDatabasePolicyOverCodeAttribute()
     {
-
+        // 代码不允许全局：Open / Restricted 策略可开启
         Assert.IsFalse(NeuCharPivotGlobalAccessService.ResolveExposureAllowed(false, null));
         Assert.IsTrue(NeuCharPivotGlobalAccessService.ResolveExposureAllowed(
             false, CreatePolicy(NeuCharFunctionProvitAccess.AccessModeOpen)));
         Assert.IsTrue(NeuCharPivotGlobalAccessService.ResolveExposureAllowed(
             false, CreatePolicy(NeuCharFunctionProvitAccess.AccessModeRestricted, roleCodes: new[] { "a" })));
 
-
+        // 代码允许全局：Deny 策略可关闭，Inherit / null 保持代码值
         Assert.IsFalse(NeuCharPivotGlobalAccessService.ResolveExposureAllowed(
             true, CreatePolicy(NeuCharFunctionProvitAccess.AccessModeDeny)));
         Assert.IsTrue(NeuCharPivotGlobalAccessService.ResolveExposureAllowed(
@@ -299,8 +289,7 @@ public class NeuCharPivotGlobalFunctionAccessTests
 
     private static NeuCharFunctionDescriptor CreateDescriptor(
         IReadOnlyList<string> roles = null,
-        IReadOnlyList<string> permissions = null,
-        PivotPageScope pageScope = PivotPageScope.None) =>
+        IReadOnlyList<string> permissions = null) =>
         new(
             "sandbox",
             "Sandbox",
@@ -313,6 +302,5 @@ public class NeuCharPivotGlobalFunctionAccessTests
             AllowGlobalPivot: true,
             GlobalPivotRoleCodes: roles,
             GlobalPivotPermissionCodes: permissions,
-            MethodName: "Create",
-            PivotPageScope: pageScope);
+            MethodName: "Create");
 }

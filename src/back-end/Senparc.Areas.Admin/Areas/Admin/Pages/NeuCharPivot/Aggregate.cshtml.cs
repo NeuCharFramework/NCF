@@ -1,26 +1,17 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：Aggregate.cshtml.cs
+    文件功能描述：集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
-    File name: Aggregate.cshtml.cs
-    File description: Related implementation.
 
-    Created by: Senparc - 20260809
+    创建标识：Senparc - 20260809
 
-    Modified by: Senparc - 20260813
-    Change description: v0.5.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260813
+    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
-    Modified by: Senparc - 20260829
-    Change description: v0.7.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20260829
+    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
 
 ----------------------------------------------------------------*/
 
@@ -55,10 +46,6 @@ public class AggregateModel(
     private readonly IWorkflowFunctionCallingProvider _workflowProvider = workflowProviders?.FirstOrDefault();
     private readonly IAdminWorkContextProvider _adminWorkContextProvider = adminWorkContextProvider;
 
-    /// <summary>
-    /// Consumes pending NeuCharPivot provider changes and wakes NeuBell subscribers
-    /// when the page is opened.
-    /// </summary>
     public async Task OnGetAsync()
     {
         if (neuBellProvider.ConsumeAll() > 0)
@@ -69,11 +56,6 @@ public class AggregateModel(
         }
     }
 
-    /// <summary>
-    /// Builds the aggregate NeuCharPivot view containing module snapshots, function
-    /// availability, loop-task status, workflow options, and execution statistics.
-    /// </summary>
-    /// <returns>An HTTP 200 response containing the aggregate dashboard model.</returns>
     public async Task<IActionResult> OnGetListAsync()
     {
         var snapshots = await pivotService.GetAllSnapshotsAsync(HttpContext.RequestAborted).ConfigureAwait(false);
@@ -176,12 +158,6 @@ public class AggregateModel(
         });
     }
 
-    /// <summary>
-    /// Loads workflow function-calling descriptors for the current administrator
-    /// and maps them to the compact options used by loop-task configuration.
-    /// </summary>
-    /// <param name="cancellationToken">Token used while loading workflow descriptors.</param>
-    /// <returns>Available workflow options, or an empty list when the provider is absent.</returns>
     private async Task<IReadOnlyList<NeuCharPivotWorkflowOption>> GetWorkflowOptionsAsync(
         CancellationToken cancellationToken)
     {
@@ -203,14 +179,6 @@ public class AggregateModel(
             .ToList();
     }
 
-    /// <summary>
-    /// Derives the display status of a loop task from execution state, enablement,
-    /// last result, and next scheduled time.
-    /// </summary>
-    /// <param name="task">The loop-task entity.</param>
-    /// <param name="isRunning">Whether an unfinished execution log exists.</param>
-    /// <param name="now">The reference time used for countdown classification.</param>
-    /// <returns>A stable status key such as <c>running</c>, <c>failed</c>, or <c>due</c>.</returns>
     private static string GetLoopTaskStatus(
         NeuCharPivotLoopTask task,
         bool isRunning,
@@ -235,12 +203,6 @@ public class AggregateModel(
         return "due";
     }
 
-    /// <summary>
-    /// Executes a visible NeuCharPivot function and records the invocation and
-    /// completion result in the execution log.
-    /// </summary>
-    /// <param name="request">The function identifier and serialized parameters.</param>
-    /// <returns>The function result or an HTTP 400 validation response.</returns>
     public async Task<IActionResult> OnPostRunAsync([FromBody] AggregateRunRequest request)
     {
         if (request == null || request.FunctionId <= 0)

@@ -1,10 +1,8 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuCharPivotServiceTests.cs
-    File description: Related implementation.
-
+    文件名：NeuCharPivotServiceTests.cs
+    文件功能描述：NeuCharPivot AI 声明式布局安全规范化测试
 ----------------------------------------------------------------*/
 
 using Senparc.Areas.Admin.Domain.Services;

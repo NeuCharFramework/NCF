@@ -2,11 +2,11 @@
     el: "#app",
     data() {
         return {
-            //pagination parameters
+            //分页参数
             paginationQuery: {
                 total: 0
             },
-            //pagination API parameters
+            //分页接口传参
             listQuery: {
                 pageIndex: 1,
                 pageSize: 10,
@@ -35,7 +35,7 @@
                     ]
                 },
                 updateLoading: false,
-                updateLoadingSet: false,
+                updateLoadingSet: false, // 确认loading按钮
                 nameError: '',
                 tenantKeyError: ''
             },
@@ -81,7 +81,7 @@
     },
     watch: {
         'dialog.visible': function (val, old) {
-            // disabledialog，clear
+            // 关闭dialog，清空
             if (!val) {
                 this.dialog.data = {
                     id: 0,
@@ -98,7 +98,7 @@
         }
     },
     methods: {
-        // getdata
+        // 获取数据
         getList() {
             let { pageIndex, pageSize } = this.listQuery;
             service.get(`/Admin/TenantInfo/index?handler=List&pageIndex=${pageIndex}&pageSize=${pageSize}`).then(res => {
@@ -111,7 +111,7 @@
                 }
             });
         },
-        // add
+        // 新增
         handleAdd() {
             this.dialog.title = ncfT('Tenant.CreateTitle');
             this.dialog.visible = true;
@@ -123,11 +123,11 @@
                 enable: true
             };
         },
-        // edit
+        // 编辑
         handleEdit(index, row) {
             this.dialog.visible = true;
             if (row) {
-                // edit
+                // 编辑
                 let { id, name, tenantKey, adminRemark, enable } = row;
                 this.dialog.data = {
                     id, name, tenantKey, adminRemark, enable
@@ -135,14 +135,14 @@
                 this.dialog.title = ncfT('Tenant.EditTitle');
                 this.dialog = Object.assign({}, this.dialog);
             } else {
-                // add
+                // 新增
                 this.dialog.title = ncfT('Tenant.CreateTitle');
             }
         },
-        // updateaddedit
+        // 更新新增编辑
         updateData() {
             this.$refs['dataForm'].validate(valid => {
-                // single-table validation
+                // 表单校验
                 if (valid) {
                     this.dialog.updateLoading = true;
                     let data = {
@@ -170,7 +170,7 @@
                 }
             });
         },
-        // delete
+        // 删除
         handleDelete(index, row) {
             let ids = [row.id];
             service.post("/Admin/TenantInfo/Index?handler=Delete", ids).then(res => {
@@ -201,7 +201,7 @@
                 }
             });
         },
-        // initialize
+        // 初始化
         handleInitialize(row) {
             this.initializeDialog.visible = true;
             this.initializeDialog.data = {
@@ -211,7 +211,7 @@
             };
         },
 
-
+        // 提交初始化
         submitInitialize() {
             this.$refs['initializeForm'].validate(valid => {
                 if (valid) {
@@ -219,7 +219,7 @@
                     service.post("/Admin/TenantInfo/Index?handler=Initialize", this.initializeDialog.data).then(res => {
                         if (res.data.success) {
                             this.initializeDialog.visible = false;
-
+                            // 显示结果弹窗
                             this.resultDialog.data = res.data.data;
                             this.resultDialog.visible = true;
                         } else {

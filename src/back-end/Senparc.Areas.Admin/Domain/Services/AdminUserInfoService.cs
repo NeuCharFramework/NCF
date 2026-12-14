@@ -1,47 +1,35 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：AdminUserInfoService.cs
+    文件功能描述：AdminUserInfoService 服务逻辑
+    
+    
+    创建标识：Senparc - 20241028
+    
+    修改标识：Senparc - 20260702
+    修改描述：v0.11.0-preview2 同步 master/main 基线范围内改动并完成递归依赖版本处理
 
-    File name: AdminUserInfoService.cs
-    File description: Related implementation.
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
 
-    Created by: Senparc - 20241028
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
 
-    Modified by: Senparc - 20260702
-    Change description: v0.11.0-preview2 synchronize changes within the master/main baseline and complete recursive dependency version handling
+    修改标识：Senparc - 20260724
+    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
 
-    Modified by: Senparc - 20260705
-    Change description: v0.0.3 Updated module behavior and related support.
+    修改标识：Senparc - 20260729
+    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
 
-    Modified by: Senparc - 20260705
-    Change description: v0.0.4 Updated module behavior and related support.
+    修改标识：Senparc - 20260808
+    修改描述：v0.4.0 适配桌面管理员换票签发所需的用户与会话信息
 
-    Modified by: Senparc - 20260724
-    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    Modified by: Senparc - 20260729
-    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
-
-    Modified by: Senparc - 20260808
-    Change description: v0.4.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
-
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 add image captcha for admin login (required after 2 failed attempts)
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
-
-    Modified by: Senparc - 20261204
-    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 add image captcha for admin login (required after 2 failed attempts)
 
 ----------------------------------------------------------------*/
 
@@ -89,13 +77,6 @@ namespace Senparc.Areas.Admin.Domain
             _adminAuthConfigService = adminAuthConfigService;
         }
 
-        /// <summary>
-        /// Clamps an authentication expiration setting to the supported five-minute
-        /// through one-year range, using a default when the configured value is non-positive.
-        /// </summary>
-        /// <param name="expireMinutes">The configured duration in minutes.</param>
-        /// <param name="defaultValue">The fallback duration.</param>
-        /// <returns>The supported expiration duration.</returns>
         private int NormalizeExpireMinutes(int expireMinutes, int defaultValue)
         {
             var value = expireMinutes <= 0 ? defaultValue : expireMinutes;
@@ -112,10 +93,6 @@ namespace Senparc.Areas.Admin.Domain
             return value;
         }
 
-        /// <summary>
-        /// Returns the effective administrator web-login cookie lifetime in minutes.
-        /// </summary>
-        /// <returns>A clamped cookie lifetime.</returns>
         public int GetAdminWebLoginExpireMinutes()
         {
             var settings = _adminAuthConfigService.Value.GetEffectiveExpireSettings();
@@ -123,10 +100,6 @@ namespace Senparc.Areas.Admin.Domain
                 AdminAuthConfig.DefaultAdminWebLoginExpireMinutes);
         }
 
-        /// <summary>
-        /// Returns the effective backend JWT lifetime in minutes.
-        /// </summary>
-        /// <returns>A clamped JWT lifetime.</returns>
         public int GetBackendJwtExpireMinutes()
         {
             var settings = _adminAuthConfigService.Value.GetEffectiveExpireSettings();
@@ -134,13 +107,6 @@ namespace Senparc.Areas.Admin.Domain
                 AdminAuthConfig.DefaultBackendJwtExpireMinutes);
         }
 
-        /// <summary>
-        /// Reissues the administrator authentication cookie for the effective web-login
-        /// lifetime while preserving the current claims.
-        /// </summary>
-        /// <param name="principal">The currently authenticated principal.</param>
-        /// <returns>The UTC expiration time assigned to the renewed cookie.</returns>
-        /// <exception cref="NcfExceptionBase">Thrown when the principal is not authenticated.</exception>
         public async Task<DateTimeOffset> KeepCookieLoginAliveAsync(ClaimsPrincipal principal)
         {
             if (principal?.Identity?.IsAuthenticated != true)
@@ -162,12 +128,6 @@ namespace Senparc.Areas.Admin.Domain
             return expiresUtc;
         }
 
-        /// <summary>
-        /// Reads a JWT expiration claim from a principal, accepting Unix seconds
-        /// and parseable date-time text while returning <see langword="null"/> for invalid input.
-        /// </summary>
-        /// <param name="principal">The principal whose claims are inspected.</param>
-        /// <returns>The normalized UTC expiration, or <see langword="null"/> when absent or invalid.</returns>
         public DateTimeOffset? TryGetJwtExpiresUtc(ClaimsPrincipal principal)
         {
             var expValue = principal?.Claims?
@@ -200,12 +160,11 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Determines whether another administrator already uses the supplied user name.
-        /// Comparison is case-insensitive after trimming.
+        /// 
         /// </summary>
-        /// <param name="id">The current record identifier excluded from the duplicate check.</param>
-        /// <param name="userName">The user name to test.</param>
-        /// <returns><see langword="true"/> when another record has the same user name.</returns>
+        /// <param name="id"></param>
+        /// <param name="userName"></param>
+        /// <returns></returns>
         public bool CheckUserNameExisted(long id, string userName)
         {
             userName = userName.Trim().ToUpper();
@@ -215,14 +174,9 @@ namespace Senparc.Areas.Admin.Domain
                 z => z.Id != id && z.UserName.ToUpper() == userName /*z.UserName.Equals(userName, StringComparison.CurrentCultureIgnoreCase)*/) != null;
         }
 
-        /// Stores the get user info.
+        ////TODO：放到 OHS 的 Service
         ////[ApiBind]
         ////[Core.BackendJwtAuthorize]
-        /// <summary>
-        /// Loads an administrator by its trimmed user name.
-        /// </summary>
-        /// <param name="userName">The user name to look up.</param>
-        /// <returns>The matching administrator, or <see langword="null"/> when no record exists.</returns>
         public async Task<AdminUserInfo> GetUserInfoAsync(string userName)
         {
             var obj = await base.GetObjectAsync(z => z.UserName.Equals(userName.Trim()));
@@ -230,11 +184,6 @@ namespace Senparc.Areas.Admin.Domain
         }
 
 
-        /// <summary>
-        /// Signs out the current administrator using the configured NCF administration scheme.
-        /// Sign-out failures are logged and suppressed.
-        /// </summary>
-        /// <returns>A task that completes after the sign-out attempt.</returns>
         public async Task LogoutAsync()
         {
             try
@@ -248,16 +197,15 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Creates the authenticated administrator claims principal and signs it in
-        /// with the configured expiration window.
+        /// Performs the login operation for the specified admin user
         /// </summary>
-        /// <param name="userInfo">The administrator identity to authenticate.</param>
-        /// <param name="rememberMe">Whether the caller requested persistent login state.</param>
-        /// <param name="tenantKey">The optional tenant key included in tenant-aware claims.</param>
-        /// <returns>A task that completes after the authentication cookie is issued.</returns>
+        /// <param name="userInfo">The admin user information</param>
+        /// <param name="rememberMe">Whether to persist the login</param>
+        /// <param name="tenantKey"></param>
+        /// <returns>A task representing the asynchronous operation</returns>
         public virtual async Task LoginAsync(AdminUserInfo userInfo, bool rememberMe, string tenantKey = null)
         {
-            #region Legacy section
+            #region 使用 .net core 的方法写入 cookie 验证信息
 
             var claims = new List<Claim>
             {
@@ -288,7 +236,7 @@ namespace Senparc.Areas.Admin.Domain
                 IsPersistent = false,
             };
 
-            await LogoutAsync();
+            await LogoutAsync(); //退出登录
             await _contextAccessor.Value.HttpContext.SignInAsync(SiteConfig.NcfAdminAuthorizeScheme, new ClaimsPrincipal(identity), authProperties);
 
             #endregion
@@ -306,10 +254,10 @@ namespace Senparc.Areas.Admin.Domain
         //}
 
         /// <summary>
-        /// Reads the cached failed-login count for a user name.
+        /// 获取当前用户的连续登录失败次数（用于判断是否需要图形验证码，与 TryLoginAsync 的计数共用同一缓存键）
         /// </summary>
-        /// <param name="userName">The user name whose failed attempts are queried.</param>
-        /// <returns>The cached failed-login count, or zero when no count is stored.</returns>
+        /// <param name="userName">规范化用户名（AdminUserInfo.UserName）</param>
+        /// <returns></returns>
         public async Task<int> GetFailedLoginCountAsync(string userName)
         {
             var cache = CO2NET.Cache.CacheStrategyFactory.GetObjectCacheStrategyInstance();
@@ -318,15 +266,13 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Validates a candidate password under the cache lock, updates failed-attempt state,
-        /// and signs in the administrator on success.
+        /// 如果密码正确，则尝试登录
         /// </summary>
-        /// <param name="adminUserInfo">The persisted administrator being authenticated.</param>
-        /// <param name="password">The candidate password.</param>
-        /// <param name="rememberMe">Whether the login should be persistent.</param>
-        /// <param name="tenantKey">The optional tenant key for the login claims.</param>
-        /// <returns>The authenticated administrator on success; otherwise <see langword="null"/>.</returns>
-        /// <exception cref="LoginLockException">Thrown when the account is currently locked or becomes locked.</exception>
+        /// <param name="adminUserInfo"></param>
+        /// <param name="password"></param>
+        /// <param name="rememberMe"></param>
+        /// <param name="tenantKey"></param>
+        /// <returns></returns>
         public async Task<AdminUserInfo> TryLoginAsync(AdminUserInfo adminUserInfo, string password,
             bool rememberMe, string tenantKey = null)
         {
@@ -335,7 +281,7 @@ namespace Senparc.Areas.Admin.Domain
             var failedLoginKey = $"FailedLogin:{adminUserInfo.UserName}";
             using (var cacheLock = await cache.BeginCacheLockAsync("LoginLock-Admin", adminUserInfo.UserName))
             {
-
+                // 先检查是否在锁定期，避免不必要的数据库查询
                 var lockEndTime = await cache.GetAsync<DateTime?>(lockTimeKey);
                 if (lockEndTime.HasValue && lockEndTime.Value > DateTime.Now)
                 {
@@ -344,26 +290,21 @@ namespace Senparc.Areas.Admin.Domain
 
                 if (adminUserInfo.CheckPassword(password))
                 {
-                    if (adminUserInfo.UpgradePasswordHash(password))
-                    {
-                        await SaveObjectAsync(adminUserInfo).ConfigureAwait(false);
-                    }
-
-
+                    // 登录成功，清除失败记录
                     await cache.RemoveFromCacheAsync(failedLoginKey);
                     await cache.RemoveFromCacheAsync(lockTimeKey);
 
-
+                    // 登录
                     await LoginAsync(adminUserInfo, rememberMe, tenantKey);
                     return adminUserInfo;
                 }
                 else
                 {
-
+                    // 记录失败次数，即使锁定期已过，也要累加之前的失败次数
                     var failedCount = await cache.GetAsync<int>(failedLoginKey);
                     failedCount++;
 
-
+                    // 设置锁定时间
                     DateTime? lockTime = null;
                     if (failedCount >= 20)
                     {
@@ -382,7 +323,7 @@ namespace Senparc.Areas.Admin.Domain
                         lockTime = DateTime.Now.AddMinutes(5);
                     }
 
-
+                    // 更新缓存，失败次数在24小时内有效
                     await cache.SetAsync(failedLoginKey, failedCount, TimeSpan.FromHours(24));
                     if (lockTime.HasValue)
                     {
@@ -395,10 +336,10 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Creates and persists a new administrator from the supplied DTO.
+        /// 创建管理员
         /// </summary>
-        /// <param name="objDto">The administrator creation values.</param>
-        /// <returns>The newly persisted administrator.</returns>
+        /// <param name="objDto"></param>
+        /// <returns></returns>
         public async Task<AdminUserInfo> CreateAdminUserInfoAsync(CreateOrUpdate_AdminUserInfoDto objDto)
         {
             var obj = new AdminUserInfo(objDto);
@@ -407,11 +348,10 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Updates and persists an existing administrator identified by the DTO.
+        /// 创建管理员
         /// </summary>
-        /// <param name="objDto">The administrator identifier and replacement values.</param>
-        /// <returns>The updated administrator.</returns>
-        /// <exception cref="Exception">Thrown when the administrator identifier does not exist.</exception>
+        /// <param name="objDto"></param>
+        /// <returns></returns>
         public async Task<AdminUserInfo> UpdateAdminUserInfoAsync(CreateOrUpdate_AdminUserInfoDto objDto)
         {
             var obj = this.GetObject(z => z.Id == objDto.Id);
@@ -425,10 +365,9 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Synchronously updates and persists an existing administrator.
+        /// 更新用户信息
         /// </summary>
-        /// <param name="objDto">The administrator identifier and replacement values.</param>
-        /// <exception cref="Exception">Thrown when the administrator identifier does not exist.</exception>
+        /// <param name="objDto"></param>
         public void UpdateAdminUserInfo(CreateOrUpdate_AdminUserInfoDto objDto)
         {
             var obj = this.GetObject(z => z.Id == objDto.Id);
@@ -440,12 +379,6 @@ namespace Senparc.Areas.Admin.Domain
             SaveObject(obj);
         }
 
-        /// <summary>
-        /// Maps one persisted administrator to the create/update DTO used by the editor.
-        /// </summary>
-        /// <param name="id">The administrator identifier.</param>
-        /// <param name="includes">Optional related entities to include during lookup.</param>
-        /// <returns>The mapped DTO, or a DTO with default values when mapping receives no entity.</returns>
         public CreateOrUpdate_AdminUserInfoDto GetAdminUserInfo(int id, params string[] includes)
         {
             var obj = GetObject(z => z.Id == id, includes: includes);
@@ -455,12 +388,6 @@ namespace Senparc.Areas.Admin.Domain
             return objDto;
         }
 
-        /// <summary>
-        /// Loads administrators whose identifiers are in the supplied list.
-        /// </summary>
-        /// <param name="ids">The administrator identifiers to retrieve.</param>
-        /// <param name="includes">Optional related entities to include.</param>
-        /// <returns>The matching administrators ordered by identifier.</returns>
         public List<AdminUserInfo> GetAdminUserInfo(List<int> ids, params string[] includes)
         {
             return GetFullList(z => ids.Contains(z.Id), z => z.Id, Ncf.Core.Enums.OrderingType.Ascending, includes: includes);
@@ -468,10 +395,8 @@ namespace Senparc.Areas.Admin.Domain
 
 
         /// <summary>
-        /// Counts administrators belonging to a tenant while bypassing the context query filter.
+        /// 统计指定租户下的管理员账号数量（跨租户统计：忽略全局租户查询过滤器，仅用于租户管理决策）
         /// </summary>
-        /// <param name="tenantId">The tenant identifier.</param>
-        /// <returns>The number of administrators assigned to the tenant.</returns>
         public async Task<int> GetTenantUserCountAsync(int tenantId)
         {
             var db = BaseData.BaseDB.BaseDataContext;
@@ -482,10 +407,11 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Initializes the first administrator when no administrator record exists.
+        /// 初始化，随机生成密码
         /// </summary>
-        /// <param name="userName">The optional initial user name.</param>
-        /// <returns>The initialized administrator and generated password, or null values when initialization is already complete.</returns>
+        /// <param name="userName">用户名</param>
+        /// <param name="password">密码</param>
+        /// <returns></returns>
         public async Task<(AdminUserInfo AdminUserInfo, string Password)> InitAsync(string userName)
         {
             var oldAdminUserInfo = GetObject(z => true);
@@ -508,11 +434,6 @@ namespace Senparc.Areas.Admin.Domain
             return (adminUserInfo, adminUserInfoDto.Password);
         }
 
-        /// <summary>
-        /// Loads and deletes an administrator record by identifier.
-        /// </summary>
-        /// <param name="id">The administrator record identifier.</param>
-        /// <exception cref="Exception">Thrown when no matching administrator exists.</exception>
         public void DeleteObject(int id)
         {
             var obj = GetObject(z => z.Id == id);
@@ -537,22 +458,20 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Authenticates credentials and returns the JWT-oriented login result with roles,
-        /// permissions, menu tree, and token expiration metadata.
+        /// 登录
+        /// <paramref name="loginDto">登录dto</paramref>
         /// </summary>
-        /// <param name="loginDto">The login credentials and optional tenant key.</param>
-        /// <returns>The populated login result.</returns>
-        /// <exception cref="LoginLockException">Propagated when the account is locked.</exception>
+        /// <returns></returns>
         //[ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Post)]
         public async Task<AccountLoginResultDto> LoginAsync(AccountLoginDto loginDto)
         {
             AccountLoginResultDto result = new AccountLoginResultDto();
             string token;
 
-
-
-
-
+            //多租户：与 Cookie 登录路径（Admin Login 页面）保持一致——
+            //先按登录输入的租户名称解析 TenantInfo 并设置当前 DbContext 的租户上下文，
+            //否则全局租户查询过滤器（TenantId == 当前租户Id）会拦截掉该租户的管理员账号，导致登录失败；
+            //解析出的 TenantKey 同时写入 JWT claim，保证 TenantRule.LoginInput 规则在 JWT（桌面/后端）认证场景下可以解析请求租户
             Senparc.Xncf.Tenant.Domain.DataBaseModel.TenantInfo tenantInfo = null;
             if (SiteConfig.SenparcCoreSetting.EnableMultiTenant && !string.IsNullOrWhiteSpace(loginDto.TenantKey))
             {
@@ -562,7 +481,7 @@ namespace Senparc.Areas.Admin.Domain
                     : await tenantInfoService.GetObjectAsync(z => z.Enable && z.TenantKey.ToUpper() == loginDto.TenantKey.ToUpper());
                 if (tenantInfo == null)
                 {
-
+                    //不区分“租户不存在”与“账号不存在”，避免泄露租户/账号信息
                     throw new NcfExceptionBase($"用户名不存在或密码不正确：{loginDto.UserName}！");
                 }
                 SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
@@ -598,18 +517,17 @@ namespace Senparc.Areas.Admin.Domain
             }
             catch (LoginLockException)
             {
-                throw;
+                throw; // 直接向上层抛出登录锁定异常
             }
 
             return result;
         }
 
         /// <summary>
-        /// Loads the administrator identity and authorization data used by the current-management view.
+        /// 获取当前管理信息
         /// </summary>
-        /// <param name="id">The administrator identifier.</param>
-        /// <returns>The populated account login result.</returns>
-        /// <exception cref="NullReferenceException">Thrown when the administrator identifier does not resolve to an entity.</exception>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<AccountLoginResultDto> GetAdminUserInfoAsync(int id)
         {
             AccountLoginResultDto result = new AccountLoginResultDto();
@@ -628,25 +546,15 @@ namespace Senparc.Areas.Admin.Domain
 
 
         /// <summary>
-        /// Generates a JWT for an administrator using the configured role claims and expiration.
+        /// GenerateToken
         /// </summary>
-        /// <param name="memberId">The administrator identifier included in the token.</param>
-        /// <param name="expiresUtc">Receives the token expiration instant.</param>
-        /// <param name="expiresMinutes">An optional expiration override in minutes.</param>
-        /// <returns>The signed JWT text.</returns>
+        /// <param name="memberId"></param>
+        /// <returns></returns>
         public string GenerateToken(int memberId, out DateTimeOffset expiresUtc, int? expiresMinutes = null)
         {
             return GenerateToken(memberId, out expiresUtc, expiresMinutes, Array.Empty<string>());
         }
 
-        /// <summary>
-        /// Loads the administrator's role codes, creates a signed backend JWT,
-        /// and returns the token together with its effective expiration.
-        /// </summary>
-        /// <param name="memberId">The administrator identifier.</param>
-        /// <param name="expiresMinutes">Optional expiration override.</param>
-        /// <param name="tenantKey">Optional tenant key included in claims.</param>
-        /// <returns>The signed token and expiration instant.</returns>
         public async Task<(string Token, DateTimeOffset ExpiresUtc)> GenerateTokenAsync(int memberId, int? expiresMinutes = null, string tenantKey = null)
         {
             var roleCodes = await GetRoleCodesAsync(memberId);
@@ -655,8 +563,8 @@ namespace Senparc.Areas.Admin.Domain
         }
 
         /// <summary>
-        /// Stores the generate token for desktop handoff.
-
+        /// 为已经通过 WebView Cookie 与 DesktopBridge 一次性挑战校验的管理员签发 JWT。
+        /// JWT 不能超过 Cookie 剩余寿命，也不能超过后台 JWT 的正常配置寿命。
         /// </summary>
         public async Task<(string Token, DateTimeOffset ExpiresUtc)> GenerateTokenForDesktopHandoffAsync(
             int memberId,
@@ -677,12 +585,6 @@ namespace Senparc.Areas.Admin.Domain
             return (token, expiresUtc);
         }
 
-        /// <summary>
-        /// Loads distinct non-empty role codes for an administrator, returning an
-        /// empty list when the role service is unavailable.
-        /// </summary>
-        /// <param name="memberId">The administrator identifier.</param>
-        /// <returns>The distinct role codes.</returns>
         private async Task<List<string>> GetRoleCodesAsync(int memberId)
         {
             var roleService = _serviceProvider.GetService<SysRoleAdminUserInfoService>();
@@ -699,15 +601,6 @@ namespace Senparc.Areas.Admin.Domain
                 .ToList();
         }
 
-        /// <summary>
-        /// Calculates a bounded JWT expiration and delegates token construction.
-        /// </summary>
-        /// <param name="memberId">The administrator identifier.</param>
-        /// <param name="expiresUtc">Receives the calculated expiration.</param>
-        /// <param name="expiresMinutes">The optional requested duration.</param>
-        /// <param name="roleCodes">The role codes included as claims.</param>
-        /// <param name="tenantKey">Optional tenant claim value.</param>
-        /// <returns>The signed JWT text.</returns>
         private string GenerateToken(int memberId, out DateTimeOffset expiresUtc, int? expiresMinutes, IEnumerable<string> roleCodes, string tenantKey = null)
         {
             var effectiveExpireMinutes = NormalizeExpireMinutes(expiresMinutes ?? GetBackendJwtExpireMinutes(), AdminAuthConfig.DefaultBackendJwtExpireMinutes);
@@ -715,15 +608,6 @@ namespace Senparc.Areas.Admin.Domain
             return GenerateToken(memberId, expiresUtc, roleCodes, tenantKey);
         }
 
-        /// <summary>
-        /// Builds and signs a backend JWT using configured signing settings and
-        /// administrator/role/tenant claims.
-        /// </summary>
-        /// <param name="memberId">The administrator identifier.</param>
-        /// <param name="expiresUtc">The token expiration instant.</param>
-        /// <param name="roleCodes">The role codes to encode.</param>
-        /// <param name="tenantKey">Optional tenant claim value.</param>
-        /// <returns>The serialized signed JWT.</returns>
         private string GenerateToken(int memberId, DateTimeOffset expiresUtc, IEnumerable<string> roleCodes, string tenantKey = null)
         {
             var options = _serviceProvider.GetService<IOptionsSnapshot<JwtSettings>>();
@@ -742,7 +626,7 @@ namespace Senparc.Areas.Admin.Domain
             }
             if (!string.IsNullOrWhiteSpace(tenantKey))
             {
-
+                //与 Cookie 登录路径保持一致：多租户 LoginInput 规则依赖 TenantKey claim 解析请求租户
                 claims.Add(new Claim("TenantKey", tenantKey, ClaimValueTypes.String));
             }
 
@@ -759,11 +643,6 @@ namespace Senparc.Areas.Admin.Domain
             return tokenStr;
         }
 
-        /// <summary>
-        /// Creates a token with the default backend expiration and no explicit role list.
-        /// </summary>
-        /// <param name="memberId">The administrator identifier.</param>
-        /// <returns>The serialized signed JWT.</returns>
         private string GenerateToken(int memberId)
         {
             return GenerateToken(memberId, out _);

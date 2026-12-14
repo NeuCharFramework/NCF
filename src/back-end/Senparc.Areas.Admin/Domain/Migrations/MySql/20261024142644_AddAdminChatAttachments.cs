@@ -1,14 +1,14 @@
 ﻿/*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: 20261024142644_AddAdminChatAttachments.cs
-    File description: 20261024142644_AddAdminChatAttachments related definitions and implementation
+    文件名：20261024142644_AddAdminChatAttachments.cs
+    文件功能描述：20261024142644_AddAdminChatAttachments 相关定义与实现
 
-    Created by: Senparc - 20250120
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
+    创建标识：Senparc - 20250120
+
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 支持 AddAdminChatAttachments 数据库迁移
 
 ----------------------------------------------------------------*/
 

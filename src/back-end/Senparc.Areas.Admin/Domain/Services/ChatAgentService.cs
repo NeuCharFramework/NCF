@@ -1,39 +1,22 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: ChatAgentService.cs
-    File description: Related implementation.
+    文件名：ChatAgentService.cs
+    文件功能描述：基于 EventBus 的系统级 ChatAgent 与 NeuCharPivot 生成服务
 
-    Created by: Senparc - 20260809
 
-    Modified by: Senparc - 20260813
-    Change description: v0.5.0 Updated module behavior and related support.
+    创建标识：Senparc - 20260809
 
-    Modified by: Senparc - 20260829
-    Change description: v0.7.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260813
+    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
-
-    Modified by: Senparc - 20261203
-    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
-
-    Modified by: Senparc - 20261204
-    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+    修改标识：Senparc - 20260829
+    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
 
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Logging;
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
-using Senparc.Xncf.NeuCharChat.Domain.Models.DatabaseModel;
-using Senparc.Xncf.NeuCharChat.Domain.Services;
 using Senparc.Ncf.Core.Enums;
 using Senparc.Ncf.Core.EventBus;
 using Senparc.Ncf.Service;
@@ -47,7 +30,6 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using ChatMessageRoleType = Senparc.Xncf.NeuCharChat.Domain.Models.DatabaseModel.ChatMessageRoleType;
 
 namespace Senparc.Areas.Admin.Domain.Services;
 
@@ -57,13 +39,6 @@ public sealed class ChatAgentRequestEventHandler : IIntegrationEventHandler<Chat
     private readonly IEventBus _eventBus;
     private readonly ILogger<ChatAgentRequestEventHandler> _logger;
 
-    /// <summary>
-    /// Initializes the integration-event handler that composes and publishes
-    /// ChatAgent responses.
-    /// </summary>
-    /// <param name="composer">The NeuCharPivot composition service.</param>
-    /// <param name="eventBus">The event bus used for derived responses.</param>
-    /// <param name="logger">The handler diagnostic logger.</param>
     public ChatAgentRequestEventHandler(
         ChatAgentNeuCharPivotComposer composer,
         IEventBus eventBus,
@@ -74,11 +49,6 @@ public sealed class ChatAgentRequestEventHandler : IIntegrationEventHandler<Chat
         _logger = logger;
     }
 
-    /// <inheritdoc/>
-    /// <remarks>
-    /// Composition failures are converted into failed response events so the
-    /// requesting workflow receives a terminal result.
-    /// </remarks>
     public async Task Handle(ChatAgentRequestEvent @event, CancellationToken cancellationToken)
     {
         ChatAgentResponseEvent response;
@@ -111,36 +81,22 @@ public sealed class ChatAgentNeuCharPivotComposer
     private readonly NeuCharFunctionService _functionService;
     private readonly NeuCharPivotConfigurationService _configurationService;
     private readonly NeuCharExecutionLogService _executionLogService;
-    private readonly NeuCharChatSessionService _sessionService;
-    private readonly NeuCharChatMessageService _messageService;
-    private readonly NeuCharChatSessionModuleService _sessionModuleService;
-    private readonly NeuCharChatAiService _aiService;
+    private readonly AdminChatSessionService _sessionService;
+    private readonly AdminChatMessageService _messageService;
+    private readonly AdminChatSessionModuleService _sessionModuleService;
+    private readonly AdminChatAiService _aiService;
     private readonly XncfModuleService _moduleService;
     private readonly ILogger<ChatAgentNeuCharPivotComposer> _logger;
 
-    /// <summary>
-    /// Initializes the system-level NeuCharPivot composition service and its
-    /// catalog, persistence, chat, and module dependencies.
-    /// </summary>
-    /// <param name="pivotService">The pivot layout persistence service.</param>
-    /// <param name="functionService">The target Function catalog service.</param>
-    /// <param name="configurationService">The pivot configuration service.</param>
-    /// <param name="executionLogService">The execution audit service.</param>
-    /// <param name="sessionService">The owner-scoped chat session service.</param>
-    /// <param name="messageService">The chat message persistence service.</param>
-    /// <param name="sessionModuleService">The session-module association service.</param>
-    /// <param name="aiService">The AdminChat AI generation service.</param>
-    /// <param name="moduleService">The installed-module service.</param>
-    /// <param name="logger">The composition diagnostic logger.</param>
     public ChatAgentNeuCharPivotComposer(
         NeuCharPivotService pivotService,
         NeuCharFunctionService functionService,
         NeuCharPivotConfigurationService configurationService,
         NeuCharExecutionLogService executionLogService,
-        NeuCharChatSessionService sessionService,
-        NeuCharChatMessageService messageService,
-        NeuCharChatSessionModuleService sessionModuleService,
-        NeuCharChatAiService aiService,
+        AdminChatSessionService sessionService,
+        AdminChatMessageService messageService,
+        AdminChatSessionModuleService sessionModuleService,
+        AdminChatAiService aiService,
         XncfModuleService moduleService,
         ILogger<ChatAgentNeuCharPivotComposer> logger)
     {
@@ -156,14 +112,6 @@ public sealed class ChatAgentNeuCharPivotComposer
         _logger = logger;
     }
 
-    /// <summary>
-    /// Validates caller/target module boundaries, creates or reuses an owner-scoped
-    /// chat session, generates a declarative NeuCharPivot layout, persists its audit
-    /// records, and falls back to a deterministic catalog when AI generation fails.
-    /// </summary>
-    /// <param name="request">The ChatAgent operation request.</param>
-    /// <param name="cancellationToken">Token used to cancel catalog, AI, and persistence operations.</param>
-    /// <returns>A success or failure response event.</returns>
     public async Task<ChatAgentResponseEvent> ComposeAsync(
         ChatAgentRequestEvent request,
         CancellationToken cancellationToken)
@@ -276,7 +224,7 @@ public sealed class ChatAgentNeuCharPivotComposer
                     prompt,
                     request.AiModelId,
                     null,
-                    new NeuCharChatGenerationOptions
+                    new AdminChatGenerationOptions
                     {
                         SystemInstructions = BuildSystemInstructions(),
                         AllowFunctionInvocation = false,
@@ -344,11 +292,6 @@ public sealed class ChatAgentNeuCharPivotComposer
         }
     }
 
-    /// <summary>
-    /// Returns the system prompt restricting ChatAgent output to declarative,
-    /// supplied-Function-only NeuCharPivot JSON.
-    /// </summary>
-    /// <returns>The system instruction text.</returns>
     private static string BuildSystemInstructions() =>
         """
         You are NeuCharFramework's system-level ChatAgent. Generate only a declarative NeuCharPivot JSON object.
@@ -361,14 +304,6 @@ public sealed class ChatAgentNeuCharPivotComposer
         Allowed accent values: blue, green, orange, purple, gray.
         """;
 
-    /// <summary>
-    /// Builds the user prompt containing the operation, requirement, current schema,
-    /// and a reduced safe Function catalog.
-    /// </summary>
-    /// <param name="request">The ChatAgent request containing current schema/operation.</param>
-    /// <param name="requirement">The normalized user requirement.</param>
-    /// <param name="catalog">The allowed Function descriptors.</param>
-    /// <returns>The prompt submitted to the AI generator.</returns>
     private static string BuildPrompt(
         ChatAgentRequestEvent request,
         string requirement,
@@ -410,13 +345,6 @@ public sealed class ChatAgentNeuCharPivotComposer
         return builder.ToString();
     }
 
-    /// <summary>
-    /// Creates a failed ChatAgent response while preserving the request correlation
-    /// and current schema.
-    /// </summary>
-    /// <param name="request">The original request.</param>
-    /// <param name="error">The failure message.</param>
-    /// <returns>A failed response event.</returns>
     private static ChatAgentResponseEvent Failure(ChatAgentRequestEvent request, string error) =>
         new(request.RequestId, false, request.CurrentSchemaJson, request.ChatSessionId, error, error);
 }

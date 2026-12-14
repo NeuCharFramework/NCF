@@ -1,29 +1,20 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：Start.cshtml.cs
+    文件功能描述：Start.cshtml.cs 相关实现
 
-    File name: Start.cshtml.cs
-    File description: Start.cshtml.cs related implementation
 
-    Created by: Senparc - 20241028
+    创建标识：Senparc - 20241028
 
-    Modified by: Senparc - 20260729
-    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
+    修改标识：Senparc - 20260729
+    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
 
-    Modified by: Senparc - 20260813
-    Change description: v0.5.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260813
+    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
-    Modified by: Senparc - 20260829
-    Change description: v0.7.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20260829
+    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
 
 ----------------------------------------------------------------*/
 
@@ -54,12 +45,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Localization;
 using Senparc.Areas.Admin;
-using Senparc.Areas.Admin.Domain;
 using Senparc.Areas.Admin.Domain.Services;
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Ncf.Core.WorkContext.Provider;
-using Senparc.Ncf.Core.Models;
-using Microsoft.EntityFrameworkCore;
 using Senparc.Ncf.Shared.Abstractions.ChatAgent;
 using Senparc.Xncf.NeuCharWorkflow.Abstractions.Workflow;
 
@@ -77,7 +65,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         NeuCharParameterProtector neuCharParameterProtector,
         IEventBusRequestClient eventBusRequestClient,
         IAdminWorkContextProvider adminWorkContextProvider,
-        AdminUserInfoService adminUserInfoService,
         IEnumerable<IWorkflowFunctionCallingProvider> workflowProviders) : BaseAdminPageModel(serviceProvider)
     {
         private readonly Senparc.Ncf.Service.SysMenuService _sysMenuService = sysMenuService;
@@ -95,36 +82,29 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         private readonly NeuCharParameterProtector _neuCharParameterProtector = neuCharParameterProtector;
         private readonly IEventBusRequestClient _eventBusRequestClient = eventBusRequestClient;
         private readonly IAdminWorkContextProvider _adminWorkContextProvider = adminWorkContextProvider;
-        private readonly AdminUserInfoService _adminUserInfoService = adminUserInfoService;
         private readonly IWorkflowFunctionCallingProvider _workflowProvider = workflowProviders?.FirstOrDefault();
 
         public List<string> XncfModuleUpdateLog { get; set; }
 
         /// <summary>
-        /// Gets the registered worker-thread information exposed by the page model.
+        /// 获取当前模块的已注册线程信息
         /// </summary>
         public IEnumerable<KeyValuePair<ThreadInfo, Thread>> RegisteredThreadInfo { get; set; }
 
         /// <summary>
-        /// Gets whether the module detail view encountered a function metadata
-        /// loading failure and should request a module update.
+        /// 是否必须更新（常规读取失败）
         /// </summary>
         public bool MustUpdate { get; set; }
 
         public string Msg { get; set; }
         public object Obj { get; set; }
 
-        /// <summary>
-        /// Handles the module start-page request. The current implementation
-        /// intentionally performs no data loading because the page obtains its
-        /// module data through the dedicated AJAX handlers.
-        /// </summary>
         public async Task OnGetAsync()
         {
             await Task.CompletedTask;
             //            if (uid.IsNullOrEmpty())
             //            {
-
+            //                throw new Exception("模块编号未提供！");
             //            }
 
 
@@ -132,7 +112,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
             //            if (XncfModule == null)
             //            {
-
+            //                throw new Exception("模块未添加！");
             //            }
 
             //            if (!XncfModule.UpdateLog.IsNullOrEmpty())
@@ -149,21 +129,21 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             //            XncfRegister = Senparc.Ncf.XncfBase.Register.RegisterList.FirstOrDefault(z => z.Uid == uid);
             //            if (XncfRegister == null)
             //            {
-
+            //                throw new Exception($"模块丢失或未加载（{Senparc.Ncf.XncfBase.Register.RegisterList.Count}）！");
             //            }
 
             //            try
             //            {
             //                foreach (var functionType in XncfRegister.Functions)
             //                {
-
+            //                    var function = _serviceProvider.GetService(functionType) as FunctionBase;//如：Senparc.Xncf.ChangeNamespace.Functions.ChangeNamespace
             //                    FunctionParameterInfoCollection[function] = await function.GetFunctionParameterInfoAsync(_serviceProvider, true);
             //                }
             //            }
             //            catch (Exception ex)
             //            {
-
-
+            //                SenparcTrace.SendCustomLog("模块读取失败", @$"模块：{XncfModule.Name} / {XncfModule.MenuName} / {XncfModule.Uid}
+            //请尝试更新此模块后刷新页面！");
             //                MustUpdate = true;
             //            }
 
@@ -171,102 +151,11 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// Returns the registered module capabilities, including exposed functions,
-        /// registered threads, and database metadata.
+        /// 更新状态
         /// </summary>
-        /// <param name="uid">The registered module UID.</param>
-        /// <returns>An <see cref="OkObjectResult"/> containing the capability snapshot.</returns>
-        public async Task<IActionResult> OnGetCapabilitiesAsync(string uid)
-        {
-            var register = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == uid);
-            if (register == null) return NotFound(_localizer["Xncf.ModuleNotLoaded"]);
-            var functions = new List<object>();
-            if (Senparc.Ncf.XncfBase.Register.FunctionRenderCollection.TryGetValue(register.GetType(), out var group))
-            {
-                functions.AddRange(group.Values.Select(z => new { key = z.Key, name = z.FunctionRenderAttribute.Name, description = z.FunctionRenderAttribute.Description }));
-            }
-            var database = register as IXncfDatabase;
-            return Ok(new
-            {
-                interfaces = register.GetType().GetInterfaces().Select(z => z.Name).OrderBy(z => z),
-                functions,
-                threadCount = register.RegisteredThreadInfo?.Count() ?? 0,
-                hasDatabase = database != null,
-                databasePrefix = database?.DatabaseUniquePrefix,
-                dbContextType = database?.TryGetXncfDatabaseDbContextType?.FullName
-            });
-        }
-
-        /// <summary>
-        /// Verifies the administrator password and returns entity/table and migration metadata
-        /// for a registered module database.
-        /// </summary>
-        /// <param name="request">The module UID and administrator password used for verification.</param>
-        /// <returns>An action result containing entity metadata or a localized authorization failure.</returns>
-        public async Task<IActionResult> OnPostEntitiesAsync([FromBody] EntityInsightRequest request)
-        {
-            if (request == null || string.IsNullOrWhiteSpace(request.Uid) || string.IsNullOrEmpty(request.Password))
-                return BadRequest(_localizer["Xncf.PasswordRequired"]);
-            var register = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == request.Uid);
-            if (register == null) return NotFound(_localizer["Xncf.ModuleNotLoaded"]);
-            var admin = await _adminUserInfoService.GetObjectAsync(z => z.Id == _adminWorkContextProvider.GetAdminWorkContext().AdminUserId).ConfigureAwait(false);
-            if (admin == null || !admin.CheckPassword(request.Password)) return StatusCode(401, _localizer["Xncf.PasswordVerificationFailed"]);
-            var database = register as IXncfDatabase;
-            if (database == null) return Ok(new { entityCount = 0, entities = Array.Empty<object>(), databasePrefix = (string)null, appliedMigrations = Array.Empty<string>(), pendingMigrations = Array.Empty<string>() });
-            var db = _serviceProvider.GetService(database.TryGetXncfDatabaseDbContextType) as DbContext;
-            var entities = new List<object>();
-            foreach (var type in register.GetType().Assembly.GetTypes().Where(z => !z.IsAbstract && !z.IsInterface && IsEntityType(z)))
-            {
-                var tableName = type.GetCustomAttributes(typeof(System.ComponentModel.DataAnnotations.Schema.TableAttribute), false).OfType<System.ComponentModel.DataAnnotations.Schema.TableAttribute>().FirstOrDefault()?.Name ?? database.DatabaseUniquePrefix + type.Name + "s";
-                long? rowCount = null;
-                if (db != null)
-                {
-                    try
-                    {
-                        var set = (IQueryable)typeof(DbContext).GetMethods()
-                            .First(z => z.Name == nameof(DbContext.Set) && z.IsGenericMethod && z.GetParameters().Length == 0)
-                            .MakeGenericMethod(type).Invoke(db, null);
-                        rowCount = await set.Cast<object>().LongCountAsync(HttpContext.RequestAborted).ConfigureAwait(false);
-                    }
-                    catch (InvalidOperationException) { }
-                }
-                entities.Add(new { tableName, entityName = type.FullName, rowCount, columns = type.GetProperties(BindingFlags.Public | BindingFlags.Instance).Where(z => z.Name != "ConcurrencyStamp").Select(z => new { name = z.Name, type = z.PropertyType.Name }) });
-            }
-            var applied = db == null ? Array.Empty<string>() : (await db.Database.GetAppliedMigrationsAsync(HttpContext.RequestAborted).ConfigureAwait(false)).ToArray();
-            var pending = db == null ? Array.Empty<string>() : (await db.Database.GetPendingMigrationsAsync(HttpContext.RequestAborted).ConfigureAwait(false)).ToArray();
-            return Ok(new { entityCount = entities.Count, entities, databasePrefix = database.DatabaseUniquePrefix, appliedMigrations = applied, pendingMigrations = pending });
-        }
-
-        /// <summary>
-        /// Determines whether a reflected type derives from the NCF entity base
-        /// used by module database models.
-        /// </summary>
-        /// <param name="type">The reflected CLR type to inspect.</param>
-        /// <returns><see langword="true"/> when an entity-base ancestor is found.</returns>
-        private static bool IsEntityType(Type type)
-        {
-            var current = type.BaseType;
-            while (current != null && current != typeof(object))
-            {
-                if ((current.FullName ?? "").StartsWith("Senparc.Ncf.Core.Models.EntityBase", StringComparison.Ordinal)) return true;
-                current = current.BaseType;
-            }
-            return false;
-        }
-
-        public sealed class EntityInsightRequest
-        {
-            public string Uid { get; set; }
-            public string Password { get; set; }
-        }
-
-        /// <summary>
-        /// Changes the persisted module state and redirects to the module start page.
-        /// </summary>
-        /// <param name="id">The persisted module identifier.</param>
-        /// <param name="toState">The target module state.</param>
-        /// <returns>A redirect to the changed module's start page.</returns>
-        /// <exception cref="Exception">Thrown when the module identifier does not exist.</exception>
+        /// <param name="id"></param>
+        /// <param name="toState"></param>
+        /// <returns></returns>
         public async Task<IActionResult> OnGetChangeStateAsync(int id, XncfModules_State toState)
         {
             var module = await _xncfModuleService.GetObjectAsync(z => z.Id == id).ConfigureAwait(false);
@@ -283,11 +172,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// Executes a registered module function with the supplied serialized parameters
-        /// and returns HTML-safe result data for the administration page.
+        /// 提交信息，执行方法
         /// </summary>
-        /// <param name="executeFuncParamDto2">The module UID, function name, and serialized parameters.</param>
-        /// <returns>A JSON result containing success, output, error, and temporary request identifiers.</returns>
+        /// <param name="xncfUid"></param>
+        /// <param name="xncfFunctionName"></param>
+        /// <param name="xncfFunctionParams"></param>
+        /// <returns></returns>
         public async Task<IActionResult> OnPostRunFunctionAsync([FromBody] ExecuteFuncParamDto2 executeFuncParamDto2)
         {
             var result = await _neuCharFunctionService.ExecuteAsync(
@@ -310,12 +200,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return new JsonResult(data);
         }
 
-        /// <summary>
-        /// Loads the NeuCharPivot snapshot for a module and returns workflow options,
-        /// loop-task execution state, and the UI projection used by the module page.
-        /// </summary>
-        /// <param name="uid">The module UID whose pivot snapshot is requested.</param>
-        /// <returns>The pivot response, or JSON null when no snapshot exists.</returns>
         public async Task<IActionResult> OnGetNeuCharPivotAsync(string uid)
         {
             var snapshot = await _neuCharPivotService.GetSnapshotAsync(uid, HttpContext.RequestAborted)
@@ -332,12 +216,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return Ok(ToPivotResponse(snapshot, workflowOptions, runningTaskIds));
         }
 
-        /// <summary>
-        /// Sends a natural-language pivot generation/refinement request through the
-        /// event-bus ChatAgent and returns the refreshed module snapshot.
-        /// </summary>
-        /// <param name="request">The module UID, optional requirement, and AI model identifier.</param>
-        /// <returns>The refreshed pivot response or an HTTP validation/provider error.</returns>
         public async Task<IActionResult> OnPostGenerateNeuCharPivotAsync(
             [FromBody] GenerateNeuCharPivotRequest request)
         {
@@ -393,12 +271,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return Ok(ToPivotResponse(snapshot, workflowOptions, runningTaskIds));
         }
 
-        /// <summary>
-        /// Validates, protects, and persists the schedule and parameters for one
-        /// visible NeuCharPivot function loop task.
-        /// </summary>
-        /// <param name="request">The function, schedule, protected-parameter, and workflow settings.</param>
-        /// <returns>The saved loop-task summary or an HTTP 400 validation response.</returns>
         public async Task<IActionResult> OnPostSaveLoopTaskAsync([FromBody] SaveLoopTaskRequest request)
         {
             if (request == null || request.FunctionId <= 0 || request.ParametersJson?.Length > 1_000_000)
@@ -492,12 +364,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             });
         }
 
-        /// <summary>
-        /// Executes one visible NeuCharPivot function and records its result as a
-        /// pivot execution log entry.
-        /// </summary>
-        /// <param name="request">The function identifier and serialized parameters.</param>
-        /// <returns>The function result or an HTTP 400 validation response.</returns>
         public async Task<IActionResult> OnPostRunPivotFunctionAsync([FromBody] RunPivotFunctionRequest request)
         {
             if (request == null || request.FunctionId <= 0)
@@ -529,14 +395,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return Ok(result);
         }
 
-        /// <summary>
-        /// Projects a module pivot snapshot into the JSON model consumed by the
-        /// module start page, including function availability and summary counts.
-        /// </summary>
-        /// <param name="snapshot">The current module pivot snapshot.</param>
-        /// <param name="workflowOptions">The workflows available to the administrator.</param>
-        /// <param name="runningTaskIds">The loop-task function IDs currently executing.</param>
-        /// <returns>The page-facing pivot response object.</returns>
         private object ToPivotResponse(
             NeuCharPivotSnapshot snapshot,
             IReadOnlyList<NeuCharPivotWorkflowOption> workflowOptions,
@@ -615,12 +473,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             };
         }
 
-        /// <summary>
-        /// Loads workflow descriptors visible to the current administrator and maps
-        /// them to loop-task configuration options.
-        /// </summary>
-        /// <param name="cancellationToken">Token used while querying the workflow provider.</param>
-        /// <returns>Available workflow options, or an empty list when unavailable.</returns>
         private async Task<IReadOnlyList<NeuCharPivotWorkflowOption>> GetWorkflowOptionsAsync(
             CancellationToken cancellationToken)
         {
@@ -642,11 +494,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 .ToList();
         }
 
-        /// <summary>
-        /// Finds unfinished loop-task execution logs for functions in the supplied snapshot.
-        /// </summary>
-        /// <param name="snapshot">The snapshot whose function IDs are inspected.</param>
-        /// <returns>The set of function IDs with active loop-task executions.</returns>
         private async Task<IReadOnlySet<int>> GetRunningLoopTaskIdsAsync(
             NeuCharPivotSnapshot snapshot)
         {
@@ -664,10 +511,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// Downloads a cached module execution log and removes it from the cache afterward.
+        /// 获取日志
         /// </summary>
-        /// <param name="tempId">The temporary cache identifier of the log.</param>
-        /// <returns>A plain-text file response or a not-found message.</returns>
+        /// <param name="tempId"></param>
+        /// <returns></returns>
         public async Task<IActionResult> OnGetLogAsync(string tempId)
         {
             var cache = _serviceProvider.GetObjectCacheStrategyInstance();
@@ -683,11 +530,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// Uninstalls the selected module, removes its menu and permissions, and returns success.
+        /// 删除模块
         /// </summary>
-        /// <param name="id">The persisted module identifier.</param>
-        /// <returns>An <see cref="OkObjectResult"/> containing <see langword="true"/> after uninstallation.</returns>
-        /// <exception cref="Exception">Thrown when the module identifier does not exist.</exception>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<IActionResult> OnPostDeleteAsync(int id)
         {
             var module = await _xncfModuleService.GetObjectAsync(z => z.Id == id).ConfigureAwait(false);
@@ -697,31 +543,31 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 throw new Exception(_localizer["Xncf.ModuleNotAdded"]);
             }
 
-            //delete the menu
+            //删除菜单
             Func<Task> uninstall = async () =>
             {
-                //delete the menu
+                //删除菜单
                 Senparc.Ncf.Service.SysRolePermissionService sysPermissionService =
                     _serviceProvider.GetService<Senparc.Ncf.Service.SysRolePermissionService>();
                 var menu = await _sysMenuService.GetObjectAsync(z => z.Id == module.MenuId).ConfigureAwait(false);
                 if (menu != null)
                 {
-                    //delete the menu
+                    //删除菜单
                     await _sysMenuService.DeleteObjectAsync(menu).ConfigureAwait(false);
-
+                    //删除权限数据
                     await sysPermissionService.DeleteAllAsync(_ => _.PermissionId == menu.Id);
-
+                    //更新菜单缓存                                                                                                                            
                     await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
                 }
                 await _xncfModuleService.DeleteObjectAsync(module).ConfigureAwait(false);
             };
 
 
-
+            //尝试从已加载的模块中执行删除过程
             var register = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == module.Uid);
             if (register == null)
             {
-
+                //直接删除，如dll已经不存在，可能引发此问题，只能在当前系统内直接执行删除
                 await uninstall().ConfigureAwait(false);
             }
             else
@@ -734,10 +580,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
 
         /// <summary>
-        /// Loads detailed persisted and registered metadata for one module.
+        /// handler=Detail
         /// </summary>
-        /// <param name="uid">The registered module UID.</param>
-        /// <returns>An action result containing the module detail payload.</returns>
+        /// <param name="uid"></param>
+        /// <returns></returns>
         public async Task<IActionResult> OnGetDetailAsync(string uid)
         {
             bool mustUpdate = false;
@@ -745,6 +591,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             {
                 throw new Exception(_localizer["Xncf.ModuleIdNotProvided"]);
             }
+
 
             Ncf.Core.Models.DataBaseModel.XncfModule xncfModule = await _xncfModuleService.GetObjectAsync(z => z.Uid == uid).ConfigureAwait(false);
 
@@ -763,33 +610,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             IXncfRegister xncfRegister = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == uid);
             if (xncfRegister == null)
             {
-                // Keep stale database rows inspectable and removable after a module
-                // has been removed from the current deployment.
-                return Ok(new
-                {
-                    mustUpdate = true,
-                    missingRegister = true,
-                    missingRegisterMessage = _localizer[
-                        "Xncf.ModuleMissingOrNotLoaded",
-                        XncfRegisterManager.RegisterList.Count].Value,
-                    xncfModule,
-                    xncfModuleUpdateLog,
-                    functionParameterInfoCollection = new Dictionary<
-                        (string key, string name, string description),
-                        List<FunctionParameterInfo>>(),
-                    xncfRegister = new
-                    {
-                        AreaHomeUrl = (string)null,
-                        MenuName = xncfModule.MenuName ?? xncfModule.Name ?? uid,
-                        Icon = "fa fa-chain-broken",
-                        Version = "",
-                        Uid = uid,
-                        areaPageMenuItems = Array.Empty<object>(),
-                        Interfaces = Array.Empty<string>(),
-                        FunctionCount = 0,
-                        registeredThreadInfo = Array.Empty<object>()
-                    }
-                });
+                throw new Exception(_localizer["Xncf.ModuleMissingOrNotLoaded", XncfRegisterManager.RegisterList.Count]);
             }
 
             IDictionary<(string key, string name, string description), List<FunctionParameterInfo>> functionParameterInfoCollection = new Dictionary<(string key, string name, string description), List<FunctionParameterInfo>>();
@@ -798,7 +619,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             {
                 if (Senparc.Ncf.XncfBase.Register.FunctionRenderCollection.TryGetValue(xncfRegister.GetType(), out var functionGroup))
                 {
-
+                    //遍历某个 Register 下所有的方法      TODO：未来可添加分组
                     foreach (var functionBag in functionGroup.Values)
                     {
                         try
@@ -821,7 +642,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 SenparcTrace.SendCustomLog("模块读取失败", @$"模块：{XncfModule?.Name} / {XncfModule?.MenuName} / {XncfModule?.Uid}
 请尝试更新此模块后刷新页面！\r\n{ex.Message}\r\n{ex.StackTrace}");
                 mustUpdate = true;
-
+                //TODO:页面上需要给提示
             }
 
             IEnumerable<KeyValuePair<ThreadInfo, Thread>> registeredThreadInfo = xncfRegister.RegisteredThreadInfo;
@@ -886,11 +707,11 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// Changes the persisted module state for an AJAX caller.
+        /// handler=ChangeStateAjax
         /// </summary>
-        /// <param name="id">The persisted module identifier.</param>
-        /// <param name="toState">The target module state.</param>
-        /// <returns>An <see cref="OkObjectResult"/> containing <see langword="true"/> after persistence.</returns>
+        /// <param name="id"></param>
+        /// <param name="toState"></param>
+        /// <returns></returns>
         public async Task<IActionResult> OnGetChangeStateAjaxAsync(int id, XncfModules_State toState)
         {
             var module = await _xncfModuleService.GetObjectAsync(z => z.Id == id).ConfigureAwait(false);

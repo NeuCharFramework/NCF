@@ -1,14 +1,14 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: 20261005035000_Add_WeixinClawNeuBellPushState.cs
-    File description: 20261005035000_Add_WeixinClawNeuBellPushState related definitions and implementation
+    文件名：20261005035000_Add_WeixinClawNeuBellPushState.cs
+    文件功能描述：20261005035000_Add_WeixinClawNeuBellPushState 相关定义与实现
 
-    Created by: Senparc - 20261006
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
+    创建标识：Senparc - 20261006
+
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 支持 Add_WeixinClawNeuBellPushState 数据库迁移
 
 ----------------------------------------------------------------*/
 

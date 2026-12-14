@@ -1,37 +1,28 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuCharFunctionProvitAccessModels.cs
-    File description: Related implementation.
+    文件名：NeuCharFunctionProvitAccessModels.cs
+    文件功能描述：NeuCharFunctionProvitAccess（Function 全局 Provit 数据库访问策略）实体：
+    按（ModuleUid, FunctionKey）为 Function 的全局 Pivot（Provit 浮动调用）建立
+    数据库访问策略映射，可绑定用户、角色或权限码。数据库策略存在时覆盖
+    FunctionRenderAttribute 中 AllowGlobalPivot / GlobalPivotRoleCodes /
+    GlobalPivotPermissionCodes 的代码级约束；模块被清除后策略行冗余保留，
+    模块再次安装时自动继续生效，仅手动清除才会删除。
 
+    设计参考：Ontology 风格的“主体–资源–效果”访问控制三元组思想：
+    资源（Resource）= ModuleUid + FunctionKey 稳定标识；
+    主体（Subject）= 用户（User）/ 角色（Role）/ 权限码（Permission）多维度绑定；
+    效果（Effect）= 显式策略（Inherit/Open/Restricted/Deny），默认继承代码基线，
+    显式策略优先（explicit-over-implicit）。
 
+    创建标识：Senparc - 20260917
+    修改描述：v0.9.1 新增 Function 全局 Provit 数据库访问策略映射
 
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-
-
-
-
-
-
-    Change description: v0.9.1 Updated module behavior and related support.
-
-    Created by: Senparc - 20260917
-
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
-
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 维护NeuCharFunctionProvitAccess（Function 全局 Provit 数据库访问策略）实体：
 
 ----------------------------------------------------------------*/
 
@@ -45,67 +36,70 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 
 /// <summary>
-/// Stores the administrator access policy for one registered module function.
-/// A policy can inherit the default decision, allow everyone, restrict access to
-/// selected subjects, or deny access explicitly.
+/// Function 全局 Provit（全局 Pivot 浮动调用）数据库访问策略。
+/// <para>
+/// 每个（ModuleUid, FunctionKey）最多一条策略。策略存在且 AccessMode 不为
+/// <see cref="AccessModeInherit"/> 时，覆盖代码属性定义的访问约束。
+/// 策略行不随 XNCF 模块清除而删除（冗余保留），模块重装后自动继续生效。
+/// </para>
 /// </summary>
 [Table(Register.DATABASE_PREFIX + nameof(NeuCharFunctionProvitAccess))]
 [Serializable]
 public class NeuCharFunctionProvitAccess : EntityBase<int>
 {
-    #region Legacy section
+    #region AccessMode 常量
 
     /// <summary>
-    /// Indicates that the function inherits the default access decision.
+    /// 继承代码属性（AllowGlobalPivot / GlobalPivotRoleCodes / GlobalPivotPermissionCodes）
     /// </summary>
     public const int AccessModeInherit = 0;
     /// <summary>
-    /// Indicates that the function is available without a subject-specific restriction.
+    /// 开放：任意已登录后台管理员可访问（忽略代码属性约束）
     /// </summary>
     public const int AccessModeOpen = 1;
     /// <summary>
-    /// Indicates that the function is available only to configured subjects.
+    /// 受限：仅绑定的用户 / 角色 / 权限码可访问（三者任一命中即放行）
     /// </summary>
     public const int AccessModeRestricted = 2;
     /// <summary>
-    /// Indicates that the function is denied explicitly by this policy.
+    /// 禁用：显式拒绝所有访问（覆盖代码属性的允许声明）
     /// </summary>
     public const int AccessModeDeny = 3;
 
     #endregion
 
     /// <summary>
-    /// Gets the registered module UID to which the policy applies.
+    /// XNCF 模块 UID（稳定资源标识的一部分）
     /// </summary>
     [Required, MaxLength(100)]
     public string ModuleUid { get; private set; }
 
     /// <summary>
-    /// Gets the stable function key to which the policy applies.
+    /// Function Key（稳定资源标识的另一部分）
     /// </summary>
     [Required, MaxLength(200)]
     public string FunctionKey { get; private set; }
 
     /// <summary>
-    /// Gets the numeric access mode represented by this policy.
+    /// 访问策略模式：0=继承代码 1=开放 2=受限 3=禁用
     /// </summary>
     [Required]
     public int AccessMode { get; private set; }
 
     /// <summary>
-    /// Gets the comma-separated role codes allowed by a restricted policy.
+    /// 受限模式允许的角色码，逗号分隔
     /// </summary>
     [MaxLength(2000)]
     public string AllowedRoleCodes { get; private set; }
 
     /// <summary>
-    /// Gets the comma-separated permission codes allowed by a restricted policy.
+    /// 受限模式允许的权限资源码，逗号分隔
     /// </summary>
     [MaxLength(2000)]
     public string AllowedPermissionCodes { get; private set; }
 
     /// <summary>
-    /// Gets the comma-separated administrator identifiers allowed by a restricted policy.
+    /// 受限模式允许的后台管理员用户 ID，逗号分隔
     /// </summary>
     [MaxLength(2000)]
     public string AllowedUserIds { get; private set; }
@@ -123,17 +117,9 @@ public class NeuCharFunctionProvitAccess : EntityBase<int>
     }
 
     /// <summary>
-    /// Updates the policy mode and its role, permission, and administrator bindings.
-    /// Restricted policies must contain at least one subject binding.
+    /// 更新策略（Restricted 模式要求至少绑定一个主体）
     /// </summary>
-    /// <param name="accessMode">One of the declared access-mode constants.</param>
-    /// <param name="roleCodes">Role codes allowed by the restricted policy.</param>
-    /// <param name="permissionCodes">Permission codes allowed by the restricted policy.</param>
-    /// <param name="adminUserIds">Administrator identifiers allowed by the restricted policy.</param>
-    /// <param name="remark">Optional replacement remark.</param>
-    /// <exception cref="ArgumentException">
-    /// Thrown when <paramref name="accessMode"/> is unsupported or a restricted policy has no bindings.
-    /// </exception>
+    /// <exception cref="ArgumentException">Restricted 模式但没有绑定任何主体时抛出</exception>
     public void Update(
         int accessMode,
         IReadOnlyList<string> roleCodes,
@@ -164,23 +150,23 @@ public class NeuCharFunctionProvitAccess : EntityBase<int>
     }
 
     /// <summary>
-    /// Gets the distinct role codes parsed from <see cref="AllowedRoleCodes"/>.
+    /// 绑定角色码列表
     /// </summary>
     public IReadOnlyList<string> RoleCodeList => ParseCodes(AllowedRoleCodes);
 
     /// <summary>
-    /// Gets the distinct permission codes parsed from <see cref="AllowedPermissionCodes"/>.
+    /// 绑定权限码列表
     /// </summary>
     public IReadOnlyList<string> PermissionCodeList => ParseCodes(AllowedPermissionCodes);
 
     /// <summary>
-    /// Gets the positive administrator identifiers parsed from <see cref="AllowedUserIds"/>.
+    /// 绑定用户 ID 列表
     /// </summary>
     public IReadOnlyList<int> AdminUserIdList =>
         ParseCodes(AllowedUserIds).Where(z => int.TryParse(z, out _)).Select(z => int.Parse(z)).ToList();
 
     /// <summary>
-    /// Gets a value indicating whether any role, permission, or administrator binding is stored.
+    /// 是否至少绑定了一个主体（用户/角色/权限码）
     /// </summary>
     public bool HasAnySubjectBinding =>
         !string.IsNullOrEmpty(AllowedRoleCodes) ||
@@ -188,41 +174,24 @@ public class NeuCharFunctionProvitAccess : EntityBase<int>
         !string.IsNullOrEmpty(AllowedUserIds);
 
     /// <summary>
-    /// Determines whether the specified administrator is directly bound to this policy.
+    /// 当前登录管理员是否命中本策略绑定的用户主体
     /// </summary>
-    /// <param name="adminUserId">The administrator identifier to test.</param>
-    /// <returns><see langword="true"/> when the identifier is positive and is included in the binding list.</returns>
     public bool MatchesAdminUser(int adminUserId) =>
         adminUserId > 0 && AdminUserIdList.Contains(adminUserId);
 
-    /// <summary>
-    /// Trims a module UID for consistent policy-key storage.
-    /// </summary>
-    /// <param name="moduleUid">The raw module UID.</param>
-    /// <returns>The trimmed UID, or an empty string for null input.</returns>
     public static string NormalizeModuleUid(string moduleUid) => (moduleUid ?? string.Empty).Trim();
 
-    /// <summary>
-    /// Trims a function key for consistent policy-key storage.
-    /// </summary>
-    /// <param name="functionKey">The raw function key.</param>
-    /// <returns>The trimmed key, or an empty string for null input.</returns>
     public static string NormalizeFunctionKey(string functionKey) => (functionKey ?? string.Empty).Trim();
 
     /// <summary>
-    /// Combines a normalized module UID and function key into the policy lookup key.
+    /// 策略索引 Key：moduleUid（不区分大小写）|functionKey
     /// </summary>
-    /// <param name="moduleUid">The module UID component.</param>
-    /// <param name="functionKey">The function-key component.</param>
-    /// <returns>A stable key in the form <c>moduleUid|functionKey</c>.</returns>
     public static string GetPolicyKey(string moduleUid, string functionKey) =>
         $"{NormalizeModuleUid(moduleUid)}|{NormalizeFunctionKey(functionKey)}";
 
     /// <summary>
-    /// Parses a comma-separated code list into trimmed, case-insensitively distinct values.
+    /// 解析逗号分隔码列表：去空白、去空项、保序去重
     /// </summary>
-    /// <param name="codes">The stored comma-separated code list.</param>
-    /// <returns>A non-null list of distinct codes.</returns>
     public static IReadOnlyList<string> ParseCodes(string codes)
     {
         if (string.IsNullOrWhiteSpace(codes))
@@ -237,10 +206,8 @@ public class NeuCharFunctionProvitAccess : EntityBase<int>
     }
 
     /// <summary>
-    /// Joins non-empty role or permission codes into the storage representation.
+    /// 规范化逗号分隔码列表
     /// </summary>
-    /// <param name="codes">The code values to normalize and join.</param>
-    /// <returns>A comma-separated distinct code list, or an empty string for no usable values.</returns>
     public static string JoinCodes(IReadOnlyList<string> codes)
     {
         if (codes == null || codes.Count == 0)
@@ -256,10 +223,8 @@ public class NeuCharFunctionProvitAccess : EntityBase<int>
     }
 
     /// <summary>
-    /// Joins positive administrator identifiers into the storage representation.
+    /// 规范化用户 ID 列表（逗号分隔字符串）
     /// </summary>
-    /// <param name="adminUserIds">The administrator identifiers to normalize and join.</param>
-    /// <returns>A comma-separated distinct identifier list, or an empty string for no positive values.</returns>
     public static string JoinUserIds(IReadOnlyList<int> adminUserIds)
     {
         if (adminUserIds == null || adminUserIds.Count == 0)

@@ -1,6 +1,6 @@
 async page => {
-    const admin = 'tools/NcfWebAdminBaseline/Senparc.Areas.Admin';
-    const web = 'tools/NcfWebAdminBaseline/Senparc.Web/wwwroot';
+    const admin = 'tools/NcfSimulatedSite/Senparc.Areas.Admin';
+    const web = 'tools/NcfSimulatedSite/Senparc.Web/wwwroot';
     const origin = 'http://ncf-doc-help.test';
     const docsDist = await page.evaluate(() => window.NCF_DOC_HELP_TEST_DIST || '');
     const missingDocAssets = new Set();

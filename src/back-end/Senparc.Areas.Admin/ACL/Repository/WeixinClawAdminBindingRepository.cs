@@ -1,26 +1,17 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: WeixinClawAdminBindingRepository.cs
-    File description: WeixinClawAdminBindingRepository.cs implementation and project behavior.
+    文件名：WeixinClawAdminBindingRepository.cs
+    文件功能描述：WeixinClawAdminBindingRepository.cs implementation and project behavior.
 
-    Created by: Senparc - 20260926
 
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    创建标识：Senparc - 20260926
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 enhance WeixinClaw integration with new message handling and UI improvements
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 enhance WeixinClaw integration with new message handling and UI improvements
 
 ----------------------------------------------------------------*/
 
@@ -37,13 +28,10 @@ public interface IWeixinClawAdminBindingRepository : IClientRepositoryBase<Weixi
 public sealed class WeixinClawAdminBindingRepository
     : ClientRepositoryBase<WeixinClawAdminBinding>, IWeixinClawAdminBindingRepository
 {
-    /// <summary>Reserved parameterless constructor for repository infrastructure.</summary>
     private WeixinClawAdminBindingRepository() : base(null)
     {
     }
 
-    /// <summary>Initializes the binding repository with the NCF database provider.</summary>
-    /// <param name="ncfDbData">The database data provider used by the base repository.</param>
     public WeixinClawAdminBindingRepository(INcfDbData ncfDbData) : base(ncfDbData)
     {
     }

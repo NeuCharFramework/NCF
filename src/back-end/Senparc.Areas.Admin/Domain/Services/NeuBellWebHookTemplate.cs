@@ -1,33 +1,23 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuBellWebHookTemplate.cs
-    File description: Related implementation.
+    文件名：NeuBellWebHookTemplate.cs
+    文件功能描述：NeuBell WebHook 模板渲染：
+    将 WebHook 地址与请求体中的 {{占位符}}（与 Workflow 文本模板同格式）
+    替换为本次通知的实际数据。URL 中的占位符替换值会自动做 URL 编码；
+    请求体模板以 { 或 [ 开头时按 JSON 处理（字符串占位符自动 JSON 转义，
+    {{payload}} 原样嵌入为 JSON 片段），否则按纯文本处理
 
+    创建标识：Senparc - 20260914
 
+    修改标识：Senparc - 20260916
+    修改描述：v0.9.0 增强 Admin Chat 取消与推理轨迹，并扩展 NeuBell WebHook 请求能力
 
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-
-    Created by: Senparc - 20260914
-
-    Modified by: Senparc - 20260916
-    Change description: v0.9.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
-
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 维护NeuBell WebHook 模板渲染：
 
 ----------------------------------------------------------------*/
 
@@ -39,10 +29,10 @@ using System.Text.Json;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-/// Represents the Neu Bell Web Hook Template.
-
-/// Represents the Neu Bell Web Hook Template.
-
+/// NeuBell WebHook 模板渲染器（纯静态、无状态，供 Dispatcher 与校验逻辑使用）。
+/// 占位符格式与 Workflow 文本模板一致：<c>{{name}}</c>，name 仅允许
+/// <c>[A-Za-z][A-Za-z0-9_]*</c>。渲染时只扫描原始模板文本，
+/// 替换结果不会被二次扫描（避免循环渲染）。
 /// </summary>
 public static class NeuBellWebHookTemplate
 {
@@ -52,7 +42,7 @@ public static class NeuBellWebHookTemplate
     };
 
     /// <summary>
-    /// Stores the token payload.
+    /// 默认完整 JSON 报文对应的占位符（在请求体模板中原样嵌入为 JSON 片段）
     /// </summary>
     public const string TokenPayload = "payload";
     public const string TokenOperation = "operation";
@@ -69,19 +59,13 @@ public static class NeuBellWebHookTemplate
     };
 
     /// <summary>
-    /// Gets or sets the known token list.
+    /// 已知占位符列表（供 UI 说明与文档展示）
     /// </summary>
     public static IReadOnlyList<string> KnownTokenList => KnownTokens;
 
     /// <summary>
-    /// Stores the mask tokens.
+    /// 将文本中的合法占位符替换为探测值“x”（用于含占位符的地址模板校验）
     /// </summary>
-    /// <summary>
-    /// Replaces recognized template tokens with a neutral marker without exposing
-    /// their values, for safe display or diagnostics.
-    /// </summary>
-    /// <param name="text">The template text.</param>
-    /// <returns>The text with recognized token values masked.</returns>
     public static string MaskTokens(string text)
     {
         if (string.IsNullOrEmpty(text) || text.IndexOf("{{", StringComparison.Ordinal) < 0)
@@ -92,15 +76,9 @@ public static class NeuBellWebHookTemplate
     }
 
     /// <summary>
-    /// Stores the render url.
-
+    /// 渲染 URL 模板：占位符替换值自动做 URL 编码（Uri.EscapeDataString）。
+    /// 未知占位符替换为空字符串；不合法的占位符文本原样保留。
     /// </summary>
-    /// <summary>
-    /// Replaces recognized tokens in a URL template and URI-escapes each value.
-    /// </summary>
-    /// <param name="urlTemplate">The URL template.</param>
-    /// <param name="tokens">Case-insensitive token values.</param>
-    /// <returns>The rendered URL.</returns>
     public static string RenderUrl(string urlTemplate, IReadOnlyDictionary<string, string> tokens)
     {
         if (string.IsNullOrEmpty(urlTemplate))
@@ -115,20 +93,12 @@ public static class NeuBellWebHookTemplate
     }
 
     /// <summary>
-    /// Stores the render body.
-
-    /// Stores the render body.
-
-    /// Stores the render body.
+    /// 渲染请求体模板。
+    /// 模板（去除首尾空白后）以 <c>{</c> 或 <c>[</c> 开头时按 JSON 模式处理：
+    /// 字符串占位符值自动做 JSON 转义后嵌入（不额外加引号），
+    /// <see cref="TokenPayload"/> 占位符的值原样嵌入为 JSON 片段；
+    /// 其余情况按纯文本模式处理（原值替换）。
     /// </summary>
-    /// <summary>
-    /// Renders a webhook body and selects JSON or UTF-8 text content type based
-    /// on the first non-whitespace character of the template.
-    /// </summary>
-    /// <param name="bodyTemplate">The body template.</param>
-    /// <param name="tokens">Case-insensitive token values.</param>
-    /// <param name="contentType">Receives the selected content type.</param>
-    /// <returns>The rendered body.</returns>
     public static string RenderBody(string bodyTemplate, IReadOnlyDictionary<string, string> tokens, out string contentType)
     {
         if (string.IsNullOrEmpty(bodyTemplate))
@@ -144,7 +114,7 @@ public static class NeuBellWebHookTemplate
             var value = Lookup(tokens, name) ?? string.Empty;
             if (jsonMode && name != TokenPayload)
             {
-
+                // 借助 JsonSerializer 做 JSON 字符串转义（取去掉首尾引号的部分）
                 return JsonSerializer.Serialize(value, JsonStringOptions)[1..^1];
             }
             return value;
@@ -152,27 +122,14 @@ public static class NeuBellWebHookTemplate
     }
 
     /// <summary>
-    /// Stores the is json template.
+    /// 模板是否按 JSON 处理（去除首尾空白后以 { 或 [ 开头）
     /// </summary>
-    /// <summary>
-    /// Determines whether a body template is intended to be JSON based on its first
-    /// non-whitespace character.
-    /// </summary>
-    /// <param name="bodyTemplate">The body template.</param>
-    /// <returns><see langword="true"/> when the template begins with an object or array marker.</returns>
     public static bool IsJsonTemplate(string bodyTemplate)
     {
         var trimmed = (bodyTemplate ?? string.Empty).TrimStart();
         return trimmed.StartsWith("{", StringComparison.Ordinal) || trimmed.StartsWith("[", StringComparison.Ordinal);
     }
 
-    /// <summary>
-    /// Replaces syntactically valid <c>{{token}}</c> placeholders while leaving
-    /// malformed or unknown placeholder syntax unchanged.
-    /// </summary>
-    /// <param name="text">The source template text.</param>
-    /// <param name="replacement">The replacement function for token names.</param>
-    /// <returns>The rendered text.</returns>
     private static string ReplaceTokens(
         string text,
         Func<string, string> replacement)
@@ -210,11 +167,6 @@ public static class NeuBellWebHookTemplate
         return result.ToString();
     }
 
-    /// <summary>
-    /// Validates the identifier grammar used inside a template token.
-    /// </summary>
-    /// <param name="name">The token name.</param>
-    /// <returns><see langword="true"/> when the name starts with a letter and continues with letters, digits, or underscores.</returns>
     private static bool IsTokenName(string name)
     {
         if (string.IsNullOrEmpty(name) || !char.IsLetter(name[0]))
@@ -231,22 +183,11 @@ public static class NeuBellWebHookTemplate
         return true;
     }
 
-    /// <summary>
-    /// Determines whether a character may occur in a token identifier.
-    /// </summary>
-    /// <param name="ch">The character to inspect.</param>
-    /// <returns><see langword="true"/> for letters, digits, and underscores.</returns>
     private static bool IsTokenNameChar(char ch)
     {
         return char.IsLetterOrDigit(ch) || ch == '_';
     }
 
-    /// <summary>
-    /// Looks up a token value using case-insensitive dictionary-key matching.
-    /// </summary>
-    /// <param name="tokens">The token dictionary.</param>
-    /// <param name="name">The token name.</param>
-    /// <returns>The matching value, or <see langword="null"/>.</returns>
     private static string Lookup(IReadOnlyDictionary<string, string> tokens, string name)
     {
         if (tokens == null)

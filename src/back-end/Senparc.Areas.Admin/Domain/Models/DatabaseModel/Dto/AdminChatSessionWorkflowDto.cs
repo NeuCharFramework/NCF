@@ -1,17 +1,14 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: AdminChatSessionWorkflowDto.cs
-    File description: AdminChatSessionWorkflowDto.cs related implementation
+    文件名：AdminChatSessionWorkflowDto.cs
+    文件功能描述：AdminChatSessionWorkflowDto.cs 相关实现
 
-    Created by: Senparc - 20260821
 
-    Modified by: Senparc - 20260822
-    Change description: v0.6.0 Updated module behavior and related support.
+    创建标识：Senparc - 20260821
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+    修改标识：Senparc - 20260822
+    修改描述：v0.6.0 新增管理端 Chat 会话工作流能力
 
 ----------------------------------------------------------------*/
 

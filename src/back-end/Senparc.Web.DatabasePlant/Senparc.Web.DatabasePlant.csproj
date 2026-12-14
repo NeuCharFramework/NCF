@@ -10,20 +10,15 @@
     <Configurations>Debug;Release;Debug-Dapr;NcfDebugForPromptRange;ModifyPublish</Configurations>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.10" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.10" />
-    <PackageReference Include="Senparc.Ncf.Core" Version="1.0.0-preview.2" />
-    <PackageReference Include="Senparc.Ncf.DatabasePlant" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.AgentsManager" Version="1.0.1-preview.3" />
-    <PackageReference Include="Senparc.Xncf.Connectors" Version="1.0.0-preview.3" />
-    <PackageReference Include="Senparc.Xncf.Swagger" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.SystemCore" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.XncfBuilder" Version="1.0.2-preview.3" />
-  </ItemGroup>
-  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.0-preview11" />
+    <PackageReference Include="Senparc.Ncf.DatabasePlant" Version="0.21.15" />
+    <PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.13" />
     <!--<ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\Senparc.Xncf.AgentsManager\Senparc.Xncf.AgentsManager.ForNcf.csproj" />-->
-    <!-- <ProjectReference Include="..\..\..\..\NcfPackageSources\src\Extensions\Senparc.Xncf.AgentsManager\Senparc.Xncf.AgentsManager.csproj" /> -->
-    <!-- <ProjectReference Include="..\..\..\..\NcfPackageSources\src\Basic\Senparc.Ncf.Core\Senparc.Ncf.Core.csproj" /> -->
+    <!--<ProjectReference Include="..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />-->
+    <ProjectReference Include="..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
   </ItemGroup>
 </Project>

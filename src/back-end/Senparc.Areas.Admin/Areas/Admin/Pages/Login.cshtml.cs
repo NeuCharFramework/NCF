@@ -1,23 +1,14 @@
 ﻿/*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: Login.cshtml.cs
-    File description: Login.cshtml related definitions and implementation
+    文件名：Login.cshtml.cs
+    文件功能描述：Login.cshtml 相关定义与实现
 
-    Created by: Senparc - 20241028
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 add image captcha for admin login (required after 2 failed attempts)
+    创建标识：Senparc - 20241028
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 add image captcha for admin login (required after 2 failed attempts)
 
 ----------------------------------------------------------------*/
 
@@ -52,15 +43,15 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     {
         //[BindProperty]
         //[FromBody]
-
+        //[Required(ErrorMessage = "请输入用户名")]
         //public string Name { get; set; }
 
         //[BindProperty]
         //[FromBody]
-
+        //[Required(ErrorMessage = "请输入密码")]
         //public string Password { get; set; }
 
-
+        //绑定参数
         //[BindProperty(SupportsGet = true)]
         //public string ReturnUrl { get; set; }
 
@@ -80,17 +71,11 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
 
-        /// <summary>
-        /// Handles the initial login-page request. The current implementation does not
-        /// perform an automatic redirect and returns no explicit action result.
-        /// </summary>
-        /// <param name="ReturnUrl">An optional URL that can be used by the login view for post-login navigation.</param>
-        /// <returns>The action result produced by the login page handler; currently <see langword="null"/>.</returns>
         public async Task<IActionResult> OnGetAsync(string ReturnUrl)
         {
             await Task.CompletedTask;
-
-
+            //是否已经登录
+            //var logined = await base.CheckLoginedAsync(AdminAuthorizeAttribute.AuthenticationScheme);//判断登录
 
             //if (logined)
             //{
@@ -115,13 +100,13 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         //    var userInfo = await _userInfoService.GetUserInfo(this.Name);
         //    if (userInfo == null)
         //    {
-
-
+        //        //errorMsg = "账号或密码错误！错误代码：101。";
+        //        ModelState.AddModelError(nameof(this.Password), "账号或密码错误！错误代码：101。");
         //    }
         //    else if (_userInfoService.TryLogin(this.Name, this.Password, true) == null)
         //    {
-
-
+        //        //errorMsg = "账号或密码错误！错误代码：102。";
+        //        ModelState.AddModelError(nameof(this.Password), "账号或密码错误！错误代码：102。");
         //    }
 
         //    if (!errorMsg.IsNullOrEmpty() || !ModelState.IsValid)
@@ -140,15 +125,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         //    return LocalRedirect(this.ReturnUrl.UrlDecode());
         //}
 
-        /// <summary>
-        /// Authenticates an administrator, optionally selects a tenant, enforces the failed-login
-        /// captcha threshold, and returns a JSON login result. Authentication failures are converted
-        /// into a generic invalid-credentials response except for account-lock responses, which
-        /// include the lock message and a newly generated captcha.
-        /// </summary>
-        /// <param name="loginInDto">The submitted credentials, tenant selector, and captcha values.</param>
-        /// <returns>A <see cref="JsonResult"/> containing a success or localized failure payload.</returns>
-        /// <exception cref="ArgumentNullException">Thrown by downstream services when required login data is null.</exception>
         public async Task<IActionResult> OnPostLoginAsync([FromBody] LoginInDto loginInDto)
         {
             if (!ModelState.IsValid)
@@ -156,8 +132,8 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 return Ok(new { loginInDto.Name, loginInDto.Password });
             }
 
-
-
+            // 移除不必要的验证，因为ValidateTenant总是返回true
+            // 租户名称不是必填项，无需验证
 
             AdminUserInfo userInfo = null;
             string tenantKey = loginInDto.Tenant;
@@ -193,10 +169,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             {
                 SenparcTrace.SendCustomLog("登录失败", $"用户名：{loginInDto.Name}, 错误：账号或密码错误！101");
                 return new JsonResult(LoginResultDto.Fail(_localizer["Admin.Login.Error.InvalidCredentials"]));
-
+                //ModelState.AddModelError(nameof(this.Password), "账号或密码错误！");
             }
 
-
+            // ===== 图形验证码门槛：连续密码错误达到阈值后，必须先通过验证码校验 =====
             int failedCount = await _userInfoService.GetFailedLoginCountAsync(userInfo.UserName);
             if (failedCount >= LoginCaptchaService.CaptchaRequiredFailedCount)
             {
@@ -212,12 +188,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
             try
             {
-
+                //TODO 需要把 userInfo 获取过程封装到下面的方法中，统一处理账号锁定
                 if (await _userInfoService.TryLoginAsync(userInfo, loginInDto.Password, true, tenantKey) == null)
                 {
-
+                    //ModelState.AddModelError(nameof(this.Password), "账号或密码错误！");
                     SenparcTrace.SendCustomLog("登录失败", $"用户名：{loginInDto.Name}, 错误：账号或密码错误！102");
-
+                    // TryLoginAsync 内部已累加失败次数；达到阈值后要求后续登录输入验证码
                     int failedCountAfter = await _userInfoService.GetFailedLoginCountAsync(userInfo.UserName);
                     if (failedCountAfter >= LoginCaptchaService.CaptchaRequiredFailedCount)
                     {
@@ -242,29 +218,25 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             catch (Exception ex)
             {
                 SenparcTrace.SendCustomLog("登录失败", $"用户名：{loginInDto.Name}, 错误：{ex.Message}");
-
+                //其他异常，不返回错误信息
                 return new JsonResult(LoginResultDto.Fail(_localizer["Admin.Login.Error.InvalidCredentials"]));
             }
         }
 
         /// <summary>
-        /// Creates a new login captcha and marks the response as non-cacheable.
+        /// 获取图形验证码（纯 SVG 高干扰，一次性、短时效）
         /// </summary>
-        /// <returns>An <see cref="OkObjectResult"/> containing the captcha token and image.</returns>
         public async Task<IActionResult> OnGetCaptcha()
         {
             var captcha = await _captchaService.CreateAsync();
-
+            // 验证码一次性且时效短，禁止浏览器/代理缓存
             HttpContext.Response.Headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
             return Ok(new { captcha.Token, captcha.Image });
         }
 
         /// <summary>
-        /// Determines whether the supplied user has reached the failed-login threshold
-        /// at which a captcha is required.
+        /// 查询指定用户名当前是否需要图形验证码（连续密码错误达到阈值）
         /// </summary>
-        /// <param name="name">The user name to inspect; blank input returns <see langword="false"/>.</param>
-        /// <returns>An <see cref="OkObjectResult"/> containing the captcha-required flag.</returns>
         public async Task<IActionResult> OnGetCaptchaRequired(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -288,12 +260,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return Ok(failedCount >= LoginCaptchaService.CaptchaRequiredFailedCount);
         }
 
-        /// <summary>
-        /// Terminates the current administrator session and redirects either to the supplied
-        /// local return URL or to the administrator login page.
-        /// </summary>
-        /// <param name="ReturnUrl">An optional local URL to use after logout.</param>
-        /// <returns>A redirect action for the selected destination.</returns>
         public async Task<IActionResult> OnGetLogoutAsync(string ReturnUrl)
         {
             SenparcTrace.SendCustomLog("管理员退出登录", $"用户名：{base.UserName}");
@@ -308,19 +274,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             }
         }
 
-        /// <summary>
-        /// Returns whether multi-tenant behavior is enabled in the current site configuration.
-        /// </summary>
-        /// <returns>An <see cref="OkObjectResult"/> containing the configured Boolean value.</returns>
         public IActionResult OnGetCheckMultiTenant()
         {
             return Ok(SiteConfig.SenparcCoreSetting.EnableMultiTenant);
         }
     }
 
-    /// <summary>
-    /// Carries the credentials, tenant selector, and captcha values submitted by the login form.
-    /// </summary>
     public class LoginInDto
     {
         [Required]
@@ -331,60 +290,33 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         public string CaptchaToken { get; set; }
         public string CaptchaCode { get; set; }
 
-        /// <summary>
-        /// Validates the tenant selector according to the login DTO's current validation contract.
-        /// The current contract accepts every value.
-        /// </summary>
-        /// <returns><see langword="true"/> for the current validation contract.</returns>
         public bool ValidateTenant()
         {
-
-
+            // 租户名称不是必填的，即使在多租户模式下也是可选的
+            // 直接返回true表示验证总是通过
             return true;
         }
     }
 
     /// <summary>
-    /// Contains the token and image returned when an administrator must complete a captcha.
+    /// 登录响应中的图形验证码信息
     /// </summary>
     public class LoginCaptchaDto
     {
-        /// <summary>
-        /// Gets or sets the opaque captcha token submitted during validation.
-        /// </summary>
         public string Token { get; set; }
-        /// <summary>
-        /// Gets or sets the rendered captcha image payload.
-        /// </summary>
         public string Image { get; set; }
     }
 
     /// <summary>
-    /// Represents the success or failure payload returned by the login endpoint.
+    /// 登录接口统一响应：成功/失败 + 是否需要图形验证码 + 新的验证码（需要时由服务端下发）
     /// </summary>
     public class LoginResultDto
     {
-        /// <summary>
-        /// Gets or sets whether authentication completed successfully.
-        /// </summary>
         public bool Success { get; set; }
-        /// <summary>
-        /// Gets or sets the localized failure message, when authentication fails.
-        /// </summary>
         public string Msg { get; set; }
-        /// <summary>
-        /// Gets or sets whether the client must display a captcha challenge.
-        /// </summary>
         public bool CaptchaRequired { get; set; }
-        /// <summary>
-        /// Gets or sets the captcha challenge returned with a failure response.
-        /// </summary>
         public LoginCaptchaDto Captcha { get; set; }
 
-        /// <summary>
-        /// Creates a successful login result without a failure message or captcha.
-        /// </summary>
-        /// <returns>A successful <see cref="LoginResultDto"/>.</returns>
         public static LoginResultDto Ok()
         {
             return new LoginResultDto
@@ -393,14 +325,6 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             };
         }
 
-        /// <summary>
-        /// Creates a failed login result and optionally projects a captcha challenge
-        /// returned by the captcha service.
-        /// </summary>
-        /// <param name="msg">The localized failure message.</param>
-        /// <param name="captchaRequired">Whether the client must complete a captcha.</param>
-        /// <param name="captcha">The optional service captcha model to project.</param>
-        /// <returns>A failed <see cref="LoginResultDto"/>.</returns>
         public static LoginResultDto Fail(string msg, bool captchaRequired = false, LoginCaptchaService.CaptchaModel captcha = null)
         {
             return new LoginResultDto

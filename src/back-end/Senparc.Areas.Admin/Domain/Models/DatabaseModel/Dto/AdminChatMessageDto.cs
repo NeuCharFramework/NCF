@@ -1,29 +1,20 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: AdminChatMessageDto.cs
-    File description: Related implementation.
+    文件名：AdminChatMessageDto.cs
+    文件功能描述：AdminChatMessageDto 相关功能实现
 
-    Created by: Senparc - 20260325
 
-    Modified by: Senparc - 20260915
-    Change description: v0.8.0 Updated module behavior and related support.
+    创建标识：Senparc - 20260325
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 add comprehensive unit tests for AdminChatWorkspaceAssetService functionality
+    修改标识：Senparc - 20260915
+    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    Modified by: Senparc - 20261105
-    Change description: v0.12.26 Updated module behavior and related support.
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 add comprehensive unit tests for AdminChatWorkspaceAssetService functionality
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261105
+    修改描述：v0.12.26 消息传输对象同步 Prompt 引用
 
 ----------------------------------------------------------------*/
 using Senparc.Areas.Admin.Domain.Services;
@@ -36,41 +27,39 @@ using Senparc.Xncf.PromptRange.Abstractions.References;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
 {
     /// <summary>
-    /// Represents an administrator chat message projected for transport to the client.
-    /// The DTO includes conversation ordering, model provenance, attachments, references,
-    /// and optional trajectory metadata.
+    /// AdminChatMessageDto：管理后台聊天消息数据传输对象
     /// </summary>
     public class AdminChatMessageDto : DtoBase<int>
     {
         /// <summary>
-        /// Gets or sets the identifier of the conversation session containing this message.
+        /// 所属会话ID
         /// </summary>
         public int SessionId { get; set; }
 
         /// <summary>
-        /// Gets or sets the role that produced the message.
+        /// 消息角色类型
         /// </summary>
         public ChatMessageRoleType RoleType { get; set; }
 
         /// <summary>
-        /// Gets or sets the message text.
+        /// 消息内容
         /// </summary>
         public string Content { get; set; }
         public IReadOnlyList<AdminChatAttachment> Attachments { get; set; } = Array.Empty<AdminChatAttachment>();
         public IReadOnlyList<PromptReference> PromptReferences { get; set; } = Array.Empty<PromptReference>();
 
         /// <summary>
-        /// Gets or sets the sequence number used to order this message within its session.
+        /// 消息序号
         /// </summary>
         public int Sequence { get; set; }
 
         /// <summary>
-        /// Gets or sets the feedback state supplied by the administrator.
+        /// 用户反馈
         /// </summary>
         public MessageFeedbackType UserFeedback { get; set; }
 
         /// <summary>
-        /// Gets or sets the model identifier that generated this message, when available.
+        /// 使用的模型标识符
         /// </summary>
         public string ModelIdentifier { get; set; }
 
@@ -79,25 +68,22 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
         public int? TrajectorySequence { get; set; }
 
         /// <summary>
-        /// Creates a transport DTO from a persisted <see cref="AdminChatMessage"/> entity.
-        /// Attachment and prompt-reference payloads are expanded through the entity helpers.
+        /// 从实体映射到 DTO
         /// </summary>
-        /// <param name="entity">The persisted message; <see langword="null"/> returns <see langword="null"/>.</param>
-        /// <returns>A populated message DTO, or <see langword="null"/> when <paramref name="entity"/> is null.</returns>
         public static AdminChatMessageDto CreateFromEntity(AdminChatMessage entity)
         {
             if (entity == null) return null;
 
             return new AdminChatMessageDto
             {
-
+                // 明确复制基类属性
                 Id = entity.Id,
                 AddTime = entity.AddTime,
                 LastUpdateTime = entity.LastUpdateTime,
                 TenantId = entity.TenantId,
                 Flag = entity.Flag,
 
-
+                // 复制业务属性
                 SessionId = entity.SessionId,
                 RoleType = entity.RoleType,
                 Content = entity.Content,
@@ -113,32 +99,30 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
     }
 
     /// <summary>
-    /// Carries the user input required to append a message to an administrator chat session.
+    /// 发送聊天消息的请求 DTO
     /// </summary>
     public class ChatMessageInputDto
     {
         /// <summary>
-        /// Gets or sets the target chat session identifier.
+        /// 会话ID
         /// </summary>
         [Required]
         public int SessionId { get; set; }
 
         /// <summary>
-        /// Gets or sets the optional AI model identifier requested for the message.
+        /// 选中的 AIModelId，0 表示系统级 SenparcAiSetting
         /// </summary>
         public int AiModelId { get; set; }
 
         /// <summary>
-        /// Gets or sets the message text submitted by the administrator.
+        /// 消息内容
         /// </summary>
         public string Content { get; set; }
 
         /// <summary>
-        /// Gets or sets the execution mode used to process the message.
+        /// 运行模式：Simple（普通单轮对话，默认）或 Harness（MAF 长任务）。
         /// </summary>
         public AdminChatMode Mode { get; set; } = AdminChatMode.Simple;
-        public int MaxOutputTokens { get; set; }
-        public AdminChatHarnessOptions HarnessOptions { get; set; } = new();
         [MaxLength(4)]
         public List<AdminChatAttachmentInput> Attachments { get; set; } = new();
         [MaxLength(32)]

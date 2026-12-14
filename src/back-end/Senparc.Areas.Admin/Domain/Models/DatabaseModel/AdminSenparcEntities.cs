@@ -1,56 +1,44 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：AdminSenparcEntities.cs
+    文件功能描述：AdminSenparcEntities 相关功能实现
 
-    File name: AdminSenparcEntities.cs
-    File description: Related implementation.
 
-    Created by: Senparc - 20241028
+    创建标识：Senparc - 20241028
 
-    Modified by: Senparc - 20260705
-    Change description: v0.0.3 Updated module behavior and related support.
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
 
-    Modified by: Senparc - 20260705
-    Change description: v0.0.4 Updated module behavior and related support.
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
 
-    Modified by: Senparc - 20260809
-    Change description: Updated module behavior and related support.
+    修改标识：Senparc - 20260809
+    修改描述：Workflow 已迁出至 Senparc.Xncf.NeuCharWorkflow，本上下文仅保留 NeuCharPivot 与执行日志
 
-    Modified by: Senparc - 20260813
-    Change description: v0.5.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260813
+    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
-    Modified by: Senparc - 20260822
-    Change description: v0.6.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260822
+    修改描述：v0.6.0 新增管理端 Chat 会话工作流能力
 
-    Modified by: Senparc - 20260829
-    Change description: v0.7.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260829
+    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
 
-    Modified by: Senparc - 20260915
-    Change description: v0.8.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260915
+    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    Modified by: Senparc - 20260916
-    Change description: v0.9.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260916
+    修改描述：v0.9.0 增强 Admin Chat 取消与推理轨迹，并扩展 NeuBell WebHook 请求能力
 
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    Modified by: Senparc - 20261102
-    Change description: Updated module behavior and related support.
+    修改标识：Senparc - 20261102
+    修改描述：移除合并遗留的微信 Claw 绑定重复声明和索引配置，保留原有映射
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 implement AdminChat memory storage and management system
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
-
-    Modified by: Senparc - 20261203
-    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
-
-    Modified by: Senparc - 20261204
-    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 implement AdminChat memory storage and management system
 
 ----------------------------------------------------------------*/
 
@@ -64,7 +52,7 @@ using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 namespace Senparc.Areas.Admin.Domain.Models
 {
     /// <summary>
-    /// The current Entities exist only to help SenparcEntities generate migration information and have no special operational purpose.
+    /// 当前 Entities 只为帮助 SenparcEntities 生成 Migration 信息而存在，没有特别的操作意义。
     /// </summary>
     public class AdminSenparcEntities : XncfDatabaseDbContext
     {
@@ -72,86 +60,95 @@ namespace Senparc.Areas.Admin.Domain.Models
         {
         }
 
-        #region Legacy section
+        #region 系统表（无特殊情况不要修改）
 
         /// <summary>
-        /// Gets or sets the system configs.
+        /// 系统设置
         /// </summary>
         public DbSet<AdminUserInfo> SystemConfigs { get; set; }
 
         /// <summary>
-        /// Gets or sets the admin auth configs.
+        /// 管理后台认证配置
         /// </summary>
         public DbSet<AdminAuthConfig> AdminAuthConfigs { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu char pivot configurations.
+        /// 管理后台聊天会话
         /// </summary>
-        /// <summary>
+        public DbSet<AdminChatSession> AdminChatSessions { get; set; }
+        public DbSet<AdminChatMemoryState> AdminChatMemoryStates { get; set; }
 
+        /// <summary>
+        /// 管理后台聊天消息
+        /// </summary>
+        public DbSet<AdminChatMessage> AdminChatMessages { get; set; }
+
+        /// <summary>
+        /// 管理后台聊天会话-模块关联
+        /// </summary>
+        public DbSet<AdminChatSessionModule> AdminChatSessionModules { get; set; }
+
+        /// <summary>
+        /// 管理后台聊天会话-Workflow 关联
+        /// </summary>
+        public DbSet<AdminChatSessionWorkflow> AdminChatSessionWorkflows { get; set; }
+
+        /// <summary>
+        /// Admin Chat Harness trajectories.
+        /// </summary>
+        public DbSet<AdminChatTrajectory> AdminChatTrajectories { get; set; }
+
+        /// <summary>
+        /// Append-only Admin Chat Harness trajectory events.
+        /// </summary>
+        public DbSet<AdminChatTrajectoryEvent> AdminChatTrajectoryEvents { get; set; }
+
+        /// <summary>
+        /// 系统级 NeuCharPivot 配置
         /// </summary>
         public DbSet<NeuCharPivotConfiguration> NeuCharPivotConfigurations { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu char pivot functions.
+        /// 可复用的单 Function UI 块
         /// </summary>
         public DbSet<NeuCharPivotFunction> NeuCharPivotFunctions { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu char pivot loop tasks.
+        /// Function 定时任务
         /// </summary>
         public DbSet<NeuCharPivotLoopTask> NeuCharPivotLoopTasks { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu char execution logs.
+        /// Pivot 与 Loop Task 的统一执行记录
         /// </summary>
         public DbSet<NeuCharExecutionLog> NeuCharExecutionLogs { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu char pivot boards.
+        /// Pivot 面板（Provit Panel）：为特定页面聚合各模块 Pivot 的 Function 块
         /// </summary>
         public DbSet<NeuCharPivotBoard> NeuCharPivotBoards { get; set; }
 
         /// <summary>
-        /// Gets the persisted safe Pivot page identities.
-        /// </summary>
-        public DbSet<NeuCharPivotPage> NeuCharPivotPages { get; set; }
-
-        /// <summary>
-        /// Gets the immutable safe Pivot page revisions.
-        /// </summary>
-        public DbSet<NeuCharPivotPageRevision> NeuCharPivotPageRevisions { get; set; }
-
-        /// <summary>
-        /// Gets or sets the neu bell web hooks.
+        /// 纽铃 WebHook（WebAPI）通知设置
         /// </summary>
         public DbSet<NeuBellWebHook> NeuBellWebHooks { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu bell web hook logs.
+        /// 纽铃 WebHook 请求日志（每次请求的数据与结果）
         /// </summary>
         public DbSet<NeuBellWebHookLog> NeuBellWebHookLogs { get; set; }
 
         /// <summary>
-        /// Gets or sets the weixin claw admin bindings.
+        /// 个人微信 Claw 与 Admin Chat 的上层绑定。
         /// </summary>
         public DbSet<WeixinClawAdminBinding> WeixinClawAdminBindings { get; set; }
 
         /// <summary>
-        /// Gets or sets the neu char function provit accesses.
+        /// Function 全局 Provit（全局 Pivot 浮动调用）数据库访问策略映射
         /// </summary>
         public DbSet<NeuCharFunctionProvitAccess> NeuCharFunctionProvitAccesses { get; set; }
 
-        /// <summary>Gets the existing AdminChat persistence entities retained by this database context.</summary>
-        public DbSet<AdminChatSession> AdminChatSessions { get; set; }
-        public DbSet<AdminChatMessage> AdminChatMessages { get; set; }
-        public DbSet<AdminChatSessionModule> AdminChatSessionModules { get; set; }
-        public DbSet<AdminChatSessionWorkflow> AdminChatSessionWorkflows { get; set; }
-        public DbSet<AdminChatTrajectory> AdminChatTrajectories { get; set; }
-        public DbSet<AdminChatTrajectoryEvent> AdminChatTrajectoryEvents { get; set; }
-        public DbSet<AdminChatMemoryState> AdminChatMemoryStates { get; set; }
-
-        //DOT REMOVE OR MODIFY THIS LINE - Entities Point
+        //DOT REMOVE OR MODIFY THIS LINE 请勿移除或修改本行 - Entities Point
 
         #endregion
 
@@ -178,26 +175,16 @@ namespace Senparc.Areas.Admin.Domain.Models
                 .HasIndex(z => z.CorrelationId);
             modelBuilder.Entity<NeuCharExecutionLog>()
                 .HasIndex(z => new { z.SourceType, z.SourceId });
+            modelBuilder.Entity<AdminChatSessionWorkflow>()
+                .HasIndex(z => new { z.SessionId, z.WorkflowId })
+                .IsUnique();
+            modelBuilder.Entity<AdminChatTrajectory>()
+                .HasIndex(z => new { z.SessionId, z.UserId, z.AddTime });
+            modelBuilder.Entity<AdminChatTrajectoryEvent>()
+                .HasIndex(z => new { z.TrajectoryId, z.Sequence })
+                .IsUnique();
             modelBuilder.Entity<NeuCharPivotBoard>()
                 .HasIndex(z => z.PageKey);
-            modelBuilder.Entity<NeuCharPivotPage>()
-                .HasIndex(z => new { z.PageKey, z.OwnerType, z.OwnerId, z.AdminUserId })
-                .IsUnique();
-            modelBuilder.Entity<NeuCharPivotPage>()
-                .Property(z => z.OwnerType)
-                .HasDefaultValue(NeuCharPivotPageOwnerType.Admin);
-            modelBuilder.Entity<NeuCharPivotPage>()
-                .Property(z => z.OwnerId)
-                .IsRequired(false);
-            modelBuilder.Entity<NeuCharPivotPageRevision>()
-                .HasIndex(z => new { z.PageId, z.Revision })
-                .IsUnique();
-            modelBuilder.Entity<NeuCharPivotPageRevision>()
-                .Property(z => z.OwnerType)
-                .HasDefaultValue(NeuCharPivotPageOwnerType.Admin);
-            modelBuilder.Entity<NeuCharPivotPageRevision>()
-                .Property(z => z.OwnerId)
-                .IsRequired(false);
             modelBuilder.Entity<NeuBellWebHook>()
                 .HasIndex(z => z.ProviderFilter);
             modelBuilder.Entity<NeuBellWebHook>()
@@ -214,18 +201,12 @@ namespace Senparc.Areas.Admin.Domain.Models
                 .HasIndex(z => new { z.ModuleUid, z.FunctionKey })
                 .IsUnique();
 
-            // Preserve historical AdminChat indexes so new migrations remain scoped
-            // to the requested feature instead of rewriting existing query contracts.
-            modelBuilder.Entity<AdminChatSessionWorkflow>()
-                .HasIndex(z => new { z.SessionId, z.WorkflowId })
-                .IsUnique();
-            modelBuilder.Entity<AdminChatTrajectory>()
-                .HasIndex(z => new { z.SessionId, z.UserId, z.AddTime });
-            modelBuilder.Entity<AdminChatTrajectoryEvent>()
-                .HasIndex(z => new { z.TrajectoryId, z.Sequence })
-                .IsUnique();
-
             var providerName = Database.ProviderName ?? string.Empty;
+            if (providerName.Contains("Oracle", StringComparison.OrdinalIgnoreCase)
+                || providerName.Contains("Dm", StringComparison.OrdinalIgnoreCase))
+                modelBuilder.Entity<AdminChatMemoryState>().Property(row => row.Payload).HasColumnType("BLOB");
+            if (providerName.Contains("Oracle", StringComparison.OrdinalIgnoreCase))
+                modelBuilder.Entity<AdminChatMessage>().Property(message => message.AttachmentsJson).HasColumnType("NCLOB");
             var largeTextType = providerName.Contains("Oracle", StringComparison.OrdinalIgnoreCase)
                 ? "NCLOB"
                 : providerName.Contains("Dm", StringComparison.OrdinalIgnoreCase)
@@ -253,10 +234,12 @@ namespace Senparc.Areas.Admin.Domain.Models
             SetLargeText<NeuCharPivotBoard>(modelBuilder, largeTextType,
                 nameof(NeuCharPivotBoard.Description),
                 nameof(NeuCharPivotBoard.BlocksJson));
-            SetLargeText<NeuCharPivotPage>(modelBuilder, largeTextType,
-                nameof(NeuCharPivotPage.Description));
-            SetLargeText<NeuCharPivotPageRevision>(modelBuilder, largeTextType,
-                nameof(NeuCharPivotPageRevision.DefinitionJson));
+            SetLargeText<AdminChatTrajectory>(modelBuilder, largeTextType,
+                nameof(AdminChatTrajectory.SessionStateJson),
+                nameof(AdminChatTrajectory.LastError));
+            SetLargeText<AdminChatTrajectoryEvent>(modelBuilder, largeTextType,
+                nameof(AdminChatTrajectoryEvent.Content),
+                nameof(AdminChatTrajectoryEvent.PayloadJson));
             SetLargeText<NeuBellWebHook>(modelBuilder, largeTextType,
                 nameof(NeuBellWebHook.BodyTemplate));
             SetLargeText<NeuBellWebHookLog>(modelBuilder, largeTextType,

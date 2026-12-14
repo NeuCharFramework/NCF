@@ -38,14 +38,6 @@
       "applicationUrl": "https://localhost:5001;http://localhost:5000",
       "publishAllPorts": true,
       "useSSL": true
-    },
-    "database-upgrade": {
-      "commandName": "Project",
-      "dotnetRunMessages": true,
-      "commandLineArgs": "--database-upgrade",
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
-      }
     }
   },
   "iisSettings": {

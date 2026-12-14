@@ -1,11 +1,10 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: HostMetricsCollectorTests.cs
-    File description: Related implementation.
+    文件名：HostMetricsCollectorTests.cs
+    文件功能描述：Host 实时指标采集器测试
 
-    Created by: Senparc - 20260806
+    创建标识：Senparc - 20260806
 
 ----------------------------------------------------------------*/
 

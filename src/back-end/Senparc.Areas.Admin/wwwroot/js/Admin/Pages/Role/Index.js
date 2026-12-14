@@ -2,11 +2,11 @@
     el: "#app",
     data() {
         return {
-            //pagination parameters
+            //分页参数
             paginationQuery: {
                 total: 5
             },
-            //pagination API parameters
+            //分页接口传参
             listQuery: {
                 pageIndex: 1,
                 pageSize: 20,
@@ -28,23 +28,23 @@
                 },
                 updateLoading: false
             },
-
+            // 树结构字段
             defaultProps: {
                 children: 'children',
                 label: 'menuName'
             },
-
+            // 授权
             au: {
                 title: '',
                 visible: false,
                 updateLoading: false,
                 temp: {}
             },
-            allMenu: [],
-            currMenu: [],
-            defaultExpandedKeys: [],
-            defaultCheckedKeys: [],
-            parentArr: []
+            allMenu: [],// 所有权限
+            currMenu: [],// 当前权限
+            defaultExpandedKeys: [], // 默认展开
+            defaultCheckedKeys: [], // 默认选中
+            parentArr: [] // 父节点集合
         };
     },
     created: function () {
@@ -52,7 +52,7 @@
     },
     watch: {
         'dialog.visible': function (val, old) {
-            // disabledialog，clear
+            // 关闭dialog，清空
             if (!val) {
                 this.dialog.data = {
                     roleName: '', roleCode: '', adminRemark: '', remark: '', addTime: '', id: ''
@@ -61,7 +61,7 @@
             }
         },
         'au.visible': function (val, old) {
-            // disabledialog，clear
+            // 关闭dialog，清空
             if (!val) {
                 this.currMenu = [];
                 this.defaultCheckedKeys = [];
@@ -71,15 +71,15 @@
         }
     },
     methods: {
-
+        // 权限
         async handleRole(index, row) {
-
+            // 打开dialog
             this.au = {
                 title: row.roleName,
                 visible: true,
                 temp: row
             };
-
+            // 当前已有权限
             const c = await service.get(`/Admin/Role/Permission?handler=RolePermission&roleId=${row.id}`);
             this.currMenu = c.data.data;
             let defaultCheckedKeys = [];
@@ -90,11 +90,11 @@
             const a = await service.get('/Admin/Menu/Edit?handler=menu');
             const b = a.data.data;
             let allMenu = [];
-
+            // 父节点的集合, 用于求默认和条件为父节点时的差集，解决element tree无半选问题。
             let parentMenuNodes = [];
             this.ddd(b, null, allMenu, parentMenuNodes);
             this.allMenu = allMenu
-
+            // 所有权限  格式后的数据(用于渲染tree)
             const e = [];
             parentMenuNodes.map((res) => {
                 defaultCheckedKeys.map((ele) => {
@@ -117,7 +117,7 @@
                 }
             }
         },
-
+        // 更新授权
         async  auUpdateData() {
             this.au.updateLoading = true;
             const checkNodes = this.$refs.tree.getCheckedNodes(false, true);
@@ -146,7 +146,7 @@
                 });
             }
         },
-        // initializegetdata
+        // 初始化获取数据
         getList() {
             let { pageIndex, pageSize, roleName, orderField } = this.listQuery;
             service.get(`/Admin/Role/index?handler=List&pageIndex=${pageIndex}&pageSize=${pageSize}&roleName=${roleName}&orderField=${orderField}`).then(res => {
@@ -154,26 +154,26 @@
                 this.paginationQuery.total = res.data.data.totalCount;
             });
         },
-        // edit
+        // 编辑
         handleEdit(index, row) {
             this.dialog.visible = true;
             if (row) {
-                // edit
+                // 编辑
                 let { roleName, roleCode, adminRemark, remark, addTime, id, enabled } = row;
                 this.dialog.data = {
                     roleName, roleCode, adminRemark, remark, addTime, id, enabled
                 };
                 this.dialog.title = ncfT('Role.EditTitle');
             } else {
-                // add
+                // 新增
                 this.dialog.title = ncfT('Role.AddTitle');
             }
         },
-        // updateadd、edit
+        // 更新新增、编辑
         updateData() {
             this.dialog.updateLoading = true;
             this.$refs['dataForm'].validate(valid => {
-                // single-table validation
+                // 表单校验
                 if (valid) {
                     let data = {
                         Id: this.dialog.data.id,
@@ -201,7 +201,7 @@
 
 
         },
-        // delete
+        // 删除
         handleDelete(index, row) {
             let ids = [row.id];
             service.post("/Admin/Role/Index?handler=Delete", ids).then(res => {

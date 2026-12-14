@@ -1,26 +1,17 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: LocalAppServiceBase.cs
-    File description: LocalAppServiceBase.cs implementation and project behavior.
+    文件名：LocalAppServiceBase.cs
+    文件功能描述：LocalAppServiceBase.cs implementation and project behavior.
 
-    Created by: Senparc - 20241028
 
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    创建标识：Senparc - 20241028
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 维护LocalAppServiceBase.cs implementation and project behavior
 
 ----------------------------------------------------------------*/
 
@@ -40,28 +31,19 @@ using Senparc.Xncf.XncfModuleManager.Domain.Services;
 namespace Senparc.Areas.Admin.OHS.Local.AppService
 {
     /// <summary>
-    /// Provides shared administrator identity and role helpers for local
-    /// application services.
+    /// 基类
     /// </summary>
     public class LocalAppServiceBase : AppServiceBase
     {
-        /// <summary>
-        /// Initializes the local application-service base with a request service provider.
-        /// </summary>
-        /// <param name="serviceProvider">The dependency-injection service provider.</param>
         public LocalAppServiceBase(IServiceProvider serviceProvider) : base(serviceProvider)
         {
 
         }
 
         /// <summary>
-        /// Gets the current administrator identifier from the name-identifier claim.
+        /// 获取当前用的Id
         /// </summary>
-        /// <param name="httpContext">
-        /// Optional context to inspect. When omitted, the current context is resolved
-        /// from <see cref="IHttpContextAccessor"/>.
-        /// </param>
-        /// <returns>The parsed administrator identifier, or <c>-1</c> when unavailable.</returns>
+        /// <returns></returns>
         public int GetCurrentAdminUserInfoId(HttpContext httpContext = null)
         {
             IEnumerable<Claim> claims = httpContext == null ? ServiceProvider.GetService<IHttpContextAccessor>().HttpContext.User.Claims : httpContext.User.Claims;
@@ -74,13 +56,8 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Gets distinct administrator role codes from the current request claims.
+        /// 获取当前登录管理员的角色代码列表（Cookie 与 JWT 认证均携带 ClaimTypes.Role）
         /// </summary>
-        /// <param name="httpContext">
-        /// Optional context to inspect. When omitted, the current context is resolved
-        /// from <see cref="IHttpContextAccessor"/>.
-        /// </param>
-        /// <returns>A case-insensitive distinct list of trimmed role codes.</returns>
         public List<string> GetCurrentAdminRoleCodes(HttpContext httpContext = null)
         {
             IEnumerable<Claim> claims = httpContext == null ? ServiceProvider.GetService<IHttpContextAccessor>().HttpContext.User.Claims : httpContext.User.Claims;
@@ -94,11 +71,8 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Determines whether the current administrator has the configured
-        /// super-administrator role code.
+        /// 判断当前登录管理员是否为超级管理员（拥有系统内置 administrator 角色）
         /// </summary>
-        /// <param name="httpContext">Optional request context to inspect.</param>
-        /// <returns><see langword="true"/> when the administrator has the super-admin role.</returns>
         public bool IsCurrentAdminSuperAdmin(HttpContext httpContext = null)
         {
             return GetCurrentAdminRoleCodes(httpContext)

@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Version>0.0.1</Version>
@@ -11,34 +11,43 @@
     </PackageReleaseNotes>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
     <Configurations>Debug;Release;NcfDebugForPromptRange</Configurations>
   </PropertyGroup>
+
   <ItemGroup>
     <None Remove="appsettings.json" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Include="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>
   </ItemGroup>
-  <ItemGroup />
-  <ItemGroup />
+
   <ItemGroup>
-    <ProjectReference Include="..\..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
-    <PackageReference Include="coverlet.collector" Version="6.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.9.0-preview-23577-04" />
     <PackageReference Include="Moq" Version="4.20.72" />
-    <PackageReference Include="MSTest.TestAdapter" Version="3.6.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.1.1" />
     <PackageReference Include="MSTest.TestFramework" Version="3.6.1" />
+    <PackageReference Include="coverlet.collector" Version="6.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Senparc.CO2NET" Version="4.2.0" />
     <PackageReference Include="Senparc.CO2NET.AspNet" Version="2.1.4" />
     <PackageReference Include="Senparc.CO2NET.WebApi" Version="2.1.9-preview" />
-    <PackageReference Include="Senparc.Ncf.Core" Version="1.0.0-preview.2" />
-    <PackageReference Include="Senparc.Ncf.UnitTestExtension" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.MCP" Version="1.0.2-preview.4" />
-    <PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="1.0.0-preview.3" />
-    <PackageReference Include="Senparc.Xncf.SystemCore" Version="1.0.1-preview.2" />
+    <PackageReference Include="Senparc.Ncf.Core" Version="0.31.0-preview11" />
+    <PackageReference Include="Senparc.Ncf.UnitTestExtension" Version="0.3.28" />
+    <PackageReference Include="Senparc.Xncf.SystemCore" Version="0.14.13" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Senparc.Areas.Admin\Senparc.Areas.Admin.csproj" />
+  </ItemGroup>
+
 </Project>

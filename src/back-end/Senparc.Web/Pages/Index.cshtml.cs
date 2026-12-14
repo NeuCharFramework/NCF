@@ -1,23 +1,14 @@
 ﻿/*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: Index.cshtml.cs
-    File description: Index.cshtml.cs related implementation
+    文件名：Index.cshtml.cs
+    文件功能描述：Index.cshtml.cs 相关实现
 
-    Created by: Senparc - 20241028
 
-    Modified by: Senparc - 20260729
-    Change description: v0.34.1 Updated module behavior and related support.
+    创建标识：Senparc - 20241028
 
-    Modified by: Senparc - 20261119
-    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
-
-    Modified by: Senparc - 20261127
-    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
+    修改标识：Senparc - 20260729
+    修改描述：v0.34.1 完善站点初始化状态、浏览器导航与多语言提示
 
 ----------------------------------------------------------------*/
 
@@ -51,13 +42,6 @@ namespace Senparc.Web.Pages
             _localizer = localizer;
         }
 
-        /// <summary>
-        /// Replaces the default installation redirect with the localized transition
-        /// page rendered by this model when the base page detects first-run installation.
-        /// </summary>
-        /// <param name="context">The page-handler execution context.</param>
-        /// <param name="next">The continuation delegate for page execution.</param>
-        /// <returns>A task representing page-handler execution.</returns>
         public override async Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context,
             PageHandlerExecutionDelegate next)
         {
@@ -74,15 +58,9 @@ namespace Senparc.Web.Pages
             }
         }
 
-        /// <summary>
-        /// Renders the home page when system configuration exists, or the localized
-        /// installation transition page when initialization is still required.
-        /// </summary>
-        /// <param name="forceUpdateModule">Optional module update hint retained for compatibility.</param>
-        /// <returns>The home page or installation transition result.</returns>
         public Task<IActionResult> OnGetAsync(string forceUpdateModule)
         {
-
+            //判断是否需要自动进入到安装程序
             if (base.FullSystemConfig == null)
             {
                 return Task.FromResult<IActionResult>(BuildInstallRedirectPage());
@@ -90,10 +68,6 @@ namespace Senparc.Web.Pages
             return Task.FromResult<IActionResult>(Page());
         }
 
-        /// <summary>
-        /// Builds the localized HTML transition page that links and redirects to the installer.
-        /// </summary>
-        /// <returns>An HTML content result with no-cache-friendly installation guidance.</returns>
         private ContentResult BuildInstallRedirectPage()
         {
             var title = _localizer["Home.InstallRequired.Title"].Value;

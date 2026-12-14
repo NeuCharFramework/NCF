@@ -1,56 +1,47 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: SystemInfoAppService.cs
-    File description: Related implementation.
+    文件名：SystemInfoAppService.cs
+    文件功能描述：SystemInfoAppService 相关功能实现
 
-    Created by: Senparc - 20241028
 
-    Modified by: Senparc - 20260705
-    Change description: v0.0.3 Updated module behavior and related support.
+    创建标识：Senparc - 20241028
 
-    Modified by: Senparc - 20260705
-    Change description: v0.0.4 Updated module behavior and related support.
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
 
-    Modified by: Senparc - 20260724
-    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
 
-    Modified by: Senparc - 20260729
-    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
+    修改标识：Senparc - 20260724
+    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
 
-    Modified by: Senparc - 20260804
-    Change description: v0.3.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260729
+    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
 
-    Modified by: Senparc - 20260804
-    Change description: v0.3.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260804
+    修改描述：v0.3.0 新增纽铃内部触发测试 Function
 
-    Modified by: Senparc - 20260808
-    Change description: v0.4.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260804
+    修改描述：v0.3.0 将后台同步功能统一更名为 NeuBell/纽铃
 
-    Modified by: Senparc - 20260813
-    Change description: v0.5.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260808
+    修改描述：v0.4.0 完善系统信息接口以支持 Host 指标与纽铃测试
 
-    Modified by: Senparc - 20260915
-    Change description: v0.8.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260813
+    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
 
-    Modified by: Senparc - 20260916
-    Change description: v0.9.0 Updated module behavior and related support.
+    修改标识：Senparc - 20260915
+    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    Modified by: Senparc - 20261005
-    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    修改标识：Senparc - 20260916
+    修改描述：v0.9.0 增强 Admin Chat 取消与推理轨迹，并扩展 NeuBell WebHook 请求能力
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 Updated module behavior and related support.
+    修改标识：Senparc - 20261005
+    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 维护SystemInfoAppService 相关功能实现
 
 ----------------------------------------------------------------*/
 
@@ -82,10 +73,6 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.OHS.Local.AppService
 {
     [BackendJwtAuthorize(BackendJwtAuthorizeAttribute.SuperAdminPolicyName)]
-    /// <summary>
-    /// Provides super-administrator APIs and diagnostic functions for system
-    /// configuration, authentication expiry, NeuBell, and cache behavior.
-    /// </summary>
     public class SystemInfoAppService : LocalAppServiceBase
     {
         private readonly SystemConfigService _systemConfigService;
@@ -96,17 +83,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         private readonly INeuBellPublisher _neuBellPublisher;
         private readonly NeuBellWebHookDispatcher _neuBellWebHookDispatcher;
 
-        /// <summary>
-        /// Initializes the system-information application service.
-        /// </summary>
-        /// <param name="serviceProvider">The request service provider.</param>
-        /// <param name="systemConfigService">The persisted system configuration service.</param>
-        /// <param name="adminAuthConfigService">The authentication-expiry configuration service.</param>
-        /// <param name="cacheStrategy">The configured object-cache strategy.</param>
-        /// <param name="localizer">The localized administrator message provider.</param>
-        /// <param name="neuBellTestProvider">The in-memory NeuBell test provider.</param>
-        /// <param name="neuBellPublisher">The NeuBell change publisher.</param>
-        /// <param name="neuBellWebHookDispatcher">The optional WebHook dispatcher.</param>
         public SystemInfoAppService(
             IServiceProvider serviceProvider,
             SystemConfigService systemConfigService,
@@ -128,9 +104,9 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
 
         /// <summary>
-        /// Returns all persisted system configuration records as DTOs.
+        /// 获取全部系统信息
         /// </summary>
-        /// <returns>A response containing the mapped system configuration list.</returns>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Get)]
         public async Task<AppResponseBase<List<SystemConfigDto>>> GetListAsync()
         {
@@ -145,14 +121,11 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
 
         /// <summary>
-        /// Updates an existing system configuration while preserving fields not
-        /// exposed by this request.
+        /// 创建or修改系统信息
         /// </summary>
-        /// <param name="request">The editable system configuration values.</param>
-        /// <returns>A response containing the updated configuration DTO.</returns>
-        /// <exception cref="NcfExceptionBase">
-        /// Thrown when the requested configuration record does not exist.
-        /// </exception>
+        /// <param name="request"></param>
+        /// <returns></returns>
+        /// <exception cref="Ncf.Core.Exceptions.NcfExceptionBase"></exception>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Post)]
         //[Permission(Codes = new string[] { "code" })]
         //[Ncf.Core.Authorization.Permission("role.add,role.update")]
@@ -179,14 +152,12 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Changes whether the module manager is hidden in an existing system configuration.
+        /// 打开或关闭 模块管理
         /// </summary>
-        /// <param name="id">The persisted system configuration identifier.</param>
-        /// <param name="hide">Whether the module manager should be hidden.</param>
-        /// <returns>A response containing the updated configuration DTO.</returns>
-        /// <exception cref="NcfExceptionBase">
-        /// Thrown when the requested configuration record does not exist.
-        /// </exception>
+        /// <param name="id"></param>
+        /// <param name="hide">是否隐藏管理模块</param>
+        /// <returns></returns>
+        /// <exception cref="NcfExceptionBase"></exception>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Post)]
         //[Permission(Codes = new string[] { "code" })]
         //[Ncf.Core.Authorization.Permission("role.add,role.update")]
@@ -216,10 +187,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
             return response;
         }
 
-        /// <summary>
-        /// Reports the effective administrator web-login and backend-JWT expiry settings.
-        /// </summary>
-        /// <returns>A logged string response describing the effective values and source.</returns>
         [FunctionRender("查看登录过期配置", "查看 Admin 模块中的网页登录过期与 JWT 过期配置", typeof(Register))]
         public async Task<StringAppResponse> GetAuthExpireSettings()
         {
@@ -240,11 +207,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
             return response;
         }
 
-        /// <summary>
-        /// Persists administrator web-login and backend-JWT expiry durations in minutes.
-        /// </summary>
-        /// <param name="request">The requested expiry durations.</param>
-        /// <returns>A logged string response describing the saved effective settings.</returns>
         [FunctionRender("设置登录过期配置", "设置网页登录持续时间与 JWT 过期时间（分钟）", typeof(Register))]
         public async Task<StringAppResponse> SetAuthExpireSettings(AdminAuthConfig_SetExpireSettingsRequest request)
         {
@@ -266,12 +228,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
             return response;
         }
 
-        /// <summary>
-        /// Sends or consumes a visible NeuBell test reminder and optionally queues
-        /// a corresponding WebHook operation.
-        /// </summary>
-        /// <param name="request">The action and optional WebHook settings.</param>
-        /// <returns>A logged string response describing the performed action.</returns>
         [FunctionRender("纽铃可见提醒测试", "发送或消费可在 Admin Footer 弹窗与徽标中看到的纽铃测试提醒；发送提醒时可配置 WebHook 地址、请求方式和多行 Body 模板，创建成功后异步请求并记录请求数据与结果", typeof(Register))]
         public async Task<StringAppResponse> TriggerNeuBellTest(NeuBellTest_Request request)
         {
@@ -364,11 +320,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
             }, saveLogAfterFinished: true, saveLogName: "纽铃可见提醒测试");
         }
 
-        /// <summary>
-        /// Exercises the configured cache strategy, expiration behavior, distributed
-        /// locking, and prefix-index lookup behavior.
-        /// </summary>
-        /// <returns>A logged string response containing cache test observations.</returns>
         [FunctionRender("缓存测试", "测试当前缓存类型及分布式锁", typeof(Register))]
         public async Task<StringAppResponse> CacheTest()
         {
@@ -393,7 +344,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 var index = 0;
                 logger.Append($"缓存锁测试开始");
 
-
+                //清理缓存
                 await _cacheStrategy.RemoveFromCacheAsync("NcfLockTest");
 
                 Parallel.For(0, 10, async i =>
@@ -419,7 +370,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 var cacheObjects = await _cacheStrategy.GetAsync<List<LockCacheTest>>("NcfLockTest");
                 logger.Append($"缓存锁测试结束，lastLockCache:{cacheObjects.ToJson(true)}");
 
-
+                //分级缓存测试
                 for (int i = 0; i < 10; i++)
                 {
                     var cacheKey = $"NcfLockTestLevels:{i}";

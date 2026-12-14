@@ -1,27 +1,17 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：AdminAuthConfigService.cs
+    文件功能描述：AdminAuthConfigService 相关功能实现
+    
+    
+    创建标识：Senparc - 20260705
+    
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
 
-    File name: AdminAuthConfigService.cs
-    File description: Related implementation.
-
-    Created by: Senparc - 20260705
-
-    Modified by: Senparc - 20260705
-    Change description: v0.0.3 Updated module behavior and related support.
-
-    Modified by: Senparc - 20260705
-    Change description: v0.0.4 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
-
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
 ----------------------------------------------------------------*/
 
 using Senparc.Areas.Admin.ACL;
@@ -51,12 +41,6 @@ namespace Senparc.Areas.Admin.Domain.Services
         {
         }
 
-        /// <summary>
-        /// Classifies provider exception text that indicates the auth-config table
-        /// has not yet been created.
-        /// </summary>
-        /// <param name="ex">The database exception to inspect.</param>
-        /// <returns><see langword="true"/> when known missing-table markers are present.</returns>
         private static bool IsTableMissingException(Exception ex)
         {
             var message = ex?.ToString() ?? string.Empty;
@@ -76,12 +60,6 @@ namespace Senparc.Areas.Admin.Domain.Services
             return keywords.Any(k => message.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
-        /// <summary>
-        /// Clamps an authentication expiration setting to the supported range.
-        /// </summary>
-        /// <param name="expireMinutes">The configured duration.</param>
-        /// <param name="defaultValue">The fallback when the configured value is non-positive.</param>
-        /// <returns>The normalized duration in minutes.</returns>
         public int NormalizeExpireMinutes(int expireMinutes, int defaultValue)
         {
             var value = expireMinutes <= 0 ? defaultValue : expireMinutes;
@@ -98,11 +76,6 @@ namespace Senparc.Areas.Admin.Domain.Services
             return value;
         }
 
-        /// <summary>
-        /// Loads effective auth expiration settings, falling back to defaults when
-        /// the record/table is unavailable or another read error occurs.
-        /// </summary>
-        /// <returns>The effective settings and their source marker.</returns>
         public AdminAuthExpireSettings GetEffectiveExpireSettings()
         {
             try
@@ -127,16 +100,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
             catch
             {
-
+                // 为避免登录流程因为配置表异常中断，这里兜底默认值。
                 return GetDefaultSettings("fallback-on-exception");
             }
         }
 
-        /// <summary>
-        /// Creates default expiration settings with the specified diagnostic source.
-        /// </summary>
-        /// <param name="source">The reason the defaults were selected.</param>
-        /// <returns>Default auth expiration settings.</returns>
         private static AdminAuthExpireSettings GetDefaultSettings(string source)
         {
             return new AdminAuthExpireSettings

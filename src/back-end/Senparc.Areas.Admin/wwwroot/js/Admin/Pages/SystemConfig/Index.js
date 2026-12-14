@@ -2,11 +2,11 @@
     el: "#app",
     data() {
         return {
-            //pagination parameters
+            //分页参数
             paginationQuery: {
                 total: 5
             },
-
+            //分页接口传参（只会有一个）
             listQuery: {
                 pageIndex: 1,
                 pageSize: 20,
@@ -41,7 +41,7 @@
     },
     watch: {
         'dialog.visible': function (val, old) {
-            // disabledialog，clear
+            // 关闭dialog，清空
             if (!val) {
                 this.dialog.data = {
                     id: 0,
@@ -56,7 +56,7 @@
         }
     },
     methods: {
-        // getdata
+        // 获取数据
         getList() {
             let { pageIndex, pageSize } = this.listQuery;
             service.get(`/Admin/SystemConfig?handler=List&pageIndex=${pageIndex}&pageSize=${pageSize}`).then(res => {
@@ -64,11 +64,11 @@
                 this.paginationQuery.total = res.data.data.totalCount;
             });
         },
-        // edit
+        // 编辑
         handleEdit(index, row) {
             this.dialog.visible = true;
             if (row) {
-                // edit
+                // 编辑
                 let { systemName, footerContent, id } = row;
                 this.dialog.data = {
                     systemName, footerContent, id
@@ -76,10 +76,10 @@
                 this.dialog = Object.assign({}, this.dialog);
             }
         },
-        // updateaddedit
+        // 更新新增编辑
         updateData() {
             this.$refs['dataForm'].validate(valid => {
-                // single-table validation
+                // 表单校验
                 if (valid) {
                     this.dialog.updateLoading = true;
                     let data = {

@@ -1,11 +1,10 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuBellTestProviderTests.cs
-    File description: Related implementation.
+    文件名：NeuBellTestProviderTests.cs
+    文件功能描述：纽铃可见提醒示例 Provider 测试
 
-    Created by: Senparc - 20260805
+    创建标识：Senparc - 20260805
 
 ----------------------------------------------------------------*/
 

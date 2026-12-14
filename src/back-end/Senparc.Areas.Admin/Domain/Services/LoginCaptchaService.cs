@@ -1,23 +1,13 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: LoginCaptchaService.cs
-    File description: Related implementation.
+    文件名：LoginCaptchaService.cs
+    文件功能描述：管理员登录图形验证码服务（纯 SVG 生成，无第三方依赖；答案存入 CO2NET 缓存，一次性、短时效）
 
-    Created by: Senparc - 20260926
+    创建标识：Senparc - 20260926
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 add image captcha for admin login (required after 2 failed attempts)
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 add image captcha for admin login (required after 2 failed attempts)
 
 ----------------------------------------------------------------*/
 
@@ -31,21 +21,21 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    /// Represents the Login Captcha Service.
-
-    /// Represents the Login Captcha Service.
-
+    /// 管理员登录图形验证码：
+    /// 1. 纯 C# 生成高干扰 SVG 验证码（字符随机旋转/位移/字号/颜色 + 干扰曲线 + 噪点），不依赖任何第三方组件；
+    /// 2. 验证码答案通过 CO2NET 对象缓存保存（一次性、2 分钟时效），防止重放；
+    /// 3. 同一用户名连续密码错误达到 <see cref="CaptchaRequiredFailedCount"/> 次后，登录必须通过图形验证码校验。
     /// </summary>
     public class LoginCaptchaService
     {
         /// <summary>
-        /// Stores the captcha required failed count.
+        /// 连续密码错误达到该次数后，登录需要输入图形验证码
         /// </summary>
         public const int CaptchaRequiredFailedCount = 2;
 
         private const string CacheKeyPrefix = "LoginCaptcha:";
         private static readonly TimeSpan CaptchaLifeTime = TimeSpan.FromMinutes(2);
-
+        // 去除易混淆字符（0/O、1/I/L），大写 + 数字
         private const string CodeChars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
         private const int CodeLength = 6;
 
@@ -53,28 +43,28 @@ namespace Senparc.Areas.Admin.Domain.Services
 
         public LoginCaptchaService()
         {
-
+            // 与 AdminUserInfoService 保持一致：直接取 CO2NET 对象缓存策略实例
             _cache = CO2NET.Cache.CacheStrategyFactory.GetObjectCacheStrategyInstance();
         }
 
         /// <summary>
-        /// Represents the Captcha Model.
+        /// 验证码生成结果
         /// </summary>
         public class CaptchaModel
         {
             /// <summary>
-            /// Gets or sets the token.
+            /// 验证码标识（登录请求时需要随表单提交）
             /// </summary>
             public string Token { get; set; }
 
             /// <summary>
-            /// Gets or sets the image.
+            /// 形如 data:image/svg+xml;base64,... 的数据 URI，可直接用于 img 的 src
             /// </summary>
             public string Image { get; set; }
         }
 
         /// <summary>
-        /// Stores the create.
+        /// 生成新的图形验证码（答案写入缓存，一次性有效）
         /// </summary>
         public async Task<CaptchaModel> CreateAsync()
         {
@@ -91,10 +81,10 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        /// Stores the validate.
+        /// 校验图形验证码（一次性：无论成功失败都会使该 Token 失效）
         /// </summary>
-
-        /// Stores the validate.
+        /// <param name="token">CreateAsync 返回的 Token</param>
+        /// <param name="input">用户输入的验证码</param>
         public async Task<bool> ValidateAsync(string token, string input)
         {
             if (string.IsNullOrWhiteSpace(token) || string.IsNullOrWhiteSpace(input))
@@ -111,7 +101,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                 return false;
             }
 
-
+            // 忽略大小写比较，降低用户输入负担
             return string.Equals(code, input.Trim().ToUpperInvariant(), StringComparison.Ordinal);
         }
 
@@ -133,9 +123,9 @@ namespace Senparc.Areas.Admin.Domain.Services
     }
 
     /// <summary>
-    /// Represents the Svg Captcha Generator.
-
-    /// Represents the Svg Captcha Generator.
+    /// 高干扰 SVG 验证码渲染器（纯 C# 实现）：
+    /// 每个字符随机旋转（-32°~32°）、随机垂直位移、随机字号（26~38）、随机字体与颜色，
+    /// 并叠加 3 条干扰贝塞尔曲线与 35 个噪点。
     /// </summary>
     public static class SvgCaptchaGenerator
     {
@@ -164,10 +154,10 @@ namespace Senparc.Areas.Admin.Domain.Services
               .Append("\" height=\"").Append(height)
               .Append("\" viewBox=\"0 0 ").Append(width).Append(' ').Append(height).Append("\">");
 
-
+            // 背景
             sb.Append("<rect width=\"").Append(width).Append("\" height=\"").Append(height).Append("\" fill=\"#f5f7fa\"/>");
 
-
+            // 干扰曲线
             for (int i = 0; i < 3; i++)
             {
                 int x0 = Random.Shared.Next(0, width);
@@ -185,7 +175,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                   .Append("\" fill=\"none\" opacity=\"0.7\"/>");
             }
 
-
+            // 验证码字符
             double charStep = (width - 24) / (double)code.Length;
             for (int i = 0; i < code.Length; i++)
             {
@@ -210,7 +200,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                   .Append("</text>");
             }
 
-
+            // 噪点
             for (int i = 0; i < 35; i++)
             {
                 double x = Random.Shared.NextDouble() * width;
@@ -228,12 +218,6 @@ namespace Senparc.Areas.Admin.Domain.Services
             return sb.ToString();
         }
 
-        /// <summary>
-        /// Formats a captcha coordinate or radius with invariant one-decimal
-        /// precision for deterministic SVG output.
-        /// </summary>
-        /// <param name="value">The numeric value to format.</param>
-        /// <returns>The invariant-culture one-decimal representation.</returns>
         private static string Format(double value)
         {
             return value.ToString("0.0", CultureInfo.InvariantCulture);

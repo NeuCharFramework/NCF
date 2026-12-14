@@ -1,23 +1,14 @@
 ﻿/*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
-
-    File name: SysMenuAppService.cs
-    File description: SysMenuAppService.cs related implementation
-
-    Created by: Senparc - 20241028
-
-    Modified by: Senparc - 20260729
-    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+  
+    文件名：SysMenuAppService.cs
+    文件功能描述：SysMenuAppService.cs 相关实现
+    
+    
+    创建标识：Senparc - 20241028
+    
+    修改标识：Senparc - 20260729
+    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
 
 ----------------------------------------------------------------*/
 
@@ -35,7 +26,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.OHS.Local.AppService
 {
     /// <summary>
-    /// Provides super-administrator APIs for maintaining and querying system menus.
+    /// 菜单表
     /// </summary>
     [BackendJwtAuthorize(BackendJwtAuthorizeAttribute.SuperAdminPolicyName)]
     public class SysMenuAppService : AppServiceBase
@@ -44,13 +35,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         private readonly Domain.Services.SysMenuService _domainService;
         private readonly AutoMapper.IMapper _mapper;
 
-        /// <summary>
-        /// Initializes the menu-management application service.
-        /// </summary>
-        /// <param name="serviceProvider">The request service provider.</param>
-        /// <param name="sysMenuService">The persistence service used for writes.</param>
-        /// <param name="mapper">The DTO/entity mapper.</param>
-        /// <param name="domainService">The domain menu query service.</param>
         public SysMenuAppService(IServiceProvider serviceProvider, SysMenuService sysMenuService, AutoMapper.IMapper mapper, Domain.Services.SysMenuService domainService) : base(serviceProvider)
         {
             _sysMenuService = sysMenuService;
@@ -59,10 +43,10 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Creates or updates a system menu and returns its persisted identifier.
+        /// 创建菜单
         /// </summary>
-        /// <param name="request">The menu fields to persist.</param>
-        /// <returns>A response containing the menu identifier.</returns>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Post)]
         [Ncf.Core.Authorization.Permission("role.add,role.update")]
         public async Task<AppResponseBase<SysMenu_CreateOrUpdateResponse>> CreateOrUpdateAsync(SysMenu_CreateOrUpdateRequest request)
@@ -80,10 +64,10 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Returns the complete menu tree, optionally including button permissions.
+        /// 获取菜单树 不包含按钮
         /// </summary>
-        /// <param name="hasButton">Whether button nodes should be included.</param>
-        /// <returns>A response containing the menu tree.</returns>
+        /// <param name="hasButton">是否包含按钮</param>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Get)]
         public async Task<AppResponseBase<SysMenu_MenuTreeResponse>> GetAllMenusTreeAsync(bool hasButton)
         {
@@ -99,10 +83,10 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Returns the direct child menus of a parent identifier.
+        /// 获取菜单列表
         /// </summary>
-        /// <param name="parentId">The parent identifier; empty selects root menus.</param>
-        /// <returns>A response containing the matching menu DTOs.</returns>
+        /// <param name="parentId">父级Id</param>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Get)]
         public async Task<AppResponseBase<SysMenu_MenusResponse>> GetMenusAsync(string parentId)
         {
@@ -125,10 +109,10 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Gets one menu by its identifier.
+        /// 获取菜单详情
         /// </summary>
-        /// <param name="id">The menu identifier.</param>
-        /// <returns>A response containing the mapped menu DTO.</returns>
+        /// <param name="id">父级Id</param>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Get)]
         public async Task<AppResponseBase<SysMenu_GetMenuResponse>> GetMenuAsync(string id)
         {
@@ -144,10 +128,10 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Returns all menus, optionally including button permissions.
+        /// 获取完整菜单信息
         /// </summary>
-        /// <param name="hasButton">Whether button data should be included.</param>
-        /// <returns>A response containing the complete menu list.</returns>
+        /// <param name="hasButton">是否包含按钮</param>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Get)]
         public async Task<AppResponseBase<List<SysMenuDto>>> GetAllMenuListAsync(bool hasButton)
         {
@@ -161,10 +145,10 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// Deletes a menu and returns the deleted menu representation.
+        /// 删除菜单
         /// </summary>
-        /// <param name="id">The menu identifier to delete.</param>
-        /// <returns>A response containing the deleted menu DTO.</returns>
+        /// <param name="id">父级Id</param>
+        /// <returns></returns>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Delete)]
         public async Task<AppResponseBase<SysMenu_GetMenuResponse>> DeleteMenuAsync(string id)
         {

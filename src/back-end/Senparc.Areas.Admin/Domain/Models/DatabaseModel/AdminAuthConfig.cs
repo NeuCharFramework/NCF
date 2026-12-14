@@ -1,27 +1,17 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
+  
+    文件名：AdminAuthConfig.cs
+    文件功能描述：AdminAuthConfig 相关功能实现
+    
+    
+    创建标识：Senparc - 20260705
+    
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
 
-    File name: AdminAuthConfig.cs
-    File description: Related implementation.
-
-    Created by: Senparc - 20260705
-
-    Modified by: Senparc - 20260705
-    Change description: v0.0.3 Updated module behavior and related support.
-
-    Modified by: Senparc - 20260705
-    Change description: v0.0.4 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
-
+    修改标识：Senparc - 20260705
+    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
 ----------------------------------------------------------------*/
 
 using Senparc.Ncf.Core.Models;
@@ -32,9 +22,6 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     [Table(Register.DATABASE_PREFIX + nameof(AdminAuthConfig))]
     [Serializable]
-    /// <summary>
-    /// Stores the expiration windows used by administrator web login and backend JWT authentication.
-    /// </summary>
     public class AdminAuthConfig : EntityBase<int>
     {
         public const int DefaultAdminWebLoginExpireMinutes = 120;
@@ -47,11 +34,6 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         {
         }
 
-        /// <summary>
-        /// Initializes authentication expiration settings, replacing non-positive values with defaults.
-        /// </summary>
-        /// <param name="adminWebLoginExpireMinutes">The web-login lifetime in minutes.</param>
-        /// <param name="backendJwtExpireMinutes">The backend JWT lifetime in minutes.</param>
         public AdminAuthConfig(int adminWebLoginExpireMinutes, int backendJwtExpireMinutes)
         {
             AdminWebLoginExpireMinutes = adminWebLoginExpireMinutes > 0
@@ -62,12 +44,6 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
                 : DefaultBackendJwtExpireMinutes;
         }
 
-        /// <summary>
-        /// Updates both authentication expiration windows and records the entity update time.
-        /// Non-positive values are replaced with the corresponding defaults.
-        /// </summary>
-        /// <param name="adminWebLoginExpireMinutes">The web-login lifetime in minutes.</param>
-        /// <param name="backendJwtExpireMinutes">The backend JWT lifetime in minutes.</param>
         public void Update(int adminWebLoginExpireMinutes, int backendJwtExpireMinutes)
         {
             AdminWebLoginExpireMinutes = adminWebLoginExpireMinutes > 0

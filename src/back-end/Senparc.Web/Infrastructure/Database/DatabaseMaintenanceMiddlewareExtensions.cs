@@ -1,23 +1,13 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: DatabaseMaintenanceMiddlewareExtensions.cs
-    File description: Related implementation.
+    文件名：DatabaseMaintenanceMiddlewareExtensions.cs
+    文件功能描述：数据库未就绪时隔离业务请求
 
-    Created by: Senparc - 20260803
+    创建标识：Senparc - 20260803
 
-    Modified by: Senparc - 20260804
-    Change description: v0.35.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
-
-    Modified by: Senparc - 20261127
-    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
+    修改标识：Senparc - 20260804
+    修改描述：v0.35.0 新增数据库升级维护流程与多平台下载入口
 
 ----------------------------------------------------------------*/
 
@@ -27,13 +17,6 @@ public static class DatabaseMaintenanceMiddlewareExtensions
 {
     public const string MaintenancePath = "/Maintenance/DatabaseUpgrade";
 
-    /// <summary>
-    /// Adds maintenance-mode routing that allows health and maintenance endpoints,
-    /// redirects HTML requests when the database is unavailable, and returns a
-    /// structured 503 response for other requests.
-    /// </summary>
-    /// <param name="app">The application builder receiving the middleware.</param>
-    /// <returns>The same application builder for fluent configuration.</returns>
     public static IApplicationBuilder UseDatabaseMaintenanceMode(this IApplicationBuilder app)
     {
         return app.Use(async (context, next) =>
@@ -41,7 +24,7 @@ public static class DatabaseMaintenanceMiddlewareExtensions
             var state = context.RequestServices.GetRequiredService<DatabaseRuntimeStateStore>().Current;
             if (state.Status is DatabaseRuntimeStatus.Ready or DatabaseRuntimeStatus.Uninitialized
                 || context.Request.Path.StartsWithSegments(MaintenancePath)
-
+                // 维护状态仍表示进程存活；/health 则继续返回 503，供编排系统停止业务流量。
                 || context.Request.Path.StartsWithSegments("/alive"))
             {
                 await next().ConfigureAwait(false);

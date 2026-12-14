@@ -1,23 +1,13 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: DatabaseUpgradeCommandLineOptions.cs
-    File description: Related implementation.
+    文件名：DatabaseUpgradeCommandLineOptions.cs
+    文件功能描述：解析数据库独立升级命令
 
-    Created by: Senparc - 20260803
+    创建标识：Senparc - 20260803
 
-    Modified by: Senparc - 20260804
-    Change description: v0.35.0 Updated module behavior and related support.
-
-    Modified by: Senparc - 20261119
-    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
-
-    Modified by: Senparc - 20261127
-    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
+    修改标识：Senparc - 20260804
+    修改描述：v0.35.0 新增数据库升级维护流程与多平台下载入口
 
 ----------------------------------------------------------------*/
 
@@ -27,12 +17,6 @@ public sealed record DatabaseUpgradeCommandLineOptions(bool Enabled, string[] Ho
 {
     public const string SwitchName = "--database-upgrade";
 
-    /// <summary>
-    /// Separates the database-upgrade switch from arguments that must continue
-    /// to be passed to the host.
-    /// </summary>
-    /// <param name="arguments">The process arguments.</param>
-    /// <returns>Parsed upgrade enablement and remaining host arguments.</returns>
     public static DatabaseUpgradeCommandLineOptions Parse(IEnumerable<string> arguments)
     {
         var enabled = false;

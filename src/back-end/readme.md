@@ -1,19 +1,8 @@
-# NcfWebAdminBaseline
+# 概要
 
-> NCF Web + Admin 的可运行标准基线，用于 `Senparc.Web`、Admin、Installer、Accounts
-> 和 XNCF 模块的源码集成开发与联调。
+## 文件夹说明
 
-`NcfWebAdminBaseline` 自身不是面向最终用户发布的 `Senparc.NCF.Template`。
-其共享 Web Admin 与模块源码由 `NcfTemplateProjection` 确定性投影到独立的
-NCF 模板仓库；旧的 `NcfWebAdminSyncTool` 仍作为兼容入口保留。
-其中的 `Template_OrgName.Xncf.Template_XncfName` 则作为
-`Senparc.Xncf.XncfBuilder.Template` 的权威母版。
-
-新的 NCF Template 投影操作请参阅：
-
-```text
-tools/NcfTemplateProjection/README.cn.md
-```
+NeuCharFramework 前端代码源码文件夹
 
 ## 分支说明
 
@@ -25,9 +14,9 @@ tools/NcfTemplateProjection/README.cn.md
 
 `Senparc.Xncf.XncfBuilder.Template.*.nupkg` 文件用于在新建 XNCF 项目时，提供本地的模板 Nuget 包文件，如果不存在此文件，将自动转为在线获取。
 
-## NcfWebAdminBaseline Aspire 使用说明（.NET 10）
+# NcfSimulatedSite Aspire 使用说明（.NET 10）
 
-本文档只针对 `tools/NcfWebAdminBaseline` 目录内项目。
+本文档只针对 `tools/NcfSimulatedSite` 目录内项目。
 
 ## 1. 当前改造结果
 
@@ -107,8 +96,8 @@ tools/NcfTemplateProjection/README.cn.md
 在仓库根目录执行：
 
 ```bash
-dotnet restore tools/NcfWebAdminBaseline/Senparc.Aspire.AppHost/Senparc.Aspire.AppHost.csproj
-dotnet run --project tools/NcfWebAdminBaseline/Senparc.Aspire.AppHost/Senparc.Aspire.AppHost.csproj
+dotnet restore tools/NcfSimulatedSite/Senparc.Aspire.AppHost/Senparc.Aspire.AppHost.csproj
+dotnet run --project tools/NcfSimulatedSite/Senparc.Aspire.AppHost/Senparc.Aspire.AppHost.csproj
 ```
 
 启动后会出现 Aspire Dashboard（端口由 launch profile 决定）。
@@ -198,14 +187,14 @@ dotnet run --project tools/NcfWebAdminBaseline/Senparc.Aspire.AppHost/Senparc.As
 
 ## 7. 与本次改造直接相关的文件
 
-- `tools/NcfWebAdminBaseline/Senparc.Aspire.AppHost/Senparc.Aspire.AppHost.csproj`
-- `tools/NcfWebAdminBaseline/Senparc.Aspire.AppHost/Program.cs`
-- `tools/NcfWebAdminBaseline/Senparc.Aspire.AppHost/Properties/launchSettings.json`
-- `tools/NcfWebAdminBaseline/Senparc.Aspire.ServiceDefaults/Senparc.Aspire.ServiceDefaults.csproj`
-- `tools/NcfWebAdminBaseline/Senparc.Web/Senparc.Web.csproj`
-- `tools/NcfWebAdminBaseline/Senparc.Web/Program.cs`
-- `src/Extensions/System/Senparc.Xncf.Installer/[5930]Senparc.Xncf.Installer.csproj`
-- `src/Extensions/System/Senparc.Xncf.Installer/Program.cs`（独立宿主场景）
-- `tools/NcfWebAdminBaseline/Senparc.Xncf.Accounts/Senparc.Xncf.Accounts.csproj`
-- `tools/NcfWebAdminBaseline/Senparc.Xncf.Accounts/Program.cs`
+- `tools/NcfSimulatedSite/Senparc.Aspire.AppHost/Senparc.Aspire.AppHost.csproj`
+- `tools/NcfSimulatedSite/Senparc.Aspire.AppHost/Program.cs`
+- `tools/NcfSimulatedSite/Senparc.Aspire.AppHost/Properties/launchSettings.json`
+- `tools/NcfSimulatedSite/Senparc.Aspire.ServiceDefaults/Senparc.Aspire.ServiceDefaults.csproj`
+- `tools/NcfSimulatedSite/Senparc.Web/Senparc.Web.csproj`
+- `tools/NcfSimulatedSite/Senparc.Web/Program.cs`
+- `tools/NcfSimulatedSite/Senparc.Xncf.Installer/Senparc.Xncf.Installer.csproj`
+- `tools/NcfSimulatedSite/Senparc.Xncf.Installer/Program.cs`
+- `tools/NcfSimulatedSite/Senparc.Xncf.Accounts/Senparc.Xncf.Accounts.csproj`
+- `tools/NcfSimulatedSite/Senparc.Xncf.Accounts/Program.cs`
 

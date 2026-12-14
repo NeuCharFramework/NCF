@@ -78,8 +78,8 @@ test('global routing accepts Razor Index aliases and ignores unknown pages and m
 
 test('Chat and Memory help cover both composers and settings without crowding sidebar actions', () => {
     const { api } = setup();
-    assert.equal(api.pageTopic('/Admin/NeuCharChat/Chat?embedded=1'), 'admin.chat');
-    const source = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/Admin/NeuCharChat/Chat.cshtml'), 'utf8');
+    assert.equal(api.pageTopic('/Admin/AdminChat/Chat?embedded=1'), 'admin.chat');
+    const source = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
     for (const [topic, count] of Object.entries({
         'admin.chat': 2, 'admin.memory': 1, 'admin.memory.modes': 2,
         'admin.memory.entries': 1, 'admin.memory.loaded': 1,
@@ -173,13 +173,8 @@ test('every runtime Admin page is explicitly mapped or excluded and every inline
     const { api, context } = setup();
     const catalog = context.window.NcfDocHelpCatalog;
     const root = path.resolve(admin, '../../..');
-    const trackedFiles = execFileSync('git', ['ls-files', '*Areas/Admin/Pages/*.cshtml'],
-        { cwd: root, encoding: 'utf8' }).trim().split('\n');
-    const untrackedFiles = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '*Areas/Admin/Pages/*.cshtml'],
-        { cwd: root, encoding: 'utf8' }).trim().split('\n');
-    const files = [...new Set([...trackedFiles, ...untrackedFiles])]
-        .filter(file => file && fs.existsSync(path.join(root, file)))
-        .filter(file => !/(\/Tests\/|\/templates\/|\/Template_)/.test(file));
+    const files = execFileSync('git', ['ls-files', '*Areas/Admin/Pages/*.cshtml'], { cwd: root, encoding: 'utf8' })
+        .trim().split('\n').filter(file => !/(\/Tests\/|\/templates\/|\/Template_)/.test(file));
     const routes = new Set();
     for (const file of files) {
         const source = fs.readFileSync(path.join(root, file), 'utf8');
@@ -215,7 +210,6 @@ test('page overviews and nearby controls retain their audited contextual topics'
         '/Admin/SenparcTrace/DateLog': 'admin.logs.details',
         '/Admin/XncfModule/Start': 'modules.lifecycle',
         '/Admin/MCP/Index': 'mcp.home',
-        '/Admin/Connectors/Index': 'connectors.manage',
         '/Admin/AgentsManager/Index': 'agents.manage',
         '/Admin/PromptRange/Index': 'prompts.dashboard',
         '/Admin/PromptRange/Prompt': 'prompts.workbench',
@@ -231,10 +225,10 @@ test('page overviews and nearby controls retain their audited contextual topics'
 
     const root = path.resolve(admin, '../../..');
     for (const [module, page, pattern] of [
-        ['Workspace', 'Workspace/Index', /(?:我的工作区|Frontend\.Workspace\.MyWorkspaces)[\s\S]{0,80}<ncf-doc-help topic="workspace.manage"/],
-        ['KnowledgeBase', 'KnowledgeBase/Index', /(?:新建知识库|Frontend\.KnowledgeBase\.NewKnowledgeBase)[\s\S]{0,250}<ncf-doc-help topic="knowledge.create"/],
-        ['KnowledgeBase', 'KnowledgeBase/RecallTest', /(?:Top K）|Frontend\.KnowledgeBase\.ReturnedFragmentCountTopK)[\s\S]{0,120}<ncf-doc-help topic="knowledge.recall.top-k"/],
-        ['PromptRange', 'PromptRange/Prompt', /(?:选择靶场|Frontend\.PromptRange\.SelectRange)[\s\S]{0,160}<ncf-doc-help topic="prompts.manage"/],
+        ['Workspace', 'Workspace/Index', /我的工作区<ncf-doc-help topic="workspace.manage"/],
+        ['KnowledgeBase', 'KnowledgeBase/Index', /新建知识库[\s\S]{0,250}<ncf-doc-help topic="knowledge.create"/],
+        ['KnowledgeBase', 'KnowledgeBase/RecallTest', /Top K）<ncf-doc-help topic="knowledge.recall.top-k"/],
+        ['PromptRange', 'PromptRange/Prompt', /选择靶场[\s\S]{0,160}<ncf-doc-help topic="prompts.manage"/],
         ['Sandbox', 'Sandbox/Setup', /<ncf-doc-help topic="sandbox.setup"/],
         ['Sandbox', 'Sandbox/Setup', /NcfDocHelp\.resolve\('sandbox.setup', document.documentElement.lang\)/],
         ['SenMapic', 'SenMapic/Task/Detail', /PartialAsync\("_DocHelpStandalone", "crawler.detail"\)/]
@@ -249,48 +243,7 @@ test('page overviews and nearby controls retain their audited contextual topics'
     for (const [control] of topKControls) {
         for (const attribute of [':min="1"', ':max="20"', ':step="1"']) assert.ok(control.includes(attribute));
     }
-    assert.match(recall, /(?:先从 5 开始|Frontend\.KnowledgeBase\.StartAtFiveIncreaseItWhenResultsAreTooFewOrLower)/);
-});
-
-test('high-value page sections keep contextual help beside their controls', () => {
-    const root = path.resolve(admin, '../../..');
-    const cases = [
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/SystemConfig/Index.cshtml', 'admin.config'],
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/TenantInfo/Index.cshtml', 'admin.tenants'],
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/NeuBell/Index.cshtml', 'admin.neubell'],
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/NeuCharPivot/Board.cshtml', 'pivot.boards'],
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/NeuCharPivot/Aggregate.cshtml', 'pivot.aggregate'],
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/NeuCharPivot/Access.cshtml', 'pivot.access'],
-        ['tools/NcfWebAdminBaseline/Senparc.Areas.Admin/Areas/Admin/Pages/XncfModule/Start.cshtml', 'modules.lifecycle'],
-        ['src/Extensions/Senparc.Xncf.AIKernel/Areas/Admin/Pages/AIKernel/Index.cshtml', 'ai.models'],
-        ['src/Extensions/Senparc.Xncf.AIKernel/Areas/Admin/Pages/AITokenMonitor/Index.cshtml', 'ai.tokens'],
-        ['src/Extensions/Senparc.Xncf.AIKernel/Areas/Admin/Pages/Dashboard/Index.cshtml', 'ai.dashboard'],
-        ['src/Extensions/Senparc.Xncf.AIKernel/Areas/Admin/Pages/AIFineTuning/Index.cshtml', 'ai.fine-tuning'],
-        ['src/Extensions/Senparc.Xncf.Connectors/Areas/Admin/Pages/Connectors/Index.cshtml', 'connectors.manage'],
-        ['src/Extensions/Senparc.Xncf.Connectors/Areas/Admin/Pages/Connectors/Index.cshtml', 'connectors.microsoft365'],
-        ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/DataSheetSet.cshtml', 'dynamic.tables'],
-        ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/LayoutSet.cshtml', 'dynamic.layouts'],
-        ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/PageSet.cshtml', 'dynamic.pages'],
-        ['src/Extensions/Senparc.Xncf.DynamicData/Areas/Admin/Pages/DynamicData/renderLayoutPage.cshtml', 'dynamic.render'],
-        ['src/Extensions/Senparc.Xncf.NeuCharWorkflow/Areas/Admin/Pages/NeuCharWorkflow/Tasks.cshtml', 'workflow.tasks'],
-        ['src/Extensions/Senparc.Xncf.NeuCharWorkflow/Areas/Admin/Pages/NeuCharWorkflow/Replay.cshtml', 'workflow.replay'],
-        ['src/Extensions/Senparc.Xncf.NeuCharWorkflow/Areas/Admin/Pages/NeuCharWorkflow/Analytics.cshtml', 'workflow.analytics'],
-        ['src/Extensions/Senparc.Xncf.PromptRange/Areas/Admin/Pages/PromptRange/Index.cshtml', 'prompts.dashboard'],
-        ['src/Extensions/Senparc.Xncf.PromptRange/Areas/Admin/Pages/PromptRange/Model.cshtml', 'prompts.models'],
-        ['src/Extensions/Senparc.Xncf.PromptRange/Areas/Admin/Pages/PromptRange/Skill.cshtml', 'prompts.skills'],
-        ['src/Extensions/Senparc.Xncf.MCP/Areas/Admin/Pages/MCP/Index.cshtml', 'mcp.home'],
-        ['src/Extensions/Senparc.Xncf.Sandbox/Areas/Admin/Pages/Sandbox/Index.cshtml', 'sandbox.manage'],
-        ['src/Extensions/Senparc.Xncf.WeixinManager/Senparc.Xncf.WeixinManager/Areas/Admin/Pages/WeixinManager/Index.cshtml', 'weixin.overview'],
-        ['src/Extensions/Senparc.Xncf.WeixinManager/Senparc.Xncf.WeixinManager/Areas/Admin/Pages/WeixinManager/MpAccount/Index.cshtml', 'weixin.accounts'],
-        ['src/Extensions/Senparc.Xncf.WeixinManager/Senparc.Xncf.WeixinManager/Areas/Admin/Pages/WeixinManager/WeixinUser/Index.cshtml', 'weixin.users'],
-        ['src/Extensions/Senparc.Xncf.WeixinManager/Senparc.Xncf.WeixinManager/Areas/Admin/Pages/WeixinManager/WeixinClaw/Index.cshtml', 'weixin.claw'],
-        ['src/Extensions/Senparc.Xncf.Workspace/Areas/Admin/Pages/Workspace/Index.cshtml', 'desktop.pairing']
-    ];
-    for (const [file, topic] of cases) {
-        const source = fs.readFileSync(path.join(root, file), 'utf8');
-        const escapedTopic = topic.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        assert.match(source, new RegExp('<ncf-doc-help\\s+topic="' + escapedTopic + '"'), file);
-    }
+    assert.match(recall, /先从 5 开始/);
 });
 
 test('substantial help opens its owning guide directly, not the general directory', () => {
@@ -308,7 +261,6 @@ test('substantial help opens its owning guide directly, not the general director
         ['neubell-webhooks', ['admin.neubell']],
         ['neuchar-pivot', ['pivot.boards', 'pivot.aggregate', 'pivot.access']],
         ['mcp-manager', ['mcp.home', 'mcp.connections']],
-        ['connectors', ['connectors.manage', 'connectors.microsoft365']],
         ['aikernel-admin', ['ai.models', 'ai.vectors', 'ai.tokens', 'ai.dashboard']],
         ['aikernel-local-fine-tuning', ['ai.fine-tuning', 'ai.workers']],
         ['knowledge-base', ['knowledge.manage', 'knowledge.create', 'knowledge.recall', 'knowledge.recall.top-k']],

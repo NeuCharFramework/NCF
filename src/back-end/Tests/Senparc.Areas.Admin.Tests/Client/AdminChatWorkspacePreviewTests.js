@@ -5,13 +5,12 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const adminPath = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
-const hostAdminPath = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
-const page = fs.readFileSync(path.join(adminPath, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
-const selector = fs.readFileSync(path.join(hostAdminPath, 'Areas/Admin/Pages/Shared/_ChatModuleSelectorDialog.cshtml'), 'utf8');
-const scriptPath = path.join(adminPath, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js');
+const adminPath = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
+const page = fs.readFileSync(path.join(adminPath, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
+const selector = fs.readFileSync(path.join(adminPath, 'Areas/Admin/Pages/Shared/_ChatModuleSelectorDialog.cshtml'), 'utf8');
+const scriptPath = path.join(adminPath, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js');
 const chatScript = fs.readFileSync(scriptPath, 'utf8');
-const styles = fs.readFileSync(path.join(adminPath, 'wwwroot/css/Admin/Pages/NeuCharChat/Chat.css'), 'utf8');
+const styles = fs.readFileSync(path.join(adminPath, 'wwwroot/css/Admin/Pages/AdminChat/Chat.css'), 'utf8');
 const template = page.slice(page.indexOf('<div class="admin-chat-container">'), page.indexOf('@section scripts'))
     .replace(/@await Html\.PartialAsync\("[^"]+_ChatModuleSelectorDialog\.cshtml"\)/g, selector)
     .replace(/@AR\["([^"]+)"\]/g, '$1')
@@ -44,7 +43,7 @@ function validateTemplate(markup) {
 
 validateTemplate(template);
 assert.throws(() => validateTemplate(template.replace(
-    /<\/div>\s*(<el-dialog\s+title="NeuCharChat.AddReferenceModule")/,
+    /<\/div>\s*(<el-dialog\s+title="AdminChat.AddReferenceModule")/,
     '$1'
 )), /Unbalanced|Workspace panel must/,
 'The template regression must detect the missing launcher closing div.');
@@ -125,7 +124,7 @@ Object.entries(options.methods).forEach(([name, method]) => { app[name] = method
 Object.entries(options.computed).forEach(([name, getter]) => {
     Object.defineProperty(app, name, { get: getter.bind(app) });
 });
-app.$nextTick = callback => callback ? callback() : Promise.resolve();
+app.$nextTick = callback => callback();
 app.$refs = { workspaceContainer: { $el: container } };
 app.$notify = notification => { throw new Error(notification.message); };
 app.currentSessionId = 42;
@@ -258,14 +257,6 @@ async function run() {
     assert.ok(template.includes('beginWorkspacePreviewEdit'));
     assert.ok(template.includes('chat-workspace-text-editor'));
     assert.ok(styles.includes('.chat-workspace-text-editor'));
-    await app.openWorkspaceArtifact({
-        relativePath: 'output/readme.txt',
-        isWorkspaceArtifact: true,
-        changeType: 'modified'
-    });
-    assert.strictEqual(app.workspacePreviewOpen, true, 'Clicking a changed file must open the Workspace panel.');
-    assert.strictEqual(app.workspacePreviewFilePath, 'output/readme.txt',
-        'Clicking a changed file must navigate to and preview that file.');
     app.workspacePreviewSource = true;
     app.resetWorkspacePreview();
     assert.strictEqual(app.workspaceEntries.length, 0);

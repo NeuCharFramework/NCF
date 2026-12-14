@@ -1,32 +1,20 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: AdminChatMessage.cs
-    File description: Related implementation.
+    文件名：AdminChatMessage.cs
+    文件功能描述：AdminChatMessage 相关功能实现
 
-    Created by: Senparc - 20260325
 
-    Modified by: Senparc - 20260915
-    Change description: v0.8.0 Updated module behavior and related support.
+    创建标识：Senparc - 20260325
 
-    Modified by: Senparc - 20261103
-    Change description: v0.12.15 add comprehensive unit tests for AdminChatWorkspaceAssetService functionality
+    修改标识：Senparc - 20260915
+    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    Modified by: Senparc - 20261105
-    Change description: v0.12.26 Updated module behavior and related support.
+    修改标识：Senparc - 20261103
+    修改描述：v0.12.15 add comprehensive unit tests for AdminChatWorkspaceAssetService functionality
 
-    Modified by: Senparc - 20261119
-    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
-
-    Modified by: Senparc - 20261125
-    Change description: v0.12.29 Improved AdminChat conversation loading and command parameter feedback.
-
-    Modified by: Senparc - 20261127
-    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
-
-    Modified by: Senparc - 20261129
-    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+    修改标识：Senparc - 20261105
+    修改描述：v0.12.26 消息实体保存 Prompt 引用
 
 ----------------------------------------------------------------*/
 using Senparc.Ncf.Core.Models;
@@ -41,26 +29,26 @@ using Senparc.Xncf.PromptRange.Abstractions.References;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     /// <summary>
-    /// Represents the Admin Chat Message.
+    /// AdminChatMessage：管理后台聊天消息
     /// </summary>
     [Table(Register.DATABASE_PREFIX + nameof(AdminChatMessage))]
     [Serializable]
     public class AdminChatMessage : EntityBase<int>
     {
         /// <summary>
-        /// Gets or sets the session id.
+        /// 所属会话ID（外键到 AdminChatSession）
         /// </summary>
         [Required]
         public int SessionId { get; private set; }
 
         /// <summary>
-        /// Gets or sets the role type.
+        /// 消息角色类型（User/Assistant/System）
         /// </summary>
         [Required]
         public ChatMessageRoleType RoleType { get; private set; }
 
         /// <summary>
-        /// Gets or sets the content.
+        /// 消息内容（支持 Markdown 格式）
         /// </summary>
         [Required]
         public string Content { get; private set; }
@@ -68,61 +56,41 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         public string AttachmentsJson { get; private set; }
         public string PromptReferencesJson { get; private set; }
 
-        /// <summary>
-        /// Deserializes the stored prompt-reference payload and validates that it is well formed.
-        /// </summary>
-        /// <returns>The stored prompt references, or an empty list when none are stored.</returns>
-        /// <exception cref="InvalidOperationException">Thrown when the stored JSON does not deserialize to references.</exception>
         public IReadOnlyList<PromptReference> GetPromptReferences() =>
             string.IsNullOrEmpty(PromptReferencesJson) ? Array.Empty<PromptReference>()
                 : JsonSerializer.Deserialize<List<PromptReference>>(PromptReferencesJson)
                     ?? throw new InvalidOperationException("Invalid prompt references.");
 
-        /// <summary>
-        /// Validates and serializes prompt references against the current message content.
-        /// </summary>
-        /// <param name="references">The references to store; null or empty input clears the payload.</param>
-        /// <exception cref="ArgumentException">Thrown when a reference range is invalid for <see cref="Content"/>.</exception>
         public void SetPromptReferences(IReadOnlyList<PromptReference> references)
         {
             PromptReference.ValidateRanges(Content, references);
             PromptReferencesJson = references?.Count > 0 ? JsonSerializer.Serialize(references) : null;
         }
 
-        /// <summary>
-        /// Deserializes the stored attachment payload.
-        /// </summary>
-        /// <returns>The stored attachments, or an empty list when none are stored.</returns>
-        /// <exception cref="InvalidOperationException">Thrown when the stored JSON cannot be deserialized.</exception>
         public IReadOnlyList<AdminChatAttachment> GetAttachments() =>
             string.IsNullOrEmpty(AttachmentsJson) ? Array.Empty<AdminChatAttachment>()
                 : JsonSerializer.Deserialize<List<AdminChatAttachment>>(AttachmentsJson)
                     ?? throw new InvalidOperationException("消息附件记录无效。");
 
-        /// <summary>
-        /// Serializes the message attachments and clears the payload for empty input.
-        /// </summary>
-        /// <param name="attachments">The attachments or operation results to store.</param>
-        /// <exception cref="ArgumentException">Thrown when more than 100 attachments are supplied.</exception>
         public void SetAttachments(IReadOnlyList<AdminChatAttachment> attachments)
         {
-            if (attachments?.Count > 100) throw new ArgumentException("每条消息最多关联 100 个附件或操作结果。");
+            if (attachments?.Count > 4) throw new ArgumentException("每条消息最多关联 4 个附件。");
             AttachmentsJson = attachments?.Count > 0 ? JsonSerializer.Serialize(attachments) : null;
         }
 
         /// <summary>
-        /// Gets or sets the sequence.
+        /// 消息序号（用于保持对话顺序）
         /// </summary>
         [Required]
         public int Sequence { get; private set; }
 
         /// <summary>
-        /// Gets or sets the user feedback.
+        /// 用户反馈（Like/Dislike/None）
         /// </summary>
         public MessageFeedbackType UserFeedback { get; private set; }
 
         /// <summary>
-        /// Gets or sets the model identifier.
+        /// 使用的模型标识符（例如："gpt-4", "claude-3"）
         /// </summary>
         [MaxLength(100)]
         public string ModelIdentifier { get; private set; }
@@ -138,26 +106,24 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         public int? TrajectorySequence { get; private set; }
 
         /// <summary>
-        /// Gets or sets the session.
+        /// 导航属性：关联的会话
         /// </summary>
         [ForeignKey(nameof(SessionId))]
         public virtual AdminChatSession Session { get; private set; }
 
         /// <summary>
-        /// Initializes an empty chat message for persistence.
+        /// 私有构造函数（供 EF Core 使用）
         /// </summary>
         private AdminChatMessage() { }
 
         /// <summary>
-        /// Initializes a chat message with session, role, content, sequence, and optional model/trajectory metadata.
+        /// 创建新的聊天消息
         /// </summary>
-        /// <param name="sessionId">The owning session identifier.</param>
-        /// <param name="roleType">The role that produced the message.</param>
-        /// <param name="content">The message content; null becomes an empty string.</param>
-        /// <param name="sequence">The message sequence within the session.</param>
-        /// <param name="modelIdentifier">The optional model identifier.</param>
-        /// <param name="trajectoryId">The optional Harness trajectory identifier.</param>
-        /// <param name="trajectorySequence">The optional trajectory-event sequence.</param>
+        /// <param name="sessionId">会话ID</param>
+        /// <param name="roleType">角色类型</param>
+        /// <param name="content">消息内容</param>
+        /// <param name="sequence">消息序号</param>
+        /// <param name="modelIdentifier">模型标识符（可选）</param>
         public AdminChatMessage(
             int sessionId,
             ChatMessageRoleType roleType,
@@ -178,9 +144,8 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Replaces the administrator feedback state and records the entity update time.
+        /// 设置用户反馈
         /// </summary>
-        /// <param name="feedback">The new feedback value.</param>
         public void SetFeedback(MessageFeedbackType feedback)
         {
             UserFeedback = feedback;
@@ -188,9 +153,8 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
         }
 
         /// <summary>
-        /// Replaces message content and clears prompt references when the text changes.
+        /// 更新消息内容（通常用于流式输出场景的追加）
         /// </summary>
-        /// <param name="newContent">The replacement content; null leaves the current content unchanged.</param>
         public void UpdateContent(string newContent)
         {
             if (newContent != null)
@@ -201,11 +165,6 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
             }
         }
 
-        /// <summary>
-        /// Associates the message with a Harness trajectory event and records the update time.
-        /// </summary>
-        /// <param name="trajectoryId">The optional trajectory identifier.</param>
-        /// <param name="trajectorySequence">The optional trajectory-event sequence.</param>
         public void SetTrajectory(int? trajectoryId, int? trajectorySequence)
         {
             TrajectoryId = trajectoryId;
@@ -215,39 +174,39 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
     }
 
     /// <summary>
-    /// Defines the available Chat Message Role Type values.
+    /// 聊天消息角色类型
     /// </summary>
     public enum ChatMessageRoleType
     {
         /// <summary>
-        /// Represents the User value.
+        /// 用户消息
         /// </summary>
         User = 0,
         /// <summary>
-        /// Represents the Assistant value.
+        /// AI 助手消息
         /// </summary>
         Assistant = 1,
         /// <summary>
-        /// Represents the System value.
+        /// 系统消息
         /// </summary>
         System = 2
     }
 
     /// <summary>
-    /// Defines the available Message Feedback Type values.
+    /// 消息反馈类型
     /// </summary>
     public enum MessageFeedbackType
     {
         /// <summary>
-        /// Represents the None value.
+        /// 无反馈
         /// </summary>
         None = 0,
         /// <summary>
-        /// Represents the Like value.
+        /// 点赞
         /// </summary>
         Like = 1,
         /// <summary>
-        /// Represents the Dislike value.
+        /// 点踩
         /// </summary>
         Dislike = 2
     }

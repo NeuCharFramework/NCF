@@ -1,10 +1,8 @@
 /*----------------------------------------------------------------
-
     Copyright (C) 2026 Senparc
 
-    File name: NeuCharParameterProtectorTests.cs
-    File description: Related implementation.
-
+    文件名：NeuCharParameterProtectorTests.cs
+    文件功能描述：Loop Task 与 Workflow 密码参数保护测试
 ----------------------------------------------------------------*/
 
 using Microsoft.AspNetCore.DataProtection;

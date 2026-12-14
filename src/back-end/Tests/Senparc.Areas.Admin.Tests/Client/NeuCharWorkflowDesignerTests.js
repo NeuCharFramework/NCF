@@ -287,18 +287,7 @@ assert.match(vueOptions.methods.workflowScheduleTitle.call(workflowScheduleConte
 assert.strictEqual(vueOptions.methods.workflowScheduleText.call(workflowScheduleContext, { triggerType: 'interval', enabled: false }), '定时已暂停',
     'Disabled interval workflows should not imply that a future run is scheduled.');
 
-const commonSandbox = {
-    window: {},
-    console,
-    ncfST(key, ...args) {
-        const translations = {
-            'Frontend.NeuCharWorkflow.ParameterValue': '参数 {0}',
-            'Frontend.NeuCharWorkflow.FunctionParameterMetadataIsMissingAFieldNameOnlyDraftsCanBe': 'Function 参数元数据缺少字段名；当前仅可保存草稿，修复或更新模块后才能运行。'
-        };
-        return (translations[key] || key).replace(/\{(\d+)\}/g, (match, index) =>
-            typeof args[index] === 'undefined' ? match : args[index]);
-    }
-};
+const commonSandbox = { window: {}, console };
 vm.createContext(commonSandbox);
 vm.runInContext(fs.readFileSync(commonScriptPath, 'utf8'), commonSandbox, { filename: commonScriptPath });
 const legacyParameter = commonSandbox.window.NeuCharWorkflowUi.normalizeParameterSchema([{}])[0];
@@ -306,9 +295,6 @@ assert.strictEqual(legacyParameter.name, 'parameter_1',
     'Legacy Function metadata without a field name should receive a deterministic draft key.');
 assert.strictEqual(legacyParameter.title, '参数 1',
     'Legacy Function metadata without a field name should receive a visible parameter label.');
-assert.strictEqual(legacyParameter.metadataError,
-    'Function 参数元数据缺少字段名；当前仅可保存草稿，修复或更新模块后才能运行。',
-    'Legacy Function metadata without a field name should retain the localized draft-only warning.');
 const sandboxParameter = commonSandbox.window.NeuCharWorkflowUi.normalizeParameterSchema([{
     Name: 'TemplateKey',
     Title: '模板',
@@ -2095,51 +2081,6 @@ assert.strictEqual(replayScrollTarget.top, 160,
     'Replay step navigation should center the selected node vertically.');
 assert.strictEqual(replayScrollTarget.behavior, 'smooth',
     'Replay step navigation should use a smooth scroll request.');
-const replayVerticalGraphContext = {
-    graph: {
-        layout: { direction: 'vertical' },
-        nodes: [{ id: 'source', x: 0, y: 0 }, { id: 'target', x: 0, y: 165 }]
-    },
-    canvasInset: 240,
-    findNode: replayVueOptions.methods.findNode,
-    isHorizontalLayout: replayVueOptions.methods.isHorizontalLayout
-};
-assert.strictEqual(replayVueOptions.methods.edgeStartX.call(replayVerticalGraphContext, { source: 'source' }), 381,
-    'Vertical replay edges should leave the source node through its bottom center.');
-assert.strictEqual(replayVueOptions.methods.edgeStartY.call(replayVerticalGraphContext, { source: 'source' }), 356,
-    'Vertical replay edges should leave the source node at its bottom edge.');
-assert.strictEqual(replayVueOptions.methods.edgeEndX.call(replayVerticalGraphContext, { target: 'target' }), 381,
-    'Vertical replay edges should enter the target node through its top center.');
-assert.strictEqual(replayVueOptions.methods.edgeEndY.call(replayVerticalGraphContext, { target: 'target' }), 405,
-    'Vertical replay edges should enter the target node at its top edge.');
-replayScrollTarget = null;
-const replayGraphCenterContext = {
-    graph: { nodes: [{ id: 'first', x: 300, y: 100 }, { id: 'second', x: 500, y: 300 }] },
-    canvasInset: 240,
-    canvasViewportSize: { width: 400, height: 300 },
-    $nextTick(callback) { callback(); },
-    $refs: {
-        canvasViewport: {
-            clientWidth: 400, clientHeight: 300, scrollWidth: 1200, scrollHeight: 900,
-            scrollLeft: 0, scrollTop: 0
-        }
-    }
-};
-replayVueOptions.methods.centerGraph.call(replayGraphCenterContext);
-assert.strictEqual(replayGraphCenterContext.$refs.canvasViewport.scrollLeft, 457,
-    'The initial replay view should center the first workflow node horizontally.');
-assert.strictEqual(replayGraphCenterContext.$refs.canvasViewport.scrollTop, 336,
-    'The initial replay view should center the workflow nodes vertically.');
-const replayCanvasSizeContext = {
-    graph: { nodes: [{ x: 500, y: 300 }] },
-    canvasInset: 240,
-    canvasViewportSize: { width: 1000, height: 600 }
-};
-const replayCanvasSize = replayVueOptions.computed.canvasSize.call(replayCanvasSizeContext);
-assert.strictEqual(replayCanvasSize.width, 1740,
-    'The replay canvas should reserve horizontal space so a centered graph is reachable by scrolling.');
-assert.strictEqual(replayCanvasSize.height, 1300,
-    'The replay canvas should reserve vertical space so a centered graph is reachable by scrolling.');
 
 async function verifyUnsavedChangeGuards() {
     let modalArguments = null;
