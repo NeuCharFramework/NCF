@@ -15,7 +15,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Sqlite
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "6.0.0");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.10");
 
             modelBuilder.Entity("Senparc.Xncf.Accounts.Domain.Models.Account", b =>
                 {
@@ -91,7 +91,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.Sqlite
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Password")
-                        .HasMaxLength(100)
+                        .HasMaxLength(512)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("PasswordSalt")

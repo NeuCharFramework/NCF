@@ -1,3 +1,16 @@
+/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    File name: AdminChatSessionModule.cs
+    File description: AdminChatSessionModule related implementation
+
+    Created by: Senparc - 20260325
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+----------------------------------------------------------------*/
+
 using Senparc.Ncf.Core.Models;
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -6,60 +19,56 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel
 {
     /// <summary>
-    /// AdminChatSessionModule：管理后台聊天会话-模块关联
+    /// Represents the Admin Chat Session Module.
     /// </summary>
     [Table(Register.DATABASE_PREFIX + nameof(AdminChatSessionModule))]
     [Serializable]
     public class AdminChatSessionModule : EntityBase<int>
     {
         /// <summary>
-        /// 会话ID（外键到 AdminChatSession）
+        /// Gets or sets the session id.
         /// </summary>
         [Required]
         public int SessionId { get; private set; }
 
         /// <summary>
-        /// XNCF 模块唯一标识符
+        /// Gets or sets the xncf module uid.
         /// </summary>
         [Required, MaxLength(200)]
         public string XncfModuleUid { get; private set; }
 
         /// <summary>
-        /// 模块名称（冗余存储，便于快速查询）
+        /// Gets or sets the module name.
         /// </summary>
         [Required, MaxLength(200)]
         public string ModuleName { get; private set; }
 
         /// <summary>
-        /// 模块版本（冗余存储）
+        /// Gets or sets the module version.
         /// </summary>
         [MaxLength(50)]
         public string ModuleVersion { get; private set; }
 
         /// <summary>
-        /// 添加到会话的时间
+        /// Gets or sets the added time.
         /// </summary>
         [Required]
         public DateTime AddedTime { get; private set; }
 
         /// <summary>
-        /// 导航属性：关联的会话
+        /// Gets or sets the session.
         /// </summary>
         [ForeignKey(nameof(SessionId))]
         public virtual AdminChatSession Session { get; private set; }
 
         /// <summary>
-        /// 私有构造函数（供 EF Core 使用）
+        /// Initializes an empty session-module association for persistence.
         /// </summary>
         private AdminChatSessionModule() { }
 
         /// <summary>
-        /// 创建新的会话-模块关联
+        /// Initializes the module association for a chat session.
         /// </summary>
-        /// <param name="sessionId">会话ID</param>
-        /// <param name="xncfModuleUid">XNCF 模块 UID</param>
-        /// <param name="moduleName">模块名称</param>
-        /// <param name="moduleVersion">模块版本</param>
         public AdminChatSessionModule(int sessionId, string xncfModuleUid, string moduleName, string moduleVersion)
         {
             SessionId = sessionId;

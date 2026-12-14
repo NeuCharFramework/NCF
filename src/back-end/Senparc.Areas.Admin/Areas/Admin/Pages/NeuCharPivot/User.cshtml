@@ -1,0 +1,121 @@
+@page
+@model Senparc.Areas.Admin.Areas.Admin.Pages.NeuCharPivot.UserModel
+@{
+    Layout = "_Layout_Vue";
+    ViewData["Title"] = Model.Text("UserPivot.Title");
+}
+
+@section Style {
+    <link rel="stylesheet" href="~/css/Admin/Pages/NeuCharPivot/User.css" />
+}
+
+<div id="user-pivot-app"
+     class="neuchar-page user-pivot-page"
+     data-tenant-id="@Model.CurrentTenantId"
+     data-user-id="@Model.CurrentUserId"
+     data-save-url="@Url.Page("/NeuCharPivot/User", "Save")"
+     data-submit-url="@Url.Page("/NeuCharPivot/User", "Submit")"
+     data-publish-url="@Url.Page("/NeuCharPivot/User", "Publish")"
+     data-preview-url="@Url.Page("/NeuCharPivot/User", "Preview")"
+     data-draft-required="@Model.Text("UserPivot.DraftRequired")"
+     data-submit-required="@Model.Text("UserPivot.SubmitRequired")"
+     data-preview-required="@Model.Text("UserPivot.PreviewRequired")"
+     data-loaded="@Model.Text("UserPivot.Loaded")"
+     data-revision="@Model.Text("UserPivot.Revision")"
+     data-published="@Model.Text("UserPivot.Published")"
+     data-unpublished="@Model.Text("UserPivot.Unpublished")">
+    @Html.AntiForgeryToken()
+    <header class="user-pivot-header">
+        <div>
+            <h2>@Model.Text("UserPivot.Title")</h2>
+            <p>@Model.Text("UserPivot.Description")</p>
+        </div>
+        <div class="user-pivot-actions">
+            <el-button icon="el-icon-delete" @@click="clearDraft">@Model.Text("UserPivot.Clear")</el-button>
+            <el-button icon="el-icon-view" @@click="preview" :loading="previewing">@Model.Text("UserPivot.Preview")</el-button>
+            <el-button type="primary" icon="el-icon-document-checked" @@click="save" :loading="saving">@Model.Text("UserPivot.SaveDraft")</el-button>
+            <el-button icon="el-icon-upload2" @@click="submitForReview" :loading="submitting"
+                       :disabled="!revision">@Model.Text("UserPivot.SubmitForReview")</el-button>
+            <el-button type="success" icon="el-icon-success" @@click="publishApproved" :loading="publishing"
+                       :disabled="!revision">@Model.Text("UserPivot.PublishApproved")</el-button>
+        </div>
+    </header>
+
+    <section class="user-pivot-history" v-loading="pagesLoading">
+        <div class="user-pivot-history-head">
+            <h3>@Model.Text("UserPivot.Drafts")</h3>
+            <el-button size="mini" icon="el-icon-refresh" @@click="loadPages"></el-button>
+        </div>
+        <div v-if="pages.length" class="user-pivot-page-list">
+            <div v-for="page in pages" :key="page.pageId" class="user-pivot-page-item"
+                 @@click="loadPage(page)">
+                <div>
+                    <strong>{{page.name}}</strong>
+                    <small>{{page.pageKey}}</small>
+                </div>
+                <div class="user-pivot-page-meta">
+                    <span>{{labels.revision}} {{page.currentRevision}}</span>
+                    <el-tag size="mini" :type="page.isPublished ? 'success' : 'info'">
+                        {{ page.isPublished ? labels.published : labels.unpublished }}
+                    </el-tag>
+                </div>
+            </div>
+        </div>
+        <div v-else-if="!pagesLoading" class="user-pivot-history-empty">
+            @Model.Text("UserPivot.NoDrafts")
+        </div>
+    </section>
+
+    <section class="user-pivot-editor">
+        <el-form label-position="top">
+            <el-form-item label="@Model.Text("UserPivot.PageKey")">
+                <el-input v-model="pageKey" maxlength="100"
+                          placeholder="@Model.Text("UserPivot.PageKeyPlaceholder")"></el-input>
+            </el-form-item>
+            <el-form-item label="@Model.Text("UserPivot.PageTitle")">
+                <el-input v-model="title" maxlength="200"></el-input>
+            </el-form-item>
+            <el-form-item label="@Model.Text("UserPivot.TextContent")">
+                <el-input v-model="text" type="textarea" :rows="10"
+                          maxlength="20000"
+                          placeholder="@Model.Text("UserPivot.TextPlaceholder")"></el-input>
+            </el-form-item>
+            <el-form-item label="@Model.Text("UserPivot.Function")">
+                <div class="user-pivot-function-picker">
+                    <el-select v-model="functionSelection" filterable
+                               placeholder="@Model.Text("UserPivot.FunctionPlaceholder")"
+                               style="flex: 1">
+                        <el-option v-for="fn in functionCatalog"
+                                   :key="fn.moduleUid + '|' + fn.functionKey"
+                                   :label="fn.name + ' (' + fn.moduleUid + ')'"
+                                   :value="fn.moduleUid + '|' + fn.functionKey">
+                        </el-option>
+                    </el-select>
+                    <el-button icon="el-icon-plus" :disabled="!functionSelection"
+                               @@click="addFunction">@Model.Text("UserPivot.AddFunction")</el-button>
+                </div>
+                <div v-if="functionNodes.length" class="user-pivot-function-list">
+                    <el-tag v-for="fn in functionNodes" :key="fn.id" closable
+                            @@close="removeFunction(fn.id)">{{fn.name}}</el-tag>
+                </div>
+                <small class="user-pivot-help">@Model.Text("UserPivot.FunctionHelp")</small>
+            </el-form-item>
+        </el-form>
+    </section>
+
+    <el-alert v-if="message" :title="message" type="success" :closable="false"></el-alert>
+
+    <section v-if="previewVisible" class="user-pivot-preview">
+        <h3>@Model.Text("UserPivot.PreviewTitle")</h3>
+        <div v-if="previewNodes.length" v-for="node in previewNodes"
+             :key="node.id" class="user-pivot-preview-node">
+            <span v-if="node.type === 'Text'">{{ node.text }}</span>
+            <span v-else class="user-pivot-placeholder">{{ node.type }} · {{ node.id }}</span>
+        </div>
+        <div v-else class="user-pivot-preview-empty">@Model.Text("UserPivot.PreviewEmpty")</div>
+    </section>
+</div>
+
+@section scripts {
+    <script src="~/js/Admin/Pages/NeuCharPivot/User.js"></script>
+}

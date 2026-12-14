@@ -1,34 +1,49 @@
+/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    File name: AdminOrJwtAuthorizeAttribute.cs
+    File description: AdminOrJwtAuthorizeAttribute related implementation
+
+    Created by: Senparc - 20260325
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+----------------------------------------------------------------*/
+
 using Microsoft.AspNetCore.Authorization;
 using Senparc.Ncf.Core.Config;
 
 namespace Senparc.Areas.Admin
 {
     /// <summary>
-    /// 兼容 Cookie 和 JWT 认证的权限认证属性
-    /// 支持两种认证方式：NcfAdminAuthorizeScheme (Cookie) 或 Bearer_Backend (JWT)
-    /// 只要其中一种认证通过即可访问
+    /// Requires either the administrator cookie scheme or the backend JWT scheme.
     /// </summary>
     public class AdminOrJwtAuthorizeAttribute : AuthorizeAttribute
     {
         /// <summary>
-        /// JWT 认证方案名称
+        /// The authentication scheme name used for backend JWTs.
         /// </summary>
         public const string JwtScheme = "Bearer_Backend";
 
         /// <summary>
-        /// 构造函数，配置支持两种认证方案
+        /// Initializes authorization with both administrator-cookie and backend-JWT schemes.
         /// </summary>
         public AdminOrJwtAuthorizeAttribute()
         {
-            // 用逗号分隔多个认证方案，只要其中一个通过即可
-            // NcfAdminAuthorizeScheme (Cookie 认证) + Bearer_Backend (JWT 认证)
             AuthenticationSchemes = $"{SiteConfig.NcfAdminAuthorizeScheme},{JwtScheme}";
         }
 
         /// <summary>
-        /// 构造函数，配置支持两种认证方案并指定 Policy
+        /// Initializes authorization with both schemes and a policy name.
         /// </summary>
-        /// <param name="policy">授权策略</param>
+        /// <param name="policy">The authorization policy to require.</param>
         public AdminOrJwtAuthorizeAttribute(string policy) : this()
         {
             this.Policy = policy;

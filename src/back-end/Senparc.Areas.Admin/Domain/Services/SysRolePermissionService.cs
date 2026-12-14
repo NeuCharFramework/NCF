@@ -1,4 +1,23 @@
-﻿using Senparc.Areas.Admin.ACL.Repository;
+﻿/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    File name: SysRolePermissionService.cs
+    File description: SysRolePermissionService related implementation
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+----------------------------------------------------------------*/
+
+using Senparc.Areas.Admin.ACL.Repository;
 using Senparc.Ncf.Core.Models.DataBaseModel;
 using Senparc.Ncf.Repository;
 using System;
@@ -15,26 +34,33 @@ namespace Senparc.Areas.Admin.Domain.Services
     {
         private readonly ISysRolePermissionRepository _repo;
 
+        /// <summary>
+        /// Initializes the role-permission service with its repository and service provider.
+        /// </summary>
+        /// <param name="repo">The repository used for permission persistence and queries.</param>
+        /// <param name="serviceProvider">The request service provider used for caching services.</param>
         public SysRolePermissionService(ISysRolePermissionRepository repo, IServiceProvider serviceProvider) : base(repo, serviceProvider)
         {
             _repo = repo;
         }
 
         /// <summary>
-        /// 检查当前用户是否权限
+        /// Determines whether an administrator has at least one of the requested resource codes,
+        /// using the distributed cache when available and refreshing it from the repository otherwise.
         /// </summary>
-        /// <param name="resourceCodes">资源codes</param>
-        /// <param name="adminUserInfoId">当前用户Id</param>
-        /// <returns></returns>
+        /// <param name="resourceCodes">The resource codes to test.</param>
+        /// <param name="adminUserInfoId">The administrator identifier whose permissions are checked.</param>
+        /// <returns><see langword="true"/> when any requested code is granted.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="resourceCodes"/> is null.</exception>
         internal async Task<bool> HasPermissionAsync(IEnumerable<string> resourceCodes, int adminUserInfoId)
         {
             if (!resourceCodes.Any())
             {
                 return false;
             }
-            string cacheKey = string.Format("adminUserInfoPermission:{0}", adminUserInfoId); // 缓存当前用户的所有资源
+            string cacheKey = string.Format("adminUserInfoPermission:{0}", adminUserInfoId);
             var distributedCache = _serviceProvider.GetService<IDistributedCache>();
-            string codesJsonValue = await distributedCache.GetStringAsync(cacheKey); // 尝试从缓存读取用户的资源
+            string codesJsonValue = await distributedCache.GetStringAsync(cacheKey);
             IEnumerable<string> codes = null;
             if (string.IsNullOrEmpty(codesJsonValue))
             {
@@ -43,7 +69,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                 await distributedCache.SetStringAsync(cacheKey, codesJsonValue, new DistributedCacheEntryOptions()
                 {
                     SlidingExpiration = TimeSpan.FromHours(8)
-                }); // 缓存 8 小时
+                });
             }
             else
             {
@@ -53,7 +79,7 @@ namespace Senparc.Areas.Admin.Domain.Services
             {
                 return false;
             }
-            //获取当前用户的所有资源code
+
             return codes.Intersect(resourceCodes).Any();
         }
     }

@@ -2,6 +2,7 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Senparc.Xncf.Accounts.Models;
 
@@ -16,14 +17,18 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.0")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
+
+            MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
             modelBuilder.Entity("Senparc.Xncf.Accounts.Domain.Models.Account", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("AddTime")
                         .HasColumnType("datetime(6)");
@@ -93,8 +98,8 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                         .HasColumnType("decimal(65,30)");
 
                     b.Property<string>("Password")
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)");
+                        .HasMaxLength(512)
+                        .HasColumnType("varchar(512)");
 
                     b.Property<string>("PasswordSalt")
                         .HasMaxLength(100)
@@ -171,6 +176,8 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<int>("AccountId")
                         .HasColumnType("int");
 
@@ -192,13 +199,13 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                         .HasColumnType("varchar(250)");
 
                     b.Property<decimal>("Fee")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<bool>("Flag")
                         .HasColumnType("tinyint(1)");
 
                     b.Property<decimal>("GetPoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<DateTime>("LastUpdateTime")
                         .HasColumnType("datetime(6)");
@@ -245,7 +252,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                         .HasColumnType("tinyint unsigned");
 
                     b.Property<decimal?>("UsedPoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.HasKey("Id");
 
@@ -259,6 +266,8 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("AccountId")
                         .HasColumnType("int");
@@ -274,10 +283,10 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                         .HasColumnType("varchar(300)");
 
                     b.Property<decimal>("AfterPoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<decimal>("BeforePoints")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("Description")
                         .HasColumnType("longtext");
@@ -289,7 +298,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.MySql
                         .HasColumnType("datetime(6)");
 
                     b.Property<decimal>("Points")
-                        .HasColumnType("decimal(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("Remark")
                         .HasMaxLength(300)

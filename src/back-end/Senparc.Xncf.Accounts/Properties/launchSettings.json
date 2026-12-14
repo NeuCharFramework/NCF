@@ -15,6 +15,14 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
+    "Senparc.Xncf.Accounts": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:5001;http://localhost:5012"
+    },
     "https": {
       "commandName": "Project",
       "launchBrowser": true,
@@ -22,7 +30,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "https://localhost:5011"
+      "applicationUrl": "https://localhost:5001;http://localhost:5012"
     },
     "http": {
       "commandName": "Project",
@@ -31,7 +39,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "http://localhost:5010"
+      "applicationUrl": "http://localhost:5012"
     },
     "Docker": {
       "commandName": "Docker",

@@ -1,4 +1,23 @@
-﻿using Senparc.Ncf.Core.Models.DataBaseModel;
+﻿/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    File name: Module_Response.cs
+    File description: Module_Response related implementation
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+----------------------------------------------------------------*/
+
+using Senparc.Ncf.Core.Models.DataBaseModel;
 using Senparc.Ncf.XncfBase;
 using System;
 using System.Collections.Generic;
@@ -9,83 +28,90 @@ using System.Threading.Tasks;
 
 namespace Senparc.Areas.Admin.OHS.Local.PL
 {
+    /// <summary>Contains aggregate counts for installed and available XNCF modules.</summary>
     public class Module_StatResponse
     {
         /// <summary>
-        /// 已安装模块数量
+        /// Gets or sets the number of persisted modules.
         /// </summary>
         public int InstalledXncfCount { get; set; }
         /// <summary>
-        /// 待更新模块数量
+        /// Gets or sets the number of installed modules with newer versions.
         /// </summary>
         public int UpdateVersionXncfCount { get; set; }
         /// <summary>
-        /// 新模块数量
+        /// Gets or sets the number of modules available but not installed.
         /// </summary>
         public int NewXncfCount { get; set; }
         /// <summary>
-        /// 异常模块数量
+        /// Gets or sets the number of persisted modules whose registrations are missing.
         /// </summary>
         public int MissingXncfCount { get; set; }
     }
 
+    /// <summary>Contains detailed metadata for one installed XNCF module.</summary>
     public class Module_GetItemResponse
     {
         /// <summary>
-        /// 必须刷新页面，MustUpdate 为 true 时，必定有异常信息
+        /// Gets or sets whether the module should be updated before inspection.
         /// </summary>
         public bool MustUpdate { get; set; }
         /// <summary>
-        /// 模块信息
+        /// Gets or sets the persisted module DTO.
         /// </summary>
         public XncfModuleDto XncfModule { get; set; }
         /// <summary>
-        /// XNCF 模块注册信息
+        /// Gets or sets the runtime registration metadata.
         /// </summary>
         public Response_XncfRegister XncfRegister { get; set; }
 
+        /// <summary>Gets or sets the discovered function parameter metadata.</summary>
         public List<Response_FunctionParameterInfoCollection> FunctionParameterInfoCollection { get; set; }
 
         public class Response_XncfRegister
         {
             /// <summary>
-            /// 主页 URL
+            /// Gets or sets the module area's home URL.
             /// </summary>
             public string AreaHomeUrl { get; set; }
             /// <summary>
-            /// 菜单显示名称
+            /// Gets or sets the administration menu name.
             /// </summary>
             public string MenuName { get; set; }
             /// <summary>
-            /// 图标
+            /// Gets or sets the module description.
+            /// </summary>
+            public string Description { get; set; }
+            /// <summary>
+            /// icon
             /// </summary>
             public string Icon { get; set; }
             /// <summary>
-            /// 版本
+            /// version
             /// </summary>
             public string Version { get; set; }
             /// <summary>
-            /// 唯一编号
+            /// Gets or sets the stable module UID.
             /// </summary>
             public string Uid { get; set; }
 
             /// <summary>
-            /// 子菜单项目列表
+            /// Gets or sets the module area page menu items.
             /// </summary>
             public List<Ncf.Core.Areas.AreaPageMenuItem> AreaPageMenuItems { get; set; }
 
             /// <summary>
-            /// 接口
+            /// interface
             /// </summary>
             public List<string> Interfaces { get; set; }
 
             /// <summary>
-            /// “执行方法”数量统计
+            /// Gets or sets the number of discovered functions.
             /// </summary>
             public int FunctionCount { get; set; }
 
             /// <summary>
-            /// 线程信息
+            /// threadinformation
             /// </summary>
             public IEnumerable<Response_XncfRegister_RegisteredThreadInfo> RegisteredThreadInfo { get; set; }
 
@@ -93,22 +119,22 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
             public class Response_XncfRegister_RegisteredThreadInfo
             {
                 /// <summary>
-                /// 线程信息
+                /// threadinformation
                 /// </summary>
                 public RegisteredThreadInfo_Key Key { get; set; }
                 /// <summary>
-                /// 线程状态详情
+                /// Gets or sets the runtime thread state details.
                 /// </summary>
                 public RegisteredThreadInfo_Value Value { get; set; }
 
                 public class RegisteredThreadInfo_Key
                 {
                     /// <summary>
-                    /// 线程名称
+                    /// threadname
                     /// </summary>
                     public string Name { get; set; }
                     /// <summary>
-                    /// 线程故事
+                    /// Gets or sets the human-readable thread description.
                     /// </summary>
                     public string StoryHtml { get; set; }
                 }
@@ -123,6 +149,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
             }
         }
 
+        /// <summary>Associates a function identity with its parameter metadata.</summary>
         public class Response_FunctionParameterInfoCollection
         {
             public Response_FunctionParameterInfoCollection_Key Key { get; set; }
@@ -130,6 +157,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
 
         }
 
+        /// <summary>Identifies a discovered function by name and description.</summary>
         public class Response_FunctionParameterInfoCollection_Key
         {
             public string Name { get; set; }
@@ -144,6 +172,7 @@ namespace Senparc.Areas.Admin.OHS.Local.PL
         }
     }
 
+    /// <summary>Contains the rendered output and diagnostics from a module function invocation.</summary>
     public class Module_RunFunctionResponse
     {
         public string Msg { get; set; }

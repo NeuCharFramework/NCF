@@ -17,7 +17,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.PostgreSQL
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.0")
+                .HasAnnotation("ProductVersion", "8.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -98,8 +98,8 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.PostgreSQL
                         .HasColumnType("numeric");
 
                     b.Property<string>("Password")
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
+                        .HasMaxLength(512)
+                        .HasColumnType("character varying(512)");
 
                     b.Property<string>("PasswordSalt")
                         .HasMaxLength(100)
@@ -199,13 +199,13 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.PostgreSQL
                         .HasColumnType("varchar(250)");
 
                     b.Property<decimal>("Fee")
-                        .HasColumnType("numeric(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<bool>("Flag")
                         .HasColumnType("boolean");
 
                     b.Property<decimal>("GetPoints")
-                        .HasColumnType("numeric(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<DateTime>("LastUpdateTime")
                         .HasColumnType("timestamp without time zone");
@@ -252,7 +252,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.PostgreSQL
                         .HasColumnType("smallint");
 
                     b.Property<decimal?>("UsedPoints")
-                        .HasColumnType("numeric(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.HasKey("Id");
 
@@ -283,10 +283,10 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.PostgreSQL
                         .HasColumnType("character varying(300)");
 
                     b.Property<decimal>("AfterPoints")
-                        .HasColumnType("numeric(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<decimal>("BeforePoints")
-                        .HasColumnType("numeric(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("Description")
                         .HasColumnType("text");
@@ -298,7 +298,7 @@ namespace Senparc.Xncf.Accounts.Domain.Migrations.PostgreSQL
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<decimal>("Points")
-                        .HasColumnType("numeric(18,2)");
+                        .HasColumnType("decimal(18, 2)");
 
                     b.Property<string>("Remark")
                         .HasMaxLength(300)

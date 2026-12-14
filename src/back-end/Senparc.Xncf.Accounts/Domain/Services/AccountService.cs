@@ -1,32 +1,73 @@
-﻿/* 注意：
- * 为了兼容emoji表情，使用NickName字段前需要进行一次UrlDecode(Encoding.UTF8)，
- * 存入NickName之前，对原始字符串（如直接从接口获得）进行一次UrlEncode（Encoding.UTF8）
+﻿/*----------------------------------------------------------------
+    Copyright (C) 2026 Senparc
+
+    File name: AccountService.cs
+    File description: AccountService related implementation
+
+    Created by: Senparc - 20200724
+
+    Modified by: Senparc - 20261119
+    Change description: v0.3.14 Updated module behavior, localization metadata, and English source comments
+
+    Modified by: Senparc - 20261127
+    Change description: v0.3.14.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.1-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+----------------------------------------------------------------*/
+
+/* Note:
+
+
+
+
+
  */
 
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json;
 using Senparc.CO2NET;
+using Senparc.CO2NET.Extensions;
+using Senparc.CO2NET.HttpUtility;
+using Senparc.Ncf.Core.Config;
 using Senparc.Ncf.Core.Extensions;
+using Senparc.Ncf.Core.Security;
 using Senparc.Ncf.Core.Utility;
 using Senparc.Ncf.Log;
 using Senparc.Ncf.Service;
 using Senparc.Service.ACL;
+using Senparc.Weixin.MP.AdvancedAPIs.OAuth;
+using Senparc.Weixin.MP.AdvancedAPIs.User;
 using Senparc.Xncf.Accounts.Domain.Cache;
 using Senparc.Xncf.Accounts.Domain.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Security.Claims;
 //using System.IdentityModel.Tokens.Jwt;
 //using Microsoft.IdentityModel.Tokens;
 
 namespace Senparc.Xncf.Accounts.Domain.Services
 {
+    /// <summary>
+    /// Provides account lookup, password, authentication, and profile operations
+    /// for the Accounts module.
+    /// </summary>
     public class AccountService : BaseClientService<Account> /*, UserService*/
     {
         private readonly Lazy<IHttpContextAccessor> _httpContextAccessor;
         private string GetSalt => DateTime.Now.Ticks.ToString();
 
+        /// <summary>Initializes the account service.</summary>
+        /// <param name="accountRepo">The account repository.</param>
+        /// <param name="httpContextAccessor">Lazy access to the current HTTP context.</param>
+        /// <param name="serviceProvider">The dependency-injection service provider.</param>
         public AccountService(AccountRepository accountRepo, Lazy<IHttpContextAccessor> httpContextAccessor, IServiceProvider serviceProvider)
             : base(accountRepo, serviceProvider)
         {
@@ -34,11 +75,11 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 检验用户名是否存在
+        /// Checks whether another account uses a user name.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="userName"></param>
-        /// <returns></returns>
+        /// <param name="id">The current account identifier excluded from the check.</param>
+        /// <param name="userName">The user name to compare.</param>
+        /// <returns><see langword="true"/> when another account uses the name.</returns>
         public bool CheckUserNameExisted(long id, string userName)
         {
             userName = userName.Trim().ToUpper();
@@ -48,11 +89,11 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 检测密码是否正确
+        /// Checks whether credentials match an account.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="userName"></param>
-        /// <returns></returns>
+        /// <param name="userName">The account user name.</param>
+        /// <param name="password">The plaintext password.</param>
+        /// <returns><see langword="true"/> when the credentials match.</returns>
         public bool CheckPassword(string userName, string password)
         {
             var user = GetAccount(userName, password);
@@ -60,28 +101,28 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 修改密码
+        /// Changes an account password and generates a new salt.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="userName"></param>
-        /// <returns></returns>
+        /// <param name="id">The account identifier.</param>
+        /// <param name="password">The replacement plaintext password.</param>
+        /// <returns><see langword="true"/> after persistence completes.</returns>
         public bool ChangePassword(int id, string password)
         {
             var user = GetObject(z => z.Id == id);
             var salt = GetSalt;
-            user.Password = GetPassword(password, salt);
+            user.Password = NcfPasswordHasher.HashPassword(password);
             user.PasswordSalt = salt;
             SaveObject(user);
             return true;
         }
         /// <summary>
-        /// 改变用户基本信息
+        /// Updates the supplied basic profile fields and preserves null values.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="realName"></param>
-        /// <param name="email"></param>
-        /// <param name="headImg"></param>
-        /// <returns></returns>
+        /// <param name="id">The account identifier.</param>
+        /// <param name="realName">The replacement real name, or null to preserve it.</param>
+        /// <param name="email">The replacement email, or null to preserve it.</param>
+        /// <param name="headImg">The replacement avatar path, or null to preserve it.</param>
+        /// <returns><see langword="true"/> after persistence completes.</returns>
         public bool ChangeBasic(int id, string realName, string email, string headImg = null)
         {
             var user = GetObject(z => z.Id == id);
@@ -93,11 +134,11 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 检查手机号是否存在
+        /// Checks whether another account uses a phone number.
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="phone"></param>
-        /// <returns></returns>
+        /// <param name="id">The current account identifier excluded from the check.</param>
+        /// <param name="phone">The phone number to compare.</param>
+        /// <returns><see langword="true"/> when another account uses the number.</returns>
         public bool CheckPhoneExisted(long id, string phone)
         {
             phone = phone.Trim();
@@ -105,6 +146,10 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             this.GetObject(
                 z => z.Id != id && phone.Equals(z.Phone, StringComparison.CurrentCultureIgnoreCase)) != null;
         }
+        /// <summary>Checks whether another account uses an email address.</summary>
+        /// <param name="id">The current account identifier excluded from the check.</param>
+        /// <param name="email">The email address to compare.</param>
+        /// <returns><see langword="true"/> when another account uses the address.</returns>
         public bool CheckEmailExisted(long id, string email)
         {
             email = email.Trim();
@@ -113,6 +158,9 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                 z => z.Id != id && email.Equals(z.Email, StringComparison.CurrentCultureIgnoreCase)) != null;
         }
 
+        /// <summary>Gets an account represented by a full-account projection.</summary>
+        /// <param name="fullUser">The projection to resolve, or null.</param>
+        /// <returns>The matching account, or null.</returns>
         public Account GetAccount(FullAccount fullUser)
         {
             if (fullUser == null)
@@ -123,10 +171,10 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 根据用户名获取账号信息
+        /// Gets an account by user name.
         /// </summary>
-        /// <param name="userName"></param>
-        /// <returns></returns>
+        /// <param name="userName">The account user name.</param>
+        /// <returns>The matching account, or null.</returns>
         [ApiBind]
         public Account GetAccount(string userName)
         {
@@ -134,16 +182,22 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             return this.GetObject(z => z.UserName.Equals(userName, StringComparison.CurrentCultureIgnoreCase));
         }
 
+        /// <summary>Hashes a password with the module's legacy MD5 and salt process.</summary>
+        /// <param name="password">The password or pre-hashed value.</param>
+        /// <param name="salt">The account salt.</param>
+        /// <param name="isMD5Password">Whether the input is already MD5-formatted.</param>
+        /// <returns>The salted password hash.</returns>
         public string GetPassword(string password, string salt, bool isMD5Password = true)
         {
             string md5 = password.ToUpper().Replace("-", "");
             if (!isMD5Password)
             {
-                md5 = MD5.GetMD5Code(password, "").Replace("-", ""); //原始MD5
+                md5 = MD5.GetMD5Code(password, "").Replace("-", ""); //originalMD5
             }
-            return MD5.GetMD5Code(md5, salt).Replace("-", ""); //再加密
+            return MD5.GetMD5Code(md5, salt).Replace("-", ""); //encrypt again
         }
 
+        /// <summary>Signs out the current user and clears the cached account session.</summary>
         public virtual void Logout()
         {
             try
@@ -154,8 +208,8 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                 _httpContextAccessor.Value.HttpContext.SignOutAsync(
                     UserAuthorizeAttribute.AuthenticationScheme);
 
-                //FormsAuthentication.SignOut(); //退出网站登录
-                //继续删除其他登陆信息
+
+
             }
             catch (Exception ex)
             {
@@ -163,13 +217,18 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             }
         }
 
+        /// <summary>Signs in the user using the configured authentication scheme.</summary>
+        /// <param name="userName">The account user name.</param>
+        /// <param name="rememberMe">Whether the caller requests persistence.</param>
+        /// <param name="roles">Optional role values retained for compatibility.</param>
+        /// <param name="recordLoginInfo">Whether login information should be saved.</param>
         public virtual void Login(string userName, bool rememberMe, IEnumerable<string> roles, bool recordLoginInfo)
         {
             try
             {
                 var httpContext = _httpContextAccessor.Value.HttpContext;
 
-                #region 使用 .net core 的方法写入 cookie 验证信息
+                #region Legacy section
 
                 var claims = new List<Claim>
                         {
@@ -207,12 +266,12 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                     // redirect response value.
                 };
 
-                Logout();//退出登录
+                Logout();
                 httpContext.SignInAsync(UserAuthorizeAttribute.AuthenticationScheme, new ClaimsPrincipal(identity), authProperties);
 
                 #endregion
 
-                //FormsAuthentication.SetAuthCookie(userName, rememberMe);//.net core 的方法
+
 
                 using (var wrap = this.InstanceAutoDetectChangeContextWrap())
                 {
@@ -220,7 +279,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                     if (account != null)
                     {
                         account.ThisLoginTime = DateTime.Now;
-                        this.SaveObject(account); //保存User信息，同时会清除FullAccount信息，顺便保证“强制退出”等参数失效。
+                        this.SaveObject(account);
                     }
                 }
             }
@@ -230,6 +289,15 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             }
         }
 
+        /// <summary>Creates and persists a new account.</summary>
+        /// <param name="userName">The account user name.</param>
+        /// <param name="email">The account email.</param>
+        /// <param name="phone">The account phone number.</param>
+        /// <param name="password">The initial plaintext password.</param>
+        /// <param name="openId">The Weixin open identifier.</param>
+        /// <param name="weixinUnionId">The Weixin union identifier.</param>
+        /// <param name="nickname">The display nickname.</param>
+        /// <returns>The persisted account.</returns>
         public Account CreateAccount(string userName, string email, string phone, string password, string openId, string weixinUnionId, string nickname)
         {
             var salt = GetSalt;
@@ -241,7 +309,7 @@ namespace Senparc.Xncf.Accounts.Domain.Services
                 PasswordSalt = salt,
                 Email = email,
                 WeixinOpenId = openId,
-                Password = GetPassword(password, salt, true),
+                Password = NcfPasswordHasher.HashPassword(password),
                 AddTime = DateTime.Now,
                 Sex = (int)Sex.Unset,
                 ThisLoginTime = DateTime.Now,
@@ -257,9 +325,9 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 自动生成新的用户名
+        /// Generates a unique user name with the <c>NCF_</c> prefix.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A user name not currently used by an account.</returns>
         public string GetNewUserName()
         {
             string userName;
@@ -275,13 +343,13 @@ namespace Senparc.Xncf.Accounts.Domain.Services
         }
 
         /// <summary>
-        /// 登陆
+        /// Authenticates by user name, email, or phone and starts a session on success.
         /// </summary>
-        /// <param name="userNameOrEmailOrPhone"></param>
-        /// <param name="password"></param>
-        /// <param name="rememberMe"></param>
-        /// <param name="recordLoginInfo"></param>
-        /// <returns></returns>
+        /// <param name="userNameOrEmailOrPhone">The account identifier.</param>
+        /// <param name="password">The plaintext password.</param>
+        /// <param name="rememberMe">Whether the caller requests persistence.</param>
+        /// <param name="recordLoginInfo">Whether login information should be recorded.</param>
+        /// <returns>The authenticated account, or null.</returns>
         public Account TryLogin(string userNameOrEmailOrPhone, string password, bool rememberMe, bool recordLoginInfo)
         {
             var user = this.GetAccount(userNameOrEmailOrPhone, password);
@@ -296,6 +364,10 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             }
         }
 
+        /// <summary>Gets an account when a user identifier and password match.</summary>
+        /// <param name="userName">A user name, email, or phone identifier.</param>
+        /// <param name="password">The plaintext password.</param>
+        /// <returns>The matching account, or null.</returns>
         public Account GetAccount(string userName, string password)
         {
             userName = userName.Trim();
@@ -307,166 +379,331 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             {
                 return null;
             }
-            var codedPassword = this.GetPassword(password, account.PasswordSalt, true);
-            return account.Password == codedPassword ? account : null;
-        }
+            var isCurrentFormat = NcfPasswordHasher.IsCurrentFormat(account.Password);
+            var passwordMatches = isCurrentFormat
+                ? NcfPasswordHasher.Verify(password, account.Password)
+                : account.Password == GetPassword(password, account.PasswordSalt, true);
 
-        /* 微信方法，分离到 XNCF
-
-        /// <summary>
-        /// 从weixin.senparc.com获取到的用户信息，对应添加Account
-        /// </summary>
-        /// <param name="userInfo"></param>
-        /// <param name="account"></param>
-        /// <returns></returns>
-        public Account CreateOrUpdateBySenparcWeixin(UserInfoJson userInfo, Account account = null)
-        {
-            var openid = userInfo.openid;
-            var unionid = userInfo.unionid;
-            var nickname = userInfo.nickname;
-            var headimgurl = userInfo.headimgurl;
-
-            var fullAccount = (userInfo.P2PData is string p2pData && !p2pData.IsNullOrEmpty())
-                                ? JsonConvert.DeserializeObject<FullAccount>(p2pData)
-                                : null;
-
-            if (fullAccount == null)
+            if (!passwordMatches)
             {
-                LogUtility.Account.Error($"userInfo.P2PData 中的 P2PData可能为Null,userInfo：{userInfo?.ToJson()}");
+                return null;
             }
 
-            if (fullAccount.UserName == "JeffreySu")//TODO：这种情况只会存在于老用户，UnionId未同步过来，如accountId=31，name=zhensherlock
+            if (!isCurrentFormat || NcfPasswordHasher.NeedsRehash(account.Password))
             {
-                account = GetObject(z => z.UserName == "JeffreySu");
-
-                account.WeixinUnionId = userInfo.unionid;//更新UnionId
-                account.WeixinOpenId = userInfo.openid;//更新OpenId
+                account.Password = NcfPasswordHasher.HashPassword(password);
+                account.PasswordSalt = GetSalt;
                 SaveObject(account);
             }
 
-            account = account ?? GetObject(z => z.WeixinUnionId != null && z.WeixinUnionId == unionid);
-            if (account == null)
+            return account;
+        }
+
+
+
+
+
+        /// <summary>
+
+
+
+        /// </summary>
+
+        /// <param name="userInfo"></param>
+
+        /// <param name="account"></param>
+
+        /// <returns></returns>
+
+        public Account CreateOrUpdateBySenparcWeixin(UserInfoJson userInfo, Account account = null)
+
+        {
+
+            var openid = userInfo.openid;
+
+            var unionid = userInfo.unionid;
+
+            var nickname = userInfo.nickname;
+
+            var headimgurl = userInfo.headimgurl;
+
+
+
+            var fullAccount = (userInfo.P2PData is string p2pData && !p2pData.IsNullOrEmpty())
+
+                                ? JsonConvert.DeserializeObject<FullAccount>(p2pData)
+
+                                : null;
+
+
+
+            if (fullAccount == null)
+
             {
+
+
+
+            }
+
+
+
+
+
+            {
+
+                account = GetObject(z => z.UserName == "JeffreySu");
+
+
+
+                account.WeixinUnionId = userInfo.unionid;//updateUnionId
+
+                account.WeixinOpenId = userInfo.openid;//updateOpenId
+
+                SaveObject(account);
+
+            }
+
+
+
+            account = account ?? GetObject(z => z.WeixinUnionId != null && z.WeixinUnionId == unionid);
+
+            if (account == null)
+
+            {
+
                 string userName = fullAccount.UserName ?? GetNewUserName();
+
                 var email = fullAccount.Email ?? "";
+
                 var phone = fullAccount.Phone ?? "";
 
+
+
                 account = CreateAccount(userName, email, phone, "", openid, unionid, nickname);
+
             }
 
+
+
             if (!string.IsNullOrWhiteSpace(fullAccount?.UserName))
+
             {
+
                 account.EmailChecked = fullAccount.EmailChecked;
+
                 account.PhoneChecked = fullAccount.PhoneChecked;
+
             }
+
+
 
             account.WeixinUnionId = unionid;
 
+
+
             var defaultHeadimgUrl = $"{SiteConfig.DomainName}/images/user/avatar/default.png";
 
+
+
             if (headimgurl.IsNullOrEmpty())
+
             {
+
                 account.HeadImgUrl = defaultHeadimgUrl;
+
                 account.PicUrl = defaultHeadimgUrl;
+
             }
+
             else if (account.HeadImgUrl != headimgurl)
+
             {
+
                 account.HeadImgUrl = headimgurl;
+
+
 
                 var fileName = $@"/Upload/Account/headimgurl.{DateTime.Now.Ticks + Guid.NewGuid().ToString("n").Substring(0, 8)}.jpg";
 
-                //下载图片
+
+
+
+
                 DownLoadPic(_serviceProvider,userInfo.headimgurl, fileName);
 
+
+
                 account.PicUrl = fileName;
+
             }
+
             SaveObject(account);
+
             return account;
+
         }
+
+
 
         /// <summary>
-        /// 下载图片到指定文件
+        /// Downloads a remote avatar image and stores it under the requested local file name.
         /// </summary>
-        /// <param name="picUrl"></param>
-        /// <param name="fileName"></param>
+        /// <param name="serviceProvider">The provider used by the shared download helper.</param>
+        /// <param name="picUrl">The remote image URL.</param>
+        /// <param name="fileName">The local file name used by the account record.</param>
+        /// <exception cref="InvalidOperationException">Propagated when the download helper cannot retrieve the image.</exception>
+
         private void DownLoadPic(IServiceProvider serviceProvider, string picUrl, string fileName)
+
         {
+
             using (MemoryStream stream = new MemoryStream())
+
             {
+
                 Get.Download(serviceProvider,picUrl, stream);
 
+
+
                 using (var fs = new FileStream(Server.GetWebMapPath("~" + fileName), FileMode.CreateNew))
+
                 {
+
                     stream.Seek(0, SeekOrigin.Begin);
+
                     stream.CopyTo(fs);
+
                     fs.Flush();
+
                 }
+
             }
+
         }
+
+
 
         public Account CreateAccountByUserInfo(OAuthUserInfo userInfo)
+
         {
+
             using (var wrap = this.InstanceAutoDetectChangeContextWrap())
+
             {
+
                 Account account = null;
-                LogUtility.SystemLogger.Debug($"开始创建用户（Account），OAuthUserInfo：\r\n{userInfo.ToJson()}");
+
+                LogUtility.SystemLogger.Debug($"startcreateuser（Account），OAuthUserInfo：\r\n{userInfo.ToJson()}");
+
+
 
                 var nickname = userInfo.nickname;
+
                 string userName = GetNewUserName();
+
                 account = CreateAccount(userName, "", "", "", userInfo.openid, "", nickname);
 
+
+
                 var url = userInfo.headimgurl.Replace("Http", "Https");
+
                 account.HeadImgUrl = url;
+
                 account.NickName = nickname;
+
                 account.Sex = (byte)userInfo.sex;
-                account.PicUrl = url; //暂时存为远程地址，让线程异步更新和下载
+
+
+
                 SaveObject(account);
 
-                LogUtility.SystemLogger.Debug($"进行异步头像更新：{userInfo.headimgurl}");
 
-                //异步下载图片
+
+
+
+
+
+
+
                 var operationQueue = new OperationQueue.OperationQueue();
-                operationQueue.Add($"{account.Id}-{DateTime.Now.Ticks.ToString()}", OperationQueueType.更新用户头像, new List<object>() { account.Id, userInfo.headimgurl });
+
+
+
+
 
                 return account;
+
             }
+
         }
+
+
 
         public Account CreateOrUpdateByUserInfo(OAuthUserInfo userInfo)
+
         {
+
             var account = GetObject(z => z.WeixinOpenId == userInfo.openid) ??
+
                               CreateAccount(GetNewUserName(), "", "", "", userInfo.openid, "", userInfo.nickname);
-            LogUtility.SystemLogger.Debug($"开始创建用户（Account），OAuthUserInfo：\r\n{userInfo.ToJson()}");
+
+            LogUtility.SystemLogger.Debug($"startcreateuser（Account），OAuthUserInfo：\r\n{userInfo.ToJson()}");
+
             var url = userInfo.headimgurl.Replace("Http", "Https");
+
             account.HeadImgUrl = url;
+
             account.NickName = userInfo.nickname;
+
             account.Sex = (byte)userInfo.sex;
-            account.PicUrl = url; //暂时存为远程地址，让线程异步更新和下载
+
+
+
             SaveObject(account);
 
-            LogUtility.SystemLogger.Debug($"进行异步头像更新：{userInfo.headimgurl}");
 
-            //异步下载图片
+
+
+
+
+
+
+
             var operationQueue = new OperationQueue.OperationQueue();
-            operationQueue.Add($"{account.Id}-{DateTime.Now.Ticks.ToString()}", OperationQueueType.更新用户头像, new List<object>() { account.Id, userInfo.headimgurl });
+
+
+
+
 
             return account;
+
         }
+
+
 
         public void UpdateAccountByUserInfo(OAuthUserInfo userInfo, Account account)
+
         {
-            //删除图片
+
+
+
             if (!account.PicUrl.IsNullOrEmpty())
+
             {
+
                 File.Delete(Server.GetMapPath("~" + account.PicUrl));
+
             }
+
             account.HeadImgUrl = userInfo.headimgurl;
+
             account.NickName = userInfo.nickname;
+
             SaveObject(account);
+
         }
 
-        */
-
+        /// <inheritdoc />
         public override void SaveObject(Account obj)
         {
             var isInsert = base.IsInsert(obj);
@@ -477,24 +714,25 @@ namespace Senparc.Xncf.Accounts.Domain.Services
             base.SaveObject(obj);
             LogUtility.WebLogger.InfoFormat("User{2}：{0}（ID：{1}）", obj.UserName, obj.Id, isInsert ? "新增" : "编辑");
 
-            //清除缓存
+            //clear the cache
             var fullUserCache = _serviceProvider.GetService<FullAccountCache>();
-            //示范同步缓存锁
+
             using (fullUserCache.Cache.BeginCacheLock(FullAccountCache.CACHE_KEY, obj.Id.ToString()))
             {
                 fullUserCache.RemoveObject(obj.UserName);
             }
         }
 
-        //TODO:提供异步方法
+        //TODO:provideasynchronous methods
 
+        /// <inheritdoc />
         public override void DeleteObject(Account obj)
         {
             obj.Flag = true;
             base.SaveObject(obj);
             LogUtility.WebLogger.Info($"User被删除：{obj.UserName}（ID：{obj.Id}）");
 
-            //清除缓存
+            //clear the cache
             var fullUserCache = _serviceProvider.GetService<FullAccountCache>();
             fullUserCache.RemoveObject(obj.UserName);
         }
