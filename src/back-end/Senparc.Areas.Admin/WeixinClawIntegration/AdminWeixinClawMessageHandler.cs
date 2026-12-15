@@ -1,26 +1,45 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：AdminWeixinClawMessageHandler.cs
-    文件功能描述：AdminWeixinClawMessageHandler.cs implementation and project behavior.
+    File name: AdminWeixinClawMessageHandler.cs
+    File description: AdminWeixinClawMessageHandler.cs implementation and project behavior.
 
+    Created by: Senparc - 20260926
 
-    创建标识：Senparc - 20260926
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 enhance WeixinClaw media handling and UI improvements
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 enhance WeixinClaw media handling and UI improvements
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
+using Senparc.Areas.Admin;
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Areas.Admin.Domain.Services;
 using Senparc.Ncf.Shared.Abstractions.NeuBell;
 using Senparc.Xncf.NeuCharWorkflow.Abstractions.Workflow;
+using Senparc.Xncf.NeuCharChat.Domain.Models.DatabaseModel;
+using Senparc.Xncf.NeuCharChat.Domain.Services;
 using Senparc.Xncf.WeixinManager.Domain.Services;
 using Senparc.Xncf.WeixinManager.WeixinClaw;
 using System;
@@ -29,12 +48,13 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using ChatMessageRoleType = Senparc.Xncf.NeuCharChat.Domain.Models.DatabaseModel.ChatMessageRoleType;
 
 namespace Senparc.Areas.Admin.WeixinClawIntegration;
 
 /// <summary>
-/// Admin 上层的个人微信消息路由器。
-/// WeixinManager 只负责收发消息，本类负责权限、会话、NeuBell 和 Admin Chat。
+/// Represents the Admin Weixin Claw Message Handler.
+
 /// </summary>
 public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
 {
@@ -42,27 +62,29 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
     private readonly IWeixinClawBindingProfileResolver _bindingProfileResolver;
     private readonly WeixinClawBindingProfileService _bindingProfileService;
     private readonly WeixinClawAdminBindingService _bindingService;
-    private readonly AdminChatSessionService _sessionService;
-    private readonly AdminChatMessageService _messageService;
-    private readonly AdminChatAiService _chatAiService;
-    private readonly AdminChatSessionWorkflowService _workflowSessionService;
+    private readonly NeuCharChatSessionService _sessionService;
+    private readonly NeuCharChatMessageService _messageService;
+    private readonly NeuCharChatAiService _chatAiService;
+    private readonly NeuCharChatSessionWorkflowService _workflowSessionService;
     private readonly NeuBellSnapshotService _snapshotService;
     private readonly IWorkflowFunctionCallingProvider _workflowProvider;
     private readonly WeixinClawAdminIntegrationOptions _options;
     private readonly ILogger<AdminWeixinClawMessageHandler> _logger;
+    private readonly IStringLocalizer<AdminResource> _localizer;
 
     public AdminWeixinClawMessageHandler(
         IWeixinClawMessageSender sender,
         IWeixinClawBindingProfileResolver bindingProfileResolver,
         WeixinClawBindingProfileService bindingProfileService,
         WeixinClawAdminBindingService bindingService,
-        AdminChatSessionService sessionService,
-        AdminChatMessageService messageService,
-        AdminChatAiService chatAiService,
-        AdminChatSessionWorkflowService workflowSessionService,
+        NeuCharChatSessionService sessionService,
+        NeuCharChatMessageService messageService,
+        NeuCharChatAiService chatAiService,
+        NeuCharChatSessionWorkflowService workflowSessionService,
         NeuBellSnapshotService snapshotService,
         IOptions<WeixinClawAdminIntegrationOptions> options,
         ILogger<AdminWeixinClawMessageHandler> logger,
+        IStringLocalizer<AdminResource> localizer,
         IWorkflowFunctionCallingProvider workflowProvider = null)
     {
         _sender = sender;
@@ -76,6 +98,7 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         _snapshotService = snapshotService;
         _options = options.Value;
         _logger = logger;
+        _localizer = localizer;
         _workflowProvider = workflowProvider;
     }
 
@@ -265,7 +288,7 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
             binding.AdminUserId,
             argument,
             binding.AiModelId > 0 ? binding.AiModelId : _options.DefaultAiModelId,
-            generationOptions: new AdminChatGenerationOptions
+            generationOptions: new NeuCharChatGenerationOptions
             {
                 AllowFunctionInvocation = binding.EnableWorkflow && _options.EnableWorkflow
             },
@@ -414,7 +437,7 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
     {
         if (!_options.EnableWorkflow || _workflowProvider == null)
         {
-            await ReplyAsync(context, "Workflow 集成未启用，或宿主未加载 NeuCharWorkflow 模块。", cancellationToken).ConfigureAwait(false);
+            await ReplyAsync(context, _localizer["WeixinClaw.Workflow.IntegrationDisabled"].Value, cancellationToken).ConfigureAwait(false);
             return;
         }
 
@@ -433,11 +456,11 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         if (workflowId <= 0)
         {
             var names = available.Count == 0
-                ? "当前没有可用 Workflow。"
+                ? _localizer["WeixinClaw.Workflow.NoAvailable"].Value
                 : string.Join(Environment.NewLine, available.Select(item => $"{item.Id}: {item.Name}"));
             await ReplyAsync(
                 context,
-                "可用 Workflow 列表如下。下一次请发送 /workflow <WorkflowId> <输入> 执行指定 Workflow：" + Environment.NewLine + names,
+                _localizer["WeixinClaw.Workflow.ListPrompt"].Value + Environment.NewLine + names,
                 cancellationToken).ConfigureAwait(false);
             return;
         }
@@ -445,7 +468,7 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         var descriptor = available.FirstOrDefault(item => item.Id == workflowId);
         if (descriptor == null)
         {
-            await ReplyAsync(context, "Workflow 不存在、未启用，或当前管理员没有访问权限。", cancellationToken).ConfigureAwait(false);
+            await ReplyAsync(context, _localizer["WeixinClaw.Workflow.NotFound"].Value, cancellationToken).ConfigureAwait(false);
             return;
         }
 
@@ -456,12 +479,12 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
             new Dictionary<string, object?>(),
             cancellationToken).ConfigureAwait(false);
         var response = result.Success
-            ? $"Workflow「{descriptor.Name}」执行完成：{Environment.NewLine}{result.Output}"
-            : $"Workflow「{descriptor.Name}」执行失败：{result.ErrorMessage}";
+            ? _localizer["WeixinClaw.Workflow.Completed", descriptor.Name, result.Output].Value
+            : _localizer["WeixinClaw.Workflow.Failed", descriptor.Name, result.ErrorMessage].Value;
         await ReplyAsync(context, response, cancellationToken).ConfigureAwait(false);
     }
 
-    private async Task<AdminChatSession> EnsureChatSessionAsync(
+    private async Task<NeuCharChatSession> EnsureChatSessionAsync(
         WeixinClawAdminBinding binding,
         string title)
     {
@@ -556,6 +579,13 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
             $"最后交互：{binding.LastMessageAt?.ToString("yyyy-MM-dd HH:mm:ss") ?? "暂无"}");
     }
 
+    /// <summary>
+    /// Builds command help for a bound WeixinClaw administrator, including
+    /// optional Workflow and Harness commands enabled by configuration.
+    /// </summary>
+    /// <param name="prefix">The command prefix shown to the user.</param>
+    /// <param name="binding">The current binding and feature flags.</param>
+    /// <returns>The help message text.</returns>
     private string BuildHelp(string prefix, WeixinClawAdminBinding binding)
     {
         var lines = new List<string>
@@ -569,8 +599,8 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         };
         if (binding.EnableWorkflow && _options.EnableWorkflow)
         {
-            lines.Add($"{prefix}workflow - 列出可用 Workflow 和 WorkflowId");
-            lines.Add($"{prefix}workflow <WorkflowId> <输入> - 执行指定 Workflow");
+            lines.Add(_localizer["WeixinClaw.Workflow.HelpList", prefix].Value);
+            lines.Add(_localizer["WeixinClaw.Workflow.HelpExecute", prefix].Value);
         }
         if (_options.EnableHarness)
         {
@@ -580,6 +610,11 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         return string.Join(Environment.NewLine, lines);
     }
 
+    /// <summary>
+    /// Builds the instructions shown when the current WeixinClaw session has no binding.
+    /// </summary>
+    /// <param name="prefix">The command prefix shown to the user.</param>
+    /// <returns>The binding setup instructions.</returns>
     private string BuildUnboundHelp(string prefix)
     {
         return string.Join(
@@ -591,6 +626,11 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
             "绑定码只保存为不可逆哈希；管理员需要在创建或修改时记住它。");
     }
 
+    /// <summary>
+    /// Determines whether an account has at least one enabled binding profile.
+    /// </summary>
+    /// <param name="accountId">The Weixin account identifier.</param>
+    /// <returns><see langword="true"/> when an enabled profile exists.</returns>
     private async Task<bool> HasBindingProfilesAsync(int accountId)
     {
         return (await _bindingProfileService.GetDtosAsync(accountId).ConfigureAwait(false))
@@ -615,6 +655,13 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         }
     }
 
+    /// <summary>
+    /// Splits reply text into bounded chunks, preferring a nearby newline so
+    /// transport limits do not cut a message at an arbitrary boundary.
+    /// </summary>
+    /// <param name="text">The reply text to split.</param>
+    /// <param name="maxLength">The maximum character count per chunk.</param>
+    /// <returns>The ordered reply chunks.</returns>
     private static IEnumerable<string> SplitText(string text, int maxLength)
     {
         text ??= string.Empty;
@@ -642,11 +689,22 @@ public sealed class AdminWeixinClawMessageHandler : IWeixinClawMessageHandler
         }
     }
 
+    /// <summary>
+    /// Normalizes an optional command prefix to a trimmed value or the default slash.
+    /// </summary>
+    /// <param name="prefix">The configured command prefix.</param>
+    /// <returns>The normalized prefix.</returns>
     private static string NormalizePrefix(string prefix)
     {
         return string.IsNullOrWhiteSpace(prefix) ? "/" : prefix.Trim();
     }
 
+    /// <summary>
+    /// Separates the first command token from its remaining argument text.
+    /// </summary>
+    /// <param name="text">The incoming message text.</param>
+    /// <param name="argument">Receives the trimmed text after the command token.</param>
+    /// <returns>The command token, or <c>help</c> for empty input.</returns>
     private static string ReadCommand(string text, out string argument)
     {
         var parts = (text ?? string.Empty).Split(' ', 2, StringSplitOptions.RemoveEmptyEntries);

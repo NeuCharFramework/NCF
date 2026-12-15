@@ -1,13 +1,23 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：FixedWindowRateLimiter.cs
-    文件功能描述：固定窗口（按客户端）限流器，用于 Cloudflare 及类似防护服务
+    File name: FixedWindowRateLimiter.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260906
+    Created by: Senparc - 20260906
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.39.0 新增宿主安全防护与 MySQL 数据库集成
+    Modified by: Senparc - 20260915
+    Change description: v0.39.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
+
+    Modified by: Senparc - 20261127
+    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
 
 ----------------------------------------------------------------*/
 
@@ -17,20 +27,26 @@ using System.Collections.Concurrent;
 namespace Senparc.Web.Infrastructure.Security
 {
     /// <summary>
-    /// 线程安全的固定窗口限流器。窗口按时间戳对齐（便于多实例在各自进程内独立计数）。
+    /// Tracks request counts in independent fixed time windows for a bounded
+    /// in-process rate-limit decision.
     /// </summary>
     public sealed class FixedWindowRateLimiter
     {
         private readonly ConcurrentDictionary<string, (long Window, long Count)> _store = new();
 
         /// <summary>
-        /// 记录一次请求并判断该客户端在当前窗口内是否已超限。
+        /// Records one request for <paramref name="key"/> and determines whether
+        /// the key has exceeded the configured request limit in the current window.
         /// </summary>
-        /// <param name="key">客户端标识（如 IP）。</param>
-        /// <param name="now">当前时间（可注入，便于测试）。</param>
-        /// <param name="maxRequests">窗口内允许的最大请求数；&lt;=0 表示不限流。</param>
-        /// <param name="window">窗口大小。</param>
-        /// <returns>是否已超出限制（返回 true 表示应拒绝该请求）。</returns>
+        /// <param name="key">The identifier whose request count is incremented.</param>
+        /// <param name="now">The timestamp used to select the current fixed window.</param>
+        /// <param name="maxRequests">The maximum allowed requests in the current window.</param>
+        /// <param name="window">The fixed-window duration.</param>
+        /// <returns>
+        /// <see langword="true"/> when the incremented count exceeds
+        /// <paramref name="maxRequests"/>; otherwise, <see langword="false"/>.
+        /// Invalid or non-positive limits are treated as unrestricted.
+        /// </returns>
         public bool IsLimited(string key, DateTimeOffset now, int maxRequests, TimeSpan window)
         {
             if (string.IsNullOrEmpty(key) || maxRequests <= 0 || window <= TimeSpan.Zero)
@@ -65,9 +81,11 @@ namespace Senparc.Web.Infrastructure.Security
         }
 
         /// <summary>
-        /// 清理早于当前窗口的键，防止内存无限增长。
+        /// Removes entries whose fixed window is older than the current window.
         /// </summary>
-        /// <returns>被清理的键数量。</returns>
+        /// <param name="now">The timestamp used to identify the current window.</param>
+        /// <param name="window">The fixed-window duration.</param>
+        /// <returns>The number of stale keys removed.</returns>
         public int Prune(DateTimeOffset now, TimeSpan window)
         {
             if (window <= TimeSpan.Zero)

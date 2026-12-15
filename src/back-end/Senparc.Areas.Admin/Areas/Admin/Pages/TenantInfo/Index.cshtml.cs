@@ -1,17 +1,26 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：Index.cshtml.cs
-    文件功能描述：Index.cshtml.cs implementation and project behavior.
+    File name: Index.cshtml.cs
+    File description: Index.cshtml.cs implementation and project behavior.
 
+    Created by: Senparc - 20241028
 
-    创建标识：Senparc - 20241028
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 租户注册表管理限制为平台管理员，封堵跨租户提权
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -46,10 +55,8 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         private readonly AdminUserInfoService _adminUserInfoService = adminUserInfoService;
         private readonly IStringLocalizer<AdminResource> _localizer = serviceProvider.GetRequiredService<IStringLocalizer<AdminResource>>();
         /// <summary>
-        /// 多租户模式下的控制面校验：租户注册表（TenantInfo）管理操作（列表/新增/编辑/初始化/删除）
-        /// 仅允许平台级管理员（TenantId=0，即当前请求租户上下文 Id==0）执行；
-        /// 租户管理员（TenantId>0）被拒绝，防止跨租户提权（禁用/删除/初始化其他租户）。
-        /// 单租户模式（EnableMultiTenant=false）下不限制。
+        /// Determines whether the current request is running in the platform-tenant
+        /// context allowed to manage tenant definitions.
         /// </summary>
         private bool IsPlatformAdmin()
         {
@@ -67,11 +74,13 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             return Ok(false, _localizer["Tenant.PlatformAdminOnly"]);
         }
 
+        /// <summary>Loads the tenant administration page.</summary>
         public async Task<IActionResult> OnGetAsync()
         {
             return Page();
         }
 
+        /// <summary>Returns the current request tenant and active tenant settings.</summary>
         public async Task<IActionResult> OnGetRequestTenantInfoAsync()
         {
             if (!IsPlatformAdmin())
@@ -94,13 +103,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             }); ;
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="adminUserInfoName"></param>
-        /// <param name="pageIndex"></param>
-        /// <param name="pageSize"></param>
-        /// <returns></returns>
+        /// <summary>Returns a paged tenant list for the platform administrator.</summary>
+        /// <param name="pageIndex">The one-based page index.</param>
+        /// <param name="pageSize">The maximum number of tenants per page.</param>
+        /// <returns>An HTTP 200 JSON result containing tenant rows and paging metadata.</returns>
         //[Ncf.AreaBase.Admin.Filters.CustomerResource("admin-get-systemconfig")]
         public async Task<IActionResult> OnGetListAsync(int pageIndex, int pageSize)
         {
@@ -115,7 +121,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             List<Dictionary<string, object>> rows = null;
             if (enableMultiTenant)
             {
-                //多租户启用时，附带每个租户的管理员账号数量，便于删除/停用决策
+
                 rows = tenantInfo.AsEnumerable().Select(z => new Dictionary<string, object>
                 {
                     ["id"] = z.Id,
@@ -153,12 +159,9 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             });
         }
 
-        /// <summary>
-        /// Handler=Save
-        /// 新增、编辑租户
-        /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
+        /// <summary>Creates or updates a tenant after validating names and keys.</summary>
+        /// <param name="dto">The tenant fields to persist.</param>
+        /// <returns>An HTTP result describing validation or persistence success.</returns>
         [CustomerResource("admin-add", "admin-edit")]
         public async Task<IActionResult> OnPostSaveAsync([FromBody] CreateOrUpdate_TenantInfoDto dto)
         {
@@ -195,11 +198,9 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
         }
 
-        /// <summary>
-        /// 初始化租户
-        /// </summary>
-        /// <param name="dto"></param>
-        /// <returns></returns>
+        /// <summary>Initializes a tenant's system configuration and first administrator.</summary>
+        /// <param name="dto">The tenant and administrator initialization values.</param>
+        /// <returns>An HTTP result containing initialization credentials when successful.</returns>
         [CustomerResource("admin-add")]
         public async Task<IActionResult> OnPostInitializeAsync([FromBody] TenantInitializeDto dto)
         {
@@ -222,7 +223,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                     return Ok(false, _localizer["Tenant.NotFound"]);
                 }
 
-                //设置租户信息
+
                 ISenparcEntitiesDbContext senparcDB = _adminUserInfoService.BaseData.BaseDB.BaseDataContext as ISenparcEntitiesDbContext;
                 if (senparcDB == null)
                 {
@@ -265,11 +266,11 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 删除租户（安全校验）：
-        /// 1、不能删除当前正在使用的租户；
-        /// 2、系统必须至少保留一个启用的租户；
-        /// 3、租户下仍存在管理员账号时不允许删除（避免账号数据成为孤儿）。
+        /// Deletes tenants after checking current-tenant, last-enabled-tenant,
+        /// and administrator-user safety constraints.
         /// </summary>
+        /// <param name="ids">The tenant identifiers selected for deletion.</param>
+        /// <returns>An HTTP result describing the deletion outcome.</returns>
         [CustomerResource("admin-delete")]
         public async Task<IActionResult> OnPostDeleteAsync([FromBody] List<int> ids)
         {

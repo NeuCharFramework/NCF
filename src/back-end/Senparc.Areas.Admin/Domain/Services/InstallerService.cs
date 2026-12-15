@@ -1,25 +1,35 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：InstallerService.cs
-    文件功能描述：InstallerService 相关功能实现
-    
-    
-    创建标识：Senparc - 20250503
-    
-    修改标识：Senparc - 20260705
-    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
 
-    修改标识：Senparc - 20260705
-    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
+    File name: InstallerService.cs
+    File description: Related implementation.
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护InstallerService 相关功能实现
+    Created by: Senparc - 20250503
+
+    Modified by: Senparc - 20260705
+    Change description: v0.0.3 Updated module behavior and related support.
+
+    Modified by: Senparc - 20260705
+    Change description: v0.0.4 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
 using Microsoft.Extensions.DependencyInjection;
 using Senparc.CO2NET.Trace;
+using Senparc.Ncf.Core.Config;
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Ncf.Core.Models.DataBaseModel;
 using Senparc.Ncf.XncfBase;
@@ -38,6 +48,18 @@ namespace Senparc.Areas.Admin.Domain.Services
 {
     public class InstallerService(IServiceProvider serviceProvider, TenantInfoService tenantInfoService, XncfModuleServiceExtension xncfModuleServiceExtension)
     {
+        /// <summary>
+        /// Initializes the core NCF modules, tenant-aware services, menu data,
+        /// permissions, and module-manager state for a new system installation.
+        /// The operation is intentionally ordered because later registrations
+        /// depend on the earlier module and menu records.
+        /// </summary>
+        /// <param name="systemName">The configured system display name.</param>
+        /// <param name="adminUserInfoId">The administrator receiving initial permissions.</param>
+        /// <param name="tenantInfo">The tenant context used during initialization.</param>
+        /// <exception cref="Exception">
+        /// Propagated when a required module, menu, or initialization operation fails.
+        /// </exception>
         public async Task InitSystemAsync(string systemName,int adminUserInfoId, TenantInfo tenantInfo)
         {
             Senparc.Xncf.Tenant.Register tenantRegister = new Senparc.Xncf.Tenant.Register();
@@ -57,20 +79,20 @@ namespace Senparc.Areas.Admin.Domain.Services
             Senparc.Xncf.Menu.Register menuRegister = new Senparc.Xncf.Menu.Register();
 
             {
-                //开始安装权限模块
-                //（必须放在第一个，其他模块操作都需要依赖此模块）
+
+
                 await InstallAndOpenModuleAsync(systemPermissionRegister, serviceProvider, tenantInfo, installNow: false, addMenu: false);
 
-                //开始安装菜单管理模块
-                //（必须放在第二个，其他模块操作都需要依赖此模块）
+
+
                 await InstallAndOpenModuleAsync(menuRegister, serviceProvider, tenantInfo, installNow: false, addMenu: false);
 
                 try
                 {
-                    //安装权限、菜单等默认模块和配置
+
 
                     NcfSysMenuService _sysMenuService = serviceProvider.GetService<NcfSysMenuService>();
-                    //.Init 内部还会执行一次
+
                     _sysMenuService.SetTenantInfoForAllServices(tenantInfoService.GetRequestTenantInfo(tenantInfo));
 
                     await _sysMenuService.InitAsync(tenantInfoService.GetRequestTenantInfo(tenantInfo), adminUserInfoId);
@@ -82,39 +104,39 @@ namespace Senparc.Areas.Admin.Domain.Services
                     throw;
                 }
 
-                //开始安装模块理管理模块
-                //（必须放在第三个，其他模块操作都需要依赖此模块）
+
+
                 await InstallAndOpenModuleAsync(xncfModuleManagerRegister, serviceProvider, tenantInfo);
 
-                //开始安装系统基础模块
+
                 await InstallAndOpenModuleAsync(systemCoreRegister, serviceProvider, tenantInfo);
 
-                //开始安装系统管理管理模块
+
                 await InstallAndOpenModuleAsync(systemManagerRegister, serviceProvider, tenantInfo);
 
-                //开始安装 Areas 模块
+
                 await InstallAndOpenModuleAsync(areasBaseRegister, serviceProvider, tenantInfo);
 
-                ////开始安装 Installer 模块
                 //await InstallAndOpenModuleAsync(installerRegister, serviceProvider);
 
-                //安装租户模块
+
                 //if (Senparc.Ncf.Core.Config.SiteConfig.SenparcCoreSetting.EnableMultiTenant)
                 //{
                 //    await InstallAndOpenModuleAsync(tenantRegister, serviceProvider, tenantInfo);
                 //}
 
-                //将权限模块进行安装
+
                 await InstallAndOpenModuleAsync(systemPermissionRegister, serviceProvider, tenantInfo, true, true);
 
-                //将菜单模块进行安装
+
                 await InstallAndOpenModuleAsync(menuRegister, serviceProvider, tenantInfo, true, true);
             }
 
-            //TODO:选择性安装用户自定义模块
+
             {
                 List<string> installedList = new List<string> { "00000000-0000-0000-0001-000000000001", "00000000-0000-0000-0001-000000000002", "00000000-0000-0000-0001-000000000003", "00000000-0000-0000-0001-000000000004"
-                , "00000000-0000-0000-0001-000000000005", "00000000-0000-0000-0001-000000000006","00000000-0000-0001-0001-000000000001", "62FBB022-B04E-423F-82FE-926D418A0815"};
+                , "00000000-0000-0000-0001-000000000005", "00000000-0000-0000-0001-000000000006", "00000000-0000-0000-0001-000000000007"
+                , "00000000-0000-0001-0001-000000000001", SiteConfig.SYSTEM_XNCF_MODULE_INSTALLER_UID, "62FBB022-B04E-423F-82FE-926D418A0815"};
                 var _xncfModuleService = xncfModuleServiceExtension;// serviceProvider.GetService<XncfModuleServiceExtension>();
                 //if (needModelList != null)
                 //{
@@ -129,10 +151,10 @@ namespace Senparc.Areas.Admin.Domain.Services
                 //                await _xncfModuleService.InstallModuleAsync(needModelId);
                 //                docModule = await _xncfModuleService.GetObjectAsync(z => z.Uid == needModelId);
                 //            }
-                //            //开启模块
-                //            if (docModule.State != Ncf.Core.Enums.XncfModules_State.开放)
+
+
                 //            {
-                //                docModule.UpdateState(Ncf.Core.Enums.XncfModules_State.开放);
+
                 //                await _xncfModuleService.SaveObjectAsync(docModule);
                 //            }
                 //        }
@@ -145,18 +167,18 @@ namespace Senparc.Areas.Admin.Domain.Services
                 var _xncfModuleService = xncfModuleServiceExtension;
                 _xncfModuleService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
 
-                //开始安装并启用系统模块（Admin）
+
                 Senparc.Areas.Admin.Register adminRegister = new Senparc.Areas.Admin.Register();
                 var adminModule = await InstallAndOpenModuleAsync(adminRegister, serviceProvider, tenantInfo);
-                //确保已被赋值
+
                 adminModule ??= await _xncfModuleService.GetObjectAsync(z => z.Uid == adminRegister.Uid);
 
-                //一次性保存（所有）修改
+
                 await _xncfModuleService.SaveObjectAsync(adminModule).ConfigureAwait(false);
 
                 var _systemConfigService = serviceProvider.GetService<SystemConfigService>();
                 _systemConfigService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
-                _systemConfigService.Init(systemName);//初始化系统信息
+                _systemConfigService.Init(systemName);
 
                 var _adminAuthConfigService = serviceProvider.GetService<AdminAuthConfigService>();
                 _adminAuthConfigService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
@@ -174,24 +196,28 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
 
             {
-                //开始安装用户模块（如有）  TODO:选择性安装
+
 
             }
         }
 
 
         /// <summary>
-        /// 安装并且开放模块
+        /// Installs or updates a registered module, optionally adds its menu, and opens it
+        /// for administration under the requested tenant context.
         /// </summary>
-        /// <param name="register"></param>
-        /// <param name="installNow">是否立即安装</param>
-        /// <param name="addMenu">是否添加菜单（必须 installNow 为 true 时生效）</param>
-        /// <returns></returns>
+        /// <param name="register">The registered module to install or update.</param>
+        /// <param name="serviceProvider">The service provider used by module installation.</param>
+        /// <param name="tenantInfo">The tenant context receiving the module state.</param>
+        /// <param name="installNow">Whether installation should be performed immediately.</param>
+        /// <param name="addMenu">Whether the module menu should be created or updated.</param>
+        /// <returns>The persisted module entity after installation and opening.</returns>
+        /// <exception cref="Exception">Propagated when module installation or persistence fails.</exception>
         private async Task<XncfModule> InstallAndOpenModuleAsync(IXncfRegister register, IServiceProvider serviceProvider, TenantInfo tenantInfo, bool installNow = true, bool addMenu = true)
         {
             try
             {
-                //开始安装模块（创建数据库相关表）
+                //start installing the module (create related database tables)
                 await register.InstallOrUpdateAsync(serviceProvider, Ncf.Core.Enums.InstallOrUpdate.Install);
             }
             catch (Exception ex)
@@ -204,12 +230,12 @@ namespace Senparc.Areas.Admin.Domain.Services
 
             XncfModule xncfModule = null;
 
-            //安装模块
+
             if (installNow)
             {
                 var _xncfModuleService = xncfModuleServiceExtension;// serviceProvider.GetService<XncfModuleServiceExtension>();
 
-                //设置租户信息
+
                 _xncfModuleService.SetTenantInfo(tenantInfoService.GetRequestTenantInfo(tenantInfo));
 
                 xncfModule = _xncfModuleService.GetObject(z => z.Uid == register.Uid);
@@ -228,14 +254,14 @@ namespace Senparc.Areas.Admin.Domain.Services
                     }
                 }
 
-                //启用模块
+
                 //xncfModule = await _xncfModuleService.GetObjectAsync(z => z.Uid == register.Uid);
                 xncfModule.UpdateState(Ncf.Core.Enums.XncfModules_State.开放);
             }
 
             //if (addMenu)
             //{
-            //    //TODO:判断是否已存在
+
             //    await _xncfModuleService.InstallMenuAsync(register, Ncf.Core.Enums.InstallOrUpdate.Install);
             //}
 

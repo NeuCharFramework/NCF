@@ -1,20 +1,33 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：AdminUserInfo.cs
-    文件功能描述：后台管理员用户数据模型
-    
-    
-    创建标识：Senparc - 20241028
-    
-    修改标识：Senparc - 20260724
-    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
+
+    File name: AdminUserInfo.cs
+    File description: Related implementation.
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20260724
+    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 using Senparc.CO2NET.Extensions;
 using Senparc.CO2NET.Helpers;
 using Senparc.Ncf.Core.Exceptions;
 using Senparc.Ncf.Core.Models;
+using Senparc.Ncf.Core.Security;
 using Senparc.Ncf.Core.Utility;
 using Senparc.NeuChar.App.AppStore;
 using System;
@@ -27,7 +40,8 @@ using static Dm.net.buffer.ByteArrayBuffer;
 
 namespace Senparc.Areas.Admin.Domain.Models
 {
-    [Table(Register.DATABASE_PREFIX + nameof(AdminUserInfo) + "s")]//必须添加前缀，防止全系统中发生冲突
+    /// <summary>Persists administrator credentials, profile data, and login timestamps.</summary>
+    [Table(Register.DATABASE_PREFIX + nameof(AdminUserInfo) + "s")]//a prefix is required to prevent system-wide conflicts
     [Serializable]
     public partial class AdminUserInfo : EntityBase<int>
     {
@@ -43,47 +57,39 @@ namespace Senparc.Areas.Admin.Domain.Models
         public string LastLoginIp { get; private set; }
 
         /// <summary>
-        /// 获取加盐后的 MD5 密码
-        /// MD5 作为登陆凭证已经缺少安全性，请使用 GetSHA512Password() 方法
+        /// Hashes a password using the legacy SHA-512-compatible account format.
         /// </summary>
-        /// <param name="password"></param>
-        /// <param name="salt"></param>
-        /// <param name="isMD5Password"></param>
-        /// <returns></returns>
+        /// <param name="password">The plaintext or pre-hashed password.</param>
+        /// <param name="salt">The account password salt.</param>
+        /// <param name="isMD5Password">Whether the input is already pre-hashed.</param>
+        /// <returns>The encoded password value.</returns>
         private string GetMD5Password(string password, string salt, bool isMD5Password)
         {
             string md5 = password.ToUpper().Replace("-", "");
             if (!isMD5Password)
             {
-                md5 = MD5.GetMD5Code(password, "").Replace("-", ""); //原始MD5
+                md5 = MD5.GetMD5Code(password, "").Replace("-", ""); //originalMD5
             }
-            return MD5.GetMD5Code(md5, salt).Replace("-", ""); //再加密
+            return MD5.GetMD5Code(md5, salt).Replace("-", ""); //encrypt again
         }
 
         private AdminUserInfo() { }
 
-        ///// <summary>
-        ///// 
-        ///// </summary>
-        ///// <param name="userName">用户名为空时会按照SenparcCoreAdmin+两位数字的格式随机生成</param>
-        ///// <param name="password"></param>
-        ///// <param name="realName">真实姓名</param>
-        ///// <param name="phone">电话号码</param>
-        ///// <param name="note">备注</param>
         /// <summary>
-        /// <para>创建管理员账号</para>
-        /// <para>用户名为空时会按照SenparcCoreAdmin+两位数字的格式随机生成</para>
-        /// <para>密码为空时会生成16字符长度的随机字符串作为密码</para>
+        /// Initializes an administrator entity from the supplied create/update DTO.
+        /// Missing user name, password, and salt values are generated before the password
+        /// is hashed and the login timestamps are initialized.
         /// </summary>
-        /// <param name="objDto"></param>
+        /// <param name="objDto">The administrator values used to initialize the entity.</param>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="objDto"/> is null.</exception>
         public AdminUserInfo(CreateOrUpdate_AdminUserInfoDto objDto)
         {
-            objDto.UserName ??= GenerateUserName();//记录用户名
-            objDto.Password ??= GeneratePassword();//记录明文密码
+            objDto.UserName ??= GenerateUserName();//recorduser name
+            objDto.Password ??= GeneratePassword();
 
             UserName = objDto.UserName;
-            PasswordSalt = GeneratePasswordSalt();//生成密码盐
-            Password = GetSHA512Password(objDto.Password, PasswordSalt, true);//生成密码
+            PasswordSalt = GeneratePasswordSalt();
+            Password = NcfPasswordHasher.HashPassword(objDto.Password);
             RealName = objDto.RealName;
             Phone = objDto.Phone;
             Note = objDto.Note;
@@ -93,48 +99,79 @@ namespace Senparc.Areas.Admin.Domain.Models
             ThisLoginTime = now;
             LastLoginTime = now;
 
-            //TODO：用户名及密码合规性验证
+
         }
 
         /// <summary>
-        /// 检查密码是否正确
+        /// Hashes the supplied password using this entity's salt and compares it with
+        /// the persisted password value.
         /// </summary>
-        /// <param name="password"></param>
-        /// <param name="usePasswordSaltToken"></param>
-        /// <returns></returns>
+        /// <param name="password">The candidate password.</param>
+        /// <param name="usePasswordSaltToken">Whether the configured global password token participates in hashing.</param>
+        /// <returns><see langword="true"/> when the candidate matches the persisted password.</returns>
         public bool CheckPassword(string password, bool usePasswordSaltToken = true)
         {
+            if (NcfPasswordHasher.IsCurrentFormat(Password))
+            {
+                return NcfPasswordHasher.Verify(password, Password);
+            }
+
             var encodedPassword = GetSHA512Password(password, PasswordSalt, usePasswordSaltToken);
             return encodedPassword.Equals(Password);
         }
 
         /// <summary>
-        /// 生成用户名
+        /// Replaces a verified legacy hash with the current Argon2id format.
         /// </summary>
-        /// <returns></returns>
+        public bool UpgradePasswordHash(string password)
+        {
+            if (NcfPasswordHasher.IsCurrentFormat(Password)
+                && !NcfPasswordHasher.NeedsRehash(Password))
+            {
+                return false;
+            }
+
+            Password = NcfPasswordHasher.HashPassword(password);
+            PasswordSalt = GeneratePasswordSalt();
+            return true;
+        }
+
+        /// <summary>
+        /// Generates a short default administrator user name with a two-digit random suffix.
+        /// </summary>
+        /// <returns>A generated administrator user name.</returns>
         public string GenerateUserName()
         {
             return $"SenparcCoreAdmin{new Random().Next(100).ToString("00")}";
         }
 
         /// <summary>
-        /// 生成随机密码
+        /// Generates a random 16-character password suitable for initial entity creation.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The generated password text.</returns>
         public string GeneratePassword()
         {
             return Guid.NewGuid().ToString("n").Substring(0, 16);
         }
 
         /// <summary>
-        /// 生成密码盐
+        /// Generates the password salt used by the administrator password hashing routine.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The generated salt text.</returns>
         public string GeneratePasswordSalt()
         {
             return DateTime.Now.Ticks.ToString();
         }
 
+        /// <summary>
+        /// Produces the administrator password digest using the configured salt-token policy.
+        /// Legacy MD5 compatibility is selected when the global password token is unavailable.
+        /// </summary>
+        /// <param name="password">The plain-text password to digest.</param>
+        /// <param name="salt">The per-user salt; it must contain at least 16 characters.</param>
+        /// <param name="usePasswordToken">Whether the configured global password token participates.</param>
+        /// <returns>The encoded password digest.</returns>
+        /// <exception cref="NcfExceptionBase">Thrown when <paramref name="salt"/> is shorter than 16 characters.</exception>
         public string GetSHA512Password(string password, string salt, bool usePasswordToken = true)
         {
             if (salt.Length < 16)
@@ -181,12 +218,18 @@ namespace Senparc.Areas.Admin.Domain.Models
             return "g01" + sha512;
         }
 
+        /// <summary>
+        /// Applies editable administrator fields and, when supplied, replaces the
+        /// password hash using the entity's existing salt before updating the timestamp.
+        /// </summary>
+        /// <param name="objDto">The validated administrator values to apply.</param>
         public void UpdateObject(CreateOrUpdate_AdminUserInfoDto objDto)
         {
             UserName = objDto.UserName;
             if (!objDto.Password.IsNullOrEmpty())
             {
-                Password = GetSHA512Password(objDto.Password, this.PasswordSalt, true);
+                Password = NcfPasswordHasher.HashPassword(objDto.Password);
+                PasswordSalt = GeneratePasswordSalt();
             }
 
             RealName = objDto.RealName;

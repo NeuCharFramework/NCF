@@ -28,8 +28,8 @@
             const message = Array.from(values).map(formatConsoleValue).join(' ');
             const now = Date.now();
             const signature = `${level}:${message}`;
-            // Vue 会把 render 异常写入 console。Footer 若立即把同一异常再写入响应式状态，
-            // 就会触发新的根组件渲染并形成自激循环；浏览器原始 Console 仍会完整保留每次错误。
+
+
             if (signature === lastConsoleEntrySignature && now - lastConsoleEntryAt < repeatedConsoleEntryWindowMs) {
                 return;
             }
@@ -71,7 +71,7 @@
         };
     }
 
-    // 防止开发期脚本重复加载时再次包装 console，造成一条日志被重复采集。
+
     window.NcfAdminConsole = window.NcfAdminConsole || createAdminConsole();
 
     const footerRuntime = window.NcfAdminFooterRuntime || { owner: null };
@@ -305,13 +305,13 @@
         frameId = requestFrame(draw);
     }
 
-    // 每个 Admin 页面都会加载此 mixin，因此必须严格控制请求数和长连接生命周期。
+
     const footerMixin = {
         data() {
             const parsedServerTime = Date.parse(initialState.serverTime || '');
             return {
                 footerAiDialogVisible: false,
-                footerAiUrl: '/Admin/AdminChat/Chat?embedded=1',
+                footerAiUrl: '/Admin/NeuCharChat/Chat?embedded=1',
                 consoleDialogVisible: false,
                 consoleEntries: [],
                 neuBellDrawerVisible: false,
@@ -387,8 +387,8 @@
             }
         },
         mounted() {
-            // Element UI 会动态创建额外的 Vue 根实例。只有真正挂载到布局 #app 的实例
-            // 可以成为 Owner，否则每个临时根实例都会各自创建 state 请求和 SSE。
+
+
             if (!claimFooterOwnership(this)) {
                 return;
             }
@@ -399,13 +399,13 @@
             });
 
             if (initialState.embedded) {
-                // AdminChat iframe 不再启动一套 Footer 后台通讯，避免嵌套页面重复连接。
+
                 return;
             }
 
             this.bindVoiceNavDismiss();
             this.startFooterClock();
-            // pagehide/pageshow 需要兼容 bfcache：隐藏时暂停，恢复时重用同一 Vue 实例。
+
             this.footerPageHideHandler = () => this.pauseFooter();
             this.footerPageShowHandler = () => this.resumeFooter();
             this.footerVisibilityHandler = () => {
@@ -428,8 +428,32 @@
         },
         methods: {
             openFooterAi() {
-                this.footerAiUrl = '/Admin/AdminChat/Chat?embedded=1&footer=' + Date.now();
+                const initialMessage = this.footerAiInitialMessage();
+                this.footerAiUrl = '/Admin/NeuCharChat/Chat?embedded=1&footer=' + Date.now()
+                    + (initialMessage ? '&typeInitialMessage=1&initialMessage=' + encodeURIComponent(initialMessage) : '');
                 this.footerAiDialogVisible = true;
+            },
+            footerAiInitialMessage() {
+                const directMessage = String(initialState.footerAiInitialMessage
+                    || window.NCF_ADMIN_FOOTER_AI_INITIAL_MESSAGE
+                    || '');
+                if (directMessage) return directMessage;
+
+                const frames = Array.from(document.querySelectorAll('.admin-tab-frame'));
+                const activeFrame = frames.find(frame => {
+                    try {
+                        return window.getComputedStyle(frame).display !== 'none';
+                    } catch (error) {
+                        return false;
+                    }
+                });
+                try {
+                    return activeFrame && activeFrame.contentWindow
+                        ? String(activeFrame.contentWindow.NCF_ADMIN_FOOTER_AI_INITIAL_MESSAGE || '')
+                        : '';
+                } catch (error) {
+                    return '';
+                }
             },
             embeddedAdminChatValue(search, name) {
                 const source = String(search || '').replace(/^\?/, '');
@@ -446,24 +470,37 @@
                 let sessionId = 0;
                 let mode = '';
                 const iframe = document.querySelector('.admin-footer-ai-dialog iframe');
+                let handoffId = '';
                 try {
+                    const chat = iframe && iframe.contentWindow && iframe.contentWindow.chatApp;
+                    if (!chat || typeof chat.exportChatHandoff !== 'function') {
+                        throw new Error(window.NCF_ADMIN_TABS_TEXT.chatHandoffFailed);
+                    }
+                    const handoff = chat.exportChatHandoff();
+                    sessionId = Number(handoff.currentSessionId) || 0;
+                    mode = String(handoff.modeValue);
+                    handoffId = (window.crypto && window.crypto.randomUUID)
+                        ? window.crypto.randomUUID()
+                        : Date.now().toString(36) + Math.random().toString(36).slice(2);
+                    window.sessionStorage.setItem('ncf.chat.handoff.' + handoffId, JSON.stringify(handoff));
                     const location = iframe && iframe.contentWindow && iframe.contentWindow.location;
-                    if (location) {
+                    if (location && !sessionId) {
                         sessionId = Number(this.embeddedAdminChatValue(location.search, 'sessionId'));
-                        mode = this.embeddedAdminChatValue(location.search, 'mode');
                         if (!Number.isInteger(sessionId) || sessionId <= 0) {
                             const hash = String(location.hash || '').match(/session[=-](\d+)/i);
                             sessionId = hash ? Number(hash[1]) : 0;
                         }
                     }
                 } catch (error) {
-                    sessionId = 0;
-                    mode = '';
+                    console.error('Unable to transfer Chat draft:', error);
+                    this.$message.error(error.message || window.NCF_ADMIN_TABS_TEXT.chatHandoffFailed);
+                    return;
                 }
                 const params = [];
                 if (Number.isInteger(sessionId) && sessionId > 0) params.push('sessionId=' + sessionId);
-                if (mode === '0' || mode === '1') params.push('mode=' + mode);
-                const chatUrl = '/Admin/AdminChat/Chat'
+                if (mode === '0' || mode === '1' || mode === '2') params.push('mode=' + mode);
+                params.push('handoff=' + encodeURIComponent(handoffId));
+                const chatUrl = '/Admin/NeuCharChat/Chat'
                     + (params.length ? '?' + params.join('&') : '')
                     + (Number.isInteger(sessionId) && sessionId > 0 ? '#session-' + sessionId : '');
                 console.debug('[NCF][AdminTabs] 从快捷对话打开', chatUrl);
@@ -542,12 +579,12 @@
                 this.neuBellToastExpanded = false;
             },
             closeAllNeuBellNotifications() {
-                // 保留旧方法名，兼容可能由页面脚本调用的生命周期清理入口。
+
                 this.clearAllNeuBellToasts();
             },
             scheduleNeuBellToastExpiry(key) {
                 this.clearNeuBellToastTimer(key);
-                // 右下角提示只是视觉提醒；到期不会消费服务端的业务提醒。
+
                 this.neuBellToastTimers[key] = window.setTimeout(() => {
                     this.closeNeuBellToast(key);
                 }, neuBellToastDurationMs);
@@ -620,8 +657,8 @@
                 }));
                 this.neuBellProviders = nextProviders;
                 this.syncNeuBellNotifications(previousProviders, nextProviders, showNewNotifications === true);
-                // 服务端只返回已安装且开放的 Provider；空集合时保留 Footer 入口，
-                // 但不建立实时通讯，抽屉内会明确提示当前没有可用 Provider。
+
+
                 this.footerAvailabilityKnown = true;
                 this.neuBellAvailable = this.neuBellProviders.length > 0;
                 if (this.neuBellAvailable && !document.hidden) {
@@ -636,7 +673,7 @@
                     return Promise.resolve();
                 }
                 if (this.footerStateRequest) {
-                    // 多个变更通知同时到达时共用已在进行的请求，不叠加 state 请求。
+
                     return this.footerStateRequest;
                 }
 
@@ -682,7 +719,7 @@
                     if (this.neuBellAvailable) {
                         this.ensureNeuBellRealtime();
                     } else if (!this.footerAvailabilityKnown && !document.hidden) {
-                        // 初始化失败时做低频恢复；已确认无 Provider 后不再轮询。
+
                         this.scheduleFooterPoll(30000, true);
                     }
                 });
@@ -714,7 +751,7 @@
                     || !this.neuBellAvailable) {
                     return;
                 }
-                // SSE 负责及时通知，30 秒单次定时器用于断线和不支持 EventSource 时的兼容兜底。
+
                 this.startNeuBellEventStream();
                 this.scheduleFooterPoll(30000, false);
             },
@@ -783,12 +820,22 @@
                 }
             },
             toggleVoiceNav() {
-                // 麦克风只依赖当前页面，不跟纽铃通讯的 Owner 绑定。
-                // 否则布局根实例没抢到 Owner 时，按钮可见但点击没有任何反应。
+
+
                 if (this.voiceNavEmbedded || !window.NcfVoiceNavigation) {
                     return;
                 }
                 window.NcfVoiceNavigation.toggle(this);
+                this.$nextTick(this.focusVoiceNavInput);
+            },
+            focusVoiceNavInput() {
+                if (!this.voiceNavPanelVisible) {
+                    return;
+                }
+                const input = this.$refs.voiceNavInput;
+                if (input && typeof input.focus === 'function') {
+                    input.focus();
+                }
             },
             submitVoiceNav() {
                 if (this.voiceNavEmbedded || !window.NcfVoiceNavigation) {
@@ -854,7 +901,7 @@
                 }
             },
             pauseFooter() {
-                // 后台页签不应保留 SSE、轮询、挂起的 HTTP 请求，或仍在监听的麦克风。
+
                 this.closeVoiceNav();
                 this.footerPaused = true;
                 stopFooterFireworks();

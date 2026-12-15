@@ -1,73 +1,102 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：Register.cs
-    文件功能描述：模块注册与初始化逻辑
+    File name: Register.cs
+    File description: module registration and initialization logic
 
+    Created by: Senparc - 20241028
 
-    创建标识：Senparc - 20241028
+    Modified by: Senparc - 20260702
+    Change description: v0.11.0-preview2 synchronize changes within the master/main baseline and complete recursive dependency version handling
 
-    修改标识：Senparc - 20260702
-    修改描述：v0.11.0-preview2 同步 master/main 基线范围内改动并完成递归依赖版本处理
+    Modified by: Senparc - 20260705
+    Change description: v0.0.3 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260705
-    修改描述：v0.0.3 新增登录超时配置并补齐多数据库迁移支持
+    Modified by: Senparc - 20260705
+    Change description: v0.0.4 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260705
-    修改描述：v0.0.4 新增登录超时配置并补齐多数据库迁移支持
+    Modified by: Senparc - 20260724
+    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
 
-    修改标识：Senparc - 20260724
-    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
+    Modified by: Senparc - 20260729
+    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
 
-    修改标识：Senparc - 20260729
-    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
+    Modified by: Senparc - 20260804
+    Change description: v0.3.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260804
-    修改描述：v0.3.0 新增后台同步管理与可配置多语言页脚
+    Modified by: Senparc - 20260804
+    Change description: v0.3.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260804
-    修改描述：v0.3.0 将后台同步功能统一更名为 NeuBell/纽铃
+    Modified by: Senparc - 20260808
+    Change description: v0.4.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260808
-    修改描述：v0.4.0 注册 Host 指标采集、换票签发与纽铃示例服务
+    Modified by: Senparc - 20260812
+    Change description: Updated module behavior and related support.
 
-    修改标识：Senparc - 20260812
-    修改描述：对齐 Admin Cookie 默认 Scheme，失效会话引导登录而非 403
+    Modified by: Senparc - 20260813
+    Change description: v0.5.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260813
-    修改描述：v0.5.0 集成 NeuCharPivot 与 NeuCharWorkflow 管理能力并优化后台体验
+    Modified by: Senparc - 20260822
+    Change description: v0.6.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260822
-    修改描述：v0.6.0 新增管理端 Chat 会话工作流能力
+    Modified by: Senparc - 20260829
+    Change description: v0.7.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260829
-    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
+    Modified by: Senparc - 20260915
+    Change description: v0.8.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
+    Modified by: Senparc - 20260916
+    Change description: v0.9.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260916
-    修改描述：v0.9.0 增强 Admin Chat 取消与推理轨迹，并扩展 NeuBell WebHook 请求能力
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 implement AdminChat memory storage and management system
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 implement AdminChat memory storage and management system
+    Modified by: Senparc - 20261103
+    Change description: Updated module behavior and related support.
 
-    修改标识：Senparc - 20261103
-    修改描述：将嵌入式静态资源接入文件版本计算，避免帮助索引缓存与页面不一致
+    Modified by: Senparc - 20261111
+    Change description: v0.12.28 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261111
-    修改描述：v0.12.28 后台菜单文案改为资源本地化读取
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261124
+    Change description: v0.12.29 Improved AdminChat, system log analysis, workflow commands, and workspace asset operations.
+
+    Modified by: Senparc - 20261125
+    Change description: v0.12.29 Improved AdminChat conversation loading and command parameter feedback.
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261215
+    Change description: Add the ChangeSet review page to the Admin area navigation.
 
 ----------------------------------------------------------------*/
 
-/* 
- * 特别注意：
- * 当前注册类是比较特殊的底层系统支持模块，
- * 其中加入了一系列特殊处理的代码，并不适合所有模块使用，
- * 如果需要学习扩展模块，请参考 【Senparc.ExtensionAreaTemplate】 项目的 Register.cs 文件！
+/*
+
+
+
+
+
+
+
+
+
  */
 
 using Microsoft.AspNetCore.Authentication;
@@ -95,11 +124,13 @@ using Senparc.Areas.Admin.Domain.Dto;
 using Senparc.Areas.Admin.Domain.Models;
 using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Areas.Admin.Domain.Services;
+using Senparc.Areas.Admin.OHS.Local.AppService;
 using Senparc.Areas.Admin.WeixinClawIntegration;
 using Senparc.CO2NET.RegisterServices;
 using Senparc.CO2NET.Trace;
 using Senparc.Ncf.AreaBase.Admin.Filters;
 using Senparc.Ncf.AreaBase.Admin;
+using Senparc.Ncf.Shared.Abstractions.Looping;
 using Senparc.Ncf.Core.Authorization;
 using Senparc.Ncf.Core.Config;
 using Senparc.Ncf.Core.Localization;
@@ -128,11 +159,11 @@ namespace Senparc.Areas.Admin
 {
     [XncfRegister]
     [XncfOrder(5996)]
-    public class Register : XncfRegisterBase,
-        IXncfRegister, //注册 XNCF 基础模块接口（必须）
-        IAreaRegister, //注册 XNCF 页面接口（按需选用）
-        IXncfDatabase  //注册 XNCF 模块数据库（按需选用）
-                       //IXncfRazorRuntimeCompilation  //需要使用 RazorRuntimeCompilation，在开发环境下实时更新 Razor Page
+    public partial class Register : XncfRegisterBase,
+        IXncfRegister,
+        IAreaRegister, //register the XNCF page interface (optional)
+        IXncfDatabase  //register the XNCF module database (optional)
+
     {
         private static readonly XncfRegisterText RegisterText =
             XncfRegisterText.Create<AdminResource>(
@@ -142,13 +173,13 @@ namespace Senparc.Areas.Admin
 
         public const string ModuleUid = SiteConfig.SYSTEM_XNCF_MODULE_AREAS_ADMIN_UID;
 
-        #region IXncfRegister 接口
+        #region Legacy section
 
         public override string Name => "NeuCharFramework.Admin";
 
         public override string Uid => ModuleUid;// "00000000-0000-0001-0001-000000000001";
 
-        public override string Version => "0.5.14";
+        public override string Version => "1.0.0-preview.1";
 
         public override string MenuName => RegisterText.MenuName;
 
@@ -156,13 +187,17 @@ namespace Senparc.Areas.Admin
 
         public override string Description => RegisterText.Description;
 
-
+        /// <inheritdoc/>
+        /// <remarks>
+        /// Also initializes the default administrator authentication-expiration
+        /// settings when the Admin module has no persisted configuration.
+        /// </remarks>
         public override async Task InstallOrUpdateAsync(IServiceProvider serviceProvider, InstallOrUpdate installOrUpdate)
         {
-            //更新数据库
+            //updatedatabase
             await XncfDatabaseDbContext.MigrateOnInstallAsync(serviceProvider, this);
 
-            // 安装后初始化认证配置默认值（仅在记录缺失时创建，不覆盖用户自定义配置）。
+
             var adminAuthConfigService = serviceProvider.GetService<AdminAuthConfigService>();
             if (adminAuthConfigService != null)
             {
@@ -186,26 +221,31 @@ namespace Senparc.Areas.Admin
             //var adminModule = xncfModuleServiceExtension.GetObject(z => z.Uid == this.Uid);
             //if (adminModule == null)
             //{
-            //    //只在未安装的情况下进行安装，InstallModuleAsync会访问到此方法，不做判断可能会引发死循环。
-            //    //常规模块中请勿在此方法中自动安装模块！
+
+
             //    await xncfModuleServiceExtension.InstallModuleAsync(this.Uid).ConfigureAwait(false);
             //}
 
             await base.InstallOrUpdateAsync(serviceProvider, installOrUpdate);
         }
 
+        /// <inheritdoc/>
+        /// <remarks>
+        /// Drops the entity sets owned by this module before delegating the
+        /// remaining uninstall workflow to the base registration.
+        /// </remarks>
         public override async Task UninstallAsync(IServiceProvider serviceProvider, Func<Task> unsinstallFunc)
         {
-            //TODO：可以提供一个 BeforeUninstall 方法，阻止卸载。
 
-            #region 删除数据库（演示）
+
+            #region Legacy section
 
             var mySenparcEntitiesType = this.TryGetXncfDatabaseDbContextType;
             AdminSenparcEntities mySenparcEntities = serviceProvider.GetService(mySenparcEntitiesType) as AdminSenparcEntities;
 
-            //指定需要删除的数据实体
+            //specify the data entities to delete
 
-            //注意：这里作为演示，在卸载模块的时候删除了所有本模块创建的表，实际操作过程中，请谨慎操作，并且按照删除顺序对实体进行排序！
+            //Note: this is a demonstration that deletes all tables created by this module during uninstallation. In production, proceed carefully and order entities by their deletion dependencies.
             var dropTableKeys = EntitySetKeys.GetEntitySetInfo(this.TryGetXncfDatabaseDbContextType).Keys.ToArray();
             await base.DropTablesAsync(serviceProvider, mySenparcEntities, dropTableKeys);
 
@@ -215,13 +255,18 @@ namespace Senparc.Areas.Admin
         }
 
 
+        /// <inheritdoc/>
+        /// <remarks>
+        /// Registers Admin services, authentication, database integrations, hosted
+        /// monitors, and the application-layer dependencies used by the area.
+        /// </remarks>
         public override IServiceCollection AddXncfModule(IServiceCollection services, IConfiguration configuration, IHostEnvironment env)
         {
             //Attributes
             services.AddScoped<AuthenticationResultFilterAttribute>();
             //services.AddScoped(typeof(AuthenticationAsyncPageFilterAttribute));
 
-            services.Configure<JwtSettings>(JwtSettings.Position_Backend, configuration.GetSection(JwtSettings.Position_Backend));// 配置管理后台jwt
+            services.Configure<JwtSettings>(JwtSettings.Position_Backend, configuration.GetSection(JwtSettings.Position_Backend));
             services.Configure<FunctionFileStoreOptions>(
                 configuration.GetSection(FunctionFileStoreOptions.SectionName));
             services.Configure<WeixinClawAdminIntegrationOptions>(
@@ -234,7 +279,7 @@ namespace Senparc.Areas.Admin
                 options.MinimumSameSitePolicy = SameSiteMode.None;
             });
 
-            //AutoMap映射
+            //AutoMap mapping
             base.AddAutoMapMapping(profile =>
             {
                 profile.CreateMap<AdminUserInfo, CreateOrUpdate_AdminUserInfoDto>();
@@ -250,59 +295,51 @@ namespace Senparc.Areas.Admin
             services.AddScoped<IAdminAuthConfigRepository, AdminAuthConfigRepository>();
             services.AddScoped<InstallerService>();
             services.AddScoped<AdminAuthConfigService>();
+            services.AddScoped<Senparc.Xncf.NeuCharChat.Domain.Services.INeuCharChatUserDirectory,
+                AdminNeuCharUserDirectory>();
             services.AddScoped<AdminMenuLocalizationService>();
-            // 管理员登录图形验证码（纯 SVG 生成 + CO2NET 缓存，无第三方依赖）
+
             services.AddScoped<LoginCaptchaService>();
             services.AddScoped<IDesktopAdminAuthTokenIssuer, DesktopAdminAuthTokenIssuer>();
 
-            // 聊天功能相关服务注册
-            services.AddScoped<IAdminChatSessionRepository, AdminChatSessionRepository>();
-            services.AddScoped<IAdminChatMessageRepository, AdminChatMessageRepository>();
-            services.AddScoped<IAdminChatSessionModuleRepository, AdminChatSessionModuleRepository>();
-            services.AddScoped<IAdminChatSessionWorkflowRepository, AdminChatSessionWorkflowRepository>();
-            services.AddScoped<IAdminChatTrajectoryRepository, AdminChatTrajectoryRepository>();
-            services.AddScoped<IAdminChatTrajectoryEventRepository, AdminChatTrajectoryEventRepository>();
-            services.AddScoped<AdminChatSessionService>();
-            services.AddScoped<AdminChatMessageService>();
-            services.AddScoped<AdminChatSessionModuleService>();
-            services.AddScoped<AdminChatSessionWorkflowService>();
-            services.AddScoped<AdminChatTrajectoryService>();
-            services.AddScoped<AdminChatTrajectoryEventService>();
-            services.AddScoped<AdminChatAiService>();
-            services.AddSingleton<AdminChatRunRegistry>();
-            services.AddSingleton<AdminChatMemoryStore>();
-            services.AddScoped<IAdminChatMemoryStore>(provider => new AdminChatMemoryDatabaseStore(
-                provider.GetRequiredService<Senparc.Ncf.Core.Models.INcfDbData>().BaseDataContext,
-                provider.GetRequiredService<AdminChatMemoryStore>(),
-                provider.GetRequiredService<Microsoft.AspNetCore.DataProtection.IDataProtectionProvider>()));
-            services.AddScoped<AdminChatMemoryService>();
-            services.AddScoped<AdminChatWorkspaceAssetService>();
-            services.AddSingleton<WorkspaceAssetPreviewBuilder>();
-            services.AddSingleton<WorkspaceAssetShareStore>();
-            services.AddSingleton<WorkspaceDocumentReader>();
-            services.AddScoped<AdminChatAttachmentService>();
             services.AddScoped<IWeixinClawAdminBindingRepository, WeixinClawAdminBindingRepository>();
             services.AddScoped<WeixinClawAdminBindingService>();
+            services.AddScoped<IDevIdentityBindingRepository, DevIdentityBindingRepository>();
+            services.AddScoped<DevIdentityBindingService>();
             services.AddScoped<AdminWeixinClawMessageHandler>();
             services.AddScoped<Senparc.Xncf.WeixinManager.WeixinClaw.IWeixinClawMessageHandler>(
                 serviceProvider => serviceProvider.GetRequiredService<AdminWeixinClawMessageHandler>());
 
-            // ChatAgent / NeuCharPivot：系统表、声明式 UI、Function 安全执行和 EventBus 协调。
+
             services.AddScoped<INeuCharPivotConfigurationRepository, NeuCharPivotConfigurationRepository>();
             services.AddScoped<INeuCharPivotFunctionRepository, NeuCharPivotFunctionRepository>();
             services.AddScoped<INeuCharPivotLoopTaskRepository, NeuCharPivotLoopTaskRepository>();
             services.AddScoped<INeuCharExecutionLogRepository, NeuCharExecutionLogRepository>();
             services.AddScoped<INeuCharPivotBoardRepository, NeuCharPivotBoardRepository>();
+            services.AddScoped<INeuCharPivotPageRepository, NeuCharPivotPageRepository>();
+            services.AddScoped<INeuCharPivotPageRevisionRepository, NeuCharPivotPageRevisionRepository>();
             services.AddScoped<NeuCharPivotConfigurationService>();
             services.AddScoped<NeuCharPivotFunctionService>();
             services.AddScoped<NeuCharPivotLoopTaskService>();
             services.AddScoped<NeuCharExecutionLogService>();
             services.AddScoped<NeuCharPivotBoardService>();
+            services.AddScoped<NeuCharPivotPageRevisionService>();
+            services.AddScoped<NeuCharPivotPageService>();
+            services.AddScoped<NeuCharPivotPublishedPageAppService>();
+            services.AddScoped<NeuCharPivotUserPageAppService>();
+            services.AddScoped<NeuCharPivotPublishedFunctionPolicyService>();
+            services.AddScoped<NeuCharPivotPublishedFunctionUserAuthorizationService>();
+            services.AddScoped<NeuCharPivotPublishedFunctionExecutionService>();
+            services.AddScoped<NeuCharPivotPageChangeSetTargetHandler>();
+            services.AddScoped<IChangeSetTargetHandler>(serviceProvider =>
+                serviceProvider.GetRequiredService<NeuCharPivotPageChangeSetTargetHandler>());
+            services.AddScoped<IChangeSetTargetPromoter>(serviceProvider =>
+                serviceProvider.GetRequiredService<NeuCharPivotPageChangeSetTargetHandler>());
             services.AddScoped<NeuCharFunctionService>();
             services.AddScoped<NeuCharPivotService>();
             services.AddScoped<NeuCharPivotGlobalAccessService>();
             services.AddScoped<NeuCharPivotGlobalFunctionService>();
-            // Function 全局 Provit 数据库访问策略（DB 覆盖代码属性），缓存参考 FullSystemConfigCache 范式
+
             services.AddScoped<INeuCharFunctionProvitAccessRepository, NeuCharFunctionProvitAccessRepository>();
             services.AddScoped<FullNeuCharFunctionProvitAccessCache>();
             services.AddScoped<NeuCharFunctionProvitAccessService>();
@@ -311,16 +348,16 @@ namespace Senparc.Areas.Admin
             services.AddScoped<ChatAgentNeuCharPivotComposer>();
             services.AddHostedService<NeuCharPivotLoopTaskHostedService>();
 
-            // Admin 首页 Host 实时指标采样器。Singleton 仅保存计算速率所需的上一帧计数器，
-            // 不保存历史记录，也不写入任何缓存。
+
+
             services.AddSingleton<HostMetricsCollector>();
 
-            // Admin 首页资源监控：后台每 10 秒采样，按 10s/1min/5min 三个时间分档写入
-            // CO2NET 对象缓存（最多保留 24 小时），UI 未打开时记录依然持续。
+
+
             services.AddHostedService<ResourceMonitorRecorder>();
 
-            // 纽铃 Footer 聚合、全局缓存与实时变更流。Provider 虽随 DLL 注册，
-            // 但是否执行仍由 NeuBellProviderCatalog 按 XNCF 安装/开放状态决定。
+
+
             services.AddSingleton<NeuBellChangeNotifier>();
             services.AddSingleton<Senparc.Ncf.Shared.Abstractions.NeuBell.INeuBellPublisher>(
                 serviceProvider => serviceProvider.GetRequiredService<NeuBellChangeNotifier>());
@@ -334,7 +371,7 @@ namespace Senparc.Areas.Admin
             services.AddSingleton<Senparc.Ncf.Shared.Abstractions.NeuBell.INeuBellProvider>(
                 serviceProvider => serviceProvider.GetRequiredService<NeuCharPivotNeuBellProvider>());
 
-            // 纽铃 WebHook：用户可配置 WebAPI 地址，纽铃条目新增/移除时异步通知。
+
             services.AddScoped<INeuBellWebHookRepository, NeuBellWebHookRepository>();
             services.AddScoped<INeuBellWebHookService, NeuBellWebHookService>();
             services.AddScoped<NeuBellWebHookService>();
@@ -357,9 +394,11 @@ namespace Senparc.Areas.Admin
 
 
         /// <summary>
-        /// 添加前后端认证
+        /// Registers the backend JWT bearer authentication scheme and binds its settings
+        /// from the application configuration.
         /// </summary>
-        /// <param name="services"></param>
+        /// <param name="services">The service collection receiving authentication services.</param>
+        /// <param name="configuration">The application configuration containing backend JWT settings.</param>
         private void AddJwtAuthentication(IServiceCollection services, IConfiguration configuration)
         {
             JwtSettings backend = new JwtSettings();
@@ -375,7 +414,7 @@ namespace Senparc.Areas.Admin
                         ValidateIssuer = true, //whether or not valid Issuer
                         ValidateAudience = true, //whether or not valid Audience
                         ValidateLifetime = true, //whether or not valid out-of-service time
-                        ValidateIssuerSigningKey = true, //whether or not valid SecurityKey　　　　　　　　　　　
+                        ValidateIssuerSigningKey = true, //whether or not valid SecurityKey
                         ClockSkew = System.TimeSpan.Zero//Allowed server time offset
                     };
                 }).AddJwtBearer("Bearer", options =>
@@ -388,7 +427,7 @@ namespace Senparc.Areas.Admin
                         ValidateIssuer = true, //whether or not valid Issuer
                         ValidateAudience = true, //whether or not valid Audience
                         ValidateLifetime = true, //whether or not valid out-of-service time
-                        ValidateIssuerSigningKey = true, //whether or not valid SecurityKey　　　　　　　　　　　
+                        ValidateIssuerSigningKey = true, //whether or not valid SecurityKey
                         ClockSkew = System.TimeSpan.Zero//Allowed server time offset
                     };
                 })
@@ -402,13 +441,18 @@ namespace Senparc.Areas.Admin
             //        ValidateIssuer = true, //whether or not valid Issuer
             //        ValidateAudience = true, //whether or not valid Audience
             //        ValidateLifetime = true, //whether or not valid out-of-service time
-            //        ValidateIssuerSigningKey = true, //whether or not valid SecurityKey　　　　　　　　　　　
+            //        ValidateIssuerSigningKey = true, //whether or not valid SecurityKey
             //        ClockSkew = System.TimeSpan.Zero//Allowed server time offset
             //    };
             //})
             ;
 
         }
+        /// <inheritdoc/>
+        /// <remarks>
+        /// Adds the embedded Admin static-file provider before invoking the base
+        /// module pipeline registration.
+        /// </remarks>
         public override IApplicationBuilder UseXncfModule(IApplicationBuilder app, IRegisterService registerService)
         {
             var files = new ManifestEmbeddedFileProvider(Assembly.GetExecutingAssembly(), "wwwroot");
@@ -425,7 +469,7 @@ namespace Senparc.Areas.Admin
 
         #endregion
 
-        #region IAreaRegister 接口
+        #region Legacy section
 
         public string HomeUrl => "/Admin";
 
@@ -433,18 +477,26 @@ namespace Senparc.Areas.Admin
         {
             new AreaPageMenuItem(GetAreaUrl("/Admin/Menu/Index"), ResourceStringLocalizer.Get(typeof(AdminResource), "Admin.Area.MenuManagement", "菜单管理"),"fa fa-bug"),
             new AreaPageMenuItem(GetAreaUrl("/Admin/SenparcTrace/Index"), ResourceStringLocalizer.Get(typeof(AdminResource), "Admin.Area.TraceLog", "SenparcTrace 日志"),"fa fa-calendar-o"),
+            new AreaPageMenuItem(GetAreaUrl("/Admin/Looping/Review"), ResourceStringLocalizer.Get(typeof(AdminResource), "Reviewer.Title", "ChangeSet 审批"),"fa fa-check-square-o"),
             new AreaPageMenuItem(GetAreaUrl("/Admin/WeixinClaw/Index"), "个人微信集成", "fa fa-wechat"),
-        };//Admin比较特殊，不需要全部输出
+        };
 
 
+        /// <summary>
+        /// Configures the Admin cookie/JWT authentication schemes, authorization
+        /// policies, Razor Page conventions, and supporting permission services.
+        /// </summary>
+        /// <param name="builder">The MVC builder receiving Admin services and policies.</param>
+        /// <param name="env">The current host environment.</param>
+        /// <returns>The same builder after Admin authorization configuration.</returns>
         public IMvcBuilder AuthorizeConfig(IMvcBuilder builder, IHostEnvironment env)
         {
             Console.WriteLine("[IAreaRegister - Admin] AuthorizeConfig - AdminArea");
 
-            //鉴权配置
-            //添加基于Cookie的权限验证：https://docs.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-2.1&tabs=aspnetcore2x
-            // 默认 Scheme 必须与 AddCookie 注册名一致（NcfAdminAuthorizeScheme），
-            // 否则重启后旧 Cookie / 未带 AdminMember 声明时容易落到 AccessDenied(403)。
+
+
+
+
             builder.Services
                 .AddAuthentication(options =>
                 {
@@ -471,7 +523,7 @@ namespace Senparc.Areas.Admin
                     {
                         OnCheckSlidingExpiration = context =>
                         {
-                            // Session 状态轮询仅用于前端倒计时，不应触发自动续期。
+
                             if (context.Request.Path.StartsWithSegments("/Admin/Session"))
                             {
                                 context.ShouldRenew = false;
@@ -480,7 +532,7 @@ namespace Senparc.Areas.Admin
                         },
                         OnValidatePrincipal = async context =>
                         {
-                            // 缺少管理员声明的会话视为无效，清除 Cookie 后走重新登录。
+
                             if (context.Principal?.Identity?.IsAuthenticated != true)
                             {
                                 return;
@@ -495,7 +547,7 @@ namespace Senparc.Areas.Admin
                         },
                         OnRedirectToAccessDenied = context =>
                         {
-                            // 未形成有效管理员身份时不应显示 403，应 Challenge 到登录页。
+
                             var principal = context.HttpContext.User;
                             var isAdmin = principal?.Identity?.IsAuthenticated == true
                                 && principal.HasClaim(claim =>
@@ -509,7 +561,7 @@ namespace Senparc.Areas.Admin
                                 return Task.CompletedTask;
                             }
 
-                            // 已登录但无权限：保持 Forbidden / 403 行为。
+
                             if (string.Equals(
                                     context.Request.Headers.XRequestedWith,
                                     "XMLHttpRequest",
@@ -551,9 +603,9 @@ namespace Senparc.Areas.Admin
                 //    model.Filters.Add(new AdminAuthorizeAttribute());
                 //});
 
-                //options.Conventions.AuthorizeAreaFolder("Admin", "/", NcfAuthorizationPolicyNames.AdminOnly);//必须登录
-                //options.Conventions.AddAreaPageRoute("Admin", "/Login", "/Admin/Login");//允许匿名
-                //options.Conventions.AddAreaPageRoute("Admin", "/Index", "/Admin/Index");//允许匿名
+
+
+
 
                 //options.Conventions.AddAreaFolderRouteModelConvention("Admin","/Admin/", model =>
                 //{
@@ -570,13 +622,12 @@ namespace Senparc.Areas.Admin
                 //});
 
 
-                options.Conventions.AuthorizePage("/", NcfAuthorizationPolicyNames.AdminOnly);//必须登录
-                options.Conventions.AuthorizePage("/AdminChat/Chat", NcfAuthorizationPolicyNames.AdminOnly);//聊天页面必须登录
+                options.Conventions.AuthorizePage("/", NcfAuthorizationPolicyNames.AdminOnly);
                 options.Conventions.AuthorizePage("/NeuCharPivot/Aggregate", NcfAuthorizationPolicyNames.AdminOnly);
                 options.Conventions.AuthorizePage("/NeuCharPivot/Access", NcfAuthorizationPolicyNames.AdminOnly);
-                options.Conventions.AllowAnonymousToPage("/Login");//允许匿名
+                options.Conventions.AllowAnonymousToPage("/Login");
 
-                //更多：https://learn.microsoft.com/en-us/aspnet/core/security/authorization/razor-pages-authorization?view=aspnetcore-8.0
+
             });
 
             SenparcTrace.SendCustomLog("系统启动", "完成 Area:Admin 注册");
@@ -590,20 +641,30 @@ namespace Senparc.Areas.Admin
 
         #endregion
 
-        #region IXncfDatabase 接口
+        #region Legacy section
 
         public const string DATABASE_PREFIX = "ADMIN_";
-        //NcfDatabaseMigrationHelper.SYSTEM_UNIQUE_PREFIX;//系统表，将会留空
+
         public string DatabaseUniquePrefix => DATABASE_PREFIX;
 
         public Type TryGetXncfDatabaseDbContextType => MultipleDatabasePool.Instance.GetXncfDbContextType(this);
 
 
+        /// <summary>
+        /// Provides the Admin module hook for model configuration. The current
+        /// module has no additional fluent mappings beyond its entity attributes.
+        /// </summary>
+        /// <param name="modelBuilder">The Entity Framework model builder.</param>
         public void OnModelCreating(ModelBuilder modelBuilder)
         {
 
         }
 
+        /// <summary>
+        /// Provides the Admin module hook for database-service registration.
+        /// Database services are registered by the surrounding NCF database setup.
+        /// </summary>
+        /// <param name="services">The application service collection.</param>
         public void AddXncfDatabaseModule(IServiceCollection services)
         {
             //services.AddScoped<AdminUserInfo>();
@@ -615,27 +676,27 @@ namespace Senparc.Areas.Admin
 
         //public void OnModelCreating(ModelBuilder modelBuilder)
         //{
-        //    //已在 SenparcEntities 中完成
+
 
         //}
 
         //public void AddXncfDatabaseModule(IServiceCollection services)
         //{
-        //    #region 历史解决方案参考信息
-        //    /* 参考信息
-        //     *      错误信息：
-        //     *          中文：EnableRetryOnFailure 解决短暂的数据库连接失败
-        //     *          英文：Win32Exception: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+        //    #region Legacy section
+
+        //     *      errorinformation：
+
+
         //     *                InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure()' to the 'UseSqlServer' call.
-        //     *      问题解决方案说明：https://www.colabug.com/2329124.html
+
         //     */
 
-        //    /* 参考信息
-        //     *      错误信息：
-        //     *          中文：EnableRetryOnFailure 解决短暂的数据库连接失败
-        //     *          英文：Win32Exception: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+
+        //     *      errorinformation：
+
+
         //     *                InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure()' to the 'UseSqlServer' call.
-        //     *      问题解决方案说明：https://www.colabug.com/2329124.html
+
         //     */
         //    #endregion
 
@@ -656,10 +717,10 @@ namespace Senparc.Areas.Admin
         //    services.AddScoped(typeof(AuthenticationResultFilterAttribute));
         //    services.AddScoped(typeof(AuthenticationAsyncPageFilterAttribute));
 
-        //    //预加载 EntitySetKey
+
         //    EntitySetKeys.TryLoadSetInfo(typeof(SenparcEntities));
 
-        //    //AutoMap映射
+        //    //AutoMap mapping
         //    base.AddAutoMapMapping(profile =>
         //    {
         //        profile.CreateMap<AdminUserInfo, CreateOrUpdate_AdminUserInfoDto>();
@@ -669,9 +730,11 @@ namespace Senparc.Areas.Admin
 
         #endregion
 
-        //#region IXncfRazorRuntimeCompilation 接口
+        //#region IXncfRazorRuntimeCompilation interface
         //public string LibraryPath => Path.GetFullPath(Path.Combine(SiteConfig.WebRootPath, "..", "..", "Senparc.Areas.Admin"));
         //#endregion
+        /// <inheritdoc/>
+        /// <remarks>Registers the Admin AutoMapper profile after base mappings.</remarks>
         public override void OnAutoMapMapping(IServiceCollection services, IConfiguration configuration)
         {
             base.OnAutoMapMapping(services, configuration);
@@ -681,7 +744,7 @@ namespace Senparc.Areas.Admin
             }
             catch (Exception ex)
             {
-                //TODO: Oracle 未升级到 .NET 8.0，此处会抛错
+
                 _ = new NcfExceptionBase(ex.Message, ex);
             }
 

@@ -119,7 +119,7 @@
   <data name="Footer.Copyright" xml:space="preserve">
     <value>Senparc Network Technology Co., Ltd. Todos los derechos reservados</value>
   </data>
-  <data name="Site.MetaDescription" xml:space="preserve"><value>Framework .NET para crear proyectos base con DDD y un diseño altamente modular</value></data>
+  <data name="Site.MetaDescription" xml:space="preserve"><value>Plataforma .NET empresarial para aplicaciones nativas de IA, basada en DDD y una arquitectura XNCF altamente modular con capacidades componibles de IA, agentes, conocimiento, flujos de trabajo y MCP.</value></data>
   <data name="Nav.Brand" xml:space="preserve"><value>Demostración de NeuCharFramework</value></data>
   <data name="Nav.ToggleNavigation" xml:space="preserve"><value>Alternar navegación</value></data>
   <data name="Nav.Documentation" xml:space="preserve"><value>Documentación</value></data>
@@ -136,9 +136,9 @@
   <data name="Footer.ReleaseNotes" xml:space="preserve"><value>Notas de la versión</value></data>
   <data name="Footer.ContactUs" xml:space="preserve"><value>Contacto</value></data>
   <data name="Home.Tagline" xml:space="preserve"><value>Simple · Flexible · Extensible</value></data>
-  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NCF (NeuCharFramework) es un framework .NET empresarial de propósito general para crear proyectos base.</value></data>
-  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Sigue rigurosamente DDD e incluye caché, bases de datos, modelos, validación y un panel de administración.</value></data>
-  <data name="Home.Introduction.Line3" xml:space="preserve"><value>Su diseño altamente modular ofrece gran capacidad de ampliación y solidez.</value></data>
+  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NeuCharFramework (NCF) es una plataforma .NET empresarial y de propósito general para crear aplicaciones nativas de IA.</value></data>
+  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Basada en DDD y en una arquitectura XNCF altamente modular, permite combinar según las necesidades modelos de IA, bases de conocimiento y RAG, prompts, colaboración de agentes, Function Calling, MCP, flujos de trabajo, sandboxes y capacidades de Workspace.</value></data>
+  <data name="Home.Introduction.Line3" xml:space="preserve"><value>También ofrece infraestructura empresarial para caché, bases de datos, repositorios, servicios, validación, permisos, multitenencia y administración, para ayudar a construir sistemas de negocio capaces de evolucionar a largo plazo.</value></data>
   <data name="Home.Notice.Framework" xml:space="preserve"><value>NeuCharFramework es totalmente compatible con .NET 10.0+.</value></data>
   <data name="Home.Notice.Databases" xml:space="preserve"><value>Actualmente admite SQLite, SQL Server, MySQL, PostgreSQL, Oracle y DM (Dameng).</value></data>
   <data name="Home.Notice.Feedback" xml:space="preserve"><value>Seguimos incorporando bases de datos. ¡Cuéntenos qué necesita!</value></data>
@@ -148,7 +148,7 @@
   <data name="Home.Features.QuickStart.Title" xml:space="preserve"><value>Configuración rápida</value></data>
   <data name="Home.Features.QuickStart.Description" xml:space="preserve"><value>Instale la plantilla del framework con un solo clic.</value></data>
   <data name="Home.Features.AiNative.Title" xml:space="preserve"><value>Framework nativo de IA</value></data>
-  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Cree sistemas con IA para disfrutar de un desarrollo inteligente y desarrolle aplicaciones de IA fácilmente con las capacidades integradas.</value></data>
+  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Combine modelos de IA, bases de conocimiento y RAG, agentes, Function Calling, MCP, flujos de trabajo y entornos de ejecución controlados para crear aplicaciones verdaderamente nativas de IA.</value></data>
   <data name="Home.Features.Modular.Title" xml:space="preserve"><value>Diseño modular</value></data>
   <data name="Home.Features.Modular.Description" xml:space="preserve"><value>Combine y amplíe libremente los módulos. Cada función puede desarrollarse, probarse, integrarse e implementarse por separado.</value></data>
   <data name="Home.Features.Databases.Title" xml:space="preserve"><value>Varias bases de datos</value></data>

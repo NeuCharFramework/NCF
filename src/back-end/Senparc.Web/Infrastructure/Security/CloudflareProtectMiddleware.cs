@@ -1,13 +1,23 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：CloudflareProtectMiddleware.cs
-    文件功能描述：Cloudflare 及类似站点防护中间件（限流 + 安全响应头）
+    File name: CloudflareProtectMiddleware.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260906
+    Created by: Senparc - 20260906
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.39.0 新增宿主安全防护与 MySQL 数据库集成
+    Modified by: Senparc - 20260915
+    Change description: v0.39.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
+
+    Modified by: Senparc - 20261127
+    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
 
 ----------------------------------------------------------------*/
 
@@ -21,24 +31,34 @@ using Microsoft.Extensions.Options;
 namespace Senparc.Web.Infrastructure.Security
 {
     /// <summary>
-    /// Cloudflare 及类似站点防护中间件。
+    /// Applies optional security headers and fixed-window rate limiting to
+    /// configured request paths.
     /// <para>
-    /// 当 <see cref="CloudflareProtectOptions.Enabled"/> 为 true 时，自站点打开（首个请求）起立即生效：
-    /// 为受保护请求添加安全响应头，并按客户端（IP）进行固定窗口限流，超限返回 429。
+    /// Requests exceeding the configured limit receive HTTP 429 and are not
+    /// passed to the downstream pipeline.
     /// </para>
     /// </summary>
     public sealed class CloudflareProtectMiddleware
     {
         private readonly RequestDelegate _next;
 
-        // 上次清理时间，避免每个请求都遍历字典。
         private DateTime _lastPruneUtc = DateTime.MinValue;
 
+        /// <summary>
+        /// Initializes the middleware with the downstream request delegate.
+        /// </summary>
+        /// <param name="next">The next middleware component in the pipeline.</param>
         public CloudflareProtectMiddleware(RequestDelegate next)
         {
             _next = next;
         }
 
+        /// <summary>
+        /// Applies configured headers and rate limiting, then invokes the downstream
+        /// pipeline when the request is allowed.
+        /// </summary>
+        /// <param name="context">The current HTTP request context.</param>
+        /// <returns>A task representing middleware execution.</returns>
         public async Task InvokeAsync(HttpContext context)
         {
             var options = context.RequestServices.GetRequiredService<IOptions<CloudflareProtectOptions>>().Value;
@@ -78,6 +98,12 @@ namespace Senparc.Web.Infrastructure.Security
             await _next(context).ConfigureAwait(false);
         }
 
+        /// <summary>
+        /// Determines whether a request path matches the configured protected prefixes.
+        /// </summary>
+        /// <param name="path">The request path.</param>
+        /// <param name="options">The active protection options.</param>
+        /// <returns><see langword="true"/> when the path should be rate limited.</returns>
         private static bool IsPathProtected(PathString path, CloudflareProtectOptions options)
         {
             var prefixes = options.ProtectedPathPrefixes;
@@ -89,12 +115,23 @@ namespace Senparc.Web.Infrastructure.Security
             return prefixes.Any(p => !string.IsNullOrWhiteSpace(p) && path.StartsWithSegments(p));
         }
 
+        /// <summary>
+        /// Gets a stable client key from the remote connection address.
+        /// </summary>
+        /// <param name="context">The current HTTP request context.</param>
+        /// <returns>The normalized IPv4 address, or <c>unknown</c>.</returns>
         private static string GetClientKey(HttpContext context)
         {
             var remote = context.Connection.RemoteIpAddress;
             return remote?.MapToIPv4()?.ToString() ?? "unknown";
         }
 
+        /// <summary>
+        /// Periodically removes expired limiter entries to bound in-process state.
+        /// </summary>
+        /// <param name="limiter">The limiter whose stale entries are removed.</param>
+        /// <param name="window">The active rate-limit window.</param>
+        /// <param name="now">The current timestamp.</param>
         private void PruneIfNeeded(FixedWindowRateLimiter limiter, TimeSpan window, DateTimeOffset now)
         {
             var nowUtc = now.UtcDateTime;
@@ -116,6 +153,10 @@ namespace Senparc.Web.Infrastructure.Security
             limiter.Prune(now, window);
         }
 
+        /// <summary>
+        /// Adds the response headers selected by the protection options.
+        /// </summary>
+        /// <param name="response">The response receiving the headers.</param>
         private static void ApplySecurityHeaders(HttpResponse response)
         {
             response.Headers["X-Content-Type-Options"] = "nosniff";

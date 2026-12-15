@@ -1,14 +1,23 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：PointsLogService.cs
-    文件功能描述：账户积分日志服务
-    
-    
-    创建标识：Senparc - 20200724
-    
-    修改标识：Senparc - 20260724
-    修改描述：v0.3.0 完善账户模块本地化资源与功能文案
+
+    File name: PointsLogService.cs
+    File description: Related implementation.
+
+    Created by: Senparc - 20200724
+
+    Modified by: Senparc - 20260724
+    Change description: v0.3.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.3.14 Updated module behavior, localization metadata, and English source comments
+
+    Modified by: Senparc - 20261127
+    Change description: v0.3.14.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 using Senparc.Service.ACL;
@@ -32,21 +41,41 @@ namespace Senparc.Service
         }
 
 
+        /// <summary>
+        /// Records a points change using the current account balance and user identity.
+        /// </summary>
+        /// <param name="account">The account whose points change.</param>
+        /// <param name="points">The signed points delta.</param>
+        /// <param name="description">The ledger description.</param>
+        /// <param name="notRecordIfPointIsZero">Whether a zero delta should be ignored.</param>
+        /// <param name="throwIfNotEnoughPoints">Whether a negative balance should throw.</param>
         public void ChangePoint(Account account, decimal points, string description, bool notRecordIfPointIsZero = true, bool throwIfNotEnoughPoints = false)
         {
             ChangePoint(account.Id, account.Points, account.UserName, points, description, notRecordIfPointIsZero, throwIfNotEnoughPoints);
         }
 
+        /// <summary>
+        /// Persists a points ledger row, optionally rejects insufficient balance,
+        /// and invalidates the account's cached projection.
+        /// </summary>
+        /// <param name="accountId">The account identifier.</param>
+        /// <param name="accountPoints">The balance before the change.</param>
+        /// <param name="userName">The cached account key to invalidate.</param>
+        /// <param name="points">The signed points delta.</param>
+        /// <param name="description">The ledger description.</param>
+        /// <param name="notRecordIfPointIsZero">Whether a zero delta should be ignored.</param>
+        /// <param name="throwIfNotEnoughPoints">Whether a negative balance should throw.</param>
+        /// <exception cref="Exception">Thrown when the requested deduction exceeds the available balance and rejection is enabled.</exception>
         public void ChangePoint(int accountId, decimal accountPoints, string userName, decimal points, string description, bool notRecordIfPointIsZero = true, bool throwIfNotEnoughPoints = false)
         {
             if (notRecordIfPointIsZero && points == 0)
             {
-                return;//积分为0则不更改
+                return;
             }
 
             if (throwIfNotEnoughPoints && points < 0 && accountPoints + points < 0)
             {
-                //TODO 抛出异常待定
+
                 throw new Exception($"积分不足,还需{Convert.ToInt32(accountPoints + points)}积分！");
             }
 
@@ -65,11 +94,16 @@ namespace Senparc.Service
             };
             this.SaveObject(pointsLog);
 
-            //删除Account缓存
+
             var fullAccountCache = _serviceProvider.GetService<FullAccountCache>();
             fullAccountCache.RemoveObject(userName);
         }
 
+        /// <summary>
+        /// Reassigns all points ledger rows from one account identifier to another.
+        /// </summary>
+        /// <param name="oldAccountId">The source account identifier.</param>
+        /// <param name="newAccountId">The destination account identifier.</param>
         public void ChangeAccount(int oldAccountId, int newAccountId)
         {
             var qointsLogList = GetFullList(z => z.AccountId == oldAccountId, z => z.Id, OrderingType.Ascending);

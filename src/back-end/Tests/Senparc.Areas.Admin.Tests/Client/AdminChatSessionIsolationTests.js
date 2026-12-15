@@ -4,7 +4,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const admin = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
+const admin = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
 let options;
 const sandbox = {
     Vue: function(value) { options = value; },
@@ -14,7 +14,7 @@ const sandbox = {
     AbortController, TextDecoder, Uint8Array,
     service: {}
 };
-vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'), 'utf8'), sandbox);
+vm.runInNewContext(fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js'), 'utf8'), sandbox);
 const deferred = () => {
     let resolve, reject;
     const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
@@ -37,6 +37,8 @@ function createApp() {
     app.clearPendingAttachments = () => {};
     app.getSessionAiModelId = () => 0;
     app.normalizeAiModelId = value => value;
+    app.getSessionMode = () => 'simple';
+    app.setSessionMode = () => {};
     app.loadMemoryMode = async () => {};
     app.loadSessionList = async () => {};
     app.loadTrajectoryList = async () => {};
@@ -122,6 +124,25 @@ async function backgroundFailure() {
         assert.strictEqual(app.inputMessage, 'B draft', 'A failure must never restore A input into B.');
         assert.strictEqual(app.pendingAttachments[0].relativePath, 'B attachment');
     }
+}
+
+async function functionStyleMessageApi() {
+    const app = createApp();
+    app.currentSessionId = 1;
+    app.memoryReady = true;
+    app.inputMessage = 'A request';
+    const notices = [];
+    app.$message = options => notices.push(options);
+    app.consumeAdminChatStream = async () => {
+        throw new Error('当前 Ollama 模型不支持工具调用，请切换模式。');
+    };
+
+    await app.sendMessage();
+
+    assert.strictEqual(notices.length, 1);
+    assert.strictEqual(notices[0].type, 'error');
+    assert.match(notices[0].message, /Ollama 模型不支持工具调用/);
+    assert.strictEqual(app.inputMessage, 'A request');
 }
 
 async function staleLoads() {
@@ -248,8 +269,8 @@ function sessionAddress() {
     sandbox.URL = URL;
     sandbox.URLSearchParams = URLSearchParams;
     sandbox.window.location = {
-        href: 'http://test/Admin/AdminChat/Chat?embedded=1',
-        pathname: '/Admin/AdminChat/Chat',
+        href: 'http://test/Admin/NeuCharChat/Chat?embedded=1',
+        pathname: '/Admin/NeuCharChat/Chat',
         search: '?embedded=1',
         hash: ''
     };
@@ -273,13 +294,13 @@ function sessionAddress() {
     app.currentSessionId = 15;
     app.chatMode = 'simple';
     app.syncAdminChatLocation();
-    assert.strictEqual(addresses[0], '/Admin/AdminChat/Chat?embedded=1&sessionId=15&mode=0#session-15');
+    assert.strictEqual(addresses[0], '/Admin/NeuCharChat/Chat?embedded=1&sessionId=15&mode=0#session-15');
     sandbox.window.location.search = '?embedded=1&sessionId=15&mode=0';
     sandbox.window.location.hash = '#session-15';
     sandbox.window.location.href = 'http://test' + addresses[0];
     app.currentSessionId = 0;
     app.syncAdminChatLocation();
-    assert.strictEqual(addresses[1], '/Admin/AdminChat/Chat?embedded=1&mode=0');
+    assert.strictEqual(addresses[1], '/Admin/NeuCharChat/Chat?embedded=1&mode=0');
 }
 
 async function concurrentSessions() {
@@ -317,6 +338,69 @@ async function concurrentSessions() {
     streamB.resolve();
     await sendingB;
     assert.ok(!app.sessionRuns[1] && !app.sessionRuns[2]);
+}
+
+async function newConversationInheritsSessionSettings() {
+    const app = createApp();
+    app.currentSessionId = 12;
+    app.currentSessionAiModelId = 7;
+    app.chatMode = 'execute';
+    app.memoryMode = 1;
+    app.currentSessionModules = [
+        { xncfModuleUid: 'module-a', moduleName: 'Module A' },
+        { xncfModuleUid: 'module-b', moduleName: 'Module B' }
+    ];
+    app.currentSessionWorkflows = [
+        { workflowId: 23, workflowName: 'Workflow A' },
+        { workflowId: 24, workflowName: 'Workflow B' }
+    ];
+    app.currentSessionWorkspaceId = 'workspace-1';
+    app.currentSessionWorkspaceWriteEnabled = true;
+    app.currentSessionWorkspaceCliEnabled = true;
+    app.chatMaxOutputTokens = 4096;
+    app.harnessMaxIterations = 48;
+    app.harnessCapabilities = {
+        todo: false,
+        compaction: true,
+        fileMemory: true,
+        skills: true,
+        webSearch: false
+    };
+    app.availableModules = [
+        { uid: 'module-a', name: 'Loaded A' }
+    ];
+    app.availableWorkflows = [
+        { id: 23, name: 'Loaded Workflow A' }
+    ];
+    app.confirmDiscardWorkspaceEdit = async () => true;
+    app.closeWorkspaceMention = () => {};
+    app.hideForeignRunView = () => {};
+    app.syncAdminChatLocation = () => {};
+    app.clearRecentTasks = () => {};
+
+    await app.createNewSession();
+
+    assert.strictEqual(app.currentSessionId, 0);
+    assert.strictEqual(app.launcherAiModelId, 7);
+    assert.strictEqual(app.launcherChatMode, 'execute');
+    assert.strictEqual(app.launcherMemoryMode, 1);
+    assert.strictEqual(app.launcherUseMemory, true);
+    assert.deepStrictEqual(app.selectedModuleUids, ['module-a', 'module-b']);
+    assert.deepStrictEqual(app.selectedModules.map(item => item.uid), ['module-a', 'module-b']);
+    assert.deepStrictEqual(app.selectedWorkflowIds, [23, 24]);
+    assert.deepStrictEqual(app.selectedWorkflows.map(item => item.id), [23, 24]);
+    assert.strictEqual(app.selectedWorkspaceId, 'workspace-1');
+    assert.strictEqual(app.workspaceWriteEnabled, true);
+    assert.strictEqual(app.workspaceCliEnabled, true);
+    assert.strictEqual(app.chatMaxOutputTokens, 4096);
+    assert.strictEqual(app.harnessMaxIterations, 48);
+    assert.strictEqual(JSON.stringify(app.harnessCapabilities), JSON.stringify({
+        todo: false,
+        compaction: true,
+        fileMemory: true,
+        skills: true,
+        webSearch: false
+    }));
 }
 
 async function createdSessionKeepsPromptReference() {
@@ -366,17 +450,19 @@ async function createdSessionKeepsPromptReference() {
 async function run() {
     await streamingNavigation();
     await backgroundFailure();
+    await functionStyleMessageApi();
     await staleLoads();
     await lateHarnessResults();
     await streamRouting();
     await concurrentSessions();
+    await newConversationInheritsSessionSettings();
     await createdSessionKeepsPromptReference();
     sessionAddress();
-    const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
+    const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
     assert.ok(page.includes('v-if="isAIResponding && isCurrentSessionRunning"'));
     assert.ok(page.includes('v-if="isCurrentSessionRunning"'));
     assert.ok(page.includes(':disabled="!currentSessionId || isCurrentSessionRunning"'));
-    const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/AdminChat/Chat.css'), 'utf8');
+    const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/NeuCharChat/Chat.css'), 'utf8');
     assert.match(css, /\.admin-chat-container \.message-input\.ncf-prompt-selector-input \{\s*padding-top: 0;/);
     console.log('AdminChat session isolation tests passed.');
 }

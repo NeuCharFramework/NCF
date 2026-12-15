@@ -182,4 +182,7 @@
     <PackageReference Include="Microsoft.Extensions.Logging" Version="7.0.0" />
     <PackageReference Include="Microsoft.TemplateEngine.Orchestrator.RunnableProjects" Version="7.0.100" />
   </ItemGroup>
+  <ItemGroup Label="ProjectionExclusions">
+    <Content Remove="back-end/Senparc.Web/App_Data/SenparcTraceLog/**;back-end/Senparc.Web/App_Data/Database/**;back-end/Senparc.Web/wwwroot/NcfPackages/**;back-end/Senparc.Web/App_Data/Senparc.Xncf.AIKernel/**;back-end/Senparc.Web/App_Data/Senparc.Xncf.Installer/**;back-end/Senparc.Web/App_Data/OpenAiImageTemp/**;back-end/Senparc.Web/App_Data/AIWorkspaces/**;back-end/**/App_Data/AIWorkspaceVersions/**;back-end/**/DataProtection-Keys/**;back-end/**/App_Data/install-finished.txt;back-end/Senparc.Web/App_Data/PromptRange/**;back-end/**/App_Data/Files/**;back-end/**/App_Data/ApiDocXml/**;back-end/**/App_Data/WeChat_OfficialAccount/**;back-end/**/App_Data/Database/**;back-end/**/.playwright-cli/**;back-end/**/Properties/launchSettings.json;back-end/**/appsettings.Development.json;back-end/**/*.Development.config;back-end/**/.idea/**;back-end/**/TestResults/**;back-end/**/PublishProfiles/**;back-end/**/*.tmp;back-end/**/*.tmp.*;back-end/**/*.log;back-end/TestResults/**;back-end/Tools/GenerateDbMigration/**;back-end/testapphost/**" />
+  </ItemGroup>
 </Project>

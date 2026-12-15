@@ -1,17 +1,32 @@
 /*----------------------------------------------------------------
-    Copyright (C) 2026 Senparc
-  
-    文件名：Index.cshtml.cs
-    文件功能描述：后台管理页面处理逻辑
-    
-    
-    创建标识：Senparc - 20241028
-    
-    修改标识：Senparc - 20260724
-    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
 
-    修改标识：Senparc - 20260729
-    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
+    Copyright (C) 2026 Senparc
+
+    File name: Index.cshtml.cs
+    File description: Related implementation.
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20260724
+    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
+
+    Modified by: Senparc - 20260729
+    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+    Modified by: Senparc - 20261205
+    Change description: v1.1.0-preview.4 Add batch XNCF module management to the administration UI
+
+    Modified by: Senparc - 20261206
+    Change description: v1.1.0-preview.6 chore: update package versions and release notes across multiple projects
 
 ----------------------------------------------------------------*/
 using Microsoft.AspNetCore.Mvc;
@@ -38,13 +53,15 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     {
         private readonly IServiceProvider _serviceProvider;
         private readonly XncfModuleServiceExtension _xncfModuleServiceEx;
+        private readonly XncfModuleOperationService _xncfModuleOperationService;
         private readonly SysMenuService _sysMenuService;
         private readonly IStringLocalizer<AdminResource> _localizer;
 
-        //TODO:从其他模块获得，或独立到对应模块的API
+
         private readonly Lazy<SystemConfigService> _systemConfigService;
 
         public XncfModuleIndexModel(IServiceProvider serviceProvider, XncfModuleServiceExtension xncfModuleServiceEx,
+            XncfModuleOperationService xncfModuleOperationService,
             SysMenuService sysMenuService, Lazy<SystemConfigService> systemConfigService,
             IStringLocalizer<AdminResource> localizer)
             : base(serviceProvider)
@@ -53,6 +70,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
 
             this._serviceProvider = serviceProvider;
             this._xncfModuleServiceEx = xncfModuleServiceEx;
+            this._xncfModuleOperationService = xncfModuleOperationService;
             this._sysMenuService = sysMenuService;
             this._systemConfigService = systemConfigService;
             this._localizer = localizer;
@@ -62,7 +80,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         public int PageIndex { get; set; } = 1;
 
         /// <summary>
-        /// 数据库已存的XncfModules
+        /// Gets or sets the xncf modules.
         /// </summary>
         public PagedList<XncfModule> XncfModules { get; set; }
         public List<IXncfRegister> NewXncfRegisters { get; set; }
@@ -72,18 +90,24 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             NewXncfRegisters = XncfRegisterManager.RegisterList.Where(z => !z.IgnoreInstall && !xncfModules.Exists(m => m.Uid == z.Uid && m.Version == z.Version)).ToList() ?? new List<IXncfRegister>();
         }
 
+        /// <summary>
+        /// Loads the paged installed-module list and identifies registered module versions
+        /// that are available for installation or update.
+        /// </summary>
+        /// <returns>A task that completes after the page model collections are populated.</returns>
         public async Task OnGetAsync()
         {
-            //更新菜单缓存
+
             await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
             XncfModules = await _xncfModuleServiceEx.GetObjectListAsync(PageIndex, 10, _ => true, _ => _.AddTime, Ncf.Core.Enums.OrderingType.Descending);
             LoadNewXncfRegisters(XncfModules);
         }
 
         /// <summary>
-        /// 扫描新模块
+        /// Installs or updates the module identified by the route and redirects to its start page.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="uid">The registered XNCF module UID.</param>
+        /// <returns>A redirect to the module start page.</returns>
         public async Task<IActionResult> OnGetScanAsync(string uid)
         {
             var result = await _xncfModuleServiceEx.InstallModuleAsync(uid, true);
@@ -91,17 +115,18 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
             base.SetMessager(Ncf.Core.Enums.MessageType.info, result.Item2, true);
 
             //if (backpage=="Start")
-            return RedirectToPage("Start", new { uid = uid });//始终到详情页
+            return RedirectToPage("Start", new { uid = uid });
             //return RedirectToPage("Index");
         }
 
         /// <summary>
-        /// 隐藏“模块管理”功能
+        /// Toggles the persisted module-manager visibility setting and redirects to the
+        /// appropriate dashboard or module-manager page.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A redirect to the page selected by the resulting visibility state.</returns>
         public async Task<IActionResult> OnPostHideManagerAsync()
         {
-            //TODO:使用DTO操作
+
             var systemConfig = _systemConfigService.Value.GetObject(z => true);
             systemConfig.Update(systemConfig.SystemName, systemConfig.MchId, systemConfig.MchKey, systemConfig.TenPayAppId,
                 systemConfig.HideModuleManager.HasValue && systemConfig.HideModuleManager.Value == true ? false : true);
@@ -117,12 +142,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 隐藏“模块管理”功能 handler=HideManagerAjax
+        /// Toggles the persisted module-manager visibility setting for an AJAX caller.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>An <see cref="OkObjectResult"/> containing the resulting visibility value.</returns>
         public async Task<IActionResult> OnPostHideManagerAjaxAsync()
         {
-            //TODO:使用DTO操作
+
             var systemConfig = _systemConfigService.Value.GetObject(z => true);
             systemConfig.Update(systemConfig.SystemName, systemConfig.MchId, systemConfig.MchKey, systemConfig.TenPayAppId,
                             systemConfig.HideModuleManager.HasValue && systemConfig.HideModuleManager.Value == true ? false : true); await _systemConfigService.Value.SaveObjectAsync(systemConfig);
@@ -138,37 +163,144 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 获取已安装模块 handler=Modules
+        /// Returns installed modules joined with their registered area URLs and icons.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="pageIndex">The requested page number; zero delegates paging behavior to the service.</param>
+        /// <param name="pageSize">The requested page size; zero delegates paging behavior to the service.</param>
+        /// <returns>An <see cref="OkObjectResult"/> containing module data and visibility state.</returns>
         public async Task<IActionResult> OnGetMofulesAsync(int pageIndex = 0, int pageSize = 0)
         {
-            //更新菜单缓存
             await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
-            PagedList<XncfModule> xncfModules = await _xncfModuleServiceEx.GetObjectListAsync(pageIndex, pageSize, _ => true, _ => _.AddTime, Ncf.Core.Enums.OrderingType.Descending);
-            //xncfModules.FirstOrDefault().
-            var xncfRegisterList = XncfRegisterList.Select(_ => new { _.Uid, homeUrl = _.GetAreaHomeUrl(), _.Icon });
-            var result = from xncfModule in xncfModules
-                         join xncfRegister in xncfRegisterList on xncfModule.Uid equals xncfRegister.Uid
-                         into xncfRegister_left
-                         from xncfRegister in xncfRegister_left.DefaultIfEmpty()
-                         select new
-                         {
-                             xncfModule,
-                             xncfRegister
-                         };
+            var inventory = await _xncfModuleOperationService.GetInstalledInventoryAsync().ConfigureAwait(false);
+            var result = inventory.Select(item => new
+            {
+                item.XncfModule,
+                XncfRegister = item.IsRegistered
+                    ? new
+                    {
+                        item.Uid,
+                        HomeUrl = item.HomeUrl,
+                        item.Icon
+                    }
+                    : null,
+                item.StatusCode,
+                item.RegistrationError,
+                item.HasUpdate,
+                item.AvailableVersion
+            });
             return Ok(new { result, FullSystemConfig.HideModuleManager });
         }
 
         /// <summary>
-        /// 获取未安装模块 handler=UnModules
+        /// Enables or disables a batch of installed XNCF modules.
         /// </summary>
-        /// <returns></returns>
+        public async Task<IActionResult> OnPostBatchSetStateAsync(
+            [FromBody] BatchSetXncfModuleStateRequest request)
+        {
+            var uids = request?.Uids?
+                .Where(uid => !string.IsNullOrWhiteSpace(uid))
+                .Select(uid => uid.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList() ?? new List<string>();
+            if (uids.Count == 0)
+            {
+                return Ok(new
+                {
+                    Success = false,
+                    TotalCount = 0,
+                    SuccessCount = 0,
+                    FailureCount = 0,
+                    Message = _localizer["Xncf.BatchState.SelectAtLeastOne"],
+                    Items = Array.Empty<XncfModuleOperationResult>()
+                });
+            }
+
+            var targetState = request.Enabled
+                ? Ncf.Core.Enums.XncfModules_State.开放
+                : Ncf.Core.Enums.XncfModules_State.关闭;
+            var results = await _xncfModuleOperationService
+                .SetStateAsync(uids, targetState)
+                .ConfigureAwait(false);
+            var successCount = results.Count(item => item.Success);
+
+            try
+            {
+                await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                SenparcTrace.SendCustomLog("批量模块启停后的菜单缓存刷新失败", ex.ToString());
+            }
+
+            return Ok(new
+            {
+                Success = successCount == results.Count,
+                TotalCount = results.Count,
+                SuccessCount = successCount,
+                FailureCount = results.Count - successCount,
+                Message = (string)null,
+                Items = results
+            });
+        }
+
+        /// <summary>
+        /// Installs and enables a batch of registered, previously uninstalled modules.
+        /// </summary>
+        public async Task<IActionResult> OnPostBatchInstallAndEnableAsync(
+            [FromBody] BatchUpdateAndEnableXncfModulesRequest request)
+        {
+            var uids = request?.Uids?
+                .Where(uid => !string.IsNullOrWhiteSpace(uid))
+                .Select(uid => uid.Trim())
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList() ?? new List<string>();
+            if (uids.Count == 0)
+            {
+                return Ok(new
+                {
+                    Success = false,
+                    TotalCount = 0,
+                    SuccessCount = 0,
+                    FailureCount = 0,
+                    Message = _localizer["Xncf.BatchInstall.SelectAtLeastOne"],
+                    Items = Array.Empty<XncfModuleOperationResult>()
+                });
+            }
+
+            var results = await _xncfModuleOperationService
+                .InstallAndEnableAsync(uids)
+                .ConfigureAwait(false);
+            var successCount = results.Count(item => item.Success);
+
+            try
+            {
+                await _sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
+            }
+            catch (Exception ex)
+            {
+                SenparcTrace.SendCustomLog("批量安装并启用后的菜单缓存刷新失败", ex.ToString());
+            }
+
+            return Ok(new
+            {
+                Success = successCount == results.Count,
+                TotalCount = results.Count,
+                SuccessCount = successCount,
+                FailureCount = results.Count - successCount,
+                Message = (string)null,
+                Items = results
+            });
+        }
+
+        /// <summary>
+        /// Returns registered modules that are not installed in the current database.
+        /// </summary>
+        /// <returns>An <see cref="OkObjectResult"/> containing install candidates.</returns>
         public async Task<IActionResult> OnGetUnMofulesAsync()
         {
-            //所有已安装的模块
+
             var oldXncfModules = await _xncfModuleServiceEx.GetObjectListAsync(0, 0, z => true, z => z.AddTime, Ncf.Core.Enums.OrderingType.Descending);
-            //未安装或版本已更新（不同）的模块
+
             //var newXncfRegisters = _xncfModuleServiceEx.GetUnInstallXncfModule(oldXncfModules);
             var newXncfRegisters = _xncfModuleServiceEx.GetOnlyUnInstallXncfModule(oldXncfModules);
 
@@ -183,14 +315,14 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 获取待更新模块 handler=UpdatedModules
+        /// Returns registered modules whose versions are newer than the installed versions.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>An <see cref="OkObjectResult"/> containing update candidates.</returns>
         public async Task<IActionResult> OnGetUpdatedMofulesAsync()
         {
-            //所有已安装的模块
+
             var oldXncfModules = await _xncfModuleServiceEx.GetObjectListAsync(0, 0, z => true, z => z.AddTime, Ncf.Core.Enums.OrderingType.Descending);
-            //未安装或版本已更新（不同）的模块
+
             var newXncfRegisters = _xncfModuleServiceEx.GetUpdatedInstallXncfModule(oldXncfModules);
 
             return Ok(newXncfRegisters.Select(z => new
@@ -204,9 +336,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 扫描新模块 handler=ScanAjax
+        /// Installs or updates one module and returns the resulting module list without redirecting.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="uid">The registered XNCF module UID.</param>
+        /// <returns>An <see cref="OkObjectResult"/> containing the resulting module list.</returns>
         public async Task<IActionResult> OnGetScanAjaxAsync(string uid)
         {
             var result = await _xncfModuleServiceEx.InstallModuleAsync(uid, true);
@@ -217,7 +350,7 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 批量更新并启用所选模块。模块安装/迁移按顺序执行，避免并发修改菜单和数据库结构。
+        /// Stores the on post batch update and enable.
         /// handler=BatchUpdateAndEnable
         /// </summary>
         public async Task<IActionResult> OnPostBatchUpdateAndEnableAsync([FromBody] BatchUpdateAndEnableXncfModulesRequest request)
@@ -374,10 +507,10 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
         }
 
         /// <summary>
-        /// 根据名称安装模块
+        /// Installs the registered module whose internal name matches the supplied value.
         /// </summary>
-        /// <param name="xncfName"></param>
-        /// <returns></returns>
+        /// <param name="xncfName">The registered module name.</param>
+        /// <returns>A redirect or error result describing the installation outcome.</returns>
         public async Task<IActionResult> OnGetInstallModuleAsync(string xncfName)
         {
             bool success = true;
@@ -399,14 +532,14 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
                 {
                     try
                     {
-                        //查找并安装模块
+
                         var docModule = await _xncfModuleServiceEx.GetObjectAsync(z => z.Uid == docRegister.Uid);
                         if (docModule == null)
                         {
                             await _xncfModuleServiceEx.InstallModuleAsync(docRegister.Uid, true);
                             docModule = await _xncfModuleServiceEx.GetObjectAsync(z => z.Uid == docRegister.Uid);
                         }
-                        //开启模块
+
                         if (docModule.State != Ncf.Core.Enums.XncfModules_State.开放)
                         {
                             docModule.UpdateState(Ncf.Core.Enums.XncfModules_State.开放);
@@ -431,6 +564,12 @@ namespace Senparc.Areas.Admin.Areas.Admin.Pages
     public class BatchUpdateAndEnableXncfModulesRequest
     {
         public List<string> Uids { get; set; } = new List<string>();
+    }
+
+    public class BatchSetXncfModuleStateRequest
+    {
+        public List<string> Uids { get; set; } = new List<string>();
+        public bool Enabled { get; set; }
     }
 
     public class BatchUpdateAndEnableXncfModuleResult

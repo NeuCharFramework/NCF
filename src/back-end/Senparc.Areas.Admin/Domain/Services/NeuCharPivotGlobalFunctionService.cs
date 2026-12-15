@@ -1,23 +1,33 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：NeuCharPivotGlobalFunctionService.cs
-    文件功能描述：全局 NeuCharPivot Function 映射、访问控制与执行入口
+    File name: NeuCharPivotGlobalFunctionService.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260829
 
-    修改标识：Senparc - 20260829
-    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
+    Created by: Senparc - 20260829
 
-    修改标识：Senparc - 20260917
-    修改描述：v0.9.1 新增 Function 全局 Provit 数据库访问策略（DB 覆盖代码属性），
-    支持按用户/角色/权限码绑定，策略缓存在 FullNeuCharFunctionProvitAccessCache
+    Modified by: Senparc - 20260829
+    Change description: v0.7.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Modified by: Senparc - 20260917
+    Change description: v0.9.1 add Function global Provit database access strategy (DB overrides code properties)，
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护全局 NeuCharPivot Function 映射、访问控制与执行入口
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -25,6 +35,7 @@ using Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 using Senparc.Ncf.Core.Authorization;
 using Senparc.Ncf.Core.WorkContext;
 using Senparc.Ncf.Core.WorkContext.Provider;
+using Senparc.Ncf.Shared.Abstractions.Pivot;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,6 +48,9 @@ public sealed record NeuCharGlobalFunctionResolution(
     NeuCharFunctionDescriptor Descriptor,
     string ErrorMessage)
 {
+    /// <summary>
+    /// Gets a value indicating whether a descriptor was resolved without an access or lookup error.
+    /// </summary>
     public bool Success => Descriptor != null && string.IsNullOrWhiteSpace(ErrorMessage);
 }
 
@@ -54,14 +68,18 @@ public sealed class NeuCharPivotGlobalAccessService
     }
 
     /// <summary>
-    /// 判断当前管理员访问指定 Function 全局 Provit 是否被拒绝。
-    /// <para>
-    /// 当提供数据库策略 <paramref name="policy"/> 且其 AccessMode 非“继承代码”时，
-    /// 数据库策略覆盖 FunctionRenderAttribute 的代码级约束（Open/Restricted/Deny）；
-    /// 否则回退到代码属性基线（GlobalPivotRoleCodes / GlobalPivotPermissionCodes）。
-    /// </para>
+    /// Evaluates the current administrator's access to a globally exposed function.
+    /// A persisted policy overrides the code-level role and permission requirements;
+    /// otherwise the descriptor's declared requirements are evaluated.
     /// </summary>
-    /// <returns>拒绝原因；null 表示放行</returns>
+    /// <param name="descriptor">The registered function descriptor being authorized.</param>
+    /// <param name="policy">The optional persisted policy overriding code defaults.</param>
+    /// <returns>
+    /// A localized denial reason, or <see langword="null"/> when the current administrator may proceed.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">
+    /// Propagated if the work-context or permission service cannot evaluate the current administrator.
+    /// </exception>
     public async Task<string> GetDenialReasonAsync(
         NeuCharFunctionDescriptor descriptor,
         NeuCharFunctionProvitAccess policy = null)
@@ -108,8 +126,13 @@ public sealed class NeuCharPivotGlobalAccessService
     }
 
     /// <summary>
-    /// 受限策略：用户 / 角色 / 权限码任一命中即放行
+    /// Evaluates the user, role, and permission bindings of a restricted persisted policy.
     /// </summary>
+    /// <param name="policy">The restricted policy to evaluate.</param>
+    /// <param name="context">The current administrator work context.</param>
+    /// <returns>
+    /// A localized denial reason, or <see langword="null"/> when one binding grants access.
+    /// </returns>
     private async Task<string> GetRestrictedDenialReasonAsync(
         NeuCharFunctionProvitAccess policy,
         AdminWorkContext context)
@@ -138,8 +161,12 @@ public sealed class NeuCharPivotGlobalAccessService
     }
 
     /// <summary>
-    /// 解析“是否允许出现在全局 Provit”：数据库策略优先覆盖代码 AllowGlobalPivot。
+    /// Resolves whether a function is exposed to global Pivot access after applying
+    /// a persisted policy over the code-level default.
     /// </summary>
+    /// <param name="codeAllowGlobalPivot">The exposure declaration from the function descriptor.</param>
+    /// <param name="policy">The optional persisted access policy.</param>
+    /// <returns><see langword="true"/> when the function is exposed under the combined policy.</returns>
     public static bool ResolveExposureAllowed(
         bool codeAllowGlobalPivot,
         NeuCharFunctionProvitAccess policy)
@@ -157,6 +184,13 @@ public sealed class NeuCharPivotGlobalAccessService
         };
     }
 
+    /// <summary>
+    /// Determines whether the work context contains at least one required role.
+    /// Comparison is case-insensitive and ignores blank required-role values.
+    /// </summary>
+    /// <param name="context">The administrator context whose role codes are checked.</param>
+    /// <param name="requiredRoles">The role codes required by the function or policy.</param>
+    /// <returns><see langword="true"/> when at least one required role is present.</returns>
     public static bool RoleMatches(
         AdminWorkContext context,
         IEnumerable<string> requiredRoles)
@@ -175,10 +209,10 @@ public sealed class NeuCharPivotGlobalAccessService
     }
 }
 
-/// <summary>
-/// 全局浮动 Function 的唯一服务端入口。
-/// Function 必须显式声明 AllowGlobalPivot；访问规则为空时仅要求当前后台管理员已登录。
-/// </summary>
+    /// <summary>
+    /// Resolves a globally callable function after validating its module registration,
+    /// exposure policy, and current administrator authorization.
+    /// </summary>
 public sealed class NeuCharPivotGlobalFunctionService
 {
     private readonly NeuCharFunctionService _functionService;
@@ -195,6 +229,10 @@ public sealed class NeuCharPivotGlobalFunctionService
         _accessPolicyService = accessPolicyService;
     }
 
+    /// <param name="moduleUid">The registered module UID containing the function.</param>
+    /// <param name="functionKey">The function key, method name, or display name to resolve.</param>
+    /// <param name="cancellationToken">The token used to cancel catalog loading.</param>
+    /// <returns>A resolution containing the descriptor on success or a denial message on failure.</returns>
     public async Task<NeuCharGlobalFunctionResolution> ResolveAsync(
         string moduleUid,
         string functionKey,
@@ -212,12 +250,24 @@ public sealed class NeuCharPivotGlobalFunctionService
             .ConfigureAwait(false))
             .FirstOrDefault(item => MatchesFunctionKey(item, functionKey));
 
+        return await ResolveDescriptorAsync(descriptor).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Resolves one already catalogued Function through the same exposure and
+    /// administrator policy checks used by the normal global Pivot route.
+    /// </summary>
+    /// <param name="descriptor">The catalogued Function descriptor.</param>
+    /// <returns>A successful resolution or a denial reason.</returns>
+    public async Task<NeuCharGlobalFunctionResolution> ResolveDescriptorAsync(
+        NeuCharFunctionDescriptor descriptor)
+    {
         if (descriptor == null)
         {
             return Denied("Function 不存在、未加载或已在模块更新后移除。");
         }
 
-        // 数据库策略（FullNeuCharFunctionProvitAccessCache 缓存）优先覆盖代码属性
+
         var policy = _accessPolicyService.GetPolicy(
             descriptor.ModuleUid,
             descriptor.FunctionKey);
@@ -236,6 +286,55 @@ public sealed class NeuCharPivotGlobalFunctionService
             : Denied(accessError);
     }
 
+    /// <summary>
+    /// Builds a server-side allow-list for the safe Pivot page DSL.
+    /// A Function must be available, globally exposed by policy, and explicitly
+    /// declare tenant scope. No request-supplied Function list is trusted.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to cancel catalog loading.</param>
+    /// <returns>Canonical <c>moduleUid|functionKey</c> capability keys.</returns>
+    public async Task<IReadOnlySet<string>> GetAllowedPageFunctionKeysAsync(
+        CancellationToken cancellationToken = default)
+    {
+        var catalog = await _functionService.GetCatalogAsync(
+                moduleUid: null,
+                loadParameterOptions: false,
+                cancellationToken)
+            .ConfigureAwait(false);
+        var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var descriptor in catalog)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (!descriptor.ModuleAvailable ||
+                !descriptor.PivotPageScope.HasFlag(PivotPageScope.Tenant))
+            {
+                continue;
+            }
+
+            var resolution = await ResolveDescriptorAsync(descriptor).ConfigureAwait(false);
+            if (resolution.Success)
+            {
+                allowed.Add($"{descriptor.ModuleUid.Trim()}|{descriptor.FunctionKey.Trim()}");
+            }
+        }
+        return allowed;
+    }
+
+    /// <summary>
+    /// Determines whether a descriptor explicitly opts into tenant-scoped page use.
+    /// </summary>
+    public static bool IsTenantScopedPageFunction(NeuCharFunctionDescriptor descriptor) =>
+        descriptor?.PivotPageScope.HasFlag(PivotPageScope.Tenant) == true;
+
+    /// <summary>
+    /// Resolves and executes a globally callable function using the supplied JSON parameters.
+    /// Execution is skipped when resolution or authorization fails.
+    /// </summary>
+    /// <param name="moduleUid">The registered module UID containing the function.</param>
+    /// <param name="functionKey">The function key, method name, or display name to execute.</param>
+    /// <param name="parametersJson">The JSON object passed to the resolved function.</param>
+    /// <param name="cancellationToken">The token used to cancel resolution or execution.</param>
+    /// <returns>The function execution result, including any resolution or execution error.</returns>
     public async Task<NeuCharFunctionExecutionResult> ExecuteAsync(
         string moduleUid,
         string functionKey,
@@ -264,6 +363,12 @@ public sealed class NeuCharPivotGlobalFunctionService
     private static NeuCharGlobalFunctionResolution Denied(string message) =>
         new(null, message);
 
+    /// <summary>
+    /// Determines whether a descriptor matches a requested key, method name, or display name.
+    /// </summary>
+    /// <param name="descriptor">The descriptor to inspect.</param>
+    /// <param name="functionKey">The requested function identifier.</param>
+    /// <returns><see langword="true"/> when any supported descriptor identifier matches.</returns>
     public static bool MatchesFunctionKey(
         NeuCharFunctionDescriptor descriptor,
         string functionKey)

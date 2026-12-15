@@ -254,7 +254,7 @@ async function run() {
         'The Footer Console must retain different diagnostics while suppressing only identical repeats.');
     unsubscribeConsole();
 
-    // 重复加载不得再次包装 Console 或重复注册全局 mixin。
+
     vm.runInContext(script, context, { filename: scriptPath });
     assert.strictEqual(window.NcfAdminConsole, firstConsole);
     assert.strictEqual(mixinRegistrationCount, 1);
@@ -272,7 +272,7 @@ async function run() {
     assert.strictEqual(stateRequestCount, 1);
     assert.strictEqual(eventSourceCount, 1);
 
-    // SSE 刷新后，新增提醒应显示右下角 Toast，并增加 Footer 徽标。
+
     stateProviders = [{
         providerId: 'test-provider',
         displayName: 'Test Provider',
@@ -294,7 +294,7 @@ async function run() {
     assert.ok(layoutRoot.neuBellToastTimers['test-provider:function-reminder']);
     assert.strictEqual(capturedMixin.computed.neuBellTotalCount.call(layoutRoot), 1);
 
-    // 支持消费的 Provider 可从抽屉消费本条提醒，并刷新状态、关闭右下角 Toast。
+
     await layoutRoot.consumeNeuBell(layoutRoot.neuBellProviders[0], layoutRoot.neuBellProviders[0].items[0], false);
     await flushPromises();
     assert.strictEqual(stateRequestCount, 3);
@@ -305,7 +305,7 @@ async function run() {
     assert.strictEqual(layoutRoot.neuBellToastEntries.length, 0);
     assert.strictEqual(capturedMixin.computed.neuBellTotalCount.call(layoutRoot), 0);
 
-    // 同时出现多条提醒时最多展示 2 条；点击展开后可查看全部，关闭只影响视觉 Toast。
+
     stateProviders = [{
         providerId: 'test-provider',
         displayName: 'Test Provider',
@@ -348,7 +348,7 @@ async function run() {
     assert.strictEqual(stateRequestCount, 5);
     assert.strictEqual(capturedMixin.computed.neuBellTotalCount.call(layoutRoot), 0);
 
-    // 即使出现第二个独立 Vue 根实例，也不能增加 state/SSE 通讯通道。
+
     const duplicateLayoutRoot = createViewModel(layoutElement);
     capturedMixin.mounted.call(duplicateLayoutRoot);
     await flushPromises();
@@ -356,7 +356,7 @@ async function run() {
     assert.strictEqual(stateRequestCount, 5);
     assert.strictEqual(eventSourceCount, 1);
 
-    // 10 次连续点击服务器时间才创建全屏 Canvas；销毁时应立刻停止动画并移除 DOM。
+
     for (let index = 0; index < 10; index++) {
         layoutRoot.handleFooterTimeClick();
     }
@@ -374,7 +374,7 @@ async function run() {
     assert.strictEqual(animationFrameCallbacks.size, 0);
     assert.ok(animationFrameCancelCount > 0);
 
-    // 原 Owner 销毁后允许新的真实布局根接管，兼容局部导航和测试环境重新挂载。
+
     capturedMixin.mounted.call(duplicateLayoutRoot);
     await flushPromises();
     assert.strictEqual(duplicateLayoutRoot.footerCommunicationOwner, true);
@@ -383,19 +383,30 @@ async function run() {
     capturedMixin.beforeDestroy.call(duplicateLayoutRoot);
     assert.strictEqual(eventSourceCloseCount, 2);
 
+    const stored = new Map();
+    window.sessionStorage = { setItem(key, value) { stored.set(key, value); } };
+    window.crypto = { randomUUID: () => 'handoff-test' };
+    window.NCF_ADMIN_TABS_TEXT = { chatHandoffFailed: 'Draft transfer failed' };
+    const draft = { currentSessionId: 18, modeValue: 2, inputMessage: 'long prompt',
+        chatMaxOutputTokens: 32000, pendingAttachments: [{ relativePath: 'file.txt' }] };
     document.querySelector = () => ({
-        contentWindow: { location: { search: '?embedded=1&sessionId=18&mode=0&footer=9', hash: '#session-18' } }
+        contentWindow: { chatApp: { exportChatHandoff: () => draft },
+            location: { search: '?embedded=1&sessionId=18', hash: '#session-18' } }
     });
     window.location = { href: '' };
     createViewModel(layoutElement).openFullAdminChat();
-    assert.strictEqual(window.location.href, '/Admin/AdminChat/Chat?sessionId=18&mode=0#session-18',
-        'Opening the full Chat page must keep the footer dialog session.');
-    document.querySelector = () => ({ contentWindow: { location: { search: '', hash: '#session-27' } } });
-    createViewModel(layoutElement).openFullAdminChat();
-    assert.strictEqual(window.location.href, '/Admin/AdminChat/Chat?sessionId=27#session-27');
+    assert.strictEqual(window.location.href, '/Admin/NeuCharChat/Chat?sessionId=18&mode=2&handoff=handoff-test#session-18');
+    assert.deepStrictEqual(JSON.parse(stored.get('ncf.chat.handoff.handoff-test')), draft);
     document.querySelector = () => null;
-    createViewModel(layoutElement).openFullAdminChat();
-    assert.strictEqual(window.location.href, '/Admin/AdminChat/Chat');
+    const failed = createViewModel(layoutElement);
+    let errorMessage = '';
+    failed.$message = { error(message) { errorMessage = message; } };
+    failed.footerAiDialogVisible = true;
+    window.location.href = '';
+    failed.openFullAdminChat();
+    assert.ok(errorMessage);
+    assert.strictEqual(window.location.href, '');
+    assert.strictEqual(failed.footerAiDialogVisible, true);
 
     process.stdout.write('AdminFooter lifecycle tests passed.\n');
 }

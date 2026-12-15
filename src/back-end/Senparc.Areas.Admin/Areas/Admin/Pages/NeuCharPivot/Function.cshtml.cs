@@ -1,22 +1,32 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：Function.cshtml.cs
-    文件功能描述：全局 NeuCharPivot Function 浮动调用接口
+    File name: Function.cshtml.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260829
+    Created by: Senparc - 20260829
 
-    修改标识：Senparc - 20260829
-    修改描述：v0.7.0 新增 NeuCharPivot 全局浮动调用与工作流分析管理能力
+    Modified by: Senparc - 20260829
+    Change description: v0.7.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260917
-    修改描述：v0.9.1 Describe 响应补充数据库访问策略（access.policy），DB 策略覆盖代码属性
+    Modified by: Senparc - 20260917
+    Change description: v0.9.1 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护全局 NeuCharPivot Function 浮动调用接口
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -40,6 +50,13 @@ public class FunctionModel(
     private readonly NeuCharPivotGlobalFunctionService _globalFunctionService = globalFunctionService;
     private readonly NeuCharFunctionProvitAccessService _accessPolicyService = accessPolicyService;
 
+    /// <summary>
+    /// Resolves a globally exposed function and returns its descriptor together
+    /// with the effective access-policy information visible to the caller.
+    /// </summary>
+    /// <param name="moduleUid">The module UID owning the function.</param>
+    /// <param name="functionKey">The stable function key.</param>
+    /// <returns>The descriptor and access data, or HTTP 403 when resolution is denied.</returns>
     public async Task<IActionResult> OnGetDescribeAsync(
         [FromQuery] string moduleUid,
         [FromQuery] string functionKey)
@@ -56,7 +73,7 @@ public class FunctionModel(
 
         var descriptor = resolution.Descriptor;
 
-        // 数据库访问策略（存在且非继承时覆盖代码属性）
+
         object policyDto = null;
         var policy = _accessPolicyService.GetPolicy(
             descriptor.ModuleUid,
@@ -93,6 +110,12 @@ public class FunctionModel(
         });
     }
 
+    /// <summary>
+    /// Executes a globally exposed function after validating its identity and
+    /// serialized parameter size.
+    /// </summary>
+    /// <param name="request">The module UID, function key, and JSON parameters.</param>
+    /// <returns>The function execution result or an HTTP 400 validation response.</returns>
     public async Task<IActionResult> OnPostRunAsync([FromBody] GlobalFunctionRunRequest request)
     {
         if (request == null ||

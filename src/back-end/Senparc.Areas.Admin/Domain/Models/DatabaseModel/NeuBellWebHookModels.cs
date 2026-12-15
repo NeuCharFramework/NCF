@@ -1,29 +1,39 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：NeuBellWebHookModels.cs
-    文件功能描述：NeuBell WebHook（WebAPI）设置与请求日志实体：
-    为纽铃（NeuBell）提供外部 WebHook 通知能力，当纽铃条目新增（added）
-    或移除（removed）时，按配置以异步方式请求对应的 WebHook 地址；
-    同时记录每一次 WebHook 请求的完整数据与结果（NeuBellWebHookLog）
+    File name: NeuBellWebHookModels.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260906
 
-    修改标识：Senparc - 20260914
-    修改描述：v0.7.1 WebHook 增强：请求方式（GET/POST/PUT）、请求体模板与 {{占位符}}
-    （与 Workflow 文本模板同格式）、请求日志记录请求方式与渲染后的实际请求数据
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    修改标识：Senparc - 20260916
-    修改描述：v0.9.0 增强 Admin Chat 取消与推理轨迹，并扩展 NeuBell WebHook 请求能力
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Created by: Senparc - 20260906
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护NeuBell WebHook（WebAPI）设置与请求日志实体：
+    Modified by: Senparc - 20260914
+    Change description: v0.7.1 Updated module behavior and related support.
+
+    Modified by: Senparc - 20260915
+    Change description: v0.8.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20260916
+    Change description: v0.9.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -36,72 +46,77 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel;
 
 /// <summary>
-/// 纽铃 WebHook 设置：一条记录对应一个外部 WebAPI（WebHook）通知端点。
-/// 当某个纽铃 Provider 的条目发生新增或移除时，Dispatcher 会按
-/// <see cref="ProviderFilter"/> 匹配并异步 POST 通知。
+/// Defines a persisted outbound WebHook subscription for NeuBell notifications.
+/// The entity stores endpoint, filtering, authentication, request-template, and
+/// enablement settings used by the dispatcher.
 /// </summary>
 [Table(Register.DATABASE_PREFIX + nameof(NeuBellWebHook))]
 [Serializable]
 public class NeuBellWebHook : EntityBase<int>
 {
     /// <summary>
-    /// 显示名称
+    /// displayname
     /// </summary>
     [Required, MaxLength(200)]
     public string Name { get; private set; }
 
     /// <summary>
-    /// WebHook（WebAPI）请求地址，仅允许 http/https
+    /// Gets the provider identifier filter. An empty value matches every provider.
     /// </summary>
     [Required, MaxLength(1000)]
     public string WebHookUrl { get; private set; }
 
     /// <summary>
-    /// 只通知指定纽铃 Provider（ProviderId）；留空表示全部 Provider
+    /// Gets the optional secret used by the dispatcher when authenticating a delivery.
     /// </summary>
     [MaxLength(200)]
     public string ProviderFilter { get; private set; }
 
     /// <summary>
-    /// 可选签名密钥：配置后请求会携带 X-NeuBell-Signature（HMAC-SHA256）请求头
+    /// Gets or sets the secret.
     /// </summary>
     [MaxLength(300)]
     public string Secret { get; private set; }
 
     /// <summary>
-    /// 请求方式：GET / POST / PUT（默认 POST）。GET 请求不发送请求体，
-    /// 数据通过地址中的 {{占位符}} 传递；签名仅对携带请求体的请求生效。
+    /// Gets the HTTP method used when delivering the WebHook request.
     /// </summary>
     [Required, MaxLength(10)]
     public string HttpMethod { get; private set; }
 
     /// <summary>
-    /// 可选请求体模板：支持 {{占位符}}（与 Workflow 文本模板同格式）。
-    /// 留空时使用系统默认的结构化 JSON 报文；模板以 { 或 [ 开头时按 JSON 处理
-    /// （字符串占位符自动做 JSON 转义，{{payload}} 原样嵌入），否则按纯文本处理。
-    /// GET 请求不发送请求体，本设置不生效。
+    /// Gets the optional request-body template used by the dispatcher.
     /// </summary>
     public string BodyTemplate { get; private set; }
 
     /// <summary>
-    /// 条目新增（added）时是否通知
+    /// Gets or sets the notify on add.
     /// </summary>
     public bool NotifyOnAdd { get; private set; }
 
     /// <summary>
-    /// 条目移除（removed）时是否通知
+    /// Gets or sets the notify on remove.
     /// </summary>
     public bool NotifyOnRemove { get; private set; }
 
     /// <summary>
-    /// 是否启用
+    /// whether enabled
     /// </summary>
     public bool IsEnabled { get; private set; }
 
+    /// <summary>
+    /// Gets the administrator who owns this WebHook subscription.
+    /// </summary>
     public int AdminUserId { get; private set; }
 
     private NeuBellWebHook() { }
 
+    /// <summary>
+    /// Initializes an enabled POST WebHook with notifications enabled for additions and removals.
+    /// </summary>
+    /// <param name="name">The display name of the subscription.</param>
+    /// <param name="webHookUrl">The endpoint URL used for delivery.</param>
+    /// <param name="adminUserId">The owning administrator identifier.</param>
     public NeuBellWebHook(string name, string webHookUrl, int adminUserId)
     {
         Name = name?.Trim() ?? string.Empty;
@@ -117,17 +132,36 @@ public class NeuBellWebHook : EntityBase<int>
     }
 
     /// <summary>
-    /// 支持的请求方式
+    /// Gets the HTTP GET method name accepted by the WebHook configuration.
     /// </summary>
     public const string MethodGet = "GET";
+    /// <summary>
+    /// Gets the HTTP POST method name and default delivery method.
+    /// </summary>
     public const string MethodPost = "POST";
+    /// <summary>
+    /// Gets the HTTP PUT method name accepted by the WebHook configuration.
+    /// </summary>
     public const string MethodPut = "PUT";
 
     /// <summary>
-    /// 请求体模板最大长度（字符）
+    /// Gets the maximum supported request-body template length.
     /// </summary>
     public const int MaxBodyTemplateLength = 20000;
 
+    /// <summary>
+    /// Updates the mutable WebHook configuration and records the entity update time.
+    /// Blank names and URLs preserve their current values; a supplied HTTP method is normalized.
+    /// </summary>
+    /// <param name="name">The replacement display name, when non-blank.</param>
+    /// <param name="webHookUrl">The replacement endpoint URL, when non-blank.</param>
+    /// <param name="providerFilter">The provider identifier filter.</param>
+    /// <param name="secret">The delivery secret.</param>
+    /// <param name="notifyOnAdd">Whether additions should trigger delivery.</param>
+    /// <param name="notifyOnRemove">Whether removals should trigger delivery.</param>
+    /// <param name="isEnabled">Whether the subscription is enabled.</param>
+    /// <param name="httpMethod">The optional HTTP method to normalize.</param>
+    /// <param name="bodyTemplate">The optional request-body template.</param>
     public void UpdateInfo(
         string name,
         string webHookUrl,
@@ -164,8 +198,11 @@ public class NeuBellWebHook : EntityBase<int>
     }
 
     /// <summary>
-    /// 规范化请求方式（不区分大小写；空值回退 POST；非法值回退 POST）
+    /// Normalizes a configured HTTP method to GET, PUT, or the POST default.
+    /// Unknown and blank values become POST.
     /// </summary>
+    /// <param name="input">The raw HTTP method value.</param>
+    /// <returns>The normalized method name.</returns>
     public static string NormalizeHttpMethod(string input)
     {
         var value = (input ?? string.Empty).Trim().ToUpperInvariant();
@@ -173,8 +210,12 @@ public class NeuBellWebHook : EntityBase<int>
     }
 
     /// <summary>
-    /// 校验请求方式（返回用户可读的错误信息）
+    /// Validates an HTTP method and returns its normalized representation when valid.
     /// </summary>
+    /// <param name="input">The raw HTTP method value.</param>
+    /// <param name="normalized">Receives the normalized method when the value is valid.</param>
+    /// <param name="error">Receives a localized validation message when the value is invalid.</param>
+    /// <returns><see langword="true"/> when the method is blank or one of the supported methods.</returns>
     public static bool TryValidateHttpMethod(string input, out string normalized, out string error)
     {
         var value = (input ?? string.Empty).Trim().ToUpperInvariant();
@@ -190,8 +231,11 @@ public class NeuBellWebHook : EntityBase<int>
     }
 
     /// <summary>
-    /// 校验 WebHook 地址是否合法（仅允许 http/https，且必须可解析为绝对 URI）
+    /// Validates that a WebHook URL is an absolute HTTP or HTTPS URL.
     /// </summary>
+    /// <param name="url">The URL to validate.</param>
+    /// <param name="error">Receives a validation message when the URL is invalid.</param>
+    /// <returns><see langword="true"/> when the URL is a supported absolute URL.</returns>
     public static bool TryValidateUrl(string url, out string error)
     {
         error = null;
@@ -212,10 +256,12 @@ public class NeuBellWebHook : EntityBase<int>
     }
 
     /// <summary>
-    /// 校验“可包含 {{占位符}}”的 WebHook 地址模板：
-    /// 先将合法占位符替换为探测值再按绝对 http/https 地址校验；
-    /// 发送前 Dispatcher 会对渲染后的真实地址再次校验。
+    /// Validates a URL that may contain supported template tokens by masking those tokens
+    /// before applying the absolute HTTP/HTTPS URL checks.
     /// </summary>
+    /// <param name="url">The URL template to validate.</param>
+    /// <param name="error">Receives a validation message when the masked URL is invalid.</param>
+    /// <returns><see langword="true"/> when the URL template resolves to a supported URL shape.</returns>
     public static bool TryValidateUrlTemplate(string url, out string error)
     {
         if (string.IsNullOrWhiteSpace(url))
@@ -229,8 +275,11 @@ public class NeuBellWebHook : EntityBase<int>
     }
 
     /// <summary>
-    /// 该 WebHook 是否关注指定 Provider（ProviderFilter 留空表示全部）
+    /// Determines whether this subscription applies to the specified provider.
+    /// An empty provider filter matches every provider.
     /// </summary>
+    /// <param name="providerId">The provider identifier associated with an event.</param>
+    /// <returns><see langword="true"/> when the filter is empty or matches case-insensitively.</returns>
     public bool MatchesProvider(string providerId)
     {
         return string.IsNullOrWhiteSpace(ProviderFilter)
@@ -239,8 +288,8 @@ public class NeuBellWebHook : EntityBase<int>
 }
 
 /// <summary>
-/// 纽铃 WebHook 请求日志：记录每一次发往 WebHook（WebAPI）的请求数据与结果，
-/// 包含创建 NeuBell 时按参数触发的单次通知、设置页“测试”事件与后台监测的变更通知。
+/// Represents the Neu Bell Web Hook Log.
+
 /// </summary>
 [Table(Register.DATABASE_PREFIX + nameof(NeuBellWebHookLog))]
 [Serializable]
@@ -251,69 +300,69 @@ public class NeuBellWebHookLog : EntityBase<int>
     public const string StatusFailed = "failed";
 
     /// <summary>
-    /// 请求类型：item-created（创建 NeuBell 时按参数通知）/ items-changed（监测到条目变化）/ test（测试事件）
+    /// Gets or sets the event kind.
     /// </summary>
     [Required, MaxLength(50)]
     public string EventKind { get; private set; }
 
     /// <summary>
-    /// 实际使用的请求方式（GET / POST / PUT）
+    /// Gets or sets the http method.
     /// </summary>
     [MaxLength(10)]
     public string HttpMethod { get; private set; }
 
     /// <summary>
-    /// 请求地址
+    /// Gets or sets the web hook url.
     /// </summary>
     [Required, MaxLength(1000)]
     public string WebHookUrl { get; private set; }
 
     /// <summary>
-    /// 相关纽铃 Provider（ProviderId）；无则为空
+    /// Gets or sets the provider id.
     /// </summary>
     [MaxLength(200)]
     public string ProviderId { get; private set; }
 
     /// <summary>
-    /// 展示标题（例如条目标题或 WebHook 名称）
+    /// Gets or sets the title.
     /// </summary>
     [MaxLength(500)]
     public string Title { get; private set; }
 
     /// <summary>
-    /// 完整请求报文（JSON）
+    /// Gets or sets the payload.
     /// </summary>
     public string Payload { get; private set; }
 
     /// <summary>
-    /// 执行状态：sending / success / failed
+    /// executestatus：sending / success / failed
     /// </summary>
     [Required, MaxLength(20)]
     public string Status { get; private set; }
 
     /// <summary>
-    /// 请求结果（HTTP 状态、异常信息等）
+    /// Gets or sets the result.
     /// </summary>
     [MaxLength(2000)]
     public string Result { get; private set; }
 
     /// <summary>
-    /// HTTP 状态码（未收到响应时为空）
+    /// Gets or sets the status code.
     /// </summary>
     public int? StatusCode { get; private set; }
 
     /// <summary>
-    /// 请求耗时（毫秒）
+    /// Gets or sets the elapsed milliseconds.
     /// </summary>
     public long ElapsedMilliseconds { get; private set; }
 
     /// <summary>
-    /// 请求完成时间（未完成时为空）
+    /// Gets or sets the finish time.
     /// </summary>
     public DateTime? FinishTime { get; private set; }
 
     /// <summary>
-    /// 触发该请求的管理员 Id（0 表示系统后台监测）
+    /// Gets or sets the admin user id.
     /// </summary>
     public int AdminUserId { get; private set; }
 
@@ -340,7 +389,7 @@ public class NeuBellWebHookLog : EntityBase<int>
     }
 
     /// <summary>
-    /// 记录请求结果
+    /// recordrequestresult
     /// </summary>
     public void MarkFinished(bool success, string result, int? statusCode, long elapsedMilliseconds)
     {

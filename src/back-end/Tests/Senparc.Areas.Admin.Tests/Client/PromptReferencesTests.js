@@ -62,7 +62,7 @@ assert.ok(components['prompt-reference-content'].template.includes('{{ part.text
 assert.ok(!components['prompt-reference-content'].template.includes('v-html'));
 const entity = fs.readFileSync(path.join(admin, 'Domain/Models/DatabaseModel/AdminChatMessage.cs'), 'utf8');
 assert.match(entity, /PromptReferencesJson/);
-const chat = fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'), 'utf8');
+const chat = fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/Admin/NeuCharChat/Chat.js'), 'utf8');
 assert.match(chat, /content: messageContent,\s+promptReferences/);
 async function checkScorePreviewIsolation() {
     const options = components['prompt-reference-score-chart'];

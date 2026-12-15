@@ -119,7 +119,7 @@
   <data name="Footer.Copyright" xml:space="preserve">
     <value>Senparc Network Technology Co., Ltd. All Rights Reserved</value>
   </data>
-  <data name="Site.MetaDescription" xml:space="preserve"><value>A .NET framework for building foundational projects with DDD and a highly modular design</value></data>
+  <data name="Site.MetaDescription" xml:space="preserve"><value>An enterprise-grade .NET platform for AI-native applications, built on DDD and a highly modular XNCF architecture with composable AI, agent, knowledge-base, workflow, and MCP capabilities.</value></data>
   <data name="Nav.Brand" xml:space="preserve"><value>NeuCharFramework Demo</value></data>
   <data name="Nav.ToggleNavigation" xml:space="preserve"><value>Toggle navigation</value></data>
   <data name="Nav.Documentation" xml:space="preserve"><value>Documentation</value></data>
@@ -136,9 +136,9 @@
   <data name="Footer.ReleaseNotes" xml:space="preserve"><value>Release Notes</value></data>
   <data name="Footer.ContactUs" xml:space="preserve"><value>Contact Us</value></data>
   <data name="Home.Tagline" xml:space="preserve"><value>Simple · Flexible · Extensible</value></data>
-  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NCF (NeuCharFramework) is an enterprise-grade, general-purpose .NET framework for building foundational projects.</value></data>
-  <data name="Home.Introduction.Line2" xml:space="preserve"><value>It strictly follows DDD and includes caching, databases, models, validation, and a companion admin panel.</value></data>
-  <data name="Home.Introduction.Line3" xml:space="preserve"><value>Its highly modular design makes it extensible and resilient.</value></data>
+  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NeuCharFramework (NCF) is an enterprise-grade, general-purpose .NET platform for building AI-native applications.</value></data>
+  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Built on DDD and a highly modular XNCF architecture, it lets developers compose AI models, knowledge bases and RAG, prompts, agent collaboration, function calling, MCP, workflows, sandboxes, and Workspace capabilities as needed.</value></data>
+  <data name="Home.Introduction.Line3" xml:space="preserve"><value>It also provides enterprise infrastructure for caching, databases, repositories, services, validation, permissions, multi-tenancy, and administration, helping developers build business systems that can evolve over time.</value></data>
   <data name="Home.Notice.Framework" xml:space="preserve"><value>NeuCharFramework fully supports .NET 10.0+.</value></data>
   <data name="Home.Notice.Databases" xml:space="preserve"><value>SQLite, SQL Server, MySQL, PostgreSQL, Oracle, and DM (Dameng) are currently supported.</value></data>
   <data name="Home.Notice.Feedback" xml:space="preserve"><value>More databases are being added. Tell us what you need!</value></data>
@@ -148,7 +148,7 @@
   <data name="Home.Features.QuickStart.Title" xml:space="preserve"><value>Quick Setup</value></data>
   <data name="Home.Features.QuickStart.Description" xml:space="preserve"><value>Use the framework template for one-click installation.</value></data>
   <data name="Home.Features.AiNative.Title" xml:space="preserve"><value>AI-Native Framework</value></data>
-  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Build systems with AI for a smarter development experience, with integrated AI capabilities that make AI applications easy to create.</value></data>
+  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Compose AI models, knowledge bases and RAG, agents, function calling, MCP, workflows, and controlled execution environments to build truly AI-native applications.</value></data>
   <data name="Home.Features.Modular.Title" xml:space="preserve"><value>Modular Design</value></data>
   <data name="Home.Features.Modular.Description" xml:space="preserve"><value>Combine and extend highly modular components freely. Every module can be developed, tested, integrated, and deployed independently.</value></data>
   <data name="Home.Features.Databases.Title" xml:space="preserve"><value>Multiple Databases</value></data>

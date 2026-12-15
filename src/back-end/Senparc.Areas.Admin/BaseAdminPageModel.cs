@@ -1,14 +1,23 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：BaseAdminPageModel.cs
-    文件功能描述：BaseAdminPageModel.cs 相关实现
-    
-    
-    创建标识：Senparc - 20241028
-    
-    修改标识：Senparc - 20260729
-    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
+
+    File name: BaseAdminPageModel.cs
+    File description: BaseAdminPageModel.cs related implementation
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20260729
+    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -35,7 +44,7 @@ namespace Senparc.Areas.Admin
 
     }
 
-    //暂时取消权限验证
+    //Temporarily revoke permission validation
     [ServiceFilter(typeof(AuthenticationResultFilterAttribute))]
     [AdminAuthorize(NcfAuthorizationPolicyNames.AdminOnly)]
     public class BaseAdminPageModel : AdminPageModelBase, IBaseAdminPageModel
@@ -43,6 +52,9 @@ namespace Senparc.Areas.Admin
         public Senparc.Areas.Admin.Register _xncfRegister;
         protected readonly IServiceProvider _serviceProvider;
 
+        /// <summary>
+        /// Gets the lazily initialized administration module registration used by the page model.
+        /// </summary>
         public Senparc.Areas.Admin.Register XncfRegister
         {
             get
@@ -53,21 +65,26 @@ namespace Senparc.Areas.Admin
         }
 
 
+        /// <summary>
+        /// Initializes a page model with the dependency provider used by administration helpers.
+        /// </summary>
+        /// <param name="serviceProvider">The dependency provider for the current request.</param>
         public BaseAdminPageModel(IServiceProvider serviceProvider)
         {
             this._serviceProvider = serviceProvider;
         }
 
         /// <summary>
-        /// 
+        /// Converts invalid model state into the administration API's bad-request payload,
+        /// then delegates to the base page-model handler.
         /// </summary>
-        /// <param name="context"></param>
+        /// <param name="context">The page-handler execution context for the current request.</param>
         public override void OnPageHandlerExecuting(PageHandlerExecutingContext context)
         {
             //context
             if (!context.ModelState.IsValid)
             {
-                //全局模型验证
+                //globalmodelvalidation
                 var state = context.ModelState
                     .Where(_ => _.Value.ValidationState == Microsoft.AspNetCore.Mvc.ModelBinding.ModelValidationState.Invalid)
                     .Select(_ => new { _.Key, Errors = _.Value.Errors.Select(__ => __.ErrorMessage) });
@@ -76,6 +93,7 @@ namespace Senparc.Areas.Admin
             base.OnPageHandlerExecuting(context);
         }
 
+        /// <inheritdoc/>
         public override IActionResult RenderError(string message)
         {
             return base.RenderError(message);

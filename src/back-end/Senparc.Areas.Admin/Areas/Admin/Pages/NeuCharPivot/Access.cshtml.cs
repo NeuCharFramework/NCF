@@ -1,20 +1,39 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：Access.cshtml.cs
-    文件功能描述：Function 全局 Provit 访问控制管理页：
-    数据库访问策略映射（绑定用户/角色/权限码）的可视化维护：
-    完整信息展示（代码基线 + 数据库策略 + 生效策略）、单条与批量设置、手动清除。
-    策略行冗余保留：模块清除后不删除，模块重装后自动继续生效。
+    File name: Access.cshtml.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260917
-    修改描述：v0.9.1 新增 Function 全局 Provit 数据库访问策略映射
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护Function 全局 Provit 访问控制管理页：
+    Change description: v0.9.1 Updated module behavior and related support.
+
+    Created by: Senparc - 20260917
+
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
+
+    Modified by: Senparc - 20261202
+    Change description: v1.0.0-preview.2 Expose Function method names in access-control catalog rows
+
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 
@@ -47,7 +66,7 @@ public class AccessModel(
     private readonly SysRoleService _sysRoleService = sysRoleService;
 
     /// <summary>
-    /// 默认 GET：渲染访问控制页（JSON 数据由 handler=List/Users/Roles 提供）
+    /// Renders the function access-policy administration page.
     /// </summary>
     public IActionResult OnGet()
     {
@@ -55,10 +74,12 @@ public class AccessModel(
     }
 
     /// <summary>
-    /// 全量列表：所有 XNCF 模块 Function 的代码基线 + 数据库策略 + 生效策略，
-    /// 以及“孤儿策略”（模块/Function 已不存在，策略冗余保留待重装生效）。
+    /// Lists catalog functions together with code defaults, persisted policy
+    /// overrides, and orphaned database policies.
     /// </summary>
-    public async Task<IActionResult> OnGetListAsync()
+    /// <param name="moduleUid">Optional module filter.</param>
+    /// <returns>An HTTP 200 response containing function policy items and counts.</returns>
+    public async Task<IActionResult> OnGetListAsync([FromQuery] string moduleUid = null)
     {
         var catalog = await _functionService.GetCatalogAsync(null, false, HttpContext.RequestAborted)
             .ConfigureAwait(false);
@@ -71,7 +92,8 @@ public class AccessModel(
         var items = new List<object>();
         var matchedPolicyKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-        foreach (var descriptor in catalog)
+        foreach (var descriptor in catalog.Where(z => string.IsNullOrWhiteSpace(moduleUid) ||
+            string.Equals(z.ModuleUid, moduleUid, StringComparison.OrdinalIgnoreCase)))
         {
             var policyKey = NeuCharFunctionProvitAccess.GetPolicyKey(
                 descriptor.ModuleUid,
@@ -93,12 +115,15 @@ public class AccessModel(
                 codeAllowGlobalPivot: descriptor.AllowGlobalPivot,
                 codeRoleCodes: descriptor.GlobalPivotRoleCodes,
                 codePermissionCodes: descriptor.GlobalPivotPermissionCodes,
+                methodName: descriptor.MethodName,
                 policy: policy,
                 orphan: false));
         }
 
-        // 孤儿策略：模块被清除或 Function 已移除，策略冗余保留
+
         var orphans = policies
+            .Where(z => string.IsNullOrWhiteSpace(moduleUid) ||
+                string.Equals(z.ModuleUid, moduleUid, StringComparison.OrdinalIgnoreCase))
             .Where(z => !matchedPolicyKeys.Contains(
                 NeuCharFunctionProvitAccess.GetPolicyKey(z.ModuleUid, z.FunctionKey)))
             .OrderBy(z => z.ModuleUid)
@@ -117,6 +142,7 @@ public class AccessModel(
                 codeAllowGlobalPivot: null,
                 codeRoleCodes: null,
                 codePermissionCodes: null,
+                methodName: null,
                 policy: orphan,
                 orphan: true));
         }
@@ -131,8 +157,9 @@ public class AccessModel(
     }
 
     /// <summary>
-    /// 后台管理员账号列表（绑定用户主体用）
+    /// Lists non-deleted administrator accounts available for user-scoped access policies.
     /// </summary>
+    /// <returns>An HTTP 200 response containing administrator identity fields.</returns>
     public async Task<IActionResult> OnGetUsersAsync()
     {
         var users = await _adminUserInfoService.GetFullListAsync(
@@ -148,8 +175,9 @@ public class AccessModel(
     }
 
     /// <summary>
-    /// 系统角色列表（绑定角色主体用）
+    /// Lists enabled system roles available for role-scoped access policies.
     /// </summary>
+    /// <returns>An HTTP 200 response containing role codes and names.</returns>
     public async Task<IActionResult> OnGetRolesAsync()
     {
         var roles = await _sysRoleService.GetFullListAsync(
@@ -163,8 +191,10 @@ public class AccessModel(
     }
 
     /// <summary>
-    /// 保存单条策略（新增或更新）
+    /// Creates or updates one persisted function access policy.
     /// </summary>
+    /// <param name="request">The function identity, access mode, allow-lists, and remark.</param>
+    /// <returns>The saved policy DTO or a service error response.</returns>
     public async Task<IActionResult> OnPostSaveAsync([FromBody] PolicySaveRequest request)
     {
         try
@@ -182,8 +212,10 @@ public class AccessModel(
     }
 
     /// <summary>
-    /// 手动清除单条策略（物理删除；模块清除不会触发，策略冗余保留）
+    /// Removes the persisted policy for one module/function pair.
     /// </summary>
+    /// <param name="request">The module UID and function key to clear.</param>
+    /// <returns>A deletion result or a validation/not-found response.</returns>
     public async Task<IActionResult> OnPostClearAsync([FromBody] PolicyKeyRequest request)
     {
         if (request == null ||
@@ -205,9 +237,12 @@ public class AccessModel(
     }
 
     /// <summary>
-    /// 批量设置 / 批量清除。
-    /// operation：apply-open / apply-restrict / apply-deny / apply-inherit / clear
+    /// Applies one supported access operation to a batch of function policies.
+    /// Supported operations are <c>apply-open</c>, <c>apply-restrict</c>,
+    /// <c>apply-deny</c>, <c>apply-inherit</c>, and <c>clear</c>.
     /// </summary>
+    /// <param name="request">The operation, target functions, allow-lists, and remark.</param>
+    /// <returns>The number of affected policies or a validation/service error.</returns>
     public async Task<IActionResult> OnPostBatchAsync([FromBody] PolicyBatchRequest request)
     {
         if (request == null ||
@@ -248,7 +283,7 @@ public class AccessModel(
                             ModuleUid = z.ModuleUid,
                             FunctionKey = z.FunctionKey,
                             AccessMode = mode,
-                            // 批量“受限”时可附带统一主体绑定；其余模式忽略绑定
+
                             AllowedRoleCodes = mode == NeuCharFunctionProvitAccess.AccessModeRestricted
                                 ? request.AllowedRoleCodes ?? new List<string>()
                                 : new List<string>(),
@@ -281,8 +316,14 @@ public class AccessModel(
         }
     }
 
-    #region 私有辅助
+    #region Legacy section
 
+    /// <summary>
+    /// Converts the page request into the domain input consumed by the policy service.
+    /// </summary>
+    /// <param name="request">The page request to convert.</param>
+    /// <returns>A domain policy input with non-null allow-lists.</returns>
+    /// <exception cref="ArgumentException">Thrown when <paramref name="request"/> is null.</exception>
     private static NeuCharFunctionProvitAccessInput ToInput(PolicySaveRequest request)
     {
         if (request == null)
@@ -301,6 +342,11 @@ public class AccessModel(
         };
     }
 
+    /// <summary>
+    /// Projects a persisted policy entity into the JSON shape used by the editor.
+    /// </summary>
+    /// <param name="policy">The persisted policy entity.</param>
+    /// <returns>The policy DTO projection.</returns>
     private static object ToPolicyDto(NeuCharFunctionProvitAccess policy)
     {
         return new
@@ -318,6 +364,24 @@ public class AccessModel(
         };
     }
 
+    /// <summary>
+    /// Combines source-code exposure metadata and persisted overrides into one
+    /// function-policy row, including the effective mode and source.
+    /// </summary>
+    /// <param name="moduleUid">The owning module UID.</param>
+    /// <param name="moduleName">The catalog module name.</param>
+    /// <param name="moduleVersion">The catalog module version.</param>
+    /// <param name="moduleAvailable">Whether the module is currently available.</param>
+    /// <param name="functionKey">The stable function key.</param>
+    /// <param name="functionName">The catalog display name.</param>
+    /// <param name="functionDescription">The catalog description.</param>
+    /// <param name="codeAllowGlobalPivot">The source-code global exposure flag.</param>
+    /// <param name="codeRoleCodes">The source-code role restrictions.</param>
+    /// <param name="codePermissionCodes">The source-code permission restrictions.</param>
+    /// <param name="methodName">The reflected method name backing the function entry.</param>
+    /// <param name="policy">The persisted override, if any.</param>
+    /// <param name="orphan">Whether the policy has no matching catalog function.</param>
+    /// <returns>The JSON-ready policy row.</returns>
     private static object BuildFunctionItem(
         string moduleUid,
         string moduleName,
@@ -329,10 +393,11 @@ public class AccessModel(
         bool? codeAllowGlobalPivot,
         IReadOnlyList<string> codeRoleCodes,
         IReadOnlyList<string> codePermissionCodes,
+        string methodName,
         NeuCharFunctionProvitAccess policy,
         bool orphan)
     {
-        // 生效策略：数据库策略（非继承）优先，否则代码基线
+
         var dbActive = policy != null &&
             policy.AccessMode != NeuCharFunctionProvitAccess.AccessModeInherit;
         var exposureAllowed = NeuCharPivotGlobalAccessService.ResolveExposureAllowed(
@@ -342,7 +407,7 @@ public class AccessModel(
         string effectiveSource;
         if (orphan)
         {
-            // 孤儿策略：Function 不存在时策略暂不生效，模块重装后按数据库策略生效
+
             effectiveMode = "pending";
             effectiveSource = "db";
         }
@@ -376,6 +441,7 @@ public class AccessModel(
             functionKey,
             functionName,
             functionDescription,
+            methodName,
             orphan,
             code = new
             {
@@ -407,7 +473,7 @@ public class AccessModel(
 
     #endregion
 
-    #region 请求模型
+    #region Legacy section
 
     public sealed class PolicyKeyRequest
     {

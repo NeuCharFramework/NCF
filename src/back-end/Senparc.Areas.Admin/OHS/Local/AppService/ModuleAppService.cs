@@ -1,17 +1,26 @@
 ﻿/*----------------------------------------------------------------
-    Copyright (C) 2026 Senparc
-  
-    文件名：ModuleAppService.cs
-    文件功能描述：XNCF 模块管理应用服务
-    
-    
-    创建标识：Senparc - 20241028
-    
-    修改标识：Senparc - 20260724
-    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
 
-    修改标识：Senparc - 20260729
-    修改描述：v0.2.0 增强后台管理员交互与桌面 Admin Chat 安全同步
+    Copyright (C) 2026 Senparc
+
+    File name: ModuleAppService.cs
+    File description: Related implementation.
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20260724
+    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
+
+    Modified by: Senparc - 20260729
+    Change description: v0.2.0 enhance admin interaction and secure desktop Admin Chat synchronization
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 using Microsoft.AspNetCore.Mvc;
@@ -47,6 +56,10 @@ using static Senparc.Areas.Admin.OHS.Local.PL.Module_GetItemResponse.Response_Xn
 namespace Senparc.Areas.Admin.OHS.Local.AppService
 {
     [BackendJwtAuthorize(BackendJwtAuthorizeAttribute.SuperAdminPolicyName)]
+    /// <summary>
+    /// Provides super-administrator operations for inspecting, installing,
+    /// updating, invoking, and removing XNCF modules.
+    /// </summary>
     public class ModuleAppService : LocalAppServiceBase
     {
         private readonly XncfModuleServiceExtension _xncfModuleServiceEx;
@@ -55,6 +68,13 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
         private readonly IStringLocalizer<AdminResource> _localizer;
 
+        /// <summary>
+        /// Initializes the module-management application service.
+        /// </summary>
+        /// <param name="serviceProvider">The request service provider.</param>
+        /// <param name="xncfModuleServiceEx">The extended module service used for discovery and installation.</param>
+        /// <param name="xncfModuleService">The persisted module service.</param>
+        /// <param name="localizer">The localized message provider.</param>
         public ModuleAppService(IServiceProvider serviceProvider, XncfModuleServiceExtension xncfModuleServiceEx, XncfModuleService xncfModuleService, IStringLocalizer<AdminResource> localizer) : base(serviceProvider)
         {
             _xncfModuleServiceEx = xncfModuleServiceEx;
@@ -63,25 +83,19 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// 获取模块统计状态
+        /// Returns installation, update, new-module, and missing-module counts.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A response containing the current XNCF module statistics.</returns>
         [ApiBind]
         public async Task<AppResponseBase<Module_StatResponse>> StatAsync()
         {
             var response = await this.GetResponseAsync<AppResponseBase<Module_StatResponse>, Module_StatResponse>(async (response, logger) =>
             {
-                //所有已安装模块
                 var installedXncfModules = await _xncfModuleServiceEx.GetFullListAsync(z => true);
-                //未安装或待升级模块
                 var updateXncfRegisters = _xncfModuleServiceEx.GetUnInstallXncfModule(installedXncfModules);
-                //未安装货代升级模块的版本
                 var newVersions = updateXncfRegisters.Select(z => _xncfModuleServiceEx.GetVersionDisplayName(installedXncfModules, z));
-                //需要升级的版本号
                 var newXncfCount = newVersions.Count(z => !z.Contains("->"));
-                //全新未安装的版本号
                 var updateVersionXncfCount = newVersions.Count() - newXncfCount;
-                //安装后缺失的模块
                 var xncfRegisterManager = new XncfRegisterManager(base.ServiceProvider);
                 var missingXncfCount = installedXncfModules.Count(z => !XncfRegisterManager.RegisterList.Exists(r => r.Uid == z.Uid));
 
@@ -99,15 +113,14 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// 获取已安装模块信息
+        /// Gets all persisted XNCF modules and maps them to administrator DTOs.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A response containing the installed module DTO list.</returns>
         [ApiBind]
         public async Task<AppResponseBase<List<XncfModuleDto>>> GetInstalledListAsync()
         {
             var response = await this.GetResponseAsync<AppResponseBase<List<XncfModuleDto>>, List<XncfModuleDto>>(async (response, logger) =>
             {
-                //所有已安装模块
                 var installedXncfModules = await _xncfModuleServiceEx.GetFullListAsync(z => true);
                 var result = installedXncfModules.Select(z => _xncfModuleServiceEx.Mapper.Map<XncfModuleDto>(z)).ToList();
                 return result;
@@ -117,17 +130,16 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
 
         /// <summary>
-        /// 获取未安装或待更新（版本不同）模块信息
+        /// Gets registered modules that are not installed or have a newer version
+        /// available than the persisted module record.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>A response containing installable or updateable module DTOs.</returns>
         [ApiBind]
         public async Task<AppResponseBase<List<XncfModuleDto>>> GetUnInstalledListAsync()
         {
             var response = await this.GetResponseAsync<AppResponseBase<List<XncfModuleDto>>, List<XncfModuleDto>>(async (response, logger) =>
             {
-                //所有已安装模块
                 var installedXncfModules = await _xncfModuleServiceEx.GetFullListAsync(z => true);
-                //未安装或待升级模块
                 var updateXncfRegisters = _xncfModuleServiceEx.GetUnInstallXncfModule(installedXncfModules);
 
                 var uninstallOrUpdateXncfModules = updateXncfRegisters
@@ -148,9 +160,13 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         /// <summary>
-        /// 安装模块
+        /// Installs or updates the registered XNCF module identified by its UID.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="uid">The stable XNCF module UID.</param>
+        /// <returns>A response whose payload is zero after the operation succeeds.</returns>
+        /// <exception cref="Exception">
+        /// Converted by the standard response pipeline when installation fails.
+        /// </exception>
         [ApiBind]
         public async Task<AppResponseBase<int>> InstallXncfModuleAsync(string uid)
         {
@@ -164,13 +180,18 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
 
 
-        #region 单个模块页面操作
+        #region Legacy section
 
         /// <summary>
-        /// 获取单个模块信息
+        /// Returns detailed metadata for one installed module, including exposed
+        /// functions, area links, interfaces, and registered background threads.
         /// </summary>
-        /// <param name="uid"></param>
-        /// <returns></returns>
+        /// <param name="uid">The stable XNCF module UID.</param>
+        /// <returns>A response containing the module and registration details.</returns>
+        /// <exception cref="Exception">
+        /// Converted by the response pipeline when the UID is missing, the module
+        /// is not persisted, or its registration metadata cannot be loaded.
+        /// </exception>
         [ApiBind]
         public async Task<AppResponseBase<Module_GetItemResponse>> GetItemAsync(string uid)
         {
@@ -211,7 +232,6 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 {
                     if (Senparc.Ncf.XncfBase.Register.FunctionRenderCollection.TryGetValue(xncfRegister.GetType(), out var functionGroup))
                     {
-                        //遍历某个 Register 下所有的方法      TODO：未来可添加分组
                         foreach (var functionBag in functionGroup.Values)
                         {
                             try
@@ -248,6 +268,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                     {
                         AreaHomeUrl = xncfRegister.GetAreaHomeUrl(),
                         MenuName = xncfRegister.MenuName,
+                        Description = xncfRegister.Description,
                         Icon = xncfRegister.Icon,
                         Version = xncfRegister.Version,
                         Uid = xncfRegister.Uid,
@@ -288,11 +309,15 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
 
         /// <summary>
-        /// 更改状态
+        /// Changes the persisted lifecycle state of an XNCF module.
         /// </summary>
-        /// <param name="id">模块 ID</param>
-        /// <param name="toState">切换到状态：关闭-0，开放-1，新增待审核-2，更新待审核-3</param>
-        /// <returns></returns>
+        /// <param name="id">The persisted module identifier.</param>
+        /// <param name="toState">The new lifecycle state.</param>
+        /// <returns>A response containing <c>OK</c> when the state is saved.</returns>
+        /// <exception cref="Exception">
+        /// Converted by the response pipeline when the module cannot be found
+        /// or persistence fails.
+        /// </exception>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Put)]
         public async Task<StringAppResponse> ChangeStateAsync(int id, XncfModules_State toState)
         {
@@ -313,9 +338,9 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         }
 
         ///// <summary>
-        ///// 获取日志
+        ///// Get log
         ///// </summary>
-        ///// <param name="tempId">日志ID</param>
+        ///// <param name="tempId">Log ID</param>
         ///// <returns></returns>
         //public async Task<StringAppResponse> GetLogAsync(string tempId)
         //{
@@ -325,7 +350,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         //        var log = await cache.GetAsync<string>(tempId);
         //        if (log == null)
         //        {
-        //            return Content("日志文件不存在或已下载！");
+        //            return Content("The log file does not exist or has already been downloaded.");
         //        }
 
         //        await cache.RemoveFromCacheAsync(tempId);
@@ -336,10 +361,14 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
         //}
 
         /// <summary>
-        /// 删除模块
+        /// Removes a persisted XNCF module and its menu/permission records.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">The persisted module identifier.</param>
+        /// <returns>A response containing <c>OK</c> after uninstall processing completes.</returns>
+        /// <exception cref="Exception">
+        /// Converted by the response pipeline when the module is not found or
+        /// its uninstall callback fails.
+        /// </exception>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Delete)]
         public async Task<StringAppResponse> DeleteAsync(int id)
         {
@@ -352,30 +381,26 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                     throw new Exception(_localizer["Xncf.ModuleNotAdded"].Value);
                 }
 
-                //删除菜单
+                //delete the menu
                 Func<Task> uninstall = async () =>
                 {
-                    //删除菜单
+                    //delete the menu
                     Ncf.Service.SysRolePermissionService sysPermissionService = base.ServiceProvider.GetService<Ncf.Service.SysRolePermissionService>();
                     Ncf.Service.SysMenuService sysMenuService = base.ServiceProvider.GetService<Ncf.Service.SysMenuService>();
                     var menu = await sysMenuService.GetObjectAsync(z => z.Id == module.MenuId).ConfigureAwait(false);
                     if (menu != null)
                     {
-                        //删除菜单
+                        //delete the menu
                         await sysMenuService.DeleteObjectAsync(menu).ConfigureAwait(false);
-                        //删除权限数据
                         await sysPermissionService.DeleteAllAsync(z => z.PermissionId == menu.Id);
-                        //更新菜单缓存                                                                                                                            
                         await sysMenuService.GetMenuDtoByCacheAsync(true).ConfigureAwait(false);
                     }
                     await _xncfModuleService.DeleteObjectAsync(module).ConfigureAwait(false);
                 };
 
-                //尝试从已加载的模块中执行删除过程
                 var register = XncfRegisterManager.RegisterList.FirstOrDefault(z => z.Uid == module.Uid);
                 if (register == null)
                 {
-                    //直接删除，如dll已经不存在，可能引发此问题，只能在当前系统内直接执行删除
                     await uninstall().ConfigureAwait(false);
                 }
                 else
@@ -391,10 +416,20 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
 
 
         /// <summary>
-        /// 提交信息，执行方法
+        /// Invokes a registered module function using the supplied serialized
+        /// request parameters and returns its application response data.
         /// </summary>
-        /// <param name="executeFuncParamDto2">提交参数</param>
-        /// <returns></returns>
+        /// <param name="executeFuncParamDto2">
+        /// The module UID, function display name, and serialized function parameters.
+        /// </param>
+        /// <returns>
+        /// A response containing the function output, log correlation identifier,
+        /// and any application-level error message.
+        /// </returns>
+        /// <exception cref="Exception">
+        /// Converted by the response pipeline when function resolution, parameter
+        /// normalization, invocation, or result extraction fails.
+        /// </exception>
         [ApiBind(ApiRequestMethod = CO2NET.WebApi.ApiRequestMethod.Post)]
         public async Task<AppResponseBase<Module_RunFunctionResponse>> RunFunctionAsync([FromBody] ExecuteFuncParamDto2 executeFuncParamDto2)
         {
@@ -463,7 +498,7 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                         paras = new[] { requestPara };
                         break;
                     case 0:
-                        //不处理
+                        //nothandling
                         break;
                     default:
                         {
@@ -478,28 +513,8 @@ namespace Senparc.Areas.Admin.OHS.Local.AppService
                 await taskFunc.ConfigureAwait(false);
 
 
-                //方案一：
-                //参考：https://stackoverflow.com/questions/48033760/cast-taskt-to-taskobject-in-c-sharp-without-having-t/48033780
                 var taskResult = (object)((dynamic)taskFunc).Result;
                 var result = taskResult as IAppResponse;
-
-                /* 方案二：
-                var obj0 = rightFunctionBag.Value.MethodInfo.Invoke(functionClass, paras);
-                var obj1 = taskFunc.GetType().GetMethod("GetAwaiter").Invoke(taskFunc, null);
-                var obj2= obj1.GetType().GetMethod("GetResult").Invoke(obj1, null);
-                var realResult = obj2 as IAppResponse;
-
-                方案效率对比见：https://www.cnblogs.com/szw/p/dynamic-vs-reflect.html
-                */
-
-                //已经在 AppService 中记录
-                //var tempId = "Xncf-FunctionRun-" + Guid.NewGuid().ToString("n");
-                ////记录日志缓存
-                //if (result.Data != null)
-                //{
-                //    var cache = _serviceProvider.GetObjectCacheStrategyInstance();
-                //    await cache.SetAsync(tempId, result.Data.ToJson(), TimeSpan.FromMinutes(5));//TODO：可设置
-                //}
 
                 var returnData = result.Data is string stringData ? stringData.HtmlEncode() : result.Data?.ToJson().HtmlEncode();
 

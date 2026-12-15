@@ -1,25 +1,35 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：ResourceMonitorRecorder.cs
-    文件功能描述：后台资源监控记录器：每 10 秒采样一次 Host/Web 进程指标，
-    以“10 秒 / 1 分钟 / 5 分钟”三个时间分档写入统一的 CO2NET 对象缓存
-    （本地内存或 Redis 取决于站点配置），最多保留 24 小时，供 Admin 首页
-    Host 资源监控图表随时读取——UI 未打开时记录依然持续。
-    性能开销评估（实现前提）：
-      - 采样：每次仅读取 /proc 或系统 P/Invoke 计数器（<1ms），平均 CPU < 0.01%
-      - 缓存写入：约 7 次小对象写入/分钟（单次 5-30KB）
-      - 内存：三个窗口合计 < 70KB
-      - 异常隔离：任何采样/缓存异常只记录日志，绝不影响主业务
+    File name: ResourceMonitorRecorder.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260926
-    修改描述：v0.12.0 新增资源监控后台记录器
 
-    修改标识：Senparc - 20261102
-    修改描述：v0.12.7 更新合并后资源监控图表的说明
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 add PromptRange selector service, UI components, and tests
+
+
+
+
+
+    Change description: v0.12.0 Updated module behavior and related support.
+
+    Created by: Senparc - 20260926
+
+    Modified by: Senparc - 20261102
+    Change description: v0.12.7 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 add PromptRange selector service, UI components, and tests
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -36,7 +46,7 @@ using System.Threading.Tasks;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    /// 后台资源监控记录器（10 秒采样，三档时间分档，CO2NET 缓存最多保留 24 小时）。
+    /// Represents the Resource Monitor Recorder.
     /// </summary>
     public sealed class ResourceMonitorRecorder : BackgroundService
     {
@@ -44,13 +54,13 @@ namespace Senparc.Areas.Admin.Domain.Services
         public const string CacheKeyMid = "NcfResourceMonitor:mid";
         public const string CacheKeyCoarse = "NcfResourceMonitor:coarse";
 
-        /// <summary>采样间隔（秒）。</summary>
+        /// Stores the sample interval seconds.
         public const int SampleIntervalSeconds = 10;
-        /// <summary>10 秒档最多保留 180 点（30 分钟）。</summary>
+        /// Stores the fine max points.
         public const int FineMaxPoints = 180;
-        /// <summary>1 分钟档最多保留 360 点（6 小时）。</summary>
+        /// Stores the mid max points.
         public const int MidMaxPoints = 360;
-        /// <summary>5 分钟档最多保留 288 点（24 小时）。</summary>
+        /// Stores the coarse max points.
         public const int CoarseMaxPoints = 288;
 
         private static readonly TimeSpan FineTtl = TimeSpan.FromMinutes(40);
@@ -60,25 +70,34 @@ namespace Senparc.Areas.Admin.Domain.Services
         private readonly IBaseObjectCacheStrategy _cache;
         private readonly ILogger<ResourceMonitorRecorder> _logger;
 
-        // 独立采样实例：不与 Admin 首页 2 秒轮询共享差分数值基准，
-        // 保证 10 秒档的 CPU 百分比始终基于 10 秒区间计算。
+
+
         private readonly HostMetricsCollector _collector = new();
 
-        // 仅保留聚合所需的最少数据（当前分钟 + 最近 6 个 1 分钟点），内存占用极小。
+
         private readonly List<ResourceMonitorPoint> _pendingMinute = new();
         private readonly List<ResourceMonitorPoint> _recentMinutes = new();
         private long _currentMinuteIndex;
         private long _currentFiveMinuteIndex;
 
-        public ResourceMonitorRecorder(ILogger<ResourceMonitorRecorder> logger)
+    /// <summary>
+    /// Initializes the background resource recorder with its cache and host-metrics collector.
+    /// </summary>
+    /// <param name="logger">The sampling diagnostic logger.</param>
+    public ResourceMonitorRecorder(ILogger<ResourceMonitorRecorder> logger)
         {
             _logger = logger;
             _cache = CacheStrategyFactory.GetObjectCacheStrategyInstance();
         }
 
-        protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    /// <inheritdoc/>
+    /// <remarks>
+    /// Samples host/process metrics every ten seconds and keeps running after
+    /// individual sampling failures.
+    /// </remarks>
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
-            // 先采集一帧作为 CPU/网络差分的基准，再进入周期采样
+
             try
             {
                 _collector.Collect();
@@ -104,18 +123,22 @@ namespace Senparc.Areas.Admin.Domain.Services
                     }
                     catch (Exception ex)
                     {
-                        // 记录器是纯后台增强功能：任何异常都不允许影响主业务
+
                         _logger.LogWarning(ex, "资源监控采样失败，等待下一个周期。");
                     }
                 }
             }
             catch (OperationCanceledException)
             {
-                // 正常停机
+
             }
         }
 
-        private async Task RecordTickAsync()
+    /// <summary>
+    /// Captures one host/process snapshot, appends the fine-resolution point,
+    /// and finalizes minute/five-minute windows when their boundaries advance.
+    /// </summary>
+    private async Task RecordTickAsync()
         {
             var snapshot = _collector.Collect();
             var nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -158,7 +181,11 @@ namespace Senparc.Areas.Admin.Domain.Services
                 CacheKeyFine, "fine", 10, point, FineMaxPoints, FineTtl).ConfigureAwait(false);
         }
 
-        private async Task FinalizeMinuteAsync()
+    /// <summary>
+    /// Aggregates pending ten-second points into one minute-resolution point
+    /// and appends it to the medium-resolution cache window.
+    /// </summary>
+    private async Task FinalizeMinuteAsync()
         {
             if (_pendingMinute.Count == 0)
             {
@@ -178,7 +205,11 @@ namespace Senparc.Areas.Admin.Domain.Services
                 CacheKeyMid, "mid", 60, minutePoint, MidMaxPoints, MidTtl).ConfigureAwait(false);
         }
 
-        private async Task FinalizeFiveMinutesAsync()
+    /// <summary>
+    /// Aggregates recent minute points into one five-minute point and appends
+    /// it to the coarse-resolution cache window.
+    /// </summary>
+    private async Task FinalizeFiveMinutesAsync()
         {
             if (_recentMinutes.Count == 0)
             {
@@ -191,7 +222,13 @@ namespace Senparc.Areas.Admin.Domain.Services
                 CacheKeyCoarse, "coarse", 300, fiveMinutePoint, CoarseMaxPoints, CoarseTtl).ConfigureAwait(false);
         }
 
-        private static ResourceMonitorPoint Aggregate(
+    /// <summary>
+    /// Aggregates nullable metric values from a sample list at one timestamp.
+    /// </summary>
+    /// <param name="source">The source metric points.</param>
+    /// <param name="timestamp">The normalized aggregate timestamp.</param>
+    /// <returns>The averaged metric point.</returns>
+    private static ResourceMonitorPoint Aggregate(
             List<ResourceMonitorPoint> source, long timestamp)
         {
             return new ResourceMonitorPoint
@@ -206,7 +243,13 @@ namespace Senparc.Areas.Admin.Domain.Services
             };
         }
 
-        private static double? Average(
+    /// <summary>
+    /// Computes a rounded average while ignoring missing metric values.
+    /// </summary>
+    /// <param name="source">The source metric points.</param>
+    /// <param name="selector">The metric selector.</param>
+    /// <returns>The rounded average, or <see langword="null"/> when no values exist.</returns>
+    private static double? Average(
             List<ResourceMonitorPoint> source,
             Func<ResourceMonitorPoint, double?> selector)
         {
@@ -225,7 +268,7 @@ namespace Senparc.Areas.Admin.Domain.Services
         }
 
         /// <summary>
-        /// 读取-追加-截断-回写单个分档窗口。记录器是唯一写者（单后台循环），无并发写风险。
+        /// Stores the append window.
         /// </summary>
         private async Task AppendWindowAsync(
             string key,

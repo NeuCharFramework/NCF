@@ -1,14 +1,23 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：MyMessageHandler.cs
-    文件功能描述：MyMessageHandler 相关实现
-    
-    
-    创建标识：Senparc - 20241028
-    
-    修改标识：Senparc - 20260702
-    修改描述：v0.11.0-preview2 同步 master/main 基线范围内改动并完成递归依赖版本处理
+
+    File name: MyMessageHandler.cs
+    File description: MyMessageHandler related implementation
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20260702
+    Change description: v0.11.0-preview2 synchronize changes within the master/main baseline and complete recursive dependency version handling
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -31,16 +40,27 @@ namespace Senparc.Web
     [MpMessageHandler("JeffreyMp")]
     public class MyMessageHandler : XncfMpMessageHandler<WechatAiContext>
     {
+        /// <summary>
+        /// Initializes the message handler with the account, request stream,
+        /// parsed request model, record limit, and request service provider.
+        /// </summary>
+        /// <param name="mpAccountDto">The public-account metadata.</param>
+        /// <param name="stream">The raw request stream.</param>
+        /// <param name="postModel">The parsed Weixin POST model.</param>
+        /// <param name="maxRecordCount">The maximum record count supported by the base handler.</param>
+        /// <param name="services">The request service provider.</param>
         public MyMessageHandler(MpAccountDto mpAccountDto, Stream stream, PostModel postModel, int maxRecordCount, ServiceProvider services) : base(mpAccountDto, stream, postModel, maxRecordCount, services)
         {
 
         }
 
+        /// <inheritdoc/>
         protected override Action RunBot(IServiceProvider services, RequestMessageText requestMessage)
         {
             return base.RunBot(services, requestMessage);
         }
 
+        /// <inheritdoc/>
         public override async Task<IResponseMessageBase> OnVoiceRequestAsync(RequestMessageVoice requestMessage)
         {
             var content = requestMessage.Recognition;
@@ -52,70 +72,131 @@ namespace Senparc.Web
             return responseMessage;
         }
 
+        /// <inheritdoc/>
         protected override async Task AfterRunBotAsync(IServiceProvider serviceProvider, RequestMessageText requestMessage, MpAccountDto mpAccountDto, SenparcAiResult senparcAiResult, DateTimeOffset startTime)
         {
-            /* TODO：AgentKernel暂时未支持 Image 模型，支持后重新开放。*/
+
 
             /*
+
             var aiResultContent = senparcAiResult.OutputString;
+
             if (aiResultContent == "Img=True")
+
             {
-                _ = await Senparc.Weixin.MP.AdvancedAPIs.CustomApi.SendTextAsync(mpAccountDto.AppId, requestMessage.FromUserName, $"我开始画画啦！");
+
+
+
+
 
                 var dalleSetting = ((SenparcAiSetting)Senparc.AI.Config.SenparcAiSetting)["AzureDallE3"];
 
-                //绘制图片，并返回
+
+
+
+
                 var userId = "Jeffrey";
+
                 var agentAiHandler = serviceProvider.GetService<AgentAiHandler>();
+
                 var iWantTo = agentAiHandler.IWantTo(dalleSetting)
+
                                     .ConfigModel(ConfigModel.ImageGeneration, userId)
+
                                     .BuildKernel();
 
-#pragma warning disable SKEXP0002 // 类型仅用于评估，在将来的更新中可能会被更改或删除。取消此诊断以继续。
-#pragma warning disable SKEXP0001 // 类型仅用于评估，在将来的更新中可能会被更改或删除。取消此诊断以继续。
+
+
+
+
+
+
                 var dallE = iWantTo.GetRequiredService<ITextToImageService>();
 
 
+
+
+
                 var imageUrl = await dallE.GenerateImageAsync(requestMessage.Content, 1024, 1024);
-#pragma warning restore SKEXP0001 // 类型仅用于评估，在将来的更新中可能会被更改或删除。取消此诊断以继续。
 
-                _ = await Senparc.Weixin.MP.AdvancedAPIs.CustomApi.SendTextAsync(mpAccountDto.AppId, requestMessage.FromUserName, $"图片已生成，正在保存并推送（{imageUrl}）");
 
-                //开始保存图片
+
+
+
+
+
+
+
+
+
                 var filePath = Senparc.CO2NET.Utilities.ServerUtility.ContentRootMapPath($"~/Senparc.AI.Dalle-{SystemTime.NowTicks}.jpg");
 
+
+
                 using (var fs = new FileStream(filePath, FileMode.OpenOrCreate))
+
                 {
+
                     await Senparc.CO2NET.HttpUtility.Get.DownloadAsync(serviceProvider, imageUrl, fs);
+
                     await fs.FlushAsync();
 
+
+
                     fs.Close();
-                    await Console.Out.WriteLineAsync("图片已保存：" + filePath);
+
+
+
                 }
+
+
 
                 try
+
                 {
-                    //保存微信图片素材
+
+
+
                     var uploadResult = await Senparc.Weixin.MP.AdvancedAPIs.MediaApi.UploadTemporaryMediaAsync(mpAccountDto.AppId, Senparc.Weixin.MP.UploadMediaFileType.image, filePath, timeOut: 50000000);
 
-                    //推送图片
+
+
+
+
                     await Senparc.Weixin.MP.AdvancedAPIs.CustomApi.SendImageAsync(mpAccountDto.AppId, requestMessage.FromUserName, uploadResult.media_id);
+
                 }
+
                 catch (Exception ex)
+
                 {
+
                     await Console.Out.WriteLineAsync(ex.Message);
+
                     await Console.Out.WriteLineAsync(ex.StackTrace?.ToString());
+
                     await Console.Out.WriteLineAsync(ex.InnerException?.Message);
 
-                    _ = await Senparc.Weixin.MP.AdvancedAPIs.CustomApi.SendTextAsync(mpAccountDto.AppId, requestMessage.FromUserName, $"图片生成失败：" + ex.Message);
+
+
+
+
+
 
                 }
-#pragma warning restore SKEXP0002 // 类型仅用于评估，在将来的更新中可能会被更改或删除。取消此诊断以继续。
+
+
+
             }
+
             else
+
             {
+
                 await base.AfterRunBotAsync(serviceProvider, requestMessage, mpAccountDto, senparcAiResult, startTime);
+
             }
+
             */
         }
     }

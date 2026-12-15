@@ -1,29 +1,38 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：AdminChatSessionDto.cs
-    文件功能描述：AdminChatSessionDto.cs 相关实现
+    File name: AdminChatSessionDto.cs
+    File description: AdminChatSessionDto.cs related implementation
 
+    Created by: Senparc - 20260325
 
-    创建标识：Senparc - 20260325
+    Modified by: Senparc - 20260822
+    Change description: v0.6.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260822
-    修改描述：v0.6.0 新增管理端 Chat 会话工作流能力
+    Modified by: Senparc - 20260915
+    Change description: v0.8.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
+    Modified by: Senparc - 20261021
+    Change description: v0.11.1 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261021
-    修改描述：v0.11.1 输出会话工作区与标题
+    Modified by: Senparc - 20261103
+    Change description: Updated module behavior and related support.
 
-    修改标识：Senparc - 20261103
-    修改描述：输出服务端会话排序
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 完善后台聊天会话管理与排序
+    Modified by: Senparc - 20261106
+    Change description: Updated module behavior and related support.
 
-    修改标识：Senparc - 20261106
-    修改描述：输出持久化的会话未读状态
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -35,33 +44,40 @@ using System.Collections.Generic;
 namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
 {
     /// <summary>
-    /// AdminChatSessionDto：管理后台聊天会话数据传输对象
+    /// Represents an administrator chat session and its client-visible message,
+    /// module, and workflow collections.
     /// </summary>
     public class AdminChatSessionDto : DtoBase<int>
     {
         /// <summary>
-        /// 会话标题
+        /// Gets or sets the user-visible title of the session.
         /// </summary>
         public string Title { get; set; }
 
         /// <summary>
-        /// 用户ID
+        /// userID
         /// </summary>
         public int UserId { get; set; }
 
         /// <summary>
-        /// 会话状态
+        /// Gets or sets the current lifecycle status of the session.
         /// </summary>
         public ChatSessionStatus Status { get; set; }
 
         /// <summary>
-        /// 最后一条消息时间
+        /// Gets or sets the timestamp of the most recent message.
         /// </summary>
         public DateTime LastMessageTime { get; set; }
 
         public string WorkspaceId { get; set; }
 
         public string WorkspaceName { get; set; }
+
+        /// <summary>
+        /// Gets or sets whether the Workspace was created automatically for this
+        /// session and should be grouped with sessions without a user-selected Workspace.
+        /// </summary>
+        public bool IsTemporaryWorkspace { get; set; }
 
         public bool WorkspaceWriteEnabled { get; set; }
 
@@ -72,20 +88,23 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
         public bool HasUnread { get; set; }
 
         /// <summary>
-        /// 关联的消息列表（可选，用于嵌套查询）
+        /// Gets or sets the messages belonging to the session.
         /// </summary>
         public List<AdminChatMessageDto> Messages { get; set; }
 
         /// <summary>
-        /// 关联的模块列表（可选，用于嵌套查询）
+        /// Gets or sets the modules attached to the session.
         /// </summary>
         public List<AdminChatSessionModuleDto> Modules { get; set; }
 
         /// <summary>
-        /// 关联的 Workflow 列表（可选，用于嵌套查询）
+        /// Gets or sets the workflows attached to the session.
         /// </summary>
         public List<AdminChatSessionWorkflowDto> Workflows { get; set; }
 
+        /// <summary>
+        /// Initializes a session DTO with non-null message, module, and workflow collections.
+        /// </summary>
         public AdminChatSessionDto() 
         {
             Messages = new List<AdminChatMessageDto>();
@@ -94,22 +113,24 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
         }
 
         /// <summary>
-        /// 从实体映射到 DTO
+        /// Creates a session DTO from a persisted <see cref="AdminChatSession"/> entity.
         /// </summary>
+        /// <param name="entity">The persisted session; <see langword="null"/> returns <see langword="null"/>.</param>
+        /// <returns>A populated session DTO, or <see langword="null"/> when <paramref name="entity"/> is null.</returns>
         public static AdminChatSessionDto CreateFromEntity(AdminChatSession entity)
         {
             if (entity == null) return null;
 
             return new AdminChatSessionDto
             {
-                // 明确复制基类属性
+
                 Id = entity.Id,
                 AddTime = entity.AddTime,
                 LastUpdateTime = entity.LastUpdateTime,
                 TenantId = entity.TenantId,
                 Flag = entity.Flag,
 
-                // 复制业务属性
+
                 Title = entity.Title,
                 UserId = entity.UserId,
                 Status = entity.Status,
@@ -124,41 +145,43 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
     }
 
     /// <summary>
-    /// 创建聊天会话的请求 DTO
+    /// Carries the values required to create an administrator chat session.
     /// </summary>
     public class CreateChatSessionInputDto
     {
         public bool UseMemory { get; set; }
         public Senparc.Areas.Admin.Domain.Services.AdminChatMemoryMode? MemoryMode { get; set; }
         /// <summary>
-        /// 初始消息内容
+        /// Gets or sets the first user message, when the session is created with one.
         /// </summary>
         public string InitialMessage { get; set; }
 
         /// <summary>
-        /// 会话标题；用于延迟首条消息发送的启动流程。
+        /// Gets or sets the optional session title.
         /// </summary>
         public string Title { get; set; }
 
         /// <summary>
-        /// 选中的 AIModelId，0 表示系统级 SenparcAiSetting
+        /// Gets or sets the optional AI model identifier.
         /// </summary>
         public int AiModelId { get; set; }
 
         /// <summary>
-        /// 关联的模块 UID 列表
+        /// Gets or sets the module UIDs to attach to the new session.
         /// </summary>
         public List<string> ModuleUids { get; set; }
 
         /// <summary>
-        /// 选中的 Workflow Id 列表
+        /// Gets or sets the workflow identifiers to attach to the new session.
         /// </summary>
         public List<int> WorkflowIds { get; set; }
 
         /// <summary>
-        /// 初始消息运行模式；页面默认发送 Harness。
+        /// Gets or sets the execution mode used by the new session.
         /// </summary>
         public AdminChatMode Mode { get; set; } = AdminChatMode.Simple;
+        public int MaxOutputTokens { get; set; } = 2000;
+        public AdminChatHarnessOptions HarnessOptions { get; set; } = new();
 
         public string WorkspaceId { get; set; }
 
@@ -166,6 +189,9 @@ namespace Senparc.Areas.Admin.Domain.Models.DatabaseModel.Dto
 
         public bool WorkspaceCliEnabled { get; set; }
 
+        /// <summary>
+        /// Initializes a session input DTO with empty module and workflow collections.
+        /// </summary>
         public CreateChatSessionInputDto()
         {
             ModuleUids = new List<string>();

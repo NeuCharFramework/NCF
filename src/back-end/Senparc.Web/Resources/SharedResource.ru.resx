@@ -119,7 +119,7 @@
   <data name="Footer.Copyright" xml:space="preserve">
     <value>Suzhou Senparc Network Technology Co., Ltd. Все права защищены</value>
   </data>
-  <data name="Site.MetaDescription" xml:space="preserve"><value>Платформа .NET для базовых проектов с DDD и высокомодульной архитектурой</value></data>
+  <data name="Site.MetaDescription" xml:space="preserve"><value>Корпоративная .NET-платформа для AI-native приложений на основе DDD и высокомодульной архитектуры XNCF с поддержкой AI, агентов, баз знаний, рабочих процессов и MCP.</value></data>
   <data name="Nav.Brand" xml:space="preserve"><value>Демонстрация NeuCharFramework</value></data>
   <data name="Nav.ToggleNavigation" xml:space="preserve"><value>Переключить навигацию</value></data>
   <data name="Nav.Documentation" xml:space="preserve"><value>Документация</value></data>
@@ -136,9 +136,9 @@
   <data name="Footer.ReleaseNotes" xml:space="preserve"><value>История изменений</value></data>
   <data name="Footer.ContactUs" xml:space="preserve"><value>Связаться с нами</value></data>
   <data name="Home.Tagline" xml:space="preserve"><value>Просто · Гибко · Расширяемо</value></data>
-  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NCF (NeuCharFramework) — универсальная корпоративная платформа .NET для создания базовых проектов.</value></data>
-  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Она строго следует DDD и включает кэширование, базы данных, модели, проверку и панель администрирования.</value></data>
-  <data name="Home.Introduction.Line3" xml:space="preserve"><value>Высокомодульная архитектура обеспечивает расширяемость и надежность.</value></data>
+  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NeuCharFramework (NCF) — универсальная корпоративная .NET-платформа для создания AI-native приложений.</value></data>
+  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Она построена на DDD и высокомодульной архитектуре XNCF и позволяет по мере необходимости объединять модели ИИ, базы знаний и RAG, промпты, взаимодействие агентов, Function Calling, MCP, рабочие процессы, песочницы и возможности Workspace.</value></data>
+  <data name="Home.Introduction.Line3" xml:space="preserve"><value>Кроме того, платформа предоставляет корпоративную инфраструктуру для кэширования, баз данных, репозиториев, сервисов, валидации, прав доступа, мультитенантности и администрирования, помогая создавать бизнес-системы, способные развиваться в долгосрочной перспективе.</value></data>
   <data name="Home.Notice.Framework" xml:space="preserve"><value>NeuCharFramework полностью поддерживает .NET 10.0+.</value></data>
   <data name="Home.Notice.Databases" xml:space="preserve"><value>Сейчас поддерживаются SQLite, SQL Server, MySQL, PostgreSQL, Oracle и DM (Dameng).</value></data>
   <data name="Home.Notice.Feedback" xml:space="preserve"><value>Поддержка новых баз добавляется. Расскажите, что вам нужно!</value></data>
@@ -148,7 +148,7 @@
   <data name="Home.Features.QuickStart.Title" xml:space="preserve"><value>Быстрый запуск</value></data>
   <data name="Home.Features.QuickStart.Description" xml:space="preserve"><value>Установите шаблон платформы одним щелчком.</value></data>
   <data name="Home.Features.AiNative.Title" xml:space="preserve"><value>Платформа для ИИ</value></data>
-  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Создавайте системы с ИИ и получайте интеллектуальную среду разработки со встроенными возможностями для ИИ-приложений.</value></data>
+  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Объединяйте модели ИИ, базы знаний и RAG, агентов, Function Calling, MCP, рабочие процессы и контролируемые среды выполнения для создания по-настоящему AI-native приложений.</value></data>
   <data name="Home.Features.Modular.Title" xml:space="preserve"><value>Модульная архитектура</value></data>
   <data name="Home.Features.Modular.Description" xml:space="preserve"><value>Свободно сочетайте и расширяйте модули. Каждый компонент можно независимо разрабатывать, тестировать, интегрировать и развертывать.</value></data>
   <data name="Home.Features.Databases.Title" xml:space="preserve"><value>Несколько баз данных</value></data>

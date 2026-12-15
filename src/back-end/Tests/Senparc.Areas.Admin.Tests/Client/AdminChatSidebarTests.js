@@ -4,10 +4,10 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const admin = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
-const script = fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js'), 'utf8');
-const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
-const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/AdminChat/Chat.css'), 'utf8');
+const admin = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
+const script = fs.readFileSync(path.join(admin, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js'), 'utf8');
+const page = fs.readFileSync(path.join(admin, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
+const css = fs.readFileSync(path.join(admin, 'wwwroot/css/Admin/Pages/NeuCharChat/Chat.css'), 'utf8');
 let options;
 const storage = new Map();
 const listeners = new Map();
@@ -126,7 +126,7 @@ async function run() {
     assert.strictEqual(JSON.stringify(app.sessionList), ranksBefore, 'Failed saves must preserve the previous order.');
     sandbox.service.post = async () => ({ data: '<html>Login</html>' });
     await app.saveSessionOrder(1, 2, false);
-    assert.strictEqual(errors.pop(), 'AdminChat.Sidebar.SortFailed');
+    assert.strictEqual(errors.pop(), 'NeuCharChat.Sidebar.SortFailed');
 
     app.currentSessionId = 2;
     app.runningSessionId = 1;
@@ -148,7 +148,7 @@ async function run() {
     sandbox.service.get = async () => ({ data: { success: true, data: { sessions: [], totalCount: 2 } } });
     await app.loadSessionList();
     assert.strictEqual(app.sessionList.length, 2, 'A partial list failure must not discard the prior list.');
-    assert.strictEqual(errors.pop(), 'AdminChat.LoadSessionFailed');
+    assert.strictEqual(errors.pop(), 'NeuCharChat.LoadSessionFailed');
 
     let attempts = 0;
     const seenConfigs = [];
@@ -212,11 +212,11 @@ async function run() {
     assert.match(css, /chat-session-flow/);
     assert.match(css, /\.session-item\.is-running::before/);
     for (const locale of ['', '.zh-CN', '.en', '.ja', '.fr', '.es', '.ru']) {
-        const resource = fs.readFileSync(path.join(admin, `Resources/AdminResource${locale}.resx`), 'utf8');
+        const resource = fs.readFileSync(path.join(admin, `Resources/NeuCharChatResource${locale}.resx`), 'utf8');
         for (const key of ['Expand', 'Collapse', 'Resize', 'Reorder', 'Running', 'Stopping', 'SortSaved', 'SortFailed', 'PreferencesFailed'])
-            assert.ok(resource.includes(`name="AdminChat.Sidebar.${key}"`), `${locale} missing ${key}`);
+            assert.ok(resource.includes(`name="NeuCharChat.Sidebar.${key}"`), `${locale} missing ${key}`);
         for (const key of ['Open', 'Placeholder', 'ChatTab', 'ToolTab', 'ToolPlaceholder', 'ToolHint', 'ToolCall', 'Empty', 'Hint', 'Failed', 'TitleMatch'])
-            assert.ok(resource.includes(`name="AdminChat.Search.${key}"`), `${locale} missing search ${key}`);
+            assert.ok(resource.includes(`name="NeuCharChat.Search.${key}"`), `${locale} missing search ${key}`);
     }
 
     assert.ok(page.includes('sidebar-search-trigger'));

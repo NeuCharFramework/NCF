@@ -1,16 +1,26 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：DatabaseUpgradeCoordinator.cs
-    文件功能描述：不依赖业务页面的数据库检查与升级协调器
+    File name: DatabaseUpgradeCoordinator.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260803
+    Created by: Senparc - 20260803
 
-    修改标识：Senparc - 20260804
-    修改描述：v0.35.0 新增数据库升级维护流程与多平台下载入口
+    Modified by: Senparc - 20260804
+    Change description: v0.35.0 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.39.5 维护不依赖业务页面的数据库检查与升级协调器
+    Modified by: Senparc - 20261103
+    Change description: v0.39.5 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
+
+    Modified by: Senparc - 20261127
+    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
 
 ----------------------------------------------------------------*/
 
@@ -43,6 +53,12 @@ public sealed class DatabaseUpgradeCoordinator
         _stateStore = stateStore;
     }
 
+    /// <summary>
+    /// Inspects installation state, core schema readiness, and pending migrations
+    /// for critical and installed XNCF database modules.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to cancel inspection.</param>
+    /// <returns>The published runtime database state.</returns>
     public async Task<DatabaseRuntimeState> InspectAsync(CancellationToken cancellationToken = default)
     {
         var installFinished = SiteConfig.CheckInstallFinishedFileExisted();
@@ -54,8 +70,8 @@ public sealed class DatabaseUpgradeCoordinator
 
             if (!installFinished)
             {
-                // 首次安装没有完成标记。只读取 XncfModules.Uid；如果表不存在，外层会把状态判定为
-                // Uninitialized。这样不会把一套全新数据库中的所有初始迁移误认为“升级”。
+
+
                 installedUids = await LoadInstalledModuleUidsAsync(scope.ServiceProvider, cancellationToken);
                 if (installedUids.Count == 0)
                 {
@@ -63,7 +79,7 @@ public sealed class DatabaseUpgradeCoordinator
                 }
             }
 
-            // 必须先检查两个基础模块。XncfModules 自身的架构落后时，不能先用完整实体模型读取模块清单。
+
             var pendingModules = await InspectPendingMigrationsAsync(
                 scope.ServiceProvider,
                 SelectCriticalDatabaseModules(),
@@ -83,8 +99,8 @@ public sealed class DatabaseUpgradeCoordinator
 
             if (pendingModules.Count == 0)
             {
-                // 迁移历史也可能被手工改动。实际读取一次核心配置实体，确保“迁移已记录但字段缺失”
-                // 不会被误报为 Ready；该检查只在启动时执行一次，不进入请求热路径。
+
+
                 await ValidateCoreSchemaAsync(scope.ServiceProvider, cancellationToken);
             }
 
@@ -103,7 +119,7 @@ public sealed class DatabaseUpgradeCoordinator
         }
         catch (Exception ex) when (DatabaseInstallState.IsDatabaseUnavailableForInstallation(ex))
         {
-            // 有完成标记时禁止重新开放 Installer，以免覆盖已有数据库。
+
             return installFinished
                 ? SetState(DatabaseRuntimeState.Unavailable(
                     "已安装数据库当前不可用，请检查连接、权限和基础表完整性。",
@@ -116,6 +132,12 @@ public sealed class DatabaseUpgradeCoordinator
         }
     }
 
+    /// <summary>
+    /// Executes the inspected pending migrations under a process/file/cache lock,
+    /// updates module versions, and re-inspects until ready or a safety limit is reached.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to cancel the upgrade.</param>
+    /// <returns>The upgrade outcome, final state, and operation details.</returns>
     public async Task<DatabaseUpgradeResult> UpgradeAsync(CancellationToken cancellationToken = default)
     {
         var before = await InspectAsync(cancellationToken).ConfigureAwait(false);
@@ -139,7 +161,7 @@ public sealed class DatabaseUpgradeCoordinator
             var cache = CacheStrategyFactory.GetObjectCacheStrategyInstance();
             using (await cache.BeginCacheLockAsync("NCF.DatabaseUpgrade", "Global").ConfigureAwait(false))
             {
-                // 取得锁后重新检查，避免另一个实例已经完成升级后仍使用旧的待迁移列表。
+
                 var current = await InspectAsync(cancellationToken).ConfigureAwait(false);
                 for (var batch = 0; batch < 32; batch++)
                 {
@@ -168,7 +190,7 @@ public sealed class DatabaseUpgradeCoordinator
                         messages.Add($"开始升级 {module.Name}: {string.Join(", ", module.PendingMigrations)}");
                         await dbContext.Database.MigrateAsync(cancellationToken).ConfigureAwait(false);
 
-                        // Migration 成功后再执行模块自己的升级初始化；失败时不会提前写入模块版本。
+
                         await register.InstallOrUpdateAsync(
                                 scope.ServiceProvider,
                                 Senparc.Ncf.Core.Enums.InstallOrUpdate.Update)
@@ -178,7 +200,7 @@ public sealed class DatabaseUpgradeCoordinator
                         messages.Add($"完成升级 {module.Name} -> {module.Version}");
                     }
 
-                    // 基础模块完成后，再次检查才会安全地发现其余已安装模块的迁移。
+
                     current = await InspectAsync(cancellationToken).ConfigureAwait(false);
                 }
 
@@ -199,12 +221,23 @@ public sealed class DatabaseUpgradeCoordinator
         }
     }
 
+    /// <summary>
+    /// Publishes a state to the process-wide runtime state store and returns it.
+    /// </summary>
+    /// <param name="state">The state to publish.</param>
+    /// <returns>The same published state.</returns>
     private DatabaseRuntimeState SetState(DatabaseRuntimeState state)
     {
         _stateStore.Set(state);
         return state;
     }
 
+    /// <summary>
+    /// Loads non-deleted installed module UIDs from the core database.
+    /// </summary>
+    /// <param name="serviceProvider">The scoped service provider.</param>
+    /// <param name="cancellationToken">Token used to cancel the query.</param>
+    /// <returns>Case-insensitive installed module UIDs.</returns>
     private static async Task<HashSet<string>> LoadInstalledModuleUidsAsync(
         IServiceProvider serviceProvider,
         CancellationToken cancellationToken)
@@ -219,6 +252,11 @@ public sealed class DatabaseUpgradeCoordinator
         return uids.ToHashSet(StringComparer.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// Performs a minimal core schema query to verify that required system tables are readable.
+    /// </summary>
+    /// <param name="serviceProvider">The scoped service provider.</param>
+    /// <param name="cancellationToken">Token used to cancel the query.</param>
     private static async Task ValidateCoreSchemaAsync(
         IServiceProvider serviceProvider,
         CancellationToken cancellationToken)
@@ -230,6 +268,13 @@ public sealed class DatabaseUpgradeCoordinator
             .ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Inspects each target database context and returns modules with pending migrations.
+    /// </summary>
+    /// <param name="serviceProvider">The scoped service provider.</param>
+    /// <param name="targets">The registered database targets to inspect.</param>
+    /// <param name="cancellationToken">Token used to cancel migration queries.</param>
+    /// <returns>Pending migration descriptors.</returns>
     private static async Task<List<DatabaseModuleMigration>> InspectPendingMigrationsAsync(
         IServiceProvider serviceProvider,
         IEnumerable<DatabaseModuleTarget> targets,
@@ -259,6 +304,10 @@ public sealed class DatabaseUpgradeCoordinator
         return pendingModules;
     }
 
+    /// <summary>
+    /// Selects the foundational database modules that must be checked before optional modules.
+    /// </summary>
+    /// <returns>Critical database targets in dependency order.</returns>
     private static IEnumerable<DatabaseModuleTarget> SelectCriticalDatabaseModules()
     {
         return XncfRegisterManager.RegisterList
@@ -267,6 +316,11 @@ public sealed class DatabaseUpgradeCoordinator
             .OrderBy(target => GetModulePriority(target.Register.Name));
     }
 
+    /// <summary>
+    /// Selects non-critical database modules that are installed in the core database.
+    /// </summary>
+    /// <param name="installedUids">The installed module UID set.</param>
+    /// <returns>Installed optional database targets in deterministic order.</returns>
     private static IEnumerable<DatabaseModuleTarget> SelectInstalledDatabaseModules(
         IReadOnlySet<string> installedUids)
     {
@@ -278,11 +332,21 @@ public sealed class DatabaseUpgradeCoordinator
             .ThenBy(target => target.Register.Name, StringComparer.Ordinal);
     }
 
+    /// <summary>
+    /// Determines whether a module is part of the foundational upgrade chain.
+    /// </summary>
+    /// <param name="moduleName">The module name.</param>
+    /// <returns><see langword="true"/> for module-manager, system-manager, or workspace.</returns>
     private static bool IsCriticalModule(string moduleName) =>
         string.Equals(moduleName, XncfModuleManagerName, StringComparison.Ordinal)
         || string.Equals(moduleName, SystemManagerName, StringComparison.Ordinal)
         || string.Equals(moduleName, WorkspaceName, StringComparison.Ordinal);
 
+    /// <summary>
+    /// Orders pending migrations by dependency priority and ordinal module name.
+    /// </summary>
+    /// <param name="modules">The pending migration descriptors.</param>
+    /// <returns>The ordered migration sequence.</returns>
     private static IEnumerable<DatabaseModuleMigration> OrderModules(
         IEnumerable<DatabaseModuleMigration> modules)
     {
@@ -291,6 +355,11 @@ public sealed class DatabaseUpgradeCoordinator
             .ThenBy(module => module.Name, StringComparer.Ordinal);
     }
 
+    /// <summary>
+    /// Returns the upgrade priority for a module name.
+    /// </summary>
+    /// <param name="moduleName">The module name.</param>
+    /// <returns>A lower value for earlier upgrade execution.</returns>
     private static int GetModulePriority(string moduleName) => moduleName switch
     {
         XncfModuleManagerName => 0,
@@ -298,6 +367,13 @@ public sealed class DatabaseUpgradeCoordinator
         _ => 10
     };
 
+    /// <summary>
+    /// Resolves the registered XNCF database context and rejects missing registrations.
+    /// </summary>
+    /// <param name="serviceProvider">The scoped service provider.</param>
+    /// <param name="databaseRegister">The XNCF database registration.</param>
+    /// <returns>The resolved Entity Framework database context.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the context cannot be resolved.</exception>
     private static DbContext ResolveDbContext(IServiceProvider serviceProvider, IXncfDatabase databaseRegister)
     {
         var dbContextType = databaseRegister.TryGetXncfDatabaseDbContextType;
@@ -305,6 +381,12 @@ public sealed class DatabaseUpgradeCoordinator
             ?? throw new InvalidOperationException($"无法创建数据库上下文：{dbContextType.FullName}");
     }
 
+    /// <summary>
+    /// Updates the persisted module version and display metadata after migration succeeds.
+    /// </summary>
+    /// <param name="serviceProvider">The scoped service provider.</param>
+    /// <param name="register">The module registration containing current metadata.</param>
+    /// <param name="cancellationToken">Token used to cancel persistence.</param>
     private static async Task UpdateStoredModuleVersionAsync(
         IServiceProvider serviceProvider,
         IXncfRegister register,
@@ -323,10 +405,16 @@ public sealed class DatabaseUpgradeCoordinator
         await dataContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
     }
 
+    /// <summary>
+    /// Acquires an exclusive database-identity lock file, retrying for up to 30 seconds.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to cancel lock acquisition.</param>
+    /// <returns>The held exclusive lock stream.</returns>
+    /// <exception cref="IOException">Thrown when the lock remains unavailable past the deadline.</exception>
     private async Task<FileStream> AcquireFileLockAsync(CancellationToken cancellationToken)
     {
-        // 锁目录使用系统临时目录，而非发布目录。这样同机的蓝绿发布目录仍会竞争同一把锁，
-        // 同时避免只读发布目录导致升级命令无法启动。Redis 缓存锁继续负责跨主机协调。
+
+
         var databaseIdentity = $"{SiteConfig.SenparcCoreSetting?.DatabaseType}:{SiteConfig.SenparcCoreSetting?.DatabaseName}";
         var identityHash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(databaseIdentity)))[..24];
         var lockDirectory = Path.Combine(Path.GetTempPath(), "ncf-database-upgrade-locks");
@@ -357,11 +445,25 @@ public sealed record DatabaseUpgradeResult(
     DatabaseRuntimeState State,
     IReadOnlyList<string> Details)
 {
+    /// <summary>
+    /// Creates a successful database upgrade result.
+    /// </summary>
+    /// <param name="message">The user-facing result message.</param>
+    /// <param name="state">The final runtime state.</param>
+    /// <param name="details">The operation detail messages.</param>
+    /// <returns>A successful result.</returns>
     public static DatabaseUpgradeResult Success(
         string message,
         DatabaseRuntimeState state,
         IReadOnlyList<string> details) => new(true, message, state, details);
 
+    /// <summary>
+    /// Creates a failed database upgrade result.
+    /// </summary>
+    /// <param name="message">The user-facing failure message.</param>
+    /// <param name="state">The latest runtime state.</param>
+    /// <param name="details">The operation detail messages collected before failure.</param>
+    /// <returns>A failed result.</returns>
     public static DatabaseUpgradeResult Failure(
         string message,
         DatabaseRuntimeState state,

@@ -6,6 +6,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
@@ -56,13 +57,19 @@ public class McpEndpointManagementTests
         _context = new EndpointTestContext(new DbContextOptionsBuilder().UseSqlite(_connection).Options);
         EntitySetKeys.TryLoadSetInfo(typeof(EndpointTestContext));
         await _context.Database.EnsureCreatedAsync();
-        _provider = new ServiceCollection()
-            .AddHttpContextAccessor()
-            .AddSingleton<McpConnectionTestService>()
-            .AddSingleton(new McpServerInfoCollection())
-            .AddSingleton<EndpointDataSource>(new DefaultEndpointDataSource(Array.Empty<Endpoint>()))
-            .AddSingleton<PublishedMcpServerService>()
-            .BuildServiceProvider();
+        var services = new ServiceCollection();
+        services.AddHttpContextAccessor();
+        services.AddDataProtection();
+        services.AddSingleton(new McpEndpointUrlPolicy(new McpEndpointUrlPolicyOptions
+        {
+            AllowLoopback = true
+        }));
+        services.AddSingleton<McpConnectionTestService>();
+        services.AddScoped<McpEndpointSecretProtector>();
+        services.AddSingleton(new McpServerInfoCollection());
+        services.AddSingleton<EndpointDataSource>(new DefaultEndpointDataSource(Array.Empty<Endpoint>()));
+        services.AddSingleton<PublishedMcpServerService>();
+        _provider = services.BuildServiceProvider();
         var service = new MCPEndpointService(
             new RepositoryBase<MCPEndpoint>(new TestDbData(_context)), _provider);
         _appService = new MCPEndpointAppService(_provider, service);
@@ -81,7 +88,7 @@ public class McpEndpointManagementTests
     public async Task SqliteLifecycle_CreatesListsEditsTogglesAndDeletesReportedSseUrl()
     {
         var created = await _appService.SaveEndpoint(CreateRequest());
-        Assert.IsTrue(created.Success);
+        Assert.IsTrue(created.Success, created.ErrorMessage);
         _context.ChangeTracker.Clear();
         var list = await _appService.GetAllEndpoints();
         Assert.IsTrue(list.Success);
@@ -95,18 +102,26 @@ public class McpEndpointManagementTests
         edit.Name = "Edited";
         edit.Enabled = false;
         edit.Description = "Edited description";
-        edit.ExtraConfig = "{\"custom\":true}";
+        const string existingExtraConfig = "{\"custom\":true}";
+        edit.ExtraConfig = existingExtraConfig;
         Assert.IsTrue((await _appService.SaveEndpoint(edit)).Success);
         _context.ChangeTracker.Clear();
         Assert.AreEqual(0, (await _appService.GetEnabledEndpoints()).Data.Count);
         var updated = (await _appService.GetAllEndpoints()).Data.Single();
         Assert.AreEqual("Edited description", updated.Description);
-        Assert.AreEqual(edit.ExtraConfig, updated.ExtraConfig);
+        Assert.IsTrue(updated.ExtraConfigConfigured);
+        var updatedJson = JsonSerializer.Serialize(
+            updated,
+            new JsonSerializerOptions(JsonSerializerDefaults.Web));
+        Assert.IsFalse(updatedJson.Contains(existingExtraConfig, StringComparison.Ordinal));
         Assert.IsFalse(updated.Enabled);
 
         edit.Enabled = true;
+        edit.ExtraConfig = string.Empty;
         Assert.IsTrue((await _appService.SaveEndpoint(edit)).Success);
         Assert.AreEqual(1, (await _appService.GetEnabledEndpoints()).Data.Count);
+        _context.ChangeTracker.Clear();
+        Assert.AreEqual(existingExtraConfig, (await _context.Endpoints.SingleAsync()).ExtraConfig);
         Assert.IsTrue((await _appService.DeleteEndpoint(new() { Id = row.Id })).Success);
         Assert.AreEqual(0, (await _appService.GetAllEndpoints()).Data.Count);
     }
@@ -318,7 +333,8 @@ public class McpEndpointManagementTests
         await app.StartAsync();
         var address = app.Services.GetRequiredService<IServer>()
             .Features.Get<IServerAddressesFeature>()!.Addresses.Single();
-        var tester = new McpConnectionTestService();
+        var tester = new McpConnectionTestService(new McpEndpointUrlPolicy(
+            new McpEndpointUrlPolicyOptions { AllowLoopback = true }));
         var started = System.Diagnostics.Stopwatch.StartNew();
         var timeout = await tester.TestAsync("Slow MCP", address + "/slow", timeoutSeconds: 3, endpointType: "http");
         Assert.IsFalse(timeout.Success);
@@ -344,7 +360,8 @@ public class McpEndpointManagementTests
         {
             Assert.Inconclusive("Set MCP_LIVE_TEST_URL to run the live MCP SSE regression.");
         }
-        var tester = new McpConnectionTestService();
+        var tester = new McpConnectionTestService(new McpEndpointUrlPolicy(
+            new McpEndpointUrlPolicyOptions { AllowLoopback = true }));
         var result = await tester.TestAsync("Live MCP", url, endpointType: "sse");
         Assert.IsTrue(result.Success, result.StatusMessage);
         Assert.IsTrue(result.ToolCount > 0);

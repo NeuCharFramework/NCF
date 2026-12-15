@@ -1,18 +1,28 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：NeuBellWebHookMonitorService.cs
-    文件功能描述：NeuBell WebHook 后台监测服务：周期性聚合各模块纽铃快照，
-    交由 Dispatcher 对比差异并异步通知 WebHook；同时订阅 NeuBell 变更事件，
-    条目变化后尽快触发一轮观测（不等满轮询间隔）
+    File name: NeuBellWebHookMonitorService.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260906
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护NeuBell WebHook 后台监测服务：周期性聚合各模块纽铃快照，
+    Created by: Senparc - 20260906
+
+    Modified by: Senparc - 20260915
+    Change description: v0.8.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -29,8 +39,8 @@ using Senparc.Ncf.Shared.Abstractions.NeuBell;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-/// 纽铃 WebHook 后台监测（IHostedService）。
-/// 轮询间隔由配置节 <c>NeuBellWebHook:PollingIntervalSeconds</c> 控制（默认 30 秒，最小 5 秒）。
+/// Represents the Neu Bell Web Hook Monitor Service.
+
 /// </summary>
 public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
 {
@@ -46,6 +56,15 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
     private readonly CancellationTokenSource _stoppingCts = new();
     private Task _runningTask;
 
+    /// <summary>
+    /// Initializes the NeuBell webhook monitor and clamps its polling interval
+    /// to the configured minimum.
+    /// </summary>
+    /// <param name="serviceProvider">The provider for catalog and snapshot services.</param>
+    /// <param name="configuration">The configuration source for polling settings.</param>
+    /// <param name="changeNotifier">The notifier used to wake polling on changes.</param>
+    /// <param name="dispatcher">The webhook dispatcher.</param>
+    /// <param name="logger">The monitor logger.</param>
     public NeuBellWebHookMonitorService(
         IServiceProvider serviceProvider,
         IConfiguration configuration,
@@ -64,12 +83,16 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
 
     public TimeSpan PollingInterval { get; }
 
+    /// <inheritdoc/>
+    /// <remarks>Starts one background monitor task; the supplied host token is not used for ownership.</remarks>
     public Task StartAsync(CancellationToken cancellationToken)
     {
         _runningTask = Task.Run(() => RunAsync(_stoppingCts.Token));
         return Task.CompletedTask;
     }
 
+    /// <inheritdoc/>
+    /// <remarks>Requests cancellation and waits up to five seconds for the monitor loop to exit.</remarks>
     public async Task StopAsync(CancellationToken cancellationToken)
     {
         _stoppingCts.Cancel();
@@ -83,11 +106,15 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
             }
             catch (OperationCanceledException)
             {
-                // 停止超时，直接放弃等待
+
             }
         }
     }
 
+    /// <summary>
+    /// Runs the change-triggered/polling monitor loop until host shutdown.
+    /// </summary>
+    /// <param name="stoppingToken">Token used to end the loop.</param>
     private async Task RunAsync(CancellationToken stoppingToken)
     {
         try
@@ -100,7 +127,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {
-            // 正常停止
+
         }
         catch (Exception ex)
         {
@@ -109,8 +136,12 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
     }
 
     /// <summary>
-    /// 等待下一个触发点：轮询间隔到期，或任一 Provider 上报变更（先到先触发）
+    /// Stores the wait next trigger.
     /// </summary>
+    /// <summary>
+    /// Waits for either the configured polling interval or a provider-change notification.
+    /// </summary>
+    /// <param name="stoppingToken">Token used to cancel both waits.</param>
     private async Task WaitNextTriggerAsync(CancellationToken stoppingToken)
     {
         using var triggerCts = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
@@ -128,6 +159,11 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
         }
     }
 
+    /// <summary>
+    /// Waits for the first NeuBell provider change notification and falls back
+    /// silently to timer polling when subscription fails.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to end the subscription.</param>
     private async Task WaitForChangeAsync(CancellationToken cancellationToken)
     {
         try
@@ -146,6 +182,11 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
         }
     }
 
+    /// <summary>
+    /// Resolves available providers, collects snapshots, and lets the dispatcher
+    /// reconcile webhook delivery state for one observation cycle.
+    /// </summary>
+    /// <param name="cancellationToken">Token used to cancel the observation.</param>
     private async Task ObserveOnceAsync(CancellationToken cancellationToken)
     {
         try
@@ -154,7 +195,7 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
             var catalog = scope.ServiceProvider.GetRequiredService<NeuBellProviderCatalog>();
             var snapshotService = scope.ServiceProvider.GetRequiredService<NeuBellSnapshotService>();
 
-            // 以固定系统身份观测，避免不同管理员的个性化视图互相污染差异基线
+
             var context = new NeuBellRequestContext("neubell-webhook-monitor");
             var availableProviders = await catalog.GetAvailableProvidersAsync(cancellationToken).ConfigureAwait(false);
             var expectedProviderIds = availableProviders
@@ -170,11 +211,12 @@ public sealed class NeuBellWebHookMonitorService : IHostedService, IDisposable
         }
         catch (Exception ex)
         {
-            // 单轮失败不得终止监测循环
+
             _logger.LogWarning(ex, "NeuBell WebHook 监测轮询失败。");
         }
     }
 
+    /// <inheritdoc/>
     public void Dispose()
     {
         _stoppingCts.Dispose();

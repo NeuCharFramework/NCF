@@ -1,14 +1,29 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：AdminChatAttachment.cs
-    文件功能描述：AdminChatAttachment 相关定义与实现
+    File name: AdminChatAttachment.cs
+    File description: AdminChatAttachment related definitions and implementation
 
+    Created by: Senparc - 20261026
 
-    创建标识：Senparc - 20261026
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 add comprehensive unit tests for AdminChatWorkspaceAssetService functionality
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 add comprehensive unit tests for AdminChatWorkspaceAssetService functionality
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261124
+    Change description: v0.12.29 Improved AdminChat, system log analysis, workflow commands, and workspace asset operations.
+
+    Modified by: Senparc - 20261125
+    Change description: v0.12.29 Improved AdminChat conversation loading and command parameter feedback.
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -38,6 +53,14 @@ public sealed class AdminChatAttachment
     public string VisionETag { get; set; } = "";
     public bool UseVision { get; set; }
     public bool CanUseVision => !string.IsNullOrEmpty(VisionETag);
+    public bool IsWorkspaceArtifact { get; set; }
+    public string ChangeType { get; set; } = "";
+    public string ActionType { get; set; } = "";
+    public int ActionTargetId { get; set; }
+    public string ActionTarget { get; set; } = "";
+    public int ActionOwnerId { get; set; }
+    public string PreviewKind { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; }
     public string LocalStatus { get; set; } = "";
     public int SectionCount { get; set; }
     public int ExtractedCharacters { get; set; }

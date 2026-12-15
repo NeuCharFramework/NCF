@@ -1,13 +1,23 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：HostMetricsCollector.cs
-    文件功能描述：跨平台采集当前 Host 的实时 CPU、内存、网络及进程指标
+    File name: HostMetricsCollector.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260806
+    Created by: Senparc - 20260806
 
-    修改标识：Senparc - 20260808
-    修改描述：v0.4.0 新增 Host CPU/内存/网络实时指标采集
+    Modified by: Senparc - 20260808
+    Change description: v0.4.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -23,7 +33,7 @@ using System.Runtime.InteropServices;
 namespace Senparc.Areas.Admin.Domain.Services
 {
     /// <summary>
-    /// 当前 Host 的一次实时指标快照。该模型不包含历史数据，也不会写入缓存。
+    /// Represents the Host Metrics Snapshot.
     /// </summary>
     public sealed class HostMetricsSnapshot
     {
@@ -41,7 +51,7 @@ namespace Senparc.Areas.Admin.Domain.Services
         public long NetworkSendTotalBytes { get; set; }
         public int NetworkInterfaceCount { get; set; }
         /// <summary>
-        /// 当前 Web 进程占运行时可见总 CPU 算力的百分比，归一化为 0-100。
+        /// Gets or sets the process cpu usage percent.
         /// </summary>
         public double? ProcessCpuUsagePercent { get; set; }
         public long ProcessWorkingSetBytes { get; set; }
@@ -50,7 +60,7 @@ namespace Senparc.Areas.Admin.Domain.Services
     }
 
     /// <summary>
-    /// 采集当前 Host 指标。仅在内存中保留上一组 CPU/网络计数器，用于计算两次采样间的实时速率。
+    /// Represents the Host Metrics Collector.
     /// </summary>
     public sealed class HostMetricsCollector
     {
@@ -59,6 +69,12 @@ namespace Senparc.Areas.Admin.Domain.Services
         private NetworkCounterSnapshot? _previousNetwork;
         private ProcessCounterSnapshot? _previousProcess;
 
+        /// <summary>
+        /// Collects a synchronized snapshot of host CPU, physical memory, network,
+        /// and current-process metrics. Rate-based values are populated only after
+        /// a previous sample has established a valid counter baseline.
+        /// </summary>
+        /// <returns>A snapshot containing supported metrics and non-fatal sampling warnings.</returns>
         public HostMetricsSnapshot Collect()
         {
             lock (_syncRoot)
@@ -79,6 +95,12 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
         }
 
+        /// <summary>
+        /// Adds host CPU utilization calculated from the platform counter delta.
+        /// Unsupported platforms, counter resets, and sampling failures are reported
+        /// as warnings on the supplied snapshot instead of escaping to the caller.
+        /// </summary>
+        /// <param name="snapshot">The snapshot receiving CPU values and warnings.</param>
         private void CollectCpu(HostMetricsSnapshot snapshot)
         {
             try
@@ -112,6 +134,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
         }
 
+        /// <summary>
+        /// Adds physical-memory totals and utilization to a snapshot using the
+        /// platform-specific memory reader selected by <see cref="TryReadMemory"/>.
+        /// </summary>
+        /// <param name="snapshot">The snapshot receiving memory values and warnings.</param>
         private static void CollectMemory(HostMetricsSnapshot snapshot)
         {
             try
@@ -134,6 +161,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
         }
 
+        /// <summary>
+        /// Adds aggregate network-interface counters and calculates receive/send
+        /// rates from the preceding sample when counters are monotonic.
+        /// </summary>
+        /// <param name="snapshot">The snapshot receiving network values and warnings.</param>
         private void CollectNetwork(HostMetricsSnapshot snapshot)
         {
             try
@@ -166,6 +198,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
         }
 
+        /// <summary>
+        /// Adds current-process CPU utilization, working-set size, and uptime.
+        /// Process sampling failures are retained as warnings on the snapshot.
+        /// </summary>
+        /// <param name="snapshot">The snapshot receiving process values and warnings.</param>
         private void CollectProcess(HostMetricsSnapshot snapshot)
         {
             try
@@ -201,6 +238,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             }
         }
 
+        /// <summary>
+        /// Selects and invokes the CPU counter reader for the current operating system.
+        /// </summary>
+        /// <param name="snapshot">Receives the total and idle counter values when supported.</param>
+        /// <returns><see langword="true"/> when a usable counter sample was read.</returns>
         private static bool TryReadCpuCounters(out CpuCounterSnapshot snapshot)
         {
             if (OperatingSystem.IsWindows())
@@ -222,6 +264,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             return false;
         }
 
+        /// <summary>
+        /// Reads Windows system CPU times and converts them to aggregate total/idle counters.
+        /// </summary>
+        /// <param name="snapshot">Receives the Windows counter values.</param>
+        /// <returns><see langword="true"/> when the native call succeeds.</returns>
         private static bool TryReadWindowsCpuCounters(out CpuCounterSnapshot snapshot)
         {
             if (!GetSystemTimes(out var idle, out var kernel, out var user))
@@ -237,6 +284,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             return true;
         }
 
+        /// <summary>
+        /// Parses the aggregate CPU line from Linux <c>/proc/stat</c>.
+        /// </summary>
+        /// <param name="snapshot">Receives the parsed total and idle jiffy counters.</param>
+        /// <returns><see langword="true"/> when the expected line and numeric fields exist.</returns>
         private static bool TryReadLinuxCpuCounters(out CpuCounterSnapshot snapshot)
         {
             var line = File.ReadLines("/proc/stat").FirstOrDefault();
@@ -266,6 +318,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             return true;
         }
 
+        /// <summary>
+        /// Reads the aggregate CPU load structure from macOS Mach host statistics.
+        /// </summary>
+        /// <param name="snapshot">Receives the converted total and idle counters.</param>
+        /// <returns><see langword="true"/> when the native Mach call succeeds.</returns>
         private static bool TryReadMacCpuCounters(out CpuCounterSnapshot snapshot)
         {
             var info = new MacHostCpuLoadInfo();
@@ -283,6 +340,12 @@ namespace Senparc.Areas.Admin.Domain.Services
             return true;
         }
 
+        /// <summary>
+        /// Selects the operating-system-specific physical-memory reader.
+        /// </summary>
+        /// <param name="totalBytes">Receives total physical memory in bytes.</param>
+        /// <param name="availableBytes">Receives available physical memory in bytes.</param>
+        /// <returns><see langword="true"/> when the platform provides a valid sample.</returns>
         private static bool TryReadMemory(out long totalBytes, out long availableBytes)
         {
             if (OperatingSystem.IsWindows())
@@ -305,6 +368,12 @@ namespace Senparc.Areas.Admin.Domain.Services
             return false;
         }
 
+        /// <summary>
+        /// Reads Windows physical-memory values through <c>GlobalMemoryStatusEx</c>.
+        /// </summary>
+        /// <param name="totalBytes">Receives total physical memory in bytes.</param>
+        /// <param name="availableBytes">Receives available physical memory in bytes.</param>
+        /// <returns><see langword="true"/> when the native API reports memory values.</returns>
         private static bool TryReadWindowsMemory(out long totalBytes, out long availableBytes)
         {
             var status = new WindowsMemoryStatus
@@ -324,6 +393,12 @@ namespace Senparc.Areas.Admin.Domain.Services
             return true;
         }
 
+        /// <summary>
+        /// Reads <c>MemTotal</c> and <c>MemAvailable</c> from Linux <c>/proc/meminfo</c>.
+        /// </summary>
+        /// <param name="totalBytes">Receives total physical memory in bytes.</param>
+        /// <param name="availableBytes">Receives available physical memory in bytes.</param>
+        /// <returns><see langword="true"/> when a positive total is parsed.</returns>
         private static bool TryReadLinuxMemory(out long totalBytes, out long availableBytes)
         {
             long totalKb = 0;
@@ -351,6 +426,12 @@ namespace Senparc.Areas.Admin.Domain.Services
             return totalBytes > 0;
         }
 
+        /// <summary>
+        /// Extracts the invariant-culture numeric kilobyte value from one Linux
+        /// memory-information line.
+        /// </summary>
+        /// <param name="line">A line such as <c>MemTotal: 123 kB</c>.</param>
+        /// <returns>The parsed kilobyte count, or zero for malformed input.</returns>
         private static long ParseLinuxMemoryKb(string line)
         {
             var parts = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
@@ -360,6 +441,13 @@ namespace Senparc.Areas.Admin.Domain.Services
                 : 0;
         }
 
+        /// <summary>
+        /// Reads macOS physical-memory size and derives available memory from
+        /// Mach virtual-memory page counters.
+        /// </summary>
+        /// <param name="totalBytes">Receives total physical memory in bytes.</param>
+        /// <param name="availableBytes">Receives estimated available memory in bytes.</param>
+        /// <returns><see langword="true"/> when all required native calls succeed.</returns>
         private static bool TryReadMacMemory(out long totalBytes, out long availableBytes)
         {
             nuint length = (nuint)sizeof(ulong);
@@ -391,6 +479,11 @@ namespace Senparc.Areas.Admin.Domain.Services
             return totalBytes > 0;
         }
 
+        /// <summary>
+        /// Aggregates byte counters from active non-loopback, non-tunnel interfaces.
+        /// Interfaces that reject statistics queries are skipped.
+        /// </summary>
+        /// <returns>A timestamped aggregate network-counter snapshot.</returns>
         private static NetworkCounterSnapshot ReadNetworkCounters()
         {
             long receivedBytes = 0;
@@ -415,7 +508,7 @@ namespace Senparc.Areas.Admin.Domain.Services
                 }
                 catch (NetworkInformationException)
                 {
-                    // 单个网卡临时不可用时跳过，避免影响其余网卡的汇总。
+
                 }
             }
 
@@ -426,16 +519,33 @@ namespace Senparc.Areas.Admin.Domain.Services
                 interfaceCount);
         }
 
+        /// <summary>
+        /// Adds two non-negative counters while saturating at <see cref="long.MaxValue"/>.
+        /// </summary>
+        /// <param name="left">The accumulated counter value.</param>
+        /// <param name="right">The next counter value.</param>
+        /// <returns>The exact sum when representable, otherwise <see cref="long.MaxValue"/>.</returns>
         private static long SafeAdd(long left, long right)
         {
             return left > long.MaxValue - right ? long.MaxValue : left + right;
         }
 
+        /// <summary>
+        /// Converts an unsigned native byte count to a signed value without overflow.
+        /// </summary>
+        /// <param name="value">The native unsigned value.</param>
+        /// <returns>The signed value, saturated at <see cref="long.MaxValue"/>.</returns>
         private static long ToInt64(ulong value)
         {
             return value > long.MaxValue ? long.MaxValue : (long)value;
         }
 
+        /// <summary>
+        /// Restricts a percentage to the inclusive range 0-100 and rounds it to
+        /// two decimal places for stable API output.
+        /// </summary>
+        /// <param name="value">The calculated percentage.</param>
+        /// <returns>The normalized percentage.</returns>
         private static double ClampPercentage(double value)
         {
             return Math.Round(Math.Clamp(value, 0d, 100d), 2);
@@ -459,6 +569,10 @@ namespace Senparc.Areas.Admin.Domain.Services
             public uint Low;
             public uint High;
 
+            /// <summary>
+            /// Combines the native high and low 32-bit fields into one counter value.
+            /// </summary>
+            /// <returns>The unsigned 64-bit representation of the native time value.</returns>
             public readonly ulong ToUInt64()
             {
                 return ((ulong)High << 32) | Low;

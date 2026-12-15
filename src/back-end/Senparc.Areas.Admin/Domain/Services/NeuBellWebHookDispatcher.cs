@@ -1,28 +1,38 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：NeuBellWebHookDispatcher.cs
-    文件功能描述：NeuBell WebHook 调度器：对比相邻快照的条目差异（added/removed），
-    将变更以异步方式（fire-and-forget）POST 到匹配的 WebHook 地址
+    File name: NeuBellWebHookDispatcher.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260906
 
-    修改标识：Senparc - 20260914
-    修改描述：v0.7.1 WebHook 增强：支持 GET/POST/PUT 请求方式、请求体模板与 {{占位符}}
-    渲染（与 Workflow 文本模板同格式）、发送前对渲染后地址二次校验、
-    修复变更通知日志在成功后仍被标记“请求未完成”的问题
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    修改标识：Senparc - 20260916
-    修改描述：v0.9.0 增强 Admin Chat 取消与推理轨迹，并扩展 NeuBell WebHook 请求能力
+    Created by: Senparc - 20260906
 
-    修改标识：Senparc - 20261005
-    修改描述：v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+    Modified by: Senparc - 20260914
+    Change description: v0.7.1 Updated module behavior and related support.
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 维护NeuBell WebHook 调度器：对比相邻快照的条目差异（added/removed），
+    Modified by: Senparc - 20260915
+    Change description: v0.8.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20260916
+    Change description: v0.9.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261005
+    Change description: v0.10.1 0.10.1 Enhanced Senparc.Areas.Admin functionality and compatibility
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -47,7 +57,7 @@ using Senparc.Ncf.Shared.Abstractions.NeuBell;
 namespace Senparc.Areas.Admin.Domain.Services;
 
 /// <summary>
-/// 单个 Provider 的一次条目变化（新增/移除）
+/// Represents the Neu Bell Web Hook Change.
 /// </summary>
 public sealed class NeuBellWebHookChange
 {
@@ -64,7 +74,7 @@ public sealed class NeuBellWebHookChange
 }
 
 /// <summary>
-/// 一次由调用方明确触发的 NeuBell 操作，用于立即发送 WebHook。
+/// Represents the Neu Bell Web Hook Operation.
 /// </summary>
 public sealed record NeuBellWebHookOperation
 {
@@ -82,10 +92,10 @@ public sealed record NeuBellWebHookOperation
 }
 
 /// <summary>
-/// 纽铃 WebHook 调度器（Singleton）。
-/// 每次 <see cref="ObserveAsync"/> 会以 Provider 为单位对比条目集合，
-/// 得出新增（added）与移除（removed）的条目，并按 WebHook 设置异步通知。
-/// 首次观测只建立基线、不触发通知，避免进程启动时误报全量“新增”。
+/// Represents the Neu Bell Web Hook Dispatcher.
+
+/// Represents the Neu Bell Web Hook Dispatcher.
+
 /// </summary>
 public sealed class NeuBellWebHookDispatcher
 {
@@ -106,10 +116,10 @@ public sealed class NeuBellWebHookDispatcher
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<NeuBellWebHookDispatcher> _logger;
 
-    // 可选站点根地址：把条目的相对 DetailUrl（{{link}}）拼成绝对链接
+
     private readonly string _linkBaseUrl;
 
-    // 限制并发出站请求，避免 Provider 抖动时打爆下游 WebAPI
+
     private readonly SemaphoreSlim _outboundGate = new(4, 4);
 
     public NeuBellWebHookDispatcher(
@@ -125,8 +135,19 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 观测一轮快照，计算各 Provider 的 added/removed 并触发 WebHook 通知（异步、不阻塞调用方）
+    /// Compares the supplied provider snapshots with the in-memory baselines,
+    /// creates change records for additions/removals, and queues matching enabled
+    /// webhooks for asynchronous delivery. The first observation establishes a
+    /// baseline and does not emit a notification.
     /// </summary>
+    /// <param name="snapshots">The provider snapshots collected for this observation cycle.</param>
+    /// <param name="expectedProviderIds">
+    /// Optional provider identifiers expected to be present. Providers previously
+    /// observed but omitted from this set are treated as removed when appropriate.
+    /// </param>
+    /// <param name="tenantId">Optional tenant identifier copied to generated changes.</param>
+    /// <param name="cancellationToken">Token used while queuing webhook dispatch work.</param>
+    /// <returns>The changes detected during this observation cycle.</returns>
     public async Task<IReadOnlyList<NeuBellWebHookChange>> ObserveAsync(
         IReadOnlyList<NeuBellSnapshot> snapshots,
         IReadOnlyCollection<string> expectedProviderIds = null,
@@ -156,7 +177,7 @@ public sealed class NeuBellWebHookDispatcher
             var observation = _observations.GetOrAdd(snapshot.ProviderId, _ => new ProviderObservation());
             var (added, removed) = observation.Diff(itemIndex);
 
-            // 首次观测：只建立基线，不触发通知（进程重启后不能把现存条目误报为“新增”）
+
             if (!observation.HasBaseline)
             {
                 observation.SetBaseline(itemIndex);
@@ -184,10 +205,10 @@ public sealed class NeuBellWebHookDispatcher
             _ = DispatchAsync(change, cancellationToken);
         }
 
-        // 本轮“缺席”的 Provider 分两种情况：
-        // 1. 模块未开放/已关闭（不在 expectedProviderIds 中）：存量条目按“移除”通知；
-        // 2. 模块仍开放但本轮快照获取失败（在 expectedProviderIds 中）：保留基线等待下轮，避免误报。
-        // expectedProviderIds 为 null（无法判定模块开放状态）时，一律不做移除判断。
+
+
+
+
         if (expectedProviderIds != null)
         {
             var expected = new HashSet<string>(expectedProviderIds, StringComparer.OrdinalIgnoreCase);
@@ -231,10 +252,13 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 测试发送：向指定 WebHook 发送一条 test 事件（管理页“测试”按钮用，同步等待结果）。
-    /// 地址与请求体支持 {{占位符}}（渲染后的真实数据记入日志）。
-    /// 请求数据与结果会记录到 NeuBellWebHookLog 列表。
+    /// Sends a configured webhook's test payload, records the attempt, and returns
+    /// the transport or validation result without modifying provider baselines.
     /// </summary>
+    /// <param name="webHook">The configured webhook to test.</param>
+    /// <param name="adminUserId">The administrator attributed to the request log.</param>
+    /// <param name="cancellationToken">Token used to cancel the outbound request.</param>
+    /// <returns>A success flag and user-facing result message.</returns>
     public async Task<(bool success, string message)> SendTestAsync(
         NeuBellWebHook webHook,
         int adminUserId = 0,
@@ -296,8 +320,13 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 异步分发（fire-and-forget）：加载启用中的 WebHook，按 Provider 过滤后逐个 POST
+    /// Resolves enabled webhooks matching a provider change and schedules bounded
+    /// outbound deliveries, including request logging and completion logging.
+    /// Delivery failures are isolated per webhook and do not abort the remaining
+    /// notifications.
     /// </summary>
+    /// <param name="change">The detected provider change to deliver.</param>
+    /// <param name="cancellationToken">Token used while acquiring dispatch capacity.</param>
     private async Task DispatchAsync(NeuBellWebHookChange change, CancellationToken cancellationToken)
     {
         List<NeuBellWebHook> webHooks;
@@ -337,7 +366,7 @@ public sealed class NeuBellWebHookDispatcher
                     var method = NeuBellWebHook.NormalizeHttpMethod(webHook.HttpMethod);
                     var renderedUrl = NeuBellWebHookTemplate.RenderUrl(webHook.WebHookUrl, tokens);
 
-                    // 渲染后的真实地址必须仍是合法的 http/https 绝对地址，否则只记失败日志、不发送
+
                     if (!NeuBellWebHook.TryValidateUrl(renderedUrl, out var urlError))
                     {
                         logId = await CreatePendingLogAsync(
@@ -380,7 +409,7 @@ public sealed class NeuBellWebHookDispatcher
                 }
                 finally
                 {
-                    // 仅在日志已创建但请求未走到“完成”路径（异常/被中断）时兜底标记失败
+
                     if (logId != null && !completed)
                     {
                         await CompleteLogAsync(logId.Value, false, "请求未完成", null, 0).ConfigureAwait(false);
@@ -392,9 +421,16 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 实际发送（返回 HTTP 状态码与耗时），不记录日志。
-    /// GET 请求不携带请求体与签名；其他方法携带 body（默认 application/json）。
+    /// Sends one rendered webhook request and converts HTTP, cancellation, and
+    /// transport failures into a stable result tuple for logging and callers.
     /// </summary>
+    /// <param name="url">The fully rendered destination URL.</param>
+    /// <param name="secret">Optional signing secret for the request body.</param>
+    /// <param name="body">The request body, or <see langword="null"/> for no body.</param>
+    /// <param name="method">The normalized HTTP method.</param>
+    /// <param name="contentType">The body media type when a body is present.</param>
+    /// <param name="cancellationToken">Token used to cancel the HTTP request.</param>
+    /// <returns>Success, message, status code, and elapsed-millisecond information.</returns>
     private async Task<(bool success, string message, int? statusCode, long elapsedMilliseconds)> SendCoreAsync(
         string url,
         string secret,
@@ -413,7 +449,7 @@ public sealed class NeuBellWebHookDispatcher
             if (hasBody)
             {
                 request.Content = new StringContent(body, Encoding.UTF8, contentType ?? "application/json");
-                // 签名覆盖实际发出的请求体字节
+
                 if (!string.IsNullOrWhiteSpace(secret))
                 {
                     request.Headers.TryAddWithoutValidation("X-NeuBell-Signature", SignPayload(secret, body));
@@ -442,8 +478,17 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 创建“发送中”日志；失败时返回 null（日志失败不得阻塞通知本身）
+    /// Creates a pending webhook log entry in a scoped service provider. Logging
+    /// failure is intentionally non-fatal and returns no identifier.
     /// </summary>
+    /// <param name="eventKind">The logical webhook event kind.</param>
+    /// <param name="httpMethod">The normalized HTTP method.</param>
+    /// <param name="webHookUrl">The redacted or truncated destination URL.</param>
+    /// <param name="providerId">The provider associated with the event.</param>
+    /// <param name="title">The human-readable log title.</param>
+    /// <param name="payload">The request payload recorded for diagnostics.</param>
+    /// <param name="adminUserId">The administrator associated with the log.</param>
+    /// <returns>The created log identifier, or <see langword="null"/> when logging fails.</returns>
     private async Task<int?> CreatePendingLogAsync(
         string eventKind,
         string httpMethod,
@@ -470,8 +515,14 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 完成日志记录；失败只记警告
+    /// Completes a previously created webhook log entry. Logging failures are
+    /// recorded but do not replace the delivery result.
     /// </summary>
+    /// <param name="logId">The pending log identifier.</param>
+    /// <param name="success">Whether delivery completed successfully.</param>
+    /// <param name="result">The response or failure message.</param>
+    /// <param name="statusCode">The HTTP status code, when one was received.</param>
+    /// <param name="elapsedMilliseconds">The measured request duration.</param>
     private async Task CompleteLogAsync(
         int logId,
         bool success,
@@ -492,8 +543,16 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 创建 NeuBell 时按调用方传入的 WebHook 地址发送一次通知（兼容入口）。
+    /// Builds an item-created operation and delegates it to
+    /// <see cref="NotifyOperationAsync(string,string,NeuBellWebHookOperation,int,string)"/>.
     /// </summary>
+    /// <param name="webHookUrl">The webhook URL template.</param>
+    /// <param name="httpMethod">The HTTP method used for delivery.</param>
+    /// <param name="item">The created item to include, when available.</param>
+    /// <param name="providerName">The provider identifier and display name.</param>
+    /// <param name="adminUserId">The administrator attributed to the delivery log.</param>
+    /// <param name="bodyTemplate">Optional custom request-body template.</param>
+    /// <returns>The queued/sent outcome and result message.</returns>
     public Task<(bool queued, string message)> NotifyItemCreatedAsync(
         string webHookUrl,
         string httpMethod,
@@ -520,9 +579,15 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 按调用方传入的 WebHook 地址发送一次 NeuBell 操作通知。
-    /// 地址、请求方式和 Body 模板均来自调用方；实际 HTTP 请求在后台执行。
+    /// Renders and sends an operation notification, records its outcome, and
+    /// limits concurrent outbound requests through the dispatcher gate.
     /// </summary>
+    /// <param name="webHookUrl">The URL template to validate and render.</param>
+    /// <param name="httpMethod">The requested HTTP method.</param>
+    /// <param name="operation">The operation metadata and affected items.</param>
+    /// <param name="adminUserId">The administrator attributed to the delivery log.</param>
+    /// <param name="bodyTemplate">Optional custom body template; the default payload is used when empty.</param>
+    /// <returns>Whether the operation was accepted for delivery and a result message.</returns>
     public Task<(bool queued, string message)> NotifyOperationAsync(
         string webHookUrl,
         string httpMethod,
@@ -548,7 +613,7 @@ public sealed class NeuBellWebHookDispatcher
                 ? BuildItemCreatedPayload(operation)
                 : BuildOperationPayload(operation with { EventKind = eventKind });
 
-            // 模板地址本身不合法（占位符之外的部分无法解析）：不发送，仅记录失败日志
+
             if (!NeuBellWebHook.TryValidateUrlTemplate(urlTemplate, out var templateError))
             {
                 var failedLogId = await CreatePendingLogAsync(
@@ -564,7 +629,7 @@ public sealed class NeuBellWebHookDispatcher
             var tokens = BuildOperationTokens(operation with { EventKind = eventKind }, payload);
             var renderedUrl = NeuBellWebHookTemplate.RenderUrl(urlTemplate, tokens);
 
-            // 渲染后的真实地址必须仍是合法的 http/https 绝对地址，否则只记失败日志、不发送
+
             if (!NeuBellWebHook.TryValidateUrl(renderedUrl, out var urlError))
             {
                 var (failedBody, _) = BuildRequestBody(method, bodyTemplate, tokens, payload);
@@ -606,8 +671,11 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 构建 item-created 报文（保留 item 结构以兼容已有接收方）。
+    /// Serializes an item-created operation using the webhook JSON contract,
+    /// including the first affected item as the compact item payload.
     /// </summary>
+    /// <param name="operation">The operation whose fields are serialized.</param>
+    /// <returns>The JSON payload string.</returns>
     private static string BuildItemCreatedPayload(NeuBellWebHookOperation operation)
     {
         var item = operation.Added.FirstOrDefault() ?? operation.Removed.FirstOrDefault();
@@ -638,6 +706,12 @@ public sealed class NeuBellWebHookDispatcher
         }, JsonOptions);
     }
 
+    /// <summary>
+    /// Serializes an operation notification containing operation status and the
+    /// complete added/removed item collections.
+    /// </summary>
+    /// <param name="operation">The operation whose fields are serialized.</param>
+    /// <returns>The JSON payload string.</returns>
     private static string BuildOperationPayload(NeuBellWebHookOperation operation)
     {
         return JsonSerializer.Serialize(new
@@ -660,9 +734,14 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 按请求方式与模板计算实际发送的请求体（GET 返回 null 表示不发送请求体）。
-    /// bodyTemplate 非空时走模板渲染，否则使用默认结构化 JSON 报文。
+    /// Selects the request body for a normalized method, using the default JSON
+    /// payload unless a custom template is provided.
     /// </summary>
+    /// <param name="method">The normalized HTTP method.</param>
+    /// <param name="bodyTemplate">An optional rendered-body template.</param>
+    /// <param name="tokens">Replacement tokens available to the template.</param>
+    /// <param name="defaultPayload">The fallback JSON payload.</param>
+    /// <returns>The body and media type, or two null values for GET requests.</returns>
     private static (string body, string contentType) BuildRequestBody(
         string method,
         string bodyTemplate,
@@ -681,8 +760,11 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 日志中的地址超过 1000 字符（MaxLength）时截断
+    /// Limits a URL stored in webhook logs while retaining its beginning and
+    /// ensuring the logged value cannot grow without bound.
     /// </summary>
+    /// <param name="url">The URL to limit.</param>
+    /// <returns>The original URL or a 1,000-character representation.</returns>
     private static string TruncateLogUrl(string url)
     {
         if (string.IsNullOrEmpty(url) || url.Length <= 1000)
@@ -693,8 +775,11 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 构建 items-changed 事件的占位符数据
+    /// Creates the token set used to render a webhook for a monitored provider change.
     /// </summary>
+    /// <param name="change">The detected provider change.</param>
+    /// <param name="defaultPayload">The default serialized payload.</param>
+    /// <returns>A case-insensitive token dictionary for URL/body rendering.</returns>
     private Dictionary<string, string> BuildChangeTokens(
         NeuBellWebHookChange change,
         string defaultPayload)
@@ -718,8 +803,12 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 构建统一操作事件的占位符数据
+    /// Creates the case-insensitive rendering tokens for an operation, including
+    /// aggregate counts and fields from the first affected item.
     /// </summary>
+    /// <param name="operation">The operation represented by the tokens.</param>
+    /// <param name="defaultPayload">The default serialized payload.</param>
+    /// <returns>A token dictionary suitable for URL and body templates.</returns>
     private Dictionary<string, string> BuildOperationTokens(
         NeuBellWebHookOperation operation,
         string defaultPayload)
@@ -757,6 +846,12 @@ public sealed class NeuBellWebHookDispatcher
         return tokens;
     }
 
+    /// <summary>
+    /// Classifies an operation from its added and removed item collections.
+    /// </summary>
+    /// <param name="added">Items present in the new observation but not the baseline.</param>
+    /// <param name="removed">Items present in the baseline but not the new observation.</param>
+    /// <returns><c>added</c>, <c>removed</c>, <c>changed</c>, or <c>none</c>.</returns>
     private static string GetOperation(
         IReadOnlyList<NeuBellItem> added,
         IReadOnlyList<NeuBellItem> removed)
@@ -778,6 +873,13 @@ public sealed class NeuBellWebHookDispatcher
         return "none";
     }
 
+    /// <summary>
+    /// Converts the operation classification into the localized status text used
+    /// by webhook payloads and templates.
+    /// </summary>
+    /// <param name="added">Items added since the baseline.</param>
+    /// <param name="removed">Items removed since the baseline.</param>
+    /// <returns>The localized operation status.</returns>
     private static string GetOperationStatus(
         IReadOnlyList<NeuBellItem> added,
         IReadOnlyList<NeuBellItem> removed)
@@ -791,6 +893,11 @@ public sealed class NeuBellWebHookDispatcher
         };
     }
 
+    /// <summary>
+    /// Chooses a concise title for an operation log from its first item or action name.
+    /// </summary>
+    /// <param name="operation">The operation being logged.</param>
+    /// <returns>The preferred non-empty log title.</returns>
     private static string GetOperationLogTitle(NeuBellWebHookOperation operation)
     {
         return operation.Added.FirstOrDefault()?.Title
@@ -799,16 +906,32 @@ public sealed class NeuBellWebHookDispatcher
             ?? string.Empty;
     }
 
+    /// <summary>
+    /// Gets the operation classification for a monitored change.
+    /// </summary>
+    /// <param name="change">The monitored provider change.</param>
+    /// <returns>The classification returned by <see cref="GetOperation"/>.</returns>
     private static string GetChangeOperation(NeuBellWebHookChange change)
     {
         return GetOperation(change.Added, change.Removed);
     }
 
+    /// <summary>
+    /// Gets the payload status text for a monitored change.
+    /// </summary>
+    /// <param name="change">The monitored provider change.</param>
+    /// <returns>The status returned by <see cref="GetOperationStatus"/>.</returns>
     private static string GetChangeOperationStatus(NeuBellWebHookChange change)
     {
         return GetOperationStatus(change.Added, change.Removed);
     }
 
+    /// <summary>
+    /// Adds item-specific fields to a webhook token dictionary, including an
+    /// absolute detail link when the configured base URL permits it.
+    /// </summary>
+    /// <param name="tokens">The token dictionary to extend.</param>
+    /// <param name="item">The item whose fields should be added, or <see langword="null"/>.</param>
     private void AddItemTokens(
         Dictionary<string, string> tokens,
         NeuBellItem item)
@@ -827,8 +950,11 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 把条目的相对链接拼成绝对链接（配置了站点根地址时）
+    /// Converts a root-relative item link to an absolute link when a dispatcher
+    /// base URL is configured; external and already-absolute values are preserved.
     /// </summary>
+    /// <param name="detailUrl">The item detail URL.</param>
+    /// <returns>The URL suitable for webhook consumers.</returns>
     private string ToAbsoluteLink(string detailUrl)
     {
         var url = detailUrl ?? string.Empty;
@@ -840,8 +966,12 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// 构建通知报文（test=true 时为测试事件）
+    /// Serializes a monitored provider change into the stable webhook payload
+    /// contract, optionally replacing the change operation with a test operation.
     /// </summary>
+    /// <param name="change">The provider change to serialize.</param>
+    /// <param name="test">Whether to emit a test payload with empty item collections.</param>
+    /// <returns>The JSON payload string.</returns>
     public static string BuildPayload(NeuBellWebHookChange change, bool test)
     {
         var operation = test
@@ -870,8 +1000,12 @@ public sealed class NeuBellWebHookDispatcher
     }
 
     /// <summary>
-    /// HMAC-SHA256 签名：X-NeuBell-Signature: t=&lt;unix&gt;,v1=&lt;hex&gt;（v1 = HMAC(secret, t + "." + body)）
+    /// Creates an HMAC-SHA256 signature for a payload using the current Unix
+    /// timestamp and returns the timestamp/signature header value.
     /// </summary>
+    /// <param name="secret">The shared UTF-8 signing secret.</param>
+    /// <param name="payload">The exact payload bytes represented as text.</param>
+    /// <returns>A signature value in <c>t=&lt;timestamp&gt;,v1=&lt;hex&gt;</c> format.</returns>
     public static string SignPayload(string secret, string payload)
     {
         var timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
@@ -893,6 +1027,12 @@ public sealed class NeuBellWebHookDispatcher
             get { lock (_syncRoot) { return _items ?? new Dictionary<string, NeuBellItem>(StringComparer.OrdinalIgnoreCase); } }
         }
 
+        /// <summary>
+        /// Compares a current item index with the stored baseline and returns
+        /// items that were added or removed by identifier.
+        /// </summary>
+        /// <param name="current">The current case-insensitive item index.</param>
+        /// <returns>The added and removed item lists.</returns>
         public (List<NeuBellItem> added, List<NeuBellItem> removed) Diff(
             Dictionary<string, NeuBellItem> current)
         {
@@ -909,6 +1049,11 @@ public sealed class NeuBellWebHookDispatcher
             }
         }
 
+        /// <summary>
+        /// Replaces the provider baseline with a defensive case-insensitive copy
+        /// and marks the observation as initialized.
+        /// </summary>
+        /// <param name="items">The item index to store as the next baseline.</param>
         public void SetBaseline(Dictionary<string, NeuBellItem> items)
         {
             lock (_syncRoot)

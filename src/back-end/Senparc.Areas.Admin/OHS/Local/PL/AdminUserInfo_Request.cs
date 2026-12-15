@@ -1,14 +1,23 @@
 ﻿/*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：AdminUserInfo_Request.cs
-    文件功能描述：后台管理员用户请求模型
-    
-    
-    创建标识：Senparc - 20241028
-    
-    修改标识：Senparc - 20260724
-    修改描述：v0.1.0 增强后台模块批量更新并完善多语言管理界面
+
+    File name: AdminUserInfo_Request.cs
+    File description: Related implementation.
+
+    Created by: Senparc - 20241028
+
+    Modified by: Senparc - 20260724
+    Change description: v0.1.0 enhance batch module updates and improve the multilingual management interface
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261203
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261204
+    Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
 
 ----------------------------------------------------------------*/
 using Senparc.Ncf.XncfBase.FunctionRenders;
@@ -27,29 +36,35 @@ namespace Senparc.Areas.Admin.OHS.PL
         [Required]
         public string UserName { get; set; }
         public string Password { get; set; }
+
+        /// <summary>
+        /// Tenant key selected during administrator login.
+        /// </summary>
+        [MaxLength(100)]
+        public string TenantKey { get; set; }
     }
 
     public class AdminUserInfo_AddRoleRequest
     {
         /// <summary>
-        /// 角色Id
+        /// roleId
         /// </summary>
         [Required]
         public IEnumerable<string> RoleId { get; set; }
 
         /// <summary>
-        /// 管理员id
+        /// Gets or sets the account id.
         /// </summary>
         public int AccountId { get; set; }
     }
 
     /// <summary>
-    /// 管理员新增
+    /// Represents the Admin User Info Create Or Update Request.
     /// </summary>
     public class AdminUserInfo_CreateOrUpdateRequest : IValidatableObject
     {
         /// <summary>
-        /// 用户名
+        /// user name
         /// </summary>
         [Required]
         [MaxLength(35)]
@@ -90,7 +105,7 @@ namespace Senparc.Areas.Admin.OHS.PL
         }
 
         /// <summary>
-        /// 备注1
+        /// Stores the admin remark.
         /// </summary>
         [MaxLength(150)]
         public string AdminRemark
@@ -100,7 +115,7 @@ namespace Senparc.Areas.Admin.OHS.PL
         }
 
         /// <summary>
-        /// 备注2
+        /// Stores the remark.
         /// </summary>
         [MaxLength(150)]
         public string Remark

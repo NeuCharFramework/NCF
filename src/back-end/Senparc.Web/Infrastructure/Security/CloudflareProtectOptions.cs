@@ -1,13 +1,23 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
 
-    文件名：CloudflareProtectOptions.cs
-    文件功能描述：Cloudflare 及类似站点防护服务的系统配置
+    File name: CloudflareProtectOptions.cs
+    File description: Related implementation.
 
-    创建标识：Senparc - 20260906
+    Created by: Senparc - 20260906
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.39.0 新增宿主安全防护与 MySQL 数据库集成
+    Modified by: Senparc - 20260915
+    Change description: v0.39.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261119
+    Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
+
+    Modified by: Senparc - 20261127
+    Change description: v0.39.10 Improve source documentation, headers, and module metadata consistency.
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 enhance workspace runtime capabilities in NeuChar
 
 ----------------------------------------------------------------*/
 
@@ -17,38 +27,37 @@ using System.Collections.Generic;
 namespace Senparc.Web.Infrastructure.Security
 {
     /// <summary>
-    /// Cloudflare 及类似站点防护服务的系统配置。
-    /// <para>当 <see cref="Enabled"/> 为 true 时，站点一打开（首个请求起）即立即生效。</para>
+    /// Configures Cloudflare-aware request protection and its fixed-window limits.
     /// </summary>
     public sealed class CloudflareProtectOptions
     {
         /// <summary>
-        /// 配置节名称（appsettings.json）。
+        /// The configuration section name used to bind these options.
         /// </summary>
         public const string SectionName = "CloudflareProtect";
 
         /// <summary>
-        /// 是否启用防护（默认 false，禁用）。
+        /// Gets or sets whether Cloudflare protection is enabled.
         /// </summary>
         public bool Enabled { get; set; } = false;
 
         /// <summary>
-        /// 限流窗口（秒）。
+        /// Gets or sets the rate-limit window length in seconds.
         /// </summary>
         public int WindowSeconds { get; set; } = 60;
 
         /// <summary>
-        /// 窗口内每个客户端允许的最大请求数。
+        /// Gets or sets the maximum requests allowed per window.
         /// </summary>
         public int MaxRequestsPerWindow { get; set; } = 120;
 
         /// <summary>
-        /// 是否添加安全响应头。
+        /// Gets or sets whether response security headers are added.
         /// </summary>
         public bool AddSecurityHeaders { get; set; } = true;
 
         /// <summary>
-        /// 受保护的路径前缀；为空表示保护全部路径。
+        /// Gets or sets the path prefixes to which protection applies.
         /// </summary>
         public List<string> ProtectedPathPrefixes { get; set; } = new List<string>();
     }

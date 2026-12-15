@@ -119,7 +119,7 @@
   <data name="Footer.Copyright" xml:space="preserve">
     <value>Senparc Network Technology Co., Ltd. Tous droits réservés</value>
   </data>
-  <data name="Site.MetaDescription" xml:space="preserve"><value>Framework .NET pour créer des projets de base avec DDD et une conception hautement modulaire</value></data>
+  <data name="Site.MetaDescription" xml:space="preserve"><value>Plateforme .NET d’entreprise pour les applications nativement basées sur l’IA, fondée sur le DDD et une architecture XNCF hautement modulaire avec des capacités composables d’IA, d’agents, de connaissances, de workflows et de MCP.</value></data>
   <data name="Nav.Brand" xml:space="preserve"><value>Démo NeuCharFramework</value></data>
   <data name="Nav.ToggleNavigation" xml:space="preserve"><value>Afficher ou masquer la navigation</value></data>
   <data name="Nav.Documentation" xml:space="preserve"><value>Documentation</value></data>
@@ -136,9 +136,9 @@
   <data name="Footer.ReleaseNotes" xml:space="preserve"><value>Notes de version</value></data>
   <data name="Footer.ContactUs" xml:space="preserve"><value>Nous contacter</value></data>
   <data name="Home.Tagline" xml:space="preserve"><value>Simple · Flexible · Extensible</value></data>
-  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NCF (NeuCharFramework) est un framework .NET polyvalent de niveau entreprise pour créer des projets de base.</value></data>
-  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Il applique rigoureusement le DDD et intègre cache, bases de données, modèles, validation et interface d’administration.</value></data>
-  <data name="Home.Introduction.Line3" xml:space="preserve"><value>Sa conception hautement modulaire offre une grande extensibilité et une excellente robustesse.</value></data>
+  <data name="Home.Introduction.Line1" xml:space="preserve"><value>NeuCharFramework (NCF) est une plateforme .NET généraliste de niveau entreprise pour créer des applications nativement basées sur l’IA.</value></data>
+  <data name="Home.Introduction.Line2" xml:space="preserve"><value>Fondée sur le DDD et une architecture XNCF hautement modulaire, elle permet de composer selon les besoins des modèles d’IA, des bases de connaissances et du RAG, des prompts, de la collaboration entre agents, du Function Calling, de MCP, des workflows, des sandboxes et des fonctionnalités Workspace.</value></data>
+  <data name="Home.Introduction.Line3" xml:space="preserve"><value>Elle fournit également une infrastructure d’entreprise pour le cache, les bases de données, les dépôts, les services, la validation, les autorisations, la multi-location et l’administration, afin de construire des systèmes métier capables d’évoluer durablement.</value></data>
   <data name="Home.Notice.Framework" xml:space="preserve"><value>NeuCharFramework prend entièrement en charge .NET 10.0+.</value></data>
   <data name="Home.Notice.Databases" xml:space="preserve"><value>SQLite, SQL Server, MySQL, PostgreSQL, Oracle et DM (Dameng) sont actuellement pris en charge.</value></data>
   <data name="Home.Notice.Feedback" xml:space="preserve"><value>D’autres bases de données seront ajoutées. Faites-nous part de vos besoins !</value></data>
@@ -148,7 +148,7 @@
   <data name="Home.Features.QuickStart.Title" xml:space="preserve"><value>Mise en place rapide</value></data>
   <data name="Home.Features.QuickStart.Description" xml:space="preserve"><value>Installez le modèle de framework en un clic.</value></data>
   <data name="Home.Features.AiNative.Title" xml:space="preserve"><value>Framework natif pour l’IA</value></data>
-  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Créez des systèmes avec l’IA pour une expérience de développement intelligente et développez facilement des applications d’IA grâce aux fonctions intégrées.</value></data>
+  <data name="Home.Features.AiNative.Description" xml:space="preserve"><value>Composez des modèles d’IA, des bases de connaissances et du RAG, des agents, du Function Calling, de MCP, des workflows et des environnements d’exécution contrôlés pour créer de véritables applications nativement basées sur l’IA.</value></data>
   <data name="Home.Features.Modular.Title" xml:space="preserve"><value>Conception modulaire</value></data>
   <data name="Home.Features.Modular.Description" xml:space="preserve"><value>Combinez et étendez librement les modules. Chaque fonction peut être développée, testée, intégrée et déployée séparément.</value></data>
   <data name="Home.Features.Databases.Title" xml:space="preserve"><value>Plusieurs bases de données</value></data>

@@ -1,20 +1,30 @@
 /*----------------------------------------------------------------
+
     Copyright (C) 2026 Senparc
-  
-    文件名：Board.cshtml.cs
-    文件功能描述：Pivot 面板（Provit Panel）管理：面板 CRUD、
-    跨 XNCF 模块 Provit Block 编排、AI Chat 创建或修改面板
 
-    创建标识：Senparc - 20260901
+    File name: Board.cshtml.cs
+    File description: Related implementation.
 
-    修改标识：Senparc - 20260915
-    修改描述：v0.8.0 增强 Admin Chat Harness、轨迹回放与 NeuBell 管理能力
 
-    修改标识：Senparc - 20261101
-    修改描述：首页 Pivot 块缺失时返回可操作的状态信息
+    Created by: Senparc - 20260901
 
-    修改标识：Senparc - 20261103
-    修改描述：v0.12.15 enhance job management and telemetry features
+    Modified by: Senparc - 20260915
+    Change description: v0.8.0 Updated module behavior and related support.
+
+    Modified by: Senparc - 20261101
+    Change description: Updated module behavior and related support.
+
+    Modified by: Senparc - 20261103
+    Change description: v0.12.15 enhance job management and telemetry features
+
+    Modified by: Senparc - 20261119
+    Change description: v0.12.29 Localized administration, chat, and workflow surfaces
+
+    Modified by: Senparc - 20261127
+    Change description: v0.12.30 Added StartChatToolTask for admin-driven chat-tool runs with async task monitoring
+
+    Modified by: Senparc - 20261129
+    Change description: v1.0.0-preview.1 fix: align NeuChar dynamic API routes
 
 ----------------------------------------------------------------*/
 
@@ -42,7 +52,7 @@ public class BoardModel(
     private readonly IAdminWorkContextProvider _adminWorkContextProvider = adminWorkContextProvider;
 
     /// <summary>
-    /// 默认 GET：渲染面板管理页（JSON 数据由 handler=Boards/Functions/ByPageKey 提供）
+    /// Renders the NeuCharPivot board administration page.
     /// </summary>
     public IActionResult OnGet()
     {
@@ -50,21 +60,29 @@ public class BoardModel(
     }
 
     /// <summary>
-    /// 面板列表（含反序列化后的块列表）
+    /// Lists all configured boards in ascending identifier order for the board editor.
     /// </summary>
+    /// <returns>An HTTP 200 response containing board DTOs.</returns>
     public async Task<IActionResult> OnGetBoardsAsync()
     {
         var boards = await _boardService.GetFullListAsync(
-            z => true, z => z.Id, OrderingType.Ascending).ConfigureAwait(false);
+            z => z.AdminUserId == _adminWorkContextProvider.GetAdminWorkContext().AdminUserId,
+            z => z.Id,
+            OrderingType.Ascending).ConfigureAwait(false);
         return Ok(boards.Select(board => ToBoardDto(board)));
     }
 
     /// <summary>
-    /// 特定页面绑定的启用面板（首页等渲染用），无数据时 data 为 null
+    /// Loads the enabled board associated with a page key and annotates each block
+    /// with current module/function availability.
     /// </summary>
+    /// <param name="pageKey">The stable page key used to select the board.</param>
+    /// <returns>The board DTO, or a JSON null value when no enabled board exists.</returns>
     public async Task<IActionResult> OnGetByPageKeyAsync([FromQuery] string pageKey)
     {
-        var board = await _boardService.GetEnabledBoardByPageKeyAsync(pageKey).ConfigureAwait(false);
+        var board = await _boardService.GetEnabledBoardByPageKeyAsync(
+            pageKey,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId).ConfigureAwait(false);
         if (board == null)
         {
             return Ok(null);
@@ -76,14 +94,20 @@ public class BoardModel(
     }
 
     /// <summary>
-    /// Provit Block 可选目录：全部 XNCF 模块 Pivot 中可见的 Function
+    /// Lists the available NeuCharPivot block descriptors that can be placed on a board.
     /// </summary>
+    /// <returns>An HTTP 200 response containing the block catalog.</returns>
     public async Task<IActionResult> OnGetFunctionsAsync()
     {
         var catalog = await _boardService.GetBlockCatalogAsync().ConfigureAwait(false);
         return Ok(catalog);
     }
 
+    /// <summary>
+    /// Creates a board and applies its initial enabled state and descriptive metadata.
+    /// </summary>
+    /// <param name="request">The board name, page key, layout, and enabled-state request.</param>
+    /// <returns>The created board DTO or a localized validation/failure response.</returns>
     public async Task<IActionResult> OnPostCreateAsync([FromBody] BoardSaveRequest request)
     {
         if (request == null ||
@@ -97,9 +121,15 @@ public class BoardModel(
         var board = await _boardService.CreateBoardAsync(
             request.Name, request.PageKey, request.Description, request.Columns, adminUserId)
             .ConfigureAwait(false);
-        // 工厂默认启用，这里统一以请求中的 IsEnabled 为准
+
         board = await _boardService.UpdateBoardAsync(
-            board.Id, board.Name, null, board.Description, board.Columns, request.IsEnabled)
+            board.Id,
+            board.Name,
+            null,
+            board.Description,
+            board.Columns,
+            request.IsEnabled,
+            adminUserId)
             .ConfigureAwait(false);
         if (board == null)
         {
@@ -108,6 +138,11 @@ public class BoardModel(
         return Ok(ToBoardDto(board));
     }
 
+    /// <summary>
+    /// Updates an existing board's identity, layout, description, and enabled state.
+    /// </summary>
+    /// <param name="request">The board identifier and replacement values.</param>
+    /// <returns>The updated board DTO or a validation/not-found response.</returns>
     public async Task<IActionResult> OnPostUpdateAsync([FromBody] BoardSaveRequest request)
     {
         if (request == null || request.Id <= 0 || string.IsNullOrWhiteSpace(request.Name))
@@ -116,7 +151,13 @@ public class BoardModel(
         }
 
         var board = await _boardService.UpdateBoardAsync(
-            request.Id, request.Name, request.PageKey, request.Description, request.Columns, request.IsEnabled)
+            request.Id,
+            request.Name,
+            request.PageKey,
+            request.Description,
+            request.Columns,
+            request.IsEnabled,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId)
             .ConfigureAwait(false);
         if (board == null)
         {
@@ -125,16 +166,28 @@ public class BoardModel(
         return Ok(ToBoardDto(board));
     }
 
+    /// <summary>
+    /// Deletes the board identified by the request.
+    /// </summary>
+    /// <param name="request">The board identifier to delete.</param>
+    /// <returns>A success response or a validation message.</returns>
     public async Task<IActionResult> OnPostDeleteAsync([FromBody] BoardIdRequest request)
     {
         if (request == null || request.Id <= 0)
         {
             return Ok(false, "面板 Id 无效");
         }
-        await _boardService.DeleteObjectAsync(z => z.Id == request.Id).ConfigureAwait(false);
+        await _boardService.DeleteOwnedAsync(
+            request.Id,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId).ConfigureAwait(false);
         return Ok(true);
     }
 
+    /// <summary>
+    /// Replaces the ordered block collection associated with a board.
+    /// </summary>
+    /// <param name="request">The board identifier and new block definitions.</param>
+    /// <returns>The updated board DTO or the service validation message.</returns>
     public async Task<IActionResult> OnPostSetBlocksAsync([FromBody] BoardBlocksRequest request)
     {
         if (request == null || request.BoardId <= 0)
@@ -142,7 +195,10 @@ public class BoardModel(
             return Ok(false, "面板 Id 无效");
         }
 
-        var (success, message, board) = await _boardService.SetBlocksAsync(request.BoardId, request.Blocks)
+        var (success, message, board) = await _boardService.SetBlocksAsync(
+            request.BoardId,
+            request.Blocks,
+            _adminWorkContextProvider.GetAdminWorkContext().AdminUserId)
             .ConfigureAwait(false);
         if (!success)
         {
@@ -152,8 +208,11 @@ public class BoardModel(
     }
 
     /// <summary>
-    /// AI Chat 创建 / 修改面板块（一次性指令，服务端校验后落库）
+    /// Uses the configured AI board assistant to apply a natural-language change
+    /// request, then returns the assistant reply and resulting board representation.
     /// </summary>
+    /// <param name="request">The board identifier and requested change instruction.</param>
+    /// <returns>The AI reply and updated board, or the service failure message.</returns>
     public async Task<IActionResult> OnPostAiAsync([FromBody] BoardAiRequest request)
     {
         if (request == null || request.BoardId <= 0 || string.IsNullOrWhiteSpace(request.Instruction))
@@ -166,12 +225,19 @@ public class BoardModel(
             request.BoardId, request.Instruction, adminUserId, HttpContext.RequestAborted).ConfigureAwait(false);
         if (!success)
         {
-            // 失败时也返回 AI 原始回复，便于前端提示与排查
+
             return Ok(new { aiReply = aiReply ?? string.Empty }, false, message);
         }
         return Ok(new { aiReply = aiReply ?? string.Empty, board = ToBoardDto(board) });
     }
 
+    /// <summary>
+    /// Projects a persisted board and its serialized blocks into the JSON shape
+    /// consumed by the administration UI.
+    /// </summary>
+    /// <param name="board">The persisted board entity.</param>
+    /// <param name="blockAvailability">Optional availability map keyed by block key.</param>
+    /// <returns>An anonymous DTO containing board metadata and block details.</returns>
     private static object ToBoardDto(
         NeuCharPivotBoard board,
         IReadOnlyDictionary<string, bool> blockAvailability = null)

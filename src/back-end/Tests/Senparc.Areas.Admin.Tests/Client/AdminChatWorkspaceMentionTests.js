@@ -5,8 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const adminPath = path.resolve(__dirname, '../../../Senparc.Areas.Admin');
-const mentionSource = fs.readFileSync(path.join(adminPath, 'wwwroot/js/Admin/Pages/AdminChat/WorkspaceMentions.js'), 'utf8');
+const adminPath = path.resolve(__dirname, '../../../../../src/Extensions/Senparc.Xncf.NeuCharChat');
+const mentionSource = fs.readFileSync(path.join(adminPath, 'wwwroot/js/Admin/Pages/NeuCharChat/WorkspaceMentions.js'), 'utf8');
 const mentionWindow = {};
 vm.runInNewContext(mentionSource, { window: mentionWindow }, { filename: 'WorkspaceMentions.js' });
 const api = mentionWindow.NcfWorkspaceMentions;
@@ -23,12 +23,12 @@ const directory = api.apply('@sr', { start: 0, end: 3 }, { relativePath: 'src', 
 assert.strictEqual(directory.value, '@src/');
 assert.strictEqual(api.findActive(directory.value, directory.caret).query, 'src/');
 
-const page = fs.readFileSync(path.join(adminPath, 'Areas/Admin/Pages/AdminChat/Chat.cshtml'), 'utf8');
+const page = fs.readFileSync(path.join(adminPath, 'Areas/Admin/Pages/NeuCharChat/Chat.cshtml'), 'utf8');
 assert.ok(page.includes("workspaceMention.field === 'inputMessage'"));
 assert.ok(page.includes("workspaceMention.field === 'chatInputText'"));
 assert.ok(page.includes('SuggestWorkspacePathsAsync') === false, 'The page only renders the picker; Chat.js calls the API.');
 
-const scriptPath = path.join(adminPath, 'wwwroot/js/Admin/Pages/AdminChat/Chat.js');
+const scriptPath = path.join(adminPath, 'wwwroot/js/Admin/Pages/NeuCharChat/Chat.js');
 let options;
 const requests = [];
 const sandbox = {
