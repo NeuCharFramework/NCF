@@ -67,19 +67,19 @@
     <PackageReference Include="Senparc.Ncf.Utility" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Ncf.XncfBase" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.AreasBase" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.Connectors" Version="1.0.0-preview.3" />
+    <PackageReference Include="Senparc.Xncf.Connectors" Version="1.0.1-preview.4" />
     <PackageReference Include="Senparc.Xncf.DynamicData" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.FileManager" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Menu" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.1.5-preview.7" />
+    <PackageReference Include="Senparc.Xncf.NeuCharChat" Version="1.1.6-preview.8" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow.Abstractions" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.1-preview.2" />
+    <PackageReference Include="Senparc.Xncf.PromptRange" Version="1.0.2-preview.3" />
     <PackageReference Include="Senparc.Xncf.PromptRange.Abstractions" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.SystemCore" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.SystemManager" Version="1.0.1-preview.2" />
+    <PackageReference Include="Senparc.Xncf.SystemManager" Version="1.0.2-preview.3" />
     <PackageReference Include="Senparc.Xncf.SystemPermission" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Tenant" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.2-preview.3" />
+    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.2-preview.4" />
     <PackageReference Include="Senparc.Xncf.Workspace" Version="1.1.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.Workspace.Abstractions" Version="1.1.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.WorkspaceAgent" Version="1.1.0-preview.3" />

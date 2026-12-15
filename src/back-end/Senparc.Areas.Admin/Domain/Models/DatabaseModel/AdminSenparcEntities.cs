@@ -52,6 +52,9 @@
     Modified by: Senparc - 20261204
     Change description: v1.0.0-preview.2 Improve source documentation, headers, and module metadata consistency.
 
+    Modified by: Senparc - 20261215
+    Change description: v1.2.0-preview.7 Add explicit development identity binding management.
+
 ----------------------------------------------------------------*/
 
 using Microsoft.EntityFrameworkCore;

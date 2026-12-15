@@ -43,6 +43,9 @@
     Modified by: Senparc - 20261119
     Change description: v0.39.9 Updated module behavior, localization metadata, and English source comments
 
+    Modified by: Senparc - 20261215
+    Change description: v1.0.4-preview.4 Align the web host with installer and identity management changes.
+
 ----------------------------------------------------------------*/
 
 

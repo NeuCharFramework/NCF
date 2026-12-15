@@ -5,6 +5,9 @@
     File name: DevIdentityBindingService.cs
     File description: Explicit dev identity binding and lookup behavior.
 
+    Modified by: Senparc - 20261215
+    Change description: v1.2.0-preview.7 Add explicit development identity binding management.
+
 ----------------------------------------------------------------*/
 
 using Senparc.Areas.Admin.ACL.Repository;
