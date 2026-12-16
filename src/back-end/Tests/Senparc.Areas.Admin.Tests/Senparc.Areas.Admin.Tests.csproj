@@ -38,7 +38,7 @@
     <PackageReference Include="Senparc.CO2NET.WebApi" Version="2.1.9-preview" />
     <PackageReference Include="Senparc.Ncf.Core" Version="1.0.0-preview.2" />
     <PackageReference Include="Senparc.Ncf.UnitTestExtension" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.Installer" Version="1.1.0-preview.5" />
+    <PackageReference Include="Senparc.Xncf.Installer" Version="1.1.1-preview.7" />
     <PackageReference Include="Senparc.Xncf.MCP" Version="1.0.2-preview.4" />
     <PackageReference Include="Senparc.Xncf.NeuCharWorkflow" Version="1.0.1-preview.4" />
     <PackageReference Include="Senparc.Xncf.SystemCore" Version="1.0.1-preview.2" />

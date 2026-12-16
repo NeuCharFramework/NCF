@@ -63,7 +63,7 @@
     <PackageReference Include="Senparc.Ncf.Core" Version="1.0.0-preview.2" />
     <PackageReference Include="Senparc.Ncf.Log" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Ncf.Service" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Ncf.Shared.Abstractions" Version="1.0.0-preview.2" />
+    <PackageReference Include="Senparc.Ncf.Shared.Abstractions" Version="1.0.0-preview.3" />
     <PackageReference Include="Senparc.Ncf.Utility" Version="1.0.0-preview.1" />
     <PackageReference Include="Senparc.Ncf.XncfBase" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.AreasBase" Version="1.0.1-preview.2" />
@@ -79,7 +79,7 @@
     <PackageReference Include="Senparc.Xncf.SystemManager" Version="1.0.2-preview.3" />
     <PackageReference Include="Senparc.Xncf.SystemPermission" Version="1.0.1-preview.2" />
     <PackageReference Include="Senparc.Xncf.Tenant" Version="1.0.1-preview.2" />
-    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.0.2-preview.4" />
+    <PackageReference Include="Senparc.Xncf.WeixinManager" Version="1.1.0-preview.5" />
     <PackageReference Include="Senparc.Xncf.Workspace" Version="1.1.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.Workspace.Abstractions" Version="1.1.0-preview.3" />
     <PackageReference Include="Senparc.Xncf.WorkspaceAgent" Version="1.1.0-preview.3" />

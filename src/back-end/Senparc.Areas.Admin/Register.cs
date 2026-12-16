@@ -85,6 +85,9 @@
     Modified by: Senparc - 20261215
     Change description: Add the ChangeSet review page to the Admin area navigation.
 
+    Modified by: Copilot - 20261216
+    Change description: Register the shared installer administrator bootstrap provider.
+
 ----------------------------------------------------------------*/
 
 /*
@@ -294,6 +297,8 @@ namespace Senparc.Areas.Admin
             services.AddScoped<IAdminUserInfoRepository, AdminUserInfoRepository>();
             services.AddScoped<IAdminAuthConfigRepository, AdminAuthConfigRepository>();
             services.AddScoped<InstallerService>();
+            services.AddScoped<Senparc.Ncf.Shared.Abstractions.Installation.IInstallerAdminBootstrapService,
+                InstallerAdminBootstrapService>();
             services.AddScoped<AdminAuthConfigService>();
             services.AddScoped<Senparc.Xncf.NeuCharChat.Domain.Services.INeuCharChatUserDirectory,
                 AdminNeuCharUserDirectory>();
