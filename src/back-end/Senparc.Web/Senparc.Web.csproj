@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <!--<TargetFramework>net5.0</TargetFramework>-->
-    <Version>0.42.0</Version>
+    <Version>1.0.0-preview.3</Version>
     <PackageReleaseNotes>
 			[2026-08-04] v0.36.0 Added download page and database upgrade/maintenance mode
 			1. Provided NCF download and development resource pages, and improved site multi-language display.
